@@ -502,6 +502,12 @@ export const sfx = {
     noise(0.05, 0.9, 400, 0.9);
     tone(140, 0.02, 0.8, 'sawtooth', 0.12, 60);
   },
+  /** a board snaps (Tao): a sharp crack, then the thud of the hit */
+  crack(): void {
+    noise(0, 0.06, 3200, 0.9);
+    noise(0.02, 0.12, 900, 0.6);
+    tone(260, 0, 0.14, 'triangle', 0.3, 90);
+  },
   /** a drop of melted ice */
   drip(): void {
     tone(1400, 0, 0.12, 'sine', 0.12, 500);
