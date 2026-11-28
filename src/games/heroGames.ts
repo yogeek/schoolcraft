@@ -229,6 +229,7 @@ function corailGame(tier: number): Game {
   let treasure: HTMLElement;
   let arrows: Record<Dir, HTMLButtonElement>;
   let strip: HTMLElement;
+  let rocks = new Set<string>();
   const corail = HEROES.find((x) => x.id === 'corail')!;
 
   /** a walk of `steps` moves that never leaves the map nor comes back on itself */
@@ -246,7 +247,16 @@ function corailGame(tier: number): Game {
         seen.add(`${x},${y}`);
         path.push(d);
       }
-      if (path.length === steps) return { from, path };
+      if (path.length !== steps) continue;
+      // no shortcut: two cells of the way that are not one after the other never touch, so the
+      // rocks around the way leave exactly one road
+      const cellsOf: [number, number][] = [from];
+      for (const d of path) {
+        const [px, py] = cellsOf[cellsOf.length - 1];
+        cellsOf.push([px + STEP[d][0], py + STEP[d][1]]);
+      }
+      const touch = cellsOf.some((a, i) => cellsOf.some((b, j) => j > i + 1 && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1));
+      if (!touch) return { from, path };
     }
   }
   const cellAt = (p: [number, number]) => cells[p[1] * size + p[0]];
@@ -275,6 +285,20 @@ function corailGame(tier: number): Game {
       ship = h('div', { class: 'ship', html: heroSVG(corail, 'all', 40) });
       treasure = h('div', { class: 'treasure', html: chestSVG(40, false) });
       cells[ty * size + tx].append(treasure);
+      // rocks everywhere but on the way: the only open water leads to the treasure, so a wrong
+      // arrow bumps into a rock (and the child sees why)
+      const way = new Set<string>();
+      let [wx, wy] = start;
+      way.add(`${wx},${wy}`);
+      for (const d of moves) {
+        [wx, wy] = [wx + STEP[d][0], wy + STEP[d][1]];
+        way.add(`${wx},${wy}`);
+      }
+      rocks = new Set(range(0, size * size - 1).map((i) => `${i % size},${Math.floor(i / size)}`).filter((k) => !way.has(k)));
+      for (const key of rocks) {
+        const [x, y] = key.split(',').map(Number);
+        cells[y * size + x].classList.add('rock');
+      }
       place();
       r.stage.append(map);
       arrows = Object.fromEntries(
@@ -311,10 +335,23 @@ function corailGame(tier: number): Game {
   async function move(r: Round, d: Dir): Promise<boolean> {
     const [nx, ny] = [pos[0] + STEP[d][0], pos[1] + STEP[d][1]];
     if (nx < 0 || ny < 0 || nx >= size || ny >= size) return false;
+    if (rocks.has(`${nx},${ny}`)) {
+      bump(nx, ny);
+      return false;
+    }
     pos = [nx, ny];
     sfx.hop();
     place();
     return r.wait(reducedMotion() ? 50 : 280);
+  }
+
+  /** the ship hits a rock: the rock shakes, a thud */
+  function bump(x: number, y: number): void {
+    const c = cellAt([x, y]);
+    c.classList.remove('bump');
+    void c.offsetWidth;
+    c.classList.add('bump');
+    sfx.oops();
   }
 
   async function press(r: Round, d: Dir, b: HTMLButtonElement): Promise<void> {
@@ -328,6 +365,9 @@ function corailGame(tier: number): Game {
     }
     const want = moves[done];
     if (d !== want) {
+      // a rock (or the edge of the map) is in the way
+      const [nx, ny] = [pos[0] + STEP[d][0], pos[1] + STEP[d][1]];
+      if (rocks.has(`${nx},${ny}`)) bump(nx, ny);
       r.miss(b);
       if (r.misses === 1) await r.say(`${DIR_THIS[d]} ${goLine(nextMoves())}`);
       else await shine(r, arrows[want]);

@@ -160,7 +160,7 @@ export function taoGame(tier: number): Game {
       const card = h('button', { class: 'pic-card', 'aria-label': `${target.word} : réécouter` }, h('span', { 'aria-hidden': 'true' }, target.pic));
       card.onclick = () => void r.say(`Écoute : ${target.word}.`);
       r.stage.append(h('div', { class: 'bulle-row' }, h('span', { class: 'game-friend', html: heroArt('tao', 72) }), card));
-      planks = range(1, PLANKS).map(() => h('span', { class: 'plank' }));
+      planks = range(1, PLANKS).map(() => h('span', { class: 'plank' }, h('span', { class: 'half l' }), h('span', { class: 'half r' })));
       pile = h('button', { class: 'planks waiting', 'aria-label': 'Les planches : casser une planche' }, ...planks);
       pile.onclick = () => void chop(r);
       r.choices.append(pile);
@@ -178,8 +178,18 @@ export function taoGame(tier: number): Game {
   async function chop(r: Round): Promise<void> {
     if (!r.open() || !ready || taps >= PLANKS) return;
     sfx.unlock();
-    sfx.drum();
-    planks[taps].classList.add('broken');
+    sfx.crack();
+    // the board snaps in the middle, with a « pow » where the hand hit
+    const board = planks[taps];
+    board.classList.add('broken');
+    if (!reducedMotion()) {
+      const pow = h('span', { class: 'pow', 'aria-hidden': 'true' }, '💥');
+      board.append(pow);
+      setTimeout(() => pow.remove(), 500);
+      pile.classList.remove('hit');
+      void pile.offsetWidth;
+      pile.classList.add('hit');
+    }
     taps++;
     const my = ++seq;
     // the child stops (a young child thinks between two syllables): count the planks broken
