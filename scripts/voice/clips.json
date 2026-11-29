@@ -34660,13 +34660,13 @@
   "score": 1
  },
  "des trésors rares pour ton récif: coquillage, et étoile de mer!": {
-  "file": "64eec4f6-634122.mp3",
+  "file": "64eec4f6-263f21.mp3",
   "text": "Des trésors rares pour ton récif : coquillage, et étoile de mer !",
   "sent": "Des trésors rares pour ton récif : coquillage, et étoile de mer !",
   "dur": 4.64,
   "cost": 26,
   "sttCost": 1,
-  "stt": "Des trésors rares pour ton récif, coquillages et étoiles de mer",
+  "stt": "Des trésors rares pour ton récif. Coquillages et étoiles de mer",
   "score": 0.96
  },
  "des trésors rares pour ton récif: coquillage, et anémone!": {
@@ -34680,17 +34680,17 @@
   "score": 0.96
  },
  "des trésors rares pour ton récif: coquillage, et cristal de mer!": {
-  "file": "85244d9f-9c53f4.mp3",
+  "file": "85244d9f-db100a.mp3",
   "text": "Des trésors rares pour ton récif : coquillage, et cristal de mer !",
   "sent": "Des trésors rares pour ton récif : coquillage, et cristal de mer !",
-  "dur": 4.64,
+  "dur": 4.72,
   "cost": 26,
   "sttCost": 1,
-  "stt": "Des trésors rares pour ton récif : coquillages et cristal de mer",
+  "stt": "Des trésors rares pour ton récif. Coquillages et cristal de mer",
   "score": 0.98
  },
  "des trésors rares pour ton récif: étoile de mer!": {
-  "file": "cd116f71-6f0d00.mp3",
+  "file": "cd116f71-d76e63.mp3",
   "text": "Des trésors rares pour ton récif : étoile de mer !",
   "sent": "Des trésors rares pour ton récif : étoile de mer !",
   "dur": 3.52,
@@ -34700,7 +34700,7 @@
   "score": 1
  },
  "des trésors rares pour ton récif: étoile de mer, et coquillage!": {
-  "file": "b9e373aa-533a8f.mp3",
+  "file": "b9e373aa-e78b98.mp3",
   "text": "Des trésors rares pour ton récif : étoile de mer, et coquillage !",
   "sent": "Des trésors rares pour ton récif : étoile de mer, et coquillage !",
   "dur": 4.48,
@@ -34710,23 +34710,23 @@
   "score": 0.96
  },
  "des trésors rares pour ton récif: étoile de mer, et anémone!": {
-  "file": "95992002-89aecb.mp3",
+  "file": "95992002-c8692a.mp3",
   "text": "Des trésors rares pour ton récif : étoile de mer, et anémone !",
   "sent": "Des trésors rares pour ton récif : étoile de mer, et anémone !",
   "dur": 4.48,
   "cost": 25,
   "sttCost": 1,
-  "stt": "Des trésors rares pour ton récif : étoile de mer et anémone",
+  "stt": "Des trésors rares pour ton récif. Étoile de mer et anémone",
   "score": 1
  },
  "des trésors rares pour ton récif: étoile de mer, et cristal de mer!": {
-  "file": "af9735af-ac31db.mp3",
+  "file": "af9735af-7db1b2.mp3",
   "text": "Des trésors rares pour ton récif : étoile de mer, et cristal de mer !",
   "sent": "Des trésors rares pour ton récif : étoile de mer, et cristal de mer !",
   "dur": 4.96,
   "cost": 28,
   "sttCost": 1,
-  "stt": "Des trésors rares pour ton récif. Étoile de mer et cristal de mer",
+  "stt": "Des trésors rares pour ton récif : étoile de mer et cristal de mer",
   "score": 1
  },
  "des trésors rares pour ton récif: anémone!": {
@@ -34750,7 +34750,7 @@
   "score": 1
  },
  "des trésors rares pour ton récif: anémone, et étoile de mer!": {
-  "file": "a24769ae-25d33c.mp3",
+  "file": "a24769ae-33988c.mp3",
   "text": "Des trésors rares pour ton récif : anémone, et étoile de mer !",
   "sent": "Des trésors rares pour ton récif : anémone, et étoile de mer !",
   "dur": 4.56,
@@ -34760,7 +34760,7 @@
   "score": 1
  },
  "des trésors rares pour ton récif: anémone, et cristal de mer!": {
-  "file": "144bbf97-76a4d1.mp3",
+  "file": "144bbf97-a44660.mp3",
   "text": "Des trésors rares pour ton récif : anémone, et cristal de mer !",
   "sent": "Des trésors rares pour ton récif : anémone, et cristal de mer !",
   "dur": 4.56,
@@ -34770,7 +34770,7 @@
   "score": 1
  },
  "des trésors rares pour ton récif: cristal de mer!": {
-  "file": "fe0c8740-a18107.mp3",
+  "file": "fe0c8740-8950d4.mp3",
   "text": "Des trésors rares pour ton récif : cristal de mer !",
   "sent": "Des trésors rares pour ton récif : cristal de mer !",
   "dur": 3.6,
@@ -34780,7 +34780,7 @@
   "score": 1
  },
  "des trésors rares pour ton récif: cristal de mer, et coquillage!": {
-  "file": "fc0bc339-01be99.mp3",
+  "file": "fc0bc339-77d168.mp3",
   "text": "Des trésors rares pour ton récif : cristal de mer, et coquillage !",
   "sent": "Des trésors rares pour ton récif : cristal de mer, et coquillage !",
   "dur": 4.64,
@@ -34790,13 +34790,13 @@
   "score": 1
  },
  "des trésors rares pour ton récif: cristal de mer, et étoile de mer!": {
-  "file": "4ae84cd9-e93edf.mp3",
+  "file": "4ae84cd9-a9bd30.mp3",
   "text": "Des trésors rares pour ton récif : cristal de mer, et étoile de mer !",
   "sent": "Des trésors rares pour ton récif : cristal de mer, et étoile de mer !",
-  "dur": 4.88,
+  "dur": 4.96,
   "cost": 28,
   "sttCost": 1,
-  "stt": "Des trésors rares pour ton récif. Cristal de mer et étoile de mer",
+  "stt": "Des trésors rares pour ton récif : cristal de mer et étoile de mer",
   "score": 1
  },
  "et des perles!": {
@@ -34810,13 +34810,13 @@
   "score": 1
  },
  "des trésors rares pour ton récif: cristal de mer, et anémone!": {
-  "file": "edcdb251-764305.mp3",
+  "file": "edcdb251-a8eaa8.mp3",
   "text": "Des trésors rares pour ton récif : cristal de mer, et anémone !",
   "sent": "Des trésors rares pour ton récif : cristal de mer, et anémone !",
-  "dur": 4.48,
+  "dur": 4.56,
   "cost": 25,
   "sttCost": 1,
-  "stt": "Des trésors rares pour ton récif. Cristal de mer et anémone",
+  "stt": "Des trésors rares pour ton récif : cristal de mer et anémone",
   "score": 1
  },
  "algue": {
@@ -34939,11 +34939,11 @@
   "score": 1
  },
  "étoile de mer": {
-  "file": "ec2cab83-d92e28.mp3",
+  "file": "ec2cab83-c90deb.mp3",
   "text": "Étoile de mer",
-  "sent": "[calmly] /etwal də mɛʁ/.",
-  "dur": 1.44,
-  "cost": 10,
+  "sent": "Étoile de mer.",
+  "dur": 1.28,
+  "cost": 6,
   "sttCost": 0,
   "stt": "Étoile de mer",
   "score": 1
@@ -34978,10 +34978,10 @@
   "score": 1
  },
  "tu n'as pas encore d'étoiles de mer.": {
-  "file": "efd1bcf3-f17ff9.mp3",
+  "file": "efd1bcf3-566a36.mp3",
   "text": "Tu n'as pas encore d'étoiles de mer.",
   "sent": "Tu n'as pas encore d'étoiles de mer.",
-  "dur": 2,
+  "dur": 1.84,
   "cost": 14,
   "sttCost": 0,
   "stt": "Tu n'as pas encore d'étoile de mer",
@@ -34998,20 +34998,20 @@
   "score": 0.96
  },
  "cristal de mer": {
-  "file": "f62aab54-cf7e4b.mp3",
+  "file": "f62aab54-5c9358.mp3",
   "text": "Cristal de mer",
-  "sent": "[calmly] /kʁistal də mɛʁ/.",
-  "dur": 1.52,
-  "cost": 10,
+  "sent": "Cristal de mer.",
+  "dur": 1.28,
+  "cost": 6,
   "sttCost": 0,
   "stt": "Cristal de mer",
   "score": 1
  },
  "tu n'as pas encore de cristal de mer.": {
-  "file": "b63edfb7-6f5e2c.mp3",
+  "file": "b63edfb7-c2e033.mp3",
   "text": "Tu n'as pas encore de cristal de mer.",
   "sent": "Tu n'as pas encore de cristal de mer.",
-  "dur": 2.16,
+  "dur": 2,
   "cost": 15,
   "sttCost": 1,
   "stt": "Tu n'as pas encore de cristal de mer",
