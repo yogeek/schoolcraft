@@ -2497,11 +2497,13 @@
  },
  {
   "key": "attrape la lettre: j!",
-  "text": "Attrape la lettre : j !"
+  "text": "Attrape la lettre : j !",
+  "say": "Attrape la lettre : /ʒi/ !"
  },
  {
   "key": "ça, c'est la lettre: j.",
-  "text": "Ça, c'est la lettre : j."
+  "text": "Ça, c'est la lettre : j.",
+  "say": "Ça, c'est la lettre : /ʒi/."
  },
  {
   "key": "attrape la lettre: k!",
