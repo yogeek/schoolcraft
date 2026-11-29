@@ -20,6 +20,12 @@
   --sky-bottom: #bfe6ff;
   --grass: #5faa3c;
   --dirt: #86603f;
+  /* the ground's stripes and top edge, and the sky of the build grid (each world has its own, below) */
+  --dirt-a: #7d5939;
+  --dirt-b: #8d6644;
+  --ground-edge: #2d6a1f;
+  --world-top: #8fd0ff;
+  --world-bottom: #d8f0ff;
   --ink: #2b2b2b;
   --paper: #fffdf5;
   --gold: #f7c843;
@@ -40,6 +46,82 @@
 :root[data-theme='dark'] {
   --sky-top: #3f86c6;
   --sky-bottom: #8ec4e8;
+}
+
+/* The child's worlds (content/themes.ts, `data-monde` set by theme.ts): only the scenery changes,
+   kept calm (a busy background lowers young children's attention: Fisher, Godwin & Seltman 2014). */
+:root[data-monde='ocean'],
+.world-scene[data-monde='ocean'] {
+  --sky-top: #1f6fa8;
+  --sky-bottom: #8fd8e8;
+  --grass: #ecd590;
+  --dirt: #c9a86a;
+  --dirt-a: #c49f60;
+  --dirt-b: #d3b276;
+  --ground-edge: #a8823e;
+  --world-top: #3d8fc7;
+  --world-bottom: #a9e3ef;
+}
+:root[data-monde='espace'],
+.world-scene[data-monde='espace'] {
+  --sky-top: #191a3d;
+  --sky-bottom: #4b4596;
+  --grass: #c3c5cf;
+  --dirt: #8a8d99;
+  --dirt-a: #82858f;
+  --dirt-b: #9497a3;
+  --ground-edge: #5b5e6a;
+  --world-top: #22244f;
+  --world-bottom: #514b9e;
+}
+:root[data-monde='foret'],
+.world-scene[data-monde='foret'] {
+  --sky-top: #6fb98a;
+  --sky-bottom: #d9f0c8;
+  --grass: #3f8a3a;
+  --dirt: #5b3a22;
+  --dirt-a: #553620;
+  --dirt-b: #65412a;
+  --ground-edge: #24521f;
+  --world-top: #9fd6a8;
+  --world-bottom: #e4f5d6;
+}
+:root[data-monde='gateau'],
+.world-scene[data-monde='gateau'] {
+  --sky-top: #f29bc0;
+  --sky-bottom: #ffeaf3;
+  --grass: #fff6e6;
+  --dirt: #8b5a3c;
+  --dirt-a: #84553a;
+  --dirt-b: #946244;
+  --ground-edge: #b5577f;
+  --world-top: #ffd3e6;
+  --world-bottom: #fff4f8;
+}
+/* a few stars in space (no animation) */
+:root[data-monde='espace'] body {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%) fixed,
+    radial-gradient(1.5px 1.5px at 78% 9%, #fff 50%, transparent 51%) fixed,
+    radial-gradient(2px 2px at 55% 30%, #ffe9a8 50%, transparent 51%) fixed,
+    radial-gradient(1.5px 1.5px at 30% 52%, #fff 50%, transparent 51%) fixed,
+    radial-gradient(1.5px 1.5px at 88% 46%, #fff 50%, transparent 51%) fixed,
+    linear-gradient(var(--sky-top), var(--sky-bottom)) fixed;
+  background-color: var(--sky-top);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-monde='ocean']:not([data-theme='light']) {
+    --sky-top: #185a8a;
+    --sky-bottom: #6fbfd3;
+  }
+  :root[data-monde='foret']:not([data-theme='light']) {
+    --sky-top: #4f9a6b;
+    --sky-bottom: #b6dba4;
+  }
+  :root[data-monde='gateau']:not([data-theme='light']) {
+    --sky-top: #d97fa6;
+    --sky-bottom: #f7d2e2;
+  }
 }
 
 [hidden] {
@@ -121,7 +203,7 @@ img.block.mini {
   font-size: clamp(1.6rem, 6vw, 2.6rem);
   color: #fff;
   letter-spacing: 1px;
-  text-shadow: 3px 3px 0 #2d6a1f, 5px 5px 0 var(--shadow);
+  text-shadow: 3px 3px 0 var(--ground-edge), 5px 5px 0 var(--shadow);
 }
 .btn-icon {
   width: 56px;
@@ -435,9 +517,9 @@ img.block.mini {
   height: 96px;
   background:
     linear-gradient(var(--grass) 0 18px, transparent 18px),
-    repeating-linear-gradient(90deg, #7d5939 0 16px, #8d6644 16px 32px);
+    repeating-linear-gradient(90deg, var(--dirt-a) 0 16px, var(--dirt-b) 16px 32px);
   background-color: var(--dirt);
-  border-top: 4px solid #2d6a1f;
+  border-top: 4px solid var(--ground-edge);
   z-index: -1;
 }
 
@@ -509,14 +591,14 @@ img.block.mini {
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--cell));
   grid-auto-rows: var(--cell);
-  background: linear-gradient(#8fd0ff, #d8f0ff);
+  background: linear-gradient(var(--world-top), var(--world-bottom));
 }
 .world-ground {
   height: calc(var(--cell) * 0.8);
-  border-top: 4px solid #2d6a1f;
+  border-top: 4px solid var(--ground-edge);
   background:
     linear-gradient(var(--grass) 0 30%, transparent 30%),
-    repeating-linear-gradient(90deg, #7d5939 0 calc(var(--cell) / 2), #8d6644 calc(var(--cell) / 2) var(--cell));
+    repeating-linear-gradient(90deg, var(--dirt-a) 0 calc(var(--cell) / 2), var(--dirt-b) calc(var(--cell) / 2) var(--cell));
   background-color: var(--dirt);
 }
 /* Pixel's challenge, drawn in the bubble: a number and a block, or a pattern of blocks */
@@ -4447,4 +4529,102 @@ button span,
   bottom: 2px;
   border-color: transparent;
   background: none;
+}
+
+/* ---------- « Choisis ton monde ! » (screens/worlds.ts) and the parents' choice ---------- */
+.world-scene[data-monde='blocs'] {
+  --sky-top: #5fb0f0;
+  --sky-bottom: #bfe6ff;
+  --grass: #5faa3c;
+  --dirt: #86603f;
+  --ground-edge: #2d6a1f;
+}
+.world-panel {
+  width: min(720px, 100%);
+}
+.world-panel .panel-actions {
+  display: none;
+}
+.world-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  margin: 6px 0 12px;
+}
+.world-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 4px 0 var(--shadow);
+  cursor: pointer;
+}
+.world-card.picked {
+  outline: 5px solid var(--gold);
+  outline-offset: 2px;
+  background: #fff6d6;
+}
+.world-scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 108px;
+  padding: 8px 6px 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    linear-gradient(transparent calc(100% - 12px), var(--grass) calc(100% - 12px) calc(100% - 6px), var(--dirt) calc(100% - 6px)),
+    linear-gradient(var(--sky-top), var(--sky-bottom));
+}
+.world-fox svg {
+  display: block;
+  width: 56px;
+  height: auto;
+}
+.world-pieces {
+  display: grid;
+  grid-template-columns: repeat(2, 24px);
+  gap: 0;
+}
+.world-pieces img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.world-pieces img:first-child {
+  grid-column: span 2;
+  justify-self: center;
+}
+.world-name {
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.1;
+}
+.world-card.small .world-scene {
+  min-height: 80px;
+}
+.world-card.small .world-fox svg {
+  width: 40px;
+}
+.world-card.small .world-name {
+  font-size: 0.9rem;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .world-list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .world-scene {
+    min-height: 84px;
+  }
+  .world-fox svg {
+    width: 40px;
+  }
 }

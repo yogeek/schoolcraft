@@ -1,4 +1,5 @@
 // Game state, saved on the device only (localStorage). No account, no server.
+import { THEME_IDS, type ThemeId } from './content/themes';
 
 /** Blocks won by answering. The special ones only come from chests (the daily adventure). */
 export const COMMON_BLOCKS = ['grass', 'dirt', 'wood', 'stone', 'glass'] as const;
@@ -64,6 +65,9 @@ export interface GameState {
     limitMin: number;
     /** class of the child, chosen by the parents (null = not asked yet) */
     grade: Grade | null;
+    /** the child's world (content/themes.ts); null = not chosen yet: the block world, and home
+     *  offers « Choisis ton monde ! » once. Added without a version bump (older saves: null). */
+    theme: ThemeId | null;
   };
   /** time played in the current sitting (resets after a long break) */
   play: { ms: number; last: number };
@@ -224,7 +228,7 @@ function fresh(): GameState {
     challenges: 0,
     games: { open: [], medals: {} },
     history: {},
-    settings: { limitMin: 0, grade: null },
+    settings: { limitMin: 0, grade: null, theme: null },
     play: { ms: 0, last: 0 },
   };
 }
@@ -359,6 +363,8 @@ function sanitize(raw: unknown): GameState {
   base.settings.limitMin = [0, 10, 15, 20, 30, 45].includes(count(s.settings?.limitMin)) ? count(s.settings?.limitMin) : 0;
   const g = s.settings?.grade;
   base.settings.grade = g === 'MS' || g === 'GS' || g === 'CP' ? g : null;
+  const th = s.settings?.theme;
+  base.settings.theme = (THEME_IDS as readonly unknown[]).includes(th) ? (th as ThemeId) : null;
   base.play = { ms: count(s.play?.ms), last: count(s.play?.last) };
   return base;
 }

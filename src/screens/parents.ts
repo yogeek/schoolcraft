@@ -10,7 +10,10 @@ import { playedMinutes, resetPlayClock } from '../playtime';
 import { currentProfile, keepSaves, profileName, profiles, resetAll, save, state, today, totalBlocks, type ActivityId, type Grade } from '../state';
 import { childrenCard } from './profiles';
 import { bubble, h, modal, topBar } from '../ui';
+import { THEME_IDS, THEMES } from '../content/themes';
+import { chooseTheme, themeId } from '../theme';
 import type { Ctx } from './types';
+import { worldScene } from './worlds';
 import { markParentsSeen } from './welcome';
 
 /** The voice is the device's own: the parents can pick another one and listen to it. */
@@ -246,6 +249,17 @@ export function parentsScreen(ctx: Ctx): void {
     return b;
   });
 
+  // the child's world (the rewards' look: pieces, house, chest, Pixel's accessory)
+  const worldButtons = THEME_IDS.map((id) => {
+    const name = THEMES[id].title.replace(/ !$/, '');
+    const b = h('button', { class: `world-card small${themeId() === id ? ' picked' : ''}`, 'data-monde': id, 'aria-label': name }, worldScene(id, 40), h('span', { class: 'world-name' }, name));
+    b.onclick = () => {
+      chooseTheme(id);
+      ctx.go('parents');
+    };
+    return b;
+  });
+
   // play-time limit
   const limit = h('select', { 'aria-label': 'Temps de jeu' });
   for (const m of LIMITS) {
@@ -300,6 +314,13 @@ export function parentsScreen(ctx: Ctx): void {
           h('h2', {}, profiles.list.length > 1 ? `Classe : ${profileName(currentProfile())}` : 'Classe de l’enfant'),
           h('div', { class: 'grade-row' }, ...gradeButtons, gradeInfo),
           h('p', { class: 'muted' }, 'Fait démarrer chaque activité au bon endroit, sans jamais revenir en arrière. Les niveaux d’avant restent ouverts pour réviser.'),
+        ),
+        h(
+          'section',
+          { class: 'card' },
+          h('h2', {}, profiles.list.length > 1 ? `Monde : ${profileName(currentProfile())}` : 'Le monde de l’enfant'),
+          h('div', { class: 'world-list' }, ...worldButtons),
+          h('p', { class: 'muted' }, 'Change seulement l’habillage des récompenses : les pièces gagnées, la construction, le coffre et le costume de Pixel. Les exercices restent les mêmes. La construction déjà faite garde sa forme et prend l’apparence du nouveau monde.'),
         ),
         weekCard(),
         h(
