@@ -32538,14 +32538,14 @@
   "score": 1
  },
  "attrape la lettre: j!": {
-  "file": "5d72d81a-005d48.mp3",
+  "file": "5d72d81a-582f29.mp3",
   "text": "Attrape la lettre : j !",
-  "sent": "Attrape la lettre : j !",
-  "dur": 2,
-  "cost": 9,
+  "sent": "Attrape la lettre : /ʒi/ !",
+  "dur": 1.92,
+  "cost": 10,
   "sttCost": 0,
-  "stt": "Attrape la lettre G",
-  "score": 0.94
+  "stt": "Attrape la lettre J",
+  "score": 1
  },
  "ça, c'est la lettre: i.": {
   "file": "e34a12fe-63333c.mp3",
@@ -32568,11 +32568,11 @@
   "score": 1
  },
  "ça, c'est la lettre: j.": {
-  "file": "8551cdc9-413ef8.mp3",
+  "file": "8551cdc9-644414.mp3",
   "text": "Ça, c'est la lettre : j.",
-  "sent": "Ça, c'est la lettre : j.",
-  "dur": 2.08,
-  "cost": 10,
+  "sent": "Ça, c'est la lettre : /ʒi/.",
+  "dur": 2.24,
+  "cost": 11,
   "sttCost": 1,
   "stt": "Ça, c'est la lettre J",
   "score": 1
