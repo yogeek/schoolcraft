@@ -124,7 +124,7 @@ add('Bravo, quelle belle partie !');
 add("Encore un peu d'entraînement, et tu gagneras une médaille !");
 add('Regarde celui qui brille !');
 // Kaze: the letters (w left out), named as in Écrire (some in IPA)
-const GAME_LETTER_IPA: Record<string, string> = { euh: 'ə', k: 'ka', q: 'ky', z: 'zɛd' };
+const GAME_LETTER_IPA: Record<string, string> = { euh: 'ə', j: 'ʒi', k: 'ka', q: 'ky', z: 'zɛd' }; // written « j », the voice said « gé »
 for (const [l, { name }] of Object.entries(LETTER_SPEECH)) {
   if (l === 'w') continue;
   const x = GAME_LETTER_IPA[name];

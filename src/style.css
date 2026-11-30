@@ -3608,13 +3608,47 @@ button span,
 }
 
 /* Kaze: spinning throwing stars carry the letters and drift around (faster and wider each tier) */
+/* The stars sit in a box whose padding is their drift: they never leave it, so never the screen
+   nor the ground. Their size follows the box (a container), the rows and the room in height. */
 .choices.kaze {
-  gap: clamp(18px, 5vw, 40px);
-  padding: clamp(26px, 9vmin, 80px) 0;
+  --amp: min(6vmin, 44px);
+  --dur: 3.6s;
+  --cols: var(--n);
+  --rows: 1;
+  --h: min(34vh, calc(100vh - 440px));
+  box-sizing: border-box;
+  width: min(100%, 920px);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  place-items: center;
+  gap: 12px 0;
+  padding: calc(var(--amp) * 0.5 + 4px) var(--amp);
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.choices.kaze.kz-t-1 {
+  --amp: min(8vmin, 54px);
+  --dur: 3s;
+}
+.choices.kaze.kz-t-2 {
+  --amp: min(10vmin, 64px);
+  --dur: 2.5s;
+}
+/* held upright: 4 stars on two rows, 5 on a row of 3 and a row of 2 */
+@media (orientation: portrait) {
+  .choices.kaze.kz-n-4 {
+    --cols: 2;
+    --rows: 2;
+  }
+  .choices.kaze.kz-n-5 {
+    --cols: 3;
+    --rows: 2;
+  }
 }
 .choices.kaze .choice.shuriken {
-  --amp: clamp(22px, 8vmin, 70px);
-  --dur: 3.6s;
+  --size: min(calc(100cqw / var(--cols) - 12px), calc(var(--h) / var(--rows) - 12px), 170px);
   display: grid;
   place-items: center;
   background: none;
@@ -3638,14 +3672,6 @@ button span,
 }
 .choices.kaze .choice.shuriken:nth-child(5) {
   animation-delay: -1.7s;
-}
-.choices.kaze .choice.shuriken.tier-1 {
-  --amp: clamp(28px, 10vmin, 90px);
-  --dur: 3s;
-}
-.choices.kaze .choice.shuriken.tier-2 {
-  --amp: clamp(32px, 12vmin, 110px);
-  --dur: 2.5s;
 }
 .shuriken .star {
   position: absolute;
@@ -3682,13 +3708,9 @@ button span,
   background: var(--gold);
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  /* five stars on one row beside the stage */
+  /* a phone held sideways: the stars on one row in the right column */
   .choices.kaze {
-    gap: 12px;
-    padding: 24px 0;
-  }
-  .choices.kaze .choice.shuriken {
-    --size: 64px;
+    --h: 40vh;
   }
 }
 @keyframes kz-spin {
@@ -3696,19 +3718,20 @@ button span,
     transform: rotate(360deg);
   }
 }
+/* sideways by --amp, up and down by half of it (the box's padding) */
 @keyframes kz-drift {
   0%,
   100% {
     transform: translate(0, 0) rotate(0deg);
   }
   25% {
-    transform: translate(var(--amp), calc(var(--amp) * -0.8)) rotate(8deg);
+    transform: translate(var(--amp), calc(var(--amp) * -0.45)) rotate(8deg);
   }
   50% {
-    transform: translate(calc(var(--amp) * 0.3), calc(var(--amp) * 0.9)) rotate(-6deg);
+    transform: translate(calc(var(--amp) * 0.3), calc(var(--amp) * 0.5)) rotate(-6deg);
   }
   75% {
-    transform: translate(calc(var(--amp) * -1), calc(var(--amp) * -0.4)) rotate(6deg);
+    transform: translate(calc(var(--amp) * -1), calc(var(--amp) * -0.25)) rotate(6deg);
   }
 }
 @keyframes kz-drift-b {
@@ -3717,13 +3740,13 @@ button span,
     transform: translate(0, 0) rotate(0deg);
   }
   30% {
-    transform: translate(calc(var(--amp) * -0.9), calc(var(--amp) * 0.7)) rotate(-8deg);
+    transform: translate(calc(var(--amp) * -0.9), calc(var(--amp) * 0.4)) rotate(-8deg);
   }
   60% {
-    transform: translate(calc(var(--amp) * 0.8), calc(var(--amp) * -0.9)) rotate(6deg);
+    transform: translate(calc(var(--amp) * 0.8), calc(var(--amp) * -0.5)) rotate(6deg);
   }
   80% {
-    transform: translate(calc(var(--amp) * 0.4), calc(var(--amp) * 0.5)) rotate(-4deg);
+    transform: translate(calc(var(--amp) * 0.4), calc(var(--amp) * 0.3)) rotate(-4deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3984,7 +4007,7 @@ button span,
 }
 .stage .thrower svg {
   display: block;
-  width: clamp(90px, 16vh, 150px);
+  width: clamp(64px, 14vh, 150px);
   height: auto;
 }
 
