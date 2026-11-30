@@ -15312,21 +15312,21 @@
   "score": 1
  },
  "j, comme judo!": {
-  "file": "64b2a9c3-c7ec4c.mp3",
+  "file": "64b2a9c3-f9a428.mp3",
   "text": "j, comme judo !",
-  "sent": "j, comme judo !",
-  "dur": 1.76,
-  "cost": 6,
+  "sent": "[calmly] /ʒi/, comme judo !",
+  "dur": 1.92,
+  "cost": 11,
   "sttCost": 0,
   "stt": "J comme judo",
   "score": 1
  },
  "voici la lettre: j, comme judo.": {
-  "file": "33c0c58f-a6d116.mp3",
+  "file": "33c0c58f-69f717.mp3",
   "text": "Voici la lettre : j, comme judo.",
-  "sent": "Voici la lettre : j, comme judo.",
+  "sent": "Voici la lettre : /ʒi/, comme judo.",
   "dur": 3.28,
-  "cost": 13,
+  "cost": 14,
   "sttCost": 1,
   "stt": "Voici la lettre J comme judo",
   "score": 1
