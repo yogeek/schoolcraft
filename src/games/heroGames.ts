@@ -91,7 +91,8 @@ function kazeGame(tier: number): Game {
       const options = new Set([target]);
       if (tier === 2) for (const l of shuffle([...(LOOK_ALIKE[target] ?? '')])) if (options.size < count && KAZE_LETTERS.includes(l)) options.add(l);
       while (options.size < count) options.add(rand(KAZE_LETTERS));
-      r.choices.classList.add('kaze');
+      r.choices.classList.add('kaze', `kz-n-${count}`, `kz-t-${tier}`);
+      r.choices.style.setProperty('--n', String(count));
       buttons = shuffle([...options]).map((l, i) => {
         // a throwing star that spins, the letter upright in its middle; the star drifts around
         const b = h('button', { class: `choice shuriken tier-${tier}`, 'aria-label': `la lettre ${letterName(l)}` }, h('span', { class: 'star', html: STAR }), h('span', { class: 'glyph' }, shown(l)));
