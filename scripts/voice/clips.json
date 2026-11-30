@@ -34549,5 +34549,144 @@
   "sttCost": 0,
   "stt": "Combien de glaçons sous la neige",
   "score": 1
+ },
+ "j'avais avancé d'une case de trop!": {
+  "file": "b8c6db0f-35c075.mp3",
+  "text": "J'avais avancé d'une case de trop !",
+  "sent": "J'avais avancé d'une case de trop !",
+  "dur": 2.16,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "J'avais avancé d'une case de trop",
+  "score": 1
+ },
+ "tu as fini la course!": {
+  "file": "bf6a2839-62e75f.mp3",
+  "text": "Tu as fini la course !",
+  "sent": "Tu as fini la course !",
+  "dur": 1.52,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as fini la course",
+  "score": 1
+ },
+ "cette fois, pixel est arrivé le premier.": {
+  "file": "38daab86-2ffb90.mp3",
+  "text": "Cette fois, Pixel est arrivé le premier.",
+  "sent": "Cette fois, Pixel est arrivé le premier.",
+  "dur": 2.4,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Cette fois, Pixel est arrivé le premier",
+  "score": 1
+ },
+ "toi, finis ta course!": {
+  "file": "2e55772f-8ff195.mp3",
+  "text": "Toi, finis ta course !",
+  "sent": "Toi, finis ta course !",
+  "dur": 1.6,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Toi, finis ta course",
+  "score": 1
+ },
+ "j'ai gagné la course!": {
+  "file": "06f37614-5367ee.mp3",
+  "text": "J'ai gagné la course !",
+  "sent": "J'ai gagné la course !",
+  "dur": 1.6,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "J'ai gagné la course",
+  "score": 1
+ },
+ "la prochaine fois, tu gagneras peut-être!": {
+  "file": "de01ffd7-974339.mp3",
+  "text": "La prochaine fois, tu gagneras peut-être !",
+  "sent": "La prochaine fois, tu gagneras peut-être !",
+  "dur": 2.24,
+  "cost": 17,
+  "sttCost": 1,
+  "stt": "La prochaine fois, tu gagneras peut-être",
+  "score": 1
+ },
+ "j'ai bien compté?": {
+  "file": "dcb59a68-ee3500.mp3",
+  "text": "J'ai bien compté ?",
+  "sent": "J'ai bien compté ?",
+  "dur": 1.12,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "J'ai bien compté ?",
+  "score": 1
+ },
+ "oups, tu as raison!": {
+  "file": "a3e3ded2-87699b.mp3",
+  "text": "Oups, tu as raison !",
+  "sent": "Oups, tu as raison !",
+  "dur": 1.68,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Oups, tu as raison",
+  "score": 1
+ },
+ "j'ai avancé d'une case de trop.": {
+  "file": "0b117b2a-70779b.mp3",
+  "text": "J'ai avancé d'une case de trop.",
+  "sent": "J'ai avancé d'une case de trop.",
+  "dur": 2,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "J'ai avancé d'une case de trop",
+  "score": 1
+ },
+ "oui, bien vérifié!": {
+  "file": "998a14e7-3abe2d.mp3",
+  "text": "Oui, bien vérifié !",
+  "sent": "Oui, bien vérifié !",
+  "dur": 1.68,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Oui, bien vérifié",
+  "score": 1
+ },
+ "hmm, regarde bien.": {
+  "file": "8ccf4365-9cb6b6.mp3",
+  "text": "Hmm, regarde bien.",
+  "sent": "Hmm, regarde bien.",
+  "dur": 1.84,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Hum, regarde bien",
+  "score": 0.93
+ },
+ "je recompte!": {
+  "file": "a8f00218-72c966.mp3",
+  "text": "Je recompte !",
+  "sent": "Je recompte !",
+  "dur": 1.04,
+  "cost": 5,
+  "sttCost": 0,
+  "stt": "Je recompte",
+  "score": 1
+ },
+ "regarde!": {
+  "file": "11ef01d4-8f2a13.mp3",
+  "text": "Regarde !",
+  "sent": "Regarde !",
+  "dur": 0.96,
+  "cost": 4,
+  "sttCost": 0,
+  "score": 1
+ },
+ "si, j'ai bien compté.": {
+  "file": "870cd74b-71c0c9.mp3",
+  "text": "Si, j'ai bien compté.",
+  "sent": "Si, j'ai bien compté.",
+  "dur": 1.44,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Si, j'ai bien compté",
+  "score": 1
  }
 }
