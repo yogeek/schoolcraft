@@ -13790,11 +13790,13 @@
  },
  {
   "key": "voici la lettre: j, comme judo.",
-  "text": "Voici la lettre : j, comme judo."
+  "text": "Voici la lettre : j, comme judo.",
+  "say": "Voici la lettre : /ʒi/, comme judo."
  },
  {
   "key": "j, comme judo!",
-  "text": "j, comme judo !"
+  "text": "j, comme judo !",
+  "say": "[calmly] /ʒi/, comme judo !"
  },
  {
   "key": "voici la lettre: k, comme kiwi.",

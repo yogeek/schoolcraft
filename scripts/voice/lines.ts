@@ -348,7 +348,7 @@ for (const level of READING_LEVELS) {
 
 // ---------------------------------------------------------------- Écrire
 // letter names the voice got wrong when written (« euh » hesitant, « k » English): in IPA
-const LETTER_IPA: Record<string, string> = { euh: 'ə', k: 'ka', q: 'ky', z: 'zɛd' };
+const LETTER_IPA: Record<string, string> = { euh: 'ə', j: 'ʒi', k: 'ka', q: 'ky', z: 'zɛd' }; // « j » written: the voice said « gé »
 for (const l of Object.values(LETTER_SPEECH)) {
   const x = LETTER_IPA[l.name];
   if (x) {
