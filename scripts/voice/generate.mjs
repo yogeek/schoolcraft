@@ -3,7 +3,7 @@
 // recorded sentences goes to src/voice.json, which the app reads (src/audio.ts).
 //
 //   ELEVENLABS_API_KEY=… node scripts/voice/generate.mjs [--limit N] [--max-credits N] [--budget N]
-//     [--redo key…] [--redo-match <regex>] [--redo-file <file: one sentence per line>]
+//     [--redo key…] [--redo-match <regex>] [--redo-file <file: one sentence per line>] [--redo-nasals]
 //
 // Clips already recorded are kept (scripts/voice/clips.json), so the script can be stopped and run
 // again. Only the fixed text of the game is sent, never anything about the child.
@@ -87,6 +87,41 @@ function prompt(line, plainText = false) {
 }
 /** the voice sometimes reads the IPA slashes aloud (« slash mo slash ») */
 const saidSlash = (stt) => /slash|barre|\//i.test(stt);
+
+/**
+ * The nasal vowels of a text, in order: 'an' (/ɑ̃/: an, en, am, em), 'in' (/ɛ̃/: in, ain, ein, un, im…)
+ * and 'on' (/ɔ̃/: on, om). IPA between slashes is read as IPA, the rest by its spelling. The voice
+ * says /ɛ̃/ and /ɑ̃/ alike more often than the other sounds (« sa… pin » heard « serpent », « prin »
+ * heard « prend »), and speech-to-text tells them apart: a clip whose transcript does not have the
+ * same nasals as the text sent is recorded again.
+ */
+const NASAL_IPA = { 'ɛ̃': 'in', 'œ̃': 'in', 'ɑ̃': 'an', 'ɔ̃': 'on' };
+const NASAL_SPELLING = /(aim|ain|ein|eim|aon|in|im|yn|ym|un|um|an|am|en|em|on|om)(?![aeiouyéèêëàâîïôûnmh])/g;
+function spelledNasals(text) {
+  const out = [];
+  for (let w of text.toLowerCase().match(/[a-zàâäçéèêëîïôöûùüœ’']+/g) ?? []) {
+    w = w.split(/[’']/).pop();
+    for (const m of w.matchAll(NASAL_SPELLING)) {
+      const g = m[1];
+      // « bien », « chien » : /jɛ̃/
+      if ((g === 'en' || g === 'em') && m.index > 0 && 'iyé'.includes(w[m.index - 1]) && m.index + 2 >= w.length - 1) out.push('in');
+      else if (g[0] === 'o') out.push('on');
+      else if ((g[0] === 'a' || g[0] === 'e') && !/^(ain|aim|ein|eim)$/.test(g)) out.push('an');
+      else out.push('in');
+    }
+  }
+  return out;
+}
+function nasals(text) {
+  const out = [];
+  text
+    .replace(/\[[a-z]+\]/g, '')
+    .split(/\/([^/]*)\//)
+    .forEach((part, i) => out.push(...(i % 2 ? (part.match(/[ɛɑɔœ]\u0303/g) ?? []).map((n) => NASAL_IPA[n]) : spelledNasals(part))));
+  return out;
+}
+const hasIpaNasal = (sent) => (sent.match(/\/[^/]*\//g) ?? []).some((x) => /[ɛɑɔœ]\u0303/.test(x));
+const sameNasals = (sent, stt) => nasals(sent).join() === nasals(stt).join();
 
 async function api(path, init, tries = 5) {
   for (let i = 0; ; i++) {
@@ -182,9 +217,11 @@ async function record(line) {
   let cost = 0;
   let sttCost = 0;
   let chars = SAY_MARKS[line.key] ?? (line.marks && sent === line.say ? line.marks : markChars(line, sent));
-  for (let attempt = 0; attempt < 4; attempt++) {
+  const tries = hasIpaNasal(sent) ? 5 : 4;
+  for (let attempt = 0; attempt < tries; attempt++) {
     // three tries with the IPA, then once with the plain text if the voice kept saying the slashes
-    if (attempt === 3) {
+    // (a nasal sound in IPA: five tries, all with the IPA, as the plain text says it worse)
+    if (attempt === 3 && !hasIpaNasal(sent)) {
       if (!sent.includes('/') || best.score >= 0.8) break;
       sent = prompt(line, true);
       chars = markChars(line, sent);
@@ -214,7 +251,7 @@ async function record(line) {
     const mp3 = encode(pcm, !chars);
     const dur = pcm.length / 48000;
     // short clips (a syllable, a word) cannot be checked reliably by speech-to-text
-    // (IPA: always checked, only for the slashes, as the transcript spells the sounds its own way)
+    // (IPA: always checked, for the slashes, and for the nasals heard: an, in, on)
     let check = null;
     if (ipa || plain(line.text).length >= 10) {
       check = await transcribe(mp3);
@@ -222,6 +259,9 @@ async function record(line) {
       spent += check.cost;
     }
     let score = !check ? 1 : ipa ? (saidSlash(check.text) ? 0 : 1) : similarity(expected(line), check.text);
+    // a nasal heard as another one (/ɛ̃/ for /ɑ̃/): another try with the IPA, never the plain text
+    const nasalMiss = !!check && ipa && hasIpaNasal(sent) && !sameNasals(sent, check.text);
+    if (nasalMiss) score = Math.min(score, 0.6);
     if (dur > 1.2 + Math.max(line.text.length, sent.length - 10) * 0.12) score = Math.min(score, 0.5); // a voice that rambles or loops
     if (check) console.log(`    « ${sent} » → « ${check.text} » (${Math.round(score * 100) / 100})`);
     if (!best || score > best.score) best = { mp3, dur, stt: check?.text, score, marks, sent };
@@ -253,9 +293,27 @@ function saveAll() {
   for (const f of readdirSync(OUT)) if (f.endsWith('.mp3') && !used.has(f)) unlinkSync(OUT + f);
 }
 
+/**
+ * --redo-nasals: the sentences that say a nasal sound or syllable alone (« le son : /ɑ̃/ », « /sa/. /pɛ̃/. »)
+ * and whose clip is doubtful: a sound of the « Sons » levels still recorded from its spelling (« an »
+ * was heard « un » or « Anne », « hein » as an interjection), or a transcript with other nasals
+ * than the text sent (« pin » heard « pan »).
+ */
+function nasalToRedo(l) {
+  if (!l.say) return false;
+  const alone = (l.say.match(/\/[^/]*\//g) ?? []).filter((x) => /[ɛɑɔœ]\u0303/.test(x) && (x.match(/[aeiouyɛɑɔœøəɥ]/g) ?? []).length <= 1);
+  if (!alone.length) return false;
+  const c = clips[l.key];
+  if (!c) return true;
+  const sound = /le son : \/|^\[calmly\] \/w?[ɛɑɔœ]\u0303\/, comme/.test(prompt(l));
+  if (sound && c.sent !== prompt(l) && alone.some((x) => /^\/w?[ɛɑɔœ]\u0303\/$/.test(x))) return true;
+  return c.stt != null && !sameNasals(c.sent, c.stt);
+}
+const REDO_NASALS = args.includes('--redo-nasals');
+
 // --only: just the sentences asked for (--redo…), not the missing ones
 const ONLY = args.includes('--only');
-const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
+const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
 console.log(`${todo.length} phrases à enregistrer (déjà : ${Object.keys(clips).length}, crédits déjà dépensés : ${spentBefore})`);
 if (args.includes('--dry-run')) {
   for (const l of todo) console.log(`  ${l.text}  →  ${prompt(l)}${l.marks ? `  [${l.marks}]` : ''}`);
