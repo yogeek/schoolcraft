@@ -76,6 +76,10 @@
   "text": "À moi !"
  },
  {
+  "key": "j'avais avancé d'une case de trop!",
+  "text": "J'avais avancé d'une case de trop !"
+ },
+ {
   "key": "combien sont cachés dans la grotte?",
   "text": "Combien sont cachés dans la grotte ?"
  },
@@ -153,8 +157,60 @@
   "text": "Touche la dernière case !"
  },
  {
+  "key": "tu as fini la course!",
+  "text": "Tu as fini la course !"
+ },
+ {
+  "key": "cette fois, pixel est arrivé le premier.",
+  "text": "Cette fois, Pixel est arrivé le premier."
+ },
+ {
+  "key": "la prochaine fois, tu gagneras peut-être!",
+  "text": "La prochaine fois, tu gagneras peut-être !"
+ },
+ {
   "key": "tu as gagné la course!",
   "text": "Tu as gagné la course !"
+ },
+ {
+  "key": "j'ai gagné la course!",
+  "text": "J'ai gagné la course !"
+ },
+ {
+  "key": "toi, finis ta course!",
+  "text": "Toi, finis ta course !"
+ },
+ {
+  "key": "j'ai bien compté?",
+  "text": "J'ai bien compté ?"
+ },
+ {
+  "key": "oups, tu as raison!",
+  "text": "Oups, tu as raison !"
+ },
+ {
+  "key": "j'ai avancé d'une case de trop.",
+  "text": "J'ai avancé d'une case de trop."
+ },
+ {
+  "key": "oui, bien vérifié!",
+  "text": "Oui, bien vérifié !"
+ },
+ {
+  "key": "hmm, regarde bien.",
+  "text": "Hmm, regarde bien."
+ },
+ {
+  "key": "je recompte!",
+  "text": "Je recompte !"
+ },
+ {
+  "key": "si, j'ai bien compté.",
+  "text": "Si, j'ai bien compté."
+ },
+ {
+  "key": "regarde!",
+  "text": "Regarde !"
  },
  {
   "key": "touche le dé pour le lancer!",
@@ -13790,11 +13846,13 @@
  },
  {
   "key": "voici la lettre: j, comme judo.",
-  "text": "Voici la lettre : j, comme judo."
+  "text": "Voici la lettre : j, comme judo.",
+  "say": "Voici la lettre : /ʒi/, comme judo."
  },
  {
   "key": "j, comme judo!",
-  "text": "j, comme judo !"
+  "text": "j, comme judo !",
+  "say": "[calmly] /ʒi/, comme judo !"
  },
  {
   "key": "voici la lettre: k, comme kiwi.",

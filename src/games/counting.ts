@@ -267,11 +267,16 @@ function raceGame(level: CountLevel): Game {
   const die = level.die ?? 3;
   const end = level.max;
   const mine = split(end, turns, die); // the child reaches the last square on the last turn
-  const fox = split(Math.max(turns - 1, Math.round(end * 0.7)), turns - 1, die); // Pixel stays a little behind
+  // Pixel's small rolls stay a little behind; a turn where the child made a mistake, Pixel rolls
+  // the highest number instead: a child who counts well wins, one who often misses can lose
+  const fox = split(Math.max(turns - 1, Math.round(end * 0.6)), turns - 1, die);
+  // twice Pixel asks « J'ai bien compté ? »: once honest, once one square too far (the child checks)
+  const [slipTurn, checkTurn] = shuffle(range(1, turns - 1)).slice(0, 2);
   let pos = 0;
   let foxPos = 0;
   let turn = 0;
   let rolled = 0;
+  let foxWon = false;
   const lastHero = HEROES.find((x) => x.id === state.heroes.done[state.heroes.done.length - 1]);
 
   return {
@@ -388,24 +393,81 @@ function raceGame(level: CountLevel): Game {
         turn++;
         await r.win(sq, async () => {
           if (pos >= end) {
-            r.bubble('Gagné !');
             sfx.fanfare();
-            await r.say('Tu as gagné la course ! Bravo !');
+            if (foxWon) {
+              r.bubble('Arrivé !');
+              await r.say('Tu as fini la course ! Cette fois, Pixel est arrivé le premier. La prochaine fois, tu gagneras peut-être !');
+            } else {
+              r.bubble('Gagné !');
+              await r.say('Tu as gagné la course ! Bravo !');
+            }
             return;
           }
-          // Pixel's turn
-          const v = fox[turn - 1] ?? 1;
+          if (foxWon) return; // Pixel waits at the finish; the child ends the race
+          // Pixel's turn: a big roll after a mistake of the child
+          const v = r.misses > 0 ? die : (fox[turn - 1] ?? 1);
           r.bubble('À Pixel !');
           dieBtn.classList.add('fox-turn');
           dieBtn.setAttribute('aria-label', 'Pixel lance le dé');
           if (!(await tumble(v))) return;
           r.bubble(`À Pixel : ${v}`);
           await r.say(`À moi ! Le dé dit : ${W[v]}.`);
-          const to = Math.min(end - 1, foxPos + v);
-          await hop(px, foxPos, to, false);
-          foxPos = to;
+          const to = Math.min(end, foxPos + v);
+          const slip = turn === slipTurn && to + 1 < end; // one square too far (never onto the finish)
+          const from = foxPos;
+          await hop(px, from, slip ? to + 1 : to, false);
+          foxPos = slip ? to + 1 : to;
+          if (slip || turn === checkTurn) await check(from, to, v);
+          if (foxPos >= end) {
+            foxWon = true;
+            r.bubble('Pixel est arrivé !');
+            await r.say("J'ai gagné la course ! Toi, finis ta course !");
+          }
           await r.wait(300);
         });
+      };
+      /** « J'ai bien compté ? »: the child checks Pixel's move with ✔ or ✘ (no right answer recorded) */
+      const check = async (from: number, to: number, v: number): Promise<void> => {
+        const slipped = foxPos !== to;
+        r.bubble("J'ai bien compté ?");
+        const yes = h('button', { class: 'btn big green check-btn', 'aria-label': 'Oui, Pixel a bien compté' }, '✔');
+        const no = h('button', { class: 'btn big red check-btn', 'aria-label': "Non, Pixel s'est trompé" }, '✘');
+        const row = h('div', { class: 'check-row' }, yes, no);
+        dieBtn.style.display = 'none';
+        r.choices.append(row);
+        const said = r.say("J'ai bien compté ?");
+        const ok = await new Promise<boolean>((done) => {
+          yes.onclick = () => done(true);
+          no.onclick = () => done(false);
+        });
+        void said;
+        sfx.tap();
+        row.remove();
+        dieBtn.style.display = '';
+        if (slipped && !ok) {
+          sfx.good();
+          r.bubble('Bien vu !');
+          await r.say("Oups, tu as raison ! J'ai avancé d'une case de trop.");
+          put(px, to);
+          foxPos = to;
+          return;
+        }
+        if (!slipped && ok) {
+          r.bubble('Merci !');
+          await r.say('Oui, bien vérifié !');
+          return;
+        }
+        // the child did not see it, or thought Pixel was wrong: count Pixel's squares together
+        await r.say(slipped ? 'Hmm, regarde bien. Je recompte !' : "Si, j'ai bien compté. Regarde !");
+        put(px, from);
+        for (let n = from + 1; n <= to; n++) {
+          put(px, n);
+          squares[n].classList.add('glow');
+          await r.say(W[n], { rate: 1 });
+        }
+        for (let n = from + 1; n <= to; n++) squares[n].classList.remove('glow');
+        foxPos = to;
+        if (slipped) await r.say(`Le dé dit : ${W[v]}. J'avais avancé d'une case de trop !`);
       };
       return `count:race:${target}`;
     },
