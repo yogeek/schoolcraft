@@ -11118,102 +11118,104 @@
   "score": 1
  },
  "on, comme dans mouton.": {
-  "file": "20717de7-9efaf8.mp3",
+  "file": "20717de7-8dd88f.mp3",
   "text": "on, comme dans mouton.",
-  "sent": "on, comme dans mouton.",
-  "dur": 2,
-  "cost": 9,
+  "sent": "[calmly] /ɔ̃/, comme dans mouton.",
+  "dur": 2.24,
+  "cost": 13,
   "sttCost": 1,
   "stt": "On comme dans mouton",
   "score": 1
  },
  "celui-là, c'est: on.": {
-  "file": "13636836-f832d1.mp3",
+  "file": "13636836-14b2bb.mp3",
   "text": "Celui-là, c'est : on.",
-  "sent": "Celui-là, c'est : on.",
-  "dur": 2,
-  "cost": 8,
+  "sent": "Celui-là, c'est le son : /ɔ̃/.",
+  "dur": 2.48,
+  "cost": 12,
   "sttCost": 1,
-  "stt": "Celui-là, c'est on",
+  "stt": "Celui-là, c'est le son on",
   "score": 1
  },
  "touche le bloc qui fait le son: on!": {
-  "file": "8ffbaaca-270602.mp3",
+  "file": "8ffbaaca-211517.mp3",
   "text": "Touche le bloc qui fait le son : on !",
-  "sent": "Touche le bloc qui fait le son : on !",
-  "dur": 2.4,
-  "cost": 15,
+  "sent": "Touche le bloc qui fait le son : /ɔ̃/ !",
+  "dur": 2.48,
+  "cost": 16,
   "sttCost": 1,
   "stt": "Touche le bloc qui fait le son on",
   "score": 1
  },
  "cherche: on.": {
-  "file": "003ad0a4-3c6a7b.mp3",
+  "file": "003ad0a4-2e43ed.mp3",
   "text": "Cherche : on.",
-  "sent": "Cherche : on.",
-  "dur": 1.52,
-  "cost": 5,
+  "sent": "Cherche le son : /ɔ̃/.",
+  "dur": 2,
+  "cost": 9,
   "sttCost": 0,
+  "stt": "Cherche le son on",
   "score": 1
  },
  "an, comme dans maman.": {
-  "file": "a9edc445-35fd6e.mp3",
+  "file": "a9edc445-2514ba.mp3",
   "text": "an, comme dans maman.",
-  "sent": "an, comme dans maman.",
-  "dur": 2,
-  "cost": 8,
+  "sent": "[calmly] /ɑ̃/, comme dans maman.",
+  "dur": 2.32,
+  "cost": 13,
   "sttCost": 1,
   "stt": "An comme dans maman",
   "score": 1
  },
  "touche le bloc qui fait le son: an!": {
-  "file": "9aeb0020-a91828.mp3",
+  "file": "9aeb0020-d3ddff.mp3",
   "text": "Touche le bloc qui fait le son : an !",
-  "sent": "Touche le bloc qui fait le son : an !",
-  "dur": 2.64,
-  "cost": 15,
+  "sent": "Touche le bloc qui fait le son : /ɑ̃/ !",
+  "dur": 2.48,
+  "cost": 16,
   "sttCost": 1,
-  "stt": "Touche le bloc qui fait le son un",
-  "score": 0.96
+  "stt": "Touche le bloc qui fait le son an",
+  "score": 1
  },
  "celui-là, c'est: an.": {
-  "file": "9ef7309c-45cf95.mp3",
+  "file": "9ef7309c-3f6e00.mp3",
   "text": "Celui-là, c'est : an.",
-  "sent": "Celui-là, c'est : an.",
-  "dur": 2.16,
-  "cost": 8,
+  "sent": "Celui-là, c'est le son : /ɑ̃/.",
+  "dur": 2.56,
+  "cost": 12,
   "sttCost": 1,
-  "stt": "Celui-là, c'est Anne",
-  "score": 0.87
+  "stt": "Celui-là, c'est le son an",
+  "score": 1
  },
  "cherche: an.": {
-  "file": "c729baee-9f158e.mp3",
+  "file": "c729baee-a14da3.mp3",
   "text": "Cherche : an.",
-  "sent": "Cherche : an.",
-  "dur": 1.6,
-  "cost": 5,
+  "sent": "Cherche le son : /ɑ̃/.",
+  "dur": 2,
+  "cost": 9,
   "sttCost": 0,
+  "stt": "Cherche le son an",
   "score": 1
  },
  "hein, comme dans lapin.": {
-  "file": "2b0db9d4-6f34c0.mp3",
+  "file": "2b0db9d4-a2962d.mp3",
   "text": "hein, comme dans lapin.",
-  "sent": "hein, comme dans lapin.",
-  "dur": 2,
-  "cost": 9,
+  "sent": "[calmly] /ɛ̃/, comme dans lapin.",
+  "dur": 2.32,
+  "cost": 13,
   "sttCost": 1,
   "stt": "Un comme dans lapin",
-  "score": 0.83
+  "score": 1
  },
  "touche le bloc qui fait le son: hein!": {
-  "file": "cd895c85-11bb98.mp3",
+  "file": "cd895c85-42055b.mp3",
   "text": "Touche le bloc qui fait le son : hein !",
-  "sent": "Touche le bloc qui fait le son : hein !",
-  "dur": 2.4,
+  "sent": "Touche le bloc qui fait le son : /ɛ̃/ !",
+  "dur": 2.48,
   "cost": 16,
   "sttCost": 1,
   "stt": "Touche le bloc qui fait le son un",
-  "score": 0.89
+  "score": 1
  },
  "celui-là, c'est: hein.": {
   "file": "6f7d5ab1-c1eace.mp3",
@@ -11266,14 +11268,14 @@
   "score": 1
  },
  "cherche: hein.": {
-  "file": "7b5397eb-1f6656.mp3",
+  "file": "7b5397eb-8b4c65.mp3",
   "text": "Cherche : hein.",
-  "sent": "Cherche : hein.",
-  "dur": 1.52,
+  "sent": "Cherche le son : /ɛ̃/.",
+  "dur": 1.92,
   "cost": 18,
-  "sttCost": 0,
-  "stt": "Cherche un",
-  "score": 0.73
+  "sttCost": 1,
+  "stt": "Cherche le son un",
+  "score": 1
  },
  "touche le bloc qui fait le son: che!": {
   "file": "319e0333-0b9826.mp3",
@@ -11746,14 +11748,14 @@
   "score": 0.93
  },
  "touche le bloc qui fait le son: pin!": {
-  "file": "901f0914-4eccca.mp3",
+  "file": "901f0914-f228b4.mp3",
   "text": "Touche le bloc qui fait le son : pin !",
-  "sent": "Touche le bloc qui fait le son : pin !",
-  "dur": 2.56,
-  "cost": 15,
+  "sent": "Touche le bloc qui fait le son : /pɛ̃/ !",
+  "dur": 2.48,
+  "cost": 16,
   "sttCost": 1,
-  "stt": "Touche le bloc qui fait le son « pan »",
-  "score": 0.96
+  "stt": "Touche le bloc qui fait le son « pain ».",
+  "score": 1
  },
  "lin!": {
   "file": "53db749b-bc6c1c.mp3",
@@ -13758,14 +13760,14 @@
   "score": 1
  },
  "pain…": {
-  "file": "8abe6dcb-ebf872.mp3",
+  "file": "8abe6dcb-95dcc3.mp3",
   "text": "pain…",
   "sent": "[calmly] /pɛ̃/.",
   "dur": 0.96,
-  "cost": 6,
+  "cost": 30,
   "sttCost": 0,
-  "stt": "Bon.",
-  "score": 1
+  "stt": "と。",
+  "score": 0.6
  },
  "feu…": {
   "file": "3a3bbe2d-4edce2.mp3",
@@ -23150,16 +23152,16 @@
   "score": 1
  },
  "écoute: sa… pin.": {
-  "file": "948d21f4-06e723.mp3",
+  "file": "948d21f4-cb7172.mp3",
   "text": "Écoute : sa… pin.",
   "sent": "Écoute : /sa/. /pɛ̃/.",
   "dur": 2.32,
   "cost": 8,
   "sttCost": 1,
-  "stt": "Écoute : serpent",
+  "stt": "Écoute. Ça, pain",
   "score": 1,
   "marks": [
-   1.08,
+   1.16,
    1.88
   ]
  },
@@ -23262,14 +23264,19 @@
   "score": 1
  },
  "écoute: vi… o… lon.": {
-  "file": "a6581212-dd0019.mp3",
+  "file": "a6581212-fe42ba.mp3",
   "text": "Écoute : vi… o… lon.",
-  "sent": "Écoute : vi. o. lon.",
-  "dur": 2.8,
-  "cost": 16,
-  "sttCost": 2,
-  "stt": "Écoute : vi-o-lent",
-  "score": 0.85
+  "sent": "Écoute : /vi/. /o/. /lɔ̃/.",
+  "dur": 3.44,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Écoute, vie, eau, long",
+  "score": 1,
+  "marks": [
+   1.24,
+   2.16,
+   3
+  ]
  },
  "ça, c'est: hibou.": {
   "file": "4209b16d-3d082e.mp3",
@@ -23896,11 +23903,11 @@
   "score": 1
  },
  "an, comme dans jambe.": {
-  "file": "4c19edd8-ab21f2.mp3",
+  "file": "4c19edd8-a896f2.mp3",
   "text": "an, comme dans jambe.",
-  "sent": "an, comme dans jambe.",
-  "dur": 2.08,
-  "cost": 8,
+  "sent": "[calmly] /ɑ̃/, comme dans jambe.",
+  "dur": 2.24,
+  "cost": 13,
   "sttCost": 1,
   "stt": "An comme dans jambe",
   "score": 1
@@ -23926,13 +23933,13 @@
   "score": 1
  },
  "on, comme dans pompier.": {
-  "file": "60181c45-a89e54.mp3",
+  "file": "60181c45-f4d785.mp3",
   "text": "on, comme dans pompier.",
-  "sent": "on, comme dans pompier.",
-  "dur": 2.08,
-  "cost": 9,
+  "sent": "[calmly] /ɔ̃/, comme dans pompier.",
+  "dur": 2.4,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "On, comme dans pompier",
+  "stt": "On comme dans pompier",
   "score": 1
  },
  "touche le bloc qui fait le son: gne!": {
@@ -24016,14 +24023,14 @@
   "score": 1
  },
  "ouin, comme dans coin.": {
-  "file": "be09e346-fcf3ee.mp3",
+  "file": "be09e346-829c1b.mp3",
   "text": "ouin, comme dans coin.",
-  "sent": "ouin, comme dans coin.",
-  "dur": 2.16,
-  "cost": 9,
+  "sent": "[calmly] /wɛ̃/, comme dans coin.",
+  "dur": 2.24,
+  "cost": 13,
   "sttCost": 1,
   "stt": "Oin, comme dans coin",
-  "score": 0.94
+  "score": 1
  },
  "touche le bloc qui fait le son: ouin!": {
   "file": "3e30b53c-abee10.mp3",
@@ -24036,23 +24043,23 @@
   "score": 1
  },
  "celui-là, c'est: ouin.": {
-  "file": "3c1baca8-5b1253.mp3",
+  "file": "3c1baca8-eca975.mp3",
   "text": "Celui-là, c'est : ouin.",
-  "sent": "Celui-là, c'est : ouin.",
-  "dur": 2.08,
-  "cost": 9,
+  "sent": "Celui-là, c'est le son : /wɛ̃/.",
+  "dur": 2.56,
+  "cost": 12,
   "sttCost": 1,
-  "stt": "Celui-là, c'est ouin",
+  "stt": "Celui-là, c'est le son ouin",
   "score": 1
  },
  "cherche: ouin.": {
-  "file": "f5433496-d72ef9.mp3",
+  "file": "f5433496-ba0b0b.mp3",
   "text": "Cherche : ouin.",
-  "sent": "Cherche : ouin.",
-  "dur": 1.6,
-  "cost": 6,
-  "sttCost": 0,
-  "stt": "Cherche ouin",
+  "sent": "Cherche le son : /wɛ̃/.",
+  "dur": 2,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Cherche le son : ouin",
   "score": 1
  },
  "je, comme dans judo.": {
@@ -26961,14 +26968,14 @@
   "score": 1
  },
  "touche le mot: mon!": {
-  "file": "09ecdb81-f5e997.mp3",
+  "file": "09ecdb81-a16c41.mp3",
   "text": "Touche le mot : mon !",
-  "sent": "Touche le mot : mon !",
-  "dur": 1.68,
-  "cost": 8,
+  "sent": "Touche le mot : /mɔ̃/ !",
+  "dur": 1.76,
+  "cost": 9,
   "sttCost": 0,
-  "stt": "Touche le mot ment",
-  "score": 0.87
+  "stt": "Touche le mot mont",
+  "score": 1
  },
  "celui-là, c'est: mon.": {
   "file": "06af0369-467ca9.mp3",
@@ -28870,14 +28877,14 @@
   "score": 0.92
  },
  "cherche: gon.": {
-  "file": "d25500a5-fb65ce.mp3",
+  "file": "d25500a5-84624a.mp3",
   "text": "Cherche : gon.",
-  "sent": "Cherche : gon.",
-  "dur": 1.6,
+  "sent": "Cherche : /gɔ̃/.",
+  "dur": 1.76,
   "cost": 6,
   "sttCost": 0,
-  "stt": "Cherche gant",
-  "score": 0.82
+  "stt": "Cherche, gonfle",
+  "score": 1
  },
  "dra… gon… ça fait: dragon!": {
   "file": "a0f47b7f-8cdefb.mp3",
@@ -28941,13 +28948,13 @@
   "score": 1
  },
  "cherche: prin.": {
-  "file": "6e3ff8b0-6887c4.mp3",
+  "file": "6e3ff8b0-10c67f.mp3",
   "text": "Cherche : prin.",
   "sent": "Cherche : /pʁɛ̃/.",
   "dur": 1.76,
   "cost": 7,
   "sttCost": 0,
-  "stt": "Cherche, prend",
+  "stt": "Cherche prin",
   "score": 1
  },
  "la grue!": {
@@ -29981,13 +29988,13 @@
   "score": 1
  },
  "écoute: on.": {
-  "file": "57eea01c-323dc3.mp3",
+  "file": "57eea01c-3c7227.mp3",
   "text": "Écoute : on.",
   "sent": "Écoute : /ɔ̃/.",
-  "dur": 1.68,
+  "dur": 1.6,
   "cost": 6,
   "sttCost": 0,
-  "stt": "Écoute",
+  "stt": "Écoute. On",
   "score": 1
  },
  "écoute: dans.": {
@@ -30199,13 +30206,13 @@
   ]
  },
  "écoute: poi… sson.": {
-  "file": "8772f464-1d17be.mp3",
+  "file": "8772f464-1de8a1.mp3",
   "text": "Écoute : poi… sson.",
   "sent": "Écoute : /pwa/. /sɔ̃/.",
-  "dur": 2.4,
+  "dur": 2.56,
   "cost": 9,
   "sttCost": 1,
-  "stt": "Écoute. Poids : cent",
+  "stt": "Écoute. Poids, son",
   "score": 1,
   "marks": [
    1.08,
