@@ -32056,15 +32056,6 @@
   "stt": "Trouve le chemin du trésor",
   "score": 1
  },
- "le trésor!": {
-  "file": "f036dcef-86365d.mp3",
-  "text": "Le trésor !",
-  "sent": "Le trésor !",
-  "dur": 1.28,
-  "cost": 4,
-  "sttCost": 0,
-  "score": 1
- },
  "on recommence!": {
   "file": "75758561-d39e34.mp3",
   "text": "On recommence !",

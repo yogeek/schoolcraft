@@ -393,7 +393,7 @@ function corailGame(tier: number): Game {
     await move(r, d);
     done++;
     r.hold(false);
-    if (done === moves.length) return r.win(treasure, () => r.say('Le trésor !'));
+    if (done === moves.length) return r.win(treasure);
     // 2nd tier (two moves said at once): the next instruction comes once both are done
     if (tier === 0 || done % 2 === 0) await r.say(goLine(nextMoves()));
   }
@@ -404,7 +404,7 @@ function corailGame(tier: number): Game {
     for (const d of program) if (!(await move(r, d))) break;
     const [tx, ty] = moves.reduce<[number, number]>((p, d) => [p[0] + STEP[d][0], p[1] + STEP[d][1]], [...start]);
     r.hold(false);
-    if (pos[0] === tx && pos[1] === ty) return r.win(treasure, () => r.say('Le trésor !'));
+    if (pos[0] === tx && pos[1] === ty) return r.win(treasure);
     r.miss(btn);
     // back to the start, the path is cleared
     if (!(await r.wait(500))) return;
