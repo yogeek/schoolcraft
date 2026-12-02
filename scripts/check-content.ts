@@ -3,6 +3,7 @@
 import { COUNT_CHAPTERS, COUNT_LEVELS, DICE, NUMBER_WORDS, THINGS } from '../src/content/counting.ts';
 import { HEROES, regions } from '../src/content/heroes.ts';
 import { ARTICLES, decode, DECOY_SYLLABLES, graphemes, PIC_WORDS, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS } from '../src/content/reading.ts';
+import { SLOTS, THEME_IDS, THEMES } from '../src/content/themes.ts';
 import { TIPS } from '../src/content/tips.ts';
 import { GLYPHS, LETTER_SPEECH, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -206,6 +207,33 @@ WRITING_LEVELS.forEach((l, i) => {
   if (TIPS[a].length !== n) err(`Idées parents (${a}) : ${TIPS[a].length} listes pour ${n} chapitres`);
 });
 
+// ---------------------------------------------------------------- mondes (habillage des récompenses)
+const VOWEL = /^[aeiouyàâéèêëîïôûœh]/i;
+for (const id of THEME_IDS) {
+  const t = THEMES[id];
+  const who = `Monde « ${id} »`;
+  if (t.id !== id) err(`${who} : identifiant « ${t.id} » différent`);
+  // « trois_ouvertures » : un mot qui commence par une voyelle ferait une liaison après le nombre
+  if (VOWEL.test(t.unit.one)) err(`${who} : « ${t.unit.one} » commence par une voyelle (liaison après « trois »)`);
+  const names = new Set<string>();
+  for (const s of SLOTS) {
+    const p = t.pieces[s];
+    if (!p?.name?.trim()) {
+      err(`${who} : pas de pièce pour l'emplacement « ${s} »`);
+      continue;
+    }
+    if (names.has(p.name)) err(`${who} : deux pièces s'appellent « ${p.name} »`);
+    names.add(p.name);
+    if (id !== 'blocs' && !p.ipa) err(`${who} : « ${p.name} » sans prononciation (ipa), elle est dite seule`);
+    // « de algues » → « d'algues »
+    const after = p.none.replace(/^(de |d')/, '');
+    if (!/^(de |d')/.test(p.none)) err(`${who} : « ${p.none} » doit commencer par « de » ou « d' »`);
+    else if (p.none.startsWith('de ') && VOWEL.test(after) && !/^h(ibou|aricot|érisson)/i.test(after)) err(`${who} : « ${p.none} » : élision attendue (« d'${after} »)`);
+    else if (p.none.startsWith("d'") && !VOWEL.test(after)) err(`${who} : « ${p.none} » : pas d'élision devant une consonne`);
+  }
+  for (const k of ['title', 'place', 'yourPlace', 'specials', 'gold', 'howTo', 'takeBack', 'empty', 'tidy', 'tidyNote', 'intro'] as const) if (!t[k].trim()) err(`${who} : « ${k} » est vide`);
+}
+
 // ---------------------------------------------------------------- voix enregistrée
 const voiceDir = new URL('../public/voice/', import.meta.url);
 const clips: Record<string, string> = existsSync(new URL('../src/voice.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../src/voice.json', import.meta.url), 'utf8')) : {};
@@ -218,4 +246,4 @@ if (errors.length) {
   console.error(`✗ ${errors.length} problème(s) dans le contenu :\n - ${errors.join('\n - ')}`);
   process.exit(1);
 }
-console.log(`✓ Contenu valide : ${HEROES.length} héros, ${READING_LEVELS.length} niveaux de lecture, ${WRITING_LEVELS.length} niveaux d'écriture, ${COUNT_LEVELS.length} niveaux de calcul, ${GLYPHS.length} tracés, ${Object.keys(clips).length} phrases enregistrées.`);
+console.log(`✓ Contenu valide : ${HEROES.length} héros, ${READING_LEVELS.length} niveaux de lecture, ${WRITING_LEVELS.length} niveaux d'écriture, ${COUNT_LEVELS.length} niveaux de calcul, ${GLYPHS.length} tracés, ${THEME_IDS.length} mondes, ${Object.keys(clips).length} phrases enregistrées.`);

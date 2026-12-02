@@ -1,6 +1,7 @@
 import './style.css';
 import { prefetchVoice, sfx, stopSpeech } from './audio';
 import { HEROES } from './content/heroes';
+import { homeInvite } from './content/themes';
 import { GAME_HEROES, isGameHero } from './heroGames';
 import { heroSVG } from './heroArt';
 import { currentLevel, parentSetLevel, unlockAll } from './levels';
@@ -16,8 +17,10 @@ import { askWhoOnce, whoButton } from './screens/profiles';
 import { parentGate, parentsScreen, pauseScreen } from './screens/parents';
 import type { Ctx, ScreenName } from './screens/types';
 import { coachParents, parentsSeen, takeCoach, welcomeDialog } from './screens/welcome';
+import { worldPicker } from './screens/worlds';
 import { exploring, keepSaves, mission, setExploring, state, type ActivityId } from './state';
-import { blockImg, bubble, counter, h, installTapFix, mascot, reducedMotion, setBubble } from './ui';
+import { applyTheme, theme } from './theme';
+import { blockImg, bubble, counter, h, installTapFix, mascot, pieceImg, reducedMotion, setBubble } from './ui';
 
 const app = document.getElementById('app')!;
 let shown: ScreenName = 'home';
@@ -27,6 +30,8 @@ function go(name: ScreenName, activity?: ActivityId): void {
   // time is up: every screen leads to the pause, except the parents' area
   if (name !== 'parents' && overLimit()) name = 'pause';
   shown = name;
+  // the child's world (a save loaded from another tab, or chosen by the parents)
+  applyTheme();
   const ctx: Ctx = { go, root: app, ...beginScreen(app) };
   switch (name) {
     case 'home':
@@ -66,7 +71,7 @@ function brandNew(): boolean {
 
 function homeScreen(ctx: Ctx): void {
   const welcome =
-    'Coucou ! Je suis Pixel. Chaque jour, on part à l’aventure : on lit, on écrit et on compte ! Avec tes étoiles, tu réveilles tes amis. Avec les blocs, tu construis ta maison.';
+    `Coucou ! Je suis Pixel. Chaque jour, on part à l’aventure : on lit, on écrit et on compte ! Avec tes étoiles, tu réveilles tes amis. ${theme().intro}`;
 
   const tile = (label: string, icon: Node, cls: string, onTap: () => void, level?: number) => {
     const text = h('span', { class: 'tile-text' }, h('span', { class: 'tile-label' }, label));
@@ -81,7 +86,7 @@ function homeScreen(ctx: Ctx): void {
   };
 
   const glyphIcon = (g: string) => h('div', { class: 'tile-icon' }, blockImg('plaque'), h('span', { class: 'glyph' }, g));
-  const buildIcon = h('div', { class: 'tile-icon stack' }, blockImg('wood'), blockImg('grass'));
+  const buildIcon = h('div', { class: 'tile-icon stack' }, pieceImg('wood'), pieceImg('grass'));
   // last hero woken up, or the next one as coloured so far
   const lastId = state.heroes.done[state.heroes.done.length - 1];
   const last = HEROES.find((x) => x.id === lastId);
@@ -130,7 +135,7 @@ function homeScreen(ctx: Ctx): void {
         tile('Écrire', glyphIcon('✎'), 't-write', () => ctx.go('map', 'write'), currentLevel('write')),
         tile('Compter', glyphIcon('3'), 't-count', () => ctx.go('map', 'count'), currentLevel('count')),
         tile('Mes héros', heroIcon, 't-heroes', () => ctx.go('heroes')),
-        tile('Ma maison', buildIcon, 't-build', () => ctx.go('build')),
+        tile(theme().place, buildIcon, 't-build', () => ctx.go('build')),
       ),
       h('div', { class: 'ground' }),
     ),
@@ -143,7 +148,7 @@ function homeScreen(ctx: Ctx): void {
     if (!navigator.userActivation?.hasBeenActive || performance.now() - homeSpoke < 3000) return;
     homeSpoke = performance.now();
     const started = mission().done.length > 0;
-    const next = ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : 'Tu peux colorier tes amis, ou construire ta maison !';
+    const next = ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : homeInvite(theme());
     if (!introduced && brandNew()) {
       introduced = true;
       setBubble(bub, 'Coucou ! Je suis Pixel !');
@@ -154,10 +159,16 @@ function homeScreen(ctx: Ctx): void {
   // Pixel keeps quiet while the parents fill in the welcome dialog, and while the coach mark
   // shows them their area: it speaks to the child once the device is handed over
   // several children: who is playing comes first, so the class is set on the right child's save
+  // a child who has not chosen a world yet picks one (« Choisis ton monde ! ») before Pixel speaks;
+  // home is drawn again in that world
+  const pickWorld = state.settings.theme === null && !exploring;
+  const afterHome = () => (pickWorld ? worldPicker(ctx, () => ctx.alive() && ctx.go('home')) : speak());
   if (state.settings.grade === null) {
     if (!askWhoOnce(() => ctx.alive() && welcomeDialog(ctx))) welcomeDialog(ctx);
-  } else if (takeCoach()) coachParents(speak);
-  else {
+  } else if (takeCoach()) coachParents(afterHome);
+  else if (pickWorld) {
+    if (!askWhoOnce(afterHome)) afterHome();
+  } else {
     if (!exploring) askWhoOnce();
     speak();
   }

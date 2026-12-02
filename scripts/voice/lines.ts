@@ -11,7 +11,7 @@ import { COUNT_LEVELS, NUMBER_WORDS as W, THINGS } from '../../src/content/count
 import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
 import { DECOY_SYLLABLES, PIC_WORDS, READING_LEVELS, foundLine, ipa, listenLine, soundIpa, spokenParts, spokenSyllables, wordLine, type Item, type PicWord } from '../../src/content/reading.ts';
 import { LETTER_SPEECH, WRITING_LEVELS } from '../../src/content/writing.ts';
-import { BLOCK_NAMES } from '../../src/pixel.ts';
+import { buildInvite, homeInvite, noneLine, PICK_WORLD, pieceLine, SLOTS, SPECIAL_SLOTS, specialsLine, THEMES, towerAsk, towerDone, towerHas, wonLine } from '../../src/content/themes.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)); // a Windows path too (pathname gives /D:/…)
@@ -88,7 +88,6 @@ for (const l of [...READING_LEVELS, ...WRITING_LEVELS, ...COUNT_LEVELS]) add(l.i
 add('Petite révision !');
 
 // ---------------------------------------------------------------- reward screen
-for (const n of range(0, 12)) add(`Tu as gagné ${n} bloc${n > 1 ? 's' : ''} !`);
 for (const n of range(2, maxLevel)) {
   add(`Et tu passes au niveau ${n} !`);
   add(`On passe au niveau ${n}.`);
@@ -99,17 +98,6 @@ add('Tu as réussi le dernier niveau !');
 add("Encore un peu d'entraînement et tu passeras au niveau suivant !");
 add("Encore un peu d'entraînement et tu réussiras ce niveau !");
 
-// ---------------------------------------------------------------- chest, build, heroes
-const specials = ['brick', 'leaves', 'flower', 'crystal'] as const;
-for (const a of specials) {
-  add(`Des blocs spéciaux pour ta maison : ${BLOCK_NAMES[a]} !`);
-  for (const b of specials) if (a !== b) add(`Des blocs spéciaux pour ta maison : ${BLOCK_NAMES[a]}, et ${BLOCK_NAMES[b]} !`);
-}
-add("Et de l'or !");
-for (const name of Object.values(BLOCK_NAMES)) {
-  add(cap(name));
-  add(`Tu n'as pas encore de blocs ${/^[aeiouéh]/.test(name) ? `d'${name}` : `de ${name}`}.`);
-}
 const NUMBERS = W.slice(0, 10);
 for (const hero of HEROES) {
   add(`Tu as réveillé ${hero.name}, ${hero.title} !`);
@@ -196,13 +184,7 @@ for (const s of [
 for (const s of ["Ça, c'est la gauche.", "Ça, c'est la droite.", "Ça, c'est en haut.", "Ça, c'est en bas.", 'Trouve le chemin du trésor !', "Oh non, ce n'est pas le trésor. On recommence !", 'Suis les pointillés !']) add(s);
 
 // Pixel's building challenges (challenge.ts, screens/build.ts)
-for (const n of ['trois', 'quatre', 'cinq', 'six', 'sept']) {
-  add(`Construis une tour de ${n} blocs !`);
-  add(`Une tour de ${n} blocs !`);
-  add(`Il en faut ${n}.`);
-}
-add('Ta tour a un bloc.');
-for (const n of ['deux', 'trois', 'quatre', 'cinq', 'six', 'sept']) add(`Ta tour a ${n} blocs.`);
+for (const n of ['trois', 'quatre', 'cinq', 'six', 'sept']) add(`Il en faut ${n}.`);
 for (const s of ['Pas tout à fait. Écoute bien le motif !', 'Regarde bien le motif en entier !']) add(s);
 for (const s of ['Recopie ce motif !', 'Recopie ce motif, puis trouve la suite !', "Et après, qu'est-ce qui vient ?", 'À toi de trouver la suite !', 'Bravo, tu as réussi le défi !', "Touche l'étoile pour un nouveau défi !"]) add(s);
 // the next hero wakes up with stars (screens/heroes.ts: starsLine)
@@ -428,6 +410,41 @@ for (const a of range(1, 10))
     if (a - b >= 1) add(`${W[a]} moins ${W[b]}, ça fait ${W[a - b]} !`);
   }
 
+// ---------------------------------------------------------------- the child's world (content/themes.ts)
+// everything said about the pieces, the place built with them and the chest, in every world
+// (templates the scan cannot expand: the sentences come from the world's data)
+const TOWER_WORDS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit']; // challenge.ts NUMBER_WORDS
+add(PICK_WORLD);
+// Pixel's introduction on home (a template since the last sentence depends on the world)
+add('Coucou ! Je suis Pixel. Chaque jour, on part à l’aventure : on lit, on écrit et on compte ! Avec tes étoiles, tu réveilles tes amis.');
+for (const t of Object.values(THEMES)) {
+  add(t.title);
+  add(t.intro);
+  add(buildInvite(t));
+  add(homeInvite(t));
+  // a game brings 1 to 3 pieces (ui.ts gameBlocks); the block world had 0 to 12 recorded before
+  for (const n of t.id === 'blocs' ? range(0, 12) : range(1, 3)) add(wonLine(t, n));
+  for (const a of SPECIAL_SLOTS) {
+    add(specialsLine(t, [a]));
+    for (const b of SPECIAL_SLOTS) if (a !== b) add(specialsLine(t, [a, b]));
+  }
+  add(t.gold);
+  for (const sl of SLOTS) {
+    const ipaName = t.pieces[sl].ipa;
+    if (ipaName) addSay(pieceLine(t, sl), `/${ipaName}/.`);
+    else add(pieceLine(t, sl));
+    add(noneLine(t, sl));
+  }
+  add(`${t.howTo} ${t.takeBack}`);
+  add(t.empty);
+  add(t.tidy);
+  // Pixel's building challenges (challenge.ts, screens/build.ts)
+  for (const n of [3, 4, 5, 6, 7]) {
+    add(towerAsk(t, n, TOWER_WORDS));
+    add(towerDone(t, n, TOWER_WORDS));
+  }
+  for (const n of [1, 2, 3, 4, 5, 6, 7]) add(towerHas(t, n, TOWER_WORDS));
+}
 const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');
 const chars = out.reduce((a, b) => a + b.text.length, 0);

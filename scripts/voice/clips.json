@@ -34548,6 +34548,2629 @@
   "stt": "Combien de glaçons sous la neige",
   "score": 1
  },
+ "touche une image pour écouter.": {
+  "file": "beb12f78-8652ae.mp3",
+  "text": "Touche une image pour écouter.",
+  "sent": "Touche une image pour écouter.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Touche une image pour écouter",
+  "score": 1
+ },
+ "choisis ton monde!": {
+  "file": "efa7a5ca-df9514.mp3",
+  "text": "Choisis ton monde !",
+  "sent": "Choisis ton monde !",
+  "dur": 1.36,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Choisis ton monde",
+  "score": 1
+ },
+ "le monde en blocs!": {
+  "file": "7f49916e-16950d.mp3",
+  "text": "Le monde en blocs !",
+  "sent": "Le monde en blocs !",
+  "dur": 1.68,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Le monde en bloc",
+  "score": 0.93
+ },
+ "l'océan!": {
+  "file": "6ff024cc-241de5.mp3",
+  "text": "L'océan !",
+  "sent": "L'océan !",
+  "dur": 1.04,
+  "cost": 4,
+  "sttCost": 0,
+  "score": 1
+ },
+ "tu peux construire ton récif!": {
+  "file": "205171b2-38fb21.mp3",
+  "text": "Tu peux construire ton récif !",
+  "sent": "Tu peux construire ton récif !",
+  "dur": 1.92,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu peux construire ton récif",
+  "score": 1
+ },
+ "avec les trésors, tu construis ton récif.": {
+  "file": "95b3721b-5b545f.mp3",
+  "text": "Avec les trésors, tu construis ton récif.",
+  "sent": "Avec les trésors, tu construis ton récif.",
+  "dur": 2.8,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Avec les trésors, tu construis ton récif",
+  "score": 1
+ },
+ "tu as gagné 1 trésor!": {
+  "file": "55d19b61-ee469e.mp3",
+  "text": "Tu as gagné 1 trésor !",
+  "sent": "Tu as gagné 1 trésor !",
+  "dur": 1.84,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as gagné un trésor",
+  "score": 1
+ },
+ "tu peux colorier tes amis, ou construire ton récif!": {
+  "file": "8d88cbd1-252bc7.mp3",
+  "text": "Tu peux colorier tes amis, ou construire ton récif !",
+  "sent": "Tu peux colorier tes amis, ou construire ton récif !",
+  "dur": 3.04,
+  "cost": 21,
+  "sttCost": 1,
+  "stt": "Tu peux colorier tes amis ou construire ton récif",
+  "score": 1
+ },
+ "tu as gagné 2 trésors!": {
+  "file": "dbbe01b7-a4bed1.mp3",
+  "text": "Tu as gagné 2 trésors !",
+  "sent": "Tu as gagné 2 trésors !",
+  "dur": 1.84,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as gagné deux trésors",
+  "score": 1
+ },
+ "tu as gagné 3 trésors!": {
+  "file": "c00d1a4c-248c21.mp3",
+  "text": "Tu as gagné 3 trésors !",
+  "sent": "Tu as gagné 3 trésors !",
+  "dur": 1.84,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as gagné trois trésors",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: coquillage!": {
+  "file": "0eb86961-afcef2.mp3",
+  "text": "Des trésors rares pour ton récif : coquillage !",
+  "sent": "Des trésors rares pour ton récif : coquillage !",
+  "dur": 3.36,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Coquillage",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: coquillage, et étoile de mer!": {
+  "file": "64eec4f6-263f21.mp3",
+  "text": "Des trésors rares pour ton récif : coquillage, et étoile de mer !",
+  "sent": "Des trésors rares pour ton récif : coquillage, et étoile de mer !",
+  "dur": 4.64,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Coquillages et étoiles de mer",
+  "score": 0.96
+ },
+ "des trésors rares pour ton récif: coquillage, et anémone!": {
+  "file": "07e731b2-7a057e.mp3",
+  "text": "Des trésors rares pour ton récif : coquillage, et anémone !",
+  "sent": "Des trésors rares pour ton récif : coquillage, et anémone !",
+  "dur": 4.24,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Coquillages et anémones",
+  "score": 0.96
+ },
+ "des trésors rares pour ton récif: coquillage, et cristal de mer!": {
+  "file": "85244d9f-db100a.mp3",
+  "text": "Des trésors rares pour ton récif : coquillage, et cristal de mer !",
+  "sent": "Des trésors rares pour ton récif : coquillage, et cristal de mer !",
+  "dur": 4.72,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Coquillages et cristal de mer",
+  "score": 0.98
+ },
+ "des trésors rares pour ton récif: étoile de mer!": {
+  "file": "cd116f71-d76e63.mp3",
+  "text": "Des trésors rares pour ton récif : étoile de mer !",
+  "sent": "Des trésors rares pour ton récif : étoile de mer !",
+  "dur": 3.52,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Étoile de mer",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: étoile de mer, et coquillage!": {
+  "file": "b9e373aa-e78b98.mp3",
+  "text": "Des trésors rares pour ton récif : étoile de mer, et coquillage !",
+  "sent": "Des trésors rares pour ton récif : étoile de mer, et coquillage !",
+  "dur": 4.48,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif : étoiles de mer et coquillages",
+  "score": 0.96
+ },
+ "des trésors rares pour ton récif: étoile de mer, et anémone!": {
+  "file": "95992002-c8692a.mp3",
+  "text": "Des trésors rares pour ton récif : étoile de mer, et anémone !",
+  "sent": "Des trésors rares pour ton récif : étoile de mer, et anémone !",
+  "dur": 4.48,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Étoile de mer et anémone",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: étoile de mer, et cristal de mer!": {
+  "file": "af9735af-7db1b2.mp3",
+  "text": "Des trésors rares pour ton récif : étoile de mer, et cristal de mer !",
+  "sent": "Des trésors rares pour ton récif : étoile de mer, et cristal de mer !",
+  "dur": 4.96,
+  "cost": 28,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif : étoile de mer et cristal de mer",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: anémone!": {
+  "file": "ecd22209-763535.mp3",
+  "text": "Des trésors rares pour ton récif : anémone !",
+  "sent": "Des trésors rares pour ton récif : anémone !",
+  "dur": 3.2,
+  "cost": 18,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Anémone",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: anémone, et coquillage!": {
+  "file": "7109c3a2-a90767.mp3",
+  "text": "Des trésors rares pour ton récif : anémone, et coquillage !",
+  "sent": "Des trésors rares pour ton récif : anémone, et coquillage !",
+  "dur": 4.24,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif, anémone et coquillage",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: anémone, et étoile de mer!": {
+  "file": "a24769ae-33988c.mp3",
+  "text": "Des trésors rares pour ton récif : anémone, et étoile de mer !",
+  "sent": "Des trésors rares pour ton récif : anémone, et étoile de mer !",
+  "dur": 4.56,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif : anémone et étoile de mer",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: anémone, et cristal de mer!": {
+  "file": "144bbf97-a44660.mp3",
+  "text": "Des trésors rares pour ton récif : anémone, et cristal de mer !",
+  "sent": "Des trésors rares pour ton récif : anémone, et cristal de mer !",
+  "dur": 4.56,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif : anémone et cristal de mer",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: cristal de mer!": {
+  "file": "fe0c8740-8950d4.mp3",
+  "text": "Des trésors rares pour ton récif : cristal de mer !",
+  "sent": "Des trésors rares pour ton récif : cristal de mer !",
+  "dur": 3.6,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Cristal de mer",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: cristal de mer, et coquillage!": {
+  "file": "fc0bc339-77d168.mp3",
+  "text": "Des trésors rares pour ton récif : cristal de mer, et coquillage !",
+  "sent": "Des trésors rares pour ton récif : cristal de mer, et coquillage !",
+  "dur": 4.64,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif. Cristal de mer et coquillage",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: cristal de mer, et étoile de mer!": {
+  "file": "4ae84cd9-a9bd30.mp3",
+  "text": "Des trésors rares pour ton récif : cristal de mer, et étoile de mer !",
+  "sent": "Des trésors rares pour ton récif : cristal de mer, et étoile de mer !",
+  "dur": 4.96,
+  "cost": 28,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif : cristal de mer et étoile de mer",
+  "score": 1
+ },
+ "et des perles!": {
+  "file": "95ffcab0-fe3ccf.mp3",
+  "text": "Et des perles !",
+  "sent": "Et des perles !",
+  "dur": 1.12,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Et des perles",
+  "score": 1
+ },
+ "des trésors rares pour ton récif: cristal de mer, et anémone!": {
+  "file": "edcdb251-a8eaa8.mp3",
+  "text": "Des trésors rares pour ton récif : cristal de mer, et anémone !",
+  "sent": "Des trésors rares pour ton récif : cristal de mer, et anémone !",
+  "dur": 4.56,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des trésors rares pour ton récif : cristal de mer et anémone",
+  "score": 1
+ },
+ "algue": {
+  "file": "9b9b904f-c4084a.mp3",
+  "text": "Algue",
+  "sent": "[calmly] /alɡ/.",
+  "dur": 0.96,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Algues",
+  "score": 1
+ },
+ "tu n'as pas encore d'algues.": {
+  "file": "f19ab6ed-9d3e9a.mp3",
+  "text": "Tu n'as pas encore d'algues.",
+  "sent": "Tu n'as pas encore d'algues.",
+  "dur": 1.76,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore d'algues",
+  "score": 1
+ },
+ "tu n'as pas encore de sable.": {
+  "file": "b2ff2ac7-9eb81e.mp3",
+  "text": "Tu n'as pas encore de sable.",
+  "sent": "Tu n'as pas encore de sable.",
+  "dur": 1.76,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de sable",
+  "score": 1
+ },
+ "corail": {
+  "file": "c7e857af-1fc82f.mp3",
+  "text": "Corail",
+  "sent": "[calmly] /kɔʁaj/.",
+  "dur": 1.04,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Corail",
+  "score": 1
+ },
+ "tu n'as pas encore de corail.": {
+  "file": "2cb3442a-d3f541.mp3",
+  "text": "Tu n'as pas encore de corail.",
+  "sent": "Tu n'as pas encore de corail.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de corail",
+  "score": 1
+ },
+ "rocher": {
+  "file": "33edbb5e-fb546b.mp3",
+  "text": "Rocher",
+  "sent": "[calmly] /ʁɔʃe/.",
+  "dur": 1.2,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Rocher",
+  "score": 1
+ },
+ "tu n'as pas encore de rochers.": {
+  "file": "e73ba59c-cdf9f6.mp3",
+  "text": "Tu n'as pas encore de rochers.",
+  "sent": "Tu n'as pas encore de rochers.",
+  "dur": 1.84,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de rocher",
+  "score": 0.96
+ },
+ "sable": {
+  "file": "122db4d6-8353c3.mp3",
+  "text": "Sable",
+  "sent": "Sable.",
+  "dur": 0.8,
+  "cost": 20,
+  "sttCost": 3,
+  "score": 1
+ },
+ "perle": {
+  "file": "b41e4c87-9e9593.mp3",
+  "text": "Perle",
+  "sent": "[calmly] /pɛʁl/.",
+  "dur": 0.96,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Perle",
+  "score": 1
+ },
+ "tu n'as pas encore de bulles.": {
+  "file": "698a8477-3229b3.mp3",
+  "text": "Tu n'as pas encore de bulles.",
+  "sent": "Tu n'as pas encore de bulles.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de bulles",
+  "score": 1
+ },
+ "coquillage": {
+  "file": "d2d8f64f-62a9dd.mp3",
+  "text": "Coquillage",
+  "sent": "[calmly] /kɔkijaʒ/.",
+  "dur": 1.2,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Coquillage",
+  "score": 1
+ },
+ "tu n'as pas encore de perles.": {
+  "file": "5efed427-6c9328.mp3",
+  "text": "Tu n'as pas encore de perles.",
+  "sent": "Tu n'as pas encore de perles.",
+  "dur": 1.76,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de perles",
+  "score": 1
+ },
+ "étoile de mer": {
+  "file": "ec2cab83-c90deb.mp3",
+  "text": "Étoile de mer",
+  "sent": "Étoile de mer.",
+  "dur": 1.28,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Étoile de mer",
+  "score": 1
+ },
+ "tu n'as pas encore de coquillages.": {
+  "file": "abfaf8ad-73d81a.mp3",
+  "text": "Tu n'as pas encore de coquillages.",
+  "sent": "Tu n'as pas encore de coquillages.",
+  "dur": 1.92,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de coquillage",
+  "score": 0.96
+ },
+ "bulle": {
+  "file": "f8271e37-a4fc5f.mp3",
+  "text": "Bulle",
+  "sent": "Bulle.",
+  "dur": 0.96,
+  "cost": 20,
+  "sttCost": 3,
+  "score": 1
+ },
+ "anémone": {
+  "file": "d00f7597-19b7a0.mp3",
+  "text": "Anémone",
+  "sent": "[calmly] /anemɔn/.",
+  "dur": 1.2,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Anémone",
+  "score": 1
+ },
+ "tu n'as pas encore d'étoiles de mer.": {
+  "file": "efd1bcf3-566a36.mp3",
+  "text": "Tu n'as pas encore d'étoiles de mer.",
+  "sent": "Tu n'as pas encore d'étoiles de mer.",
+  "dur": 1.84,
+  "cost": 14,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore d'étoile de mer",
+  "score": 0.96
+ },
+ "tu n'as pas encore d'anémones.": {
+  "file": "d166b90f-126f68.mp3",
+  "text": "Tu n'as pas encore d'anémones.",
+  "sent": "Tu n'as pas encore d'anémones.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore d'anémone",
+  "score": 0.96
+ },
+ "cristal de mer": {
+  "file": "f62aab54-5c9358.mp3",
+  "text": "Cristal de mer",
+  "sent": "Cristal de mer.",
+  "dur": 1.28,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Cristal de mer",
+  "score": 1
+ },
+ "tu n'as pas encore de cristal de mer.": {
+  "file": "b63edfb7-c2e033.mp3",
+  "text": "Tu n'as pas encore de cristal de mer.",
+  "sent": "Tu n'as pas encore de cristal de mer.",
+  "dur": 2,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de cristal de mer",
+  "score": 1
+ },
+ "choisis un trésor en bas, puis touche l'eau pour le poser!": {
+  "file": "bb162b81-9990fe.mp3",
+  "text": "Choisis un trésor en bas, puis touche l'eau pour le poser !",
+  "sent": "Choisis un trésor en bas, puis touche l'eau pour le poser !",
+  "dur": 3.36,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Choisis un trésor en bas, puis touche l'eau pour le poser",
+  "score": 1
+ },
+ "touche un trésor posé pour le reprendre.": {
+  "file": "5050a264-720dd6.mp3",
+  "text": "Touche un trésor posé pour le reprendre.",
+  "sent": "Touche un trésor posé pour le reprendre.",
+  "dur": 2.4,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Touche un trésor, posez pour le reprendre",
+  "score": 0.97
+ },
+ "tu n'as plus de trésors.": {
+  "file": "ff535305-6b1498.mp3",
+  "text": "Tu n'as plus de trésors.",
+  "sent": "Tu n'as plus de trésors.",
+  "dur": 1.6,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Tu n'as plus de trésor",
+  "score": 0.94
+ },
+ "tu veux ranger tous les trésors?": {
+  "file": "f220d7e4-6d7e11.mp3",
+  "text": "Tu veux ranger tous les trésors ?",
+  "sent": "Tu veux ranger tous les trésors ?",
+  "dur": 1.92,
+  "cost": 13,
+  "sttCost": 0,
+  "stt": "Tu veux ranger tous les trésors ?",
+  "score": 1
+ },
+ "ton récif va disparaître.": {
+  "file": "2db88c7d-c19316.mp3",
+  "text": "Ton récif va disparaître.",
+  "sent": "Ton récif va disparaître.",
+  "dur": 1.84,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ton récif va disparaître",
+  "score": 1
+ },
+ "construis une tour de trois trésors!": {
+  "file": "e0cab0ff-ee06d0.mp3",
+  "text": "Construis une tour de trois trésors !",
+  "sent": "Construis une tour de trois trésors !",
+  "dur": 2.32,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de trois trésors",
+  "score": 0.97
+ },
+ "une tour de trois trésors!": {
+  "file": "e7febad1-ee2ec8.mp3",
+  "text": "Une tour de trois trésors !",
+  "sent": "Une tour de trois trésors !",
+  "dur": 2.08,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Une tour de trois trésors",
+  "score": 1
+ },
+ "construis une tour de quatre trésors!": {
+  "file": "71f9d2a6-3b1626.mp3",
+  "text": "Construis une tour de quatre trésors !",
+  "sent": "Construis une tour de quatre trésors !",
+  "dur": 2.32,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de quatre trésors",
+  "score": 0.97
+ },
+ "une tour de quatre trésors!": {
+  "file": "92b9369c-9adc17.mp3",
+  "text": "Une tour de quatre trésors !",
+  "sent": "Une tour de quatre trésors !",
+  "dur": 2.08,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Une tour de quatre trésors",
+  "score": 1
+ },
+ "construis une tour de cinq trésors!": {
+  "file": "8c552c9d-9279d8.mp3",
+  "text": "Construis une tour de cinq trésors !",
+  "sent": "Construis une tour de cinq trésors !",
+  "dur": 2.32,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de cinq trésors",
+  "score": 0.97
+ },
+ "une tour de cinq trésors!": {
+  "file": "7e4b4637-f6083a.mp3",
+  "text": "Une tour de cinq trésors !",
+  "sent": "Une tour de cinq trésors !",
+  "dur": 1.92,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de cinq trésors",
+  "score": 1
+ },
+ "construis une tour de six trésors!": {
+  "file": "e098f14c-44dc02.mp3",
+  "text": "Construis une tour de six trésors !",
+  "sent": "Construis une tour de six trésors !",
+  "dur": 2.4,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de six trésors",
+  "score": 0.96
+ },
+ "une tour de six trésors!": {
+  "file": "1a2f47de-1e1fa1.mp3",
+  "text": "Une tour de six trésors !",
+  "sent": "Une tour de six trésors !",
+  "dur": 2,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de six trésors",
+  "score": 1
+ },
+ "construis une tour de sept trésors!": {
+  "file": "1d5b0260-a21b19.mp3",
+  "text": "Construis une tour de sept trésors !",
+  "sent": "Construis une tour de sept trésors !",
+  "dur": 2.4,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de sept trésors",
+  "score": 0.97
+ },
+ "une tour de sept trésors!": {
+  "file": "640dbbf6-2e0ed7.mp3",
+  "text": "Une tour de sept trésors !",
+  "sent": "Une tour de sept trésors !",
+  "dur": 2.08,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de sept trésors",
+  "score": 1
+ },
+ "ta tour a un trésor.": {
+  "file": "f1c7ed56-32a570.mp3",
+  "text": "Ta tour a un trésor.",
+  "sent": "Ta tour a un trésor.",
+  "dur": 1.84,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Ta tour a un trésor",
+  "score": 1
+ },
+ "ta tour a deux trésors.": {
+  "file": "6cd360cc-2a781a.mp3",
+  "text": "Ta tour a deux trésors.",
+  "sent": "Ta tour a deux trésors.",
+  "dur": 1.92,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a deux trésors",
+  "score": 1
+ },
+ "ta tour a quatre trésors.": {
+  "file": "fb929e30-e7eaf3.mp3",
+  "text": "Ta tour a quatre trésors.",
+  "sent": "Ta tour a quatre trésors.",
+  "dur": 2,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ta tour a quatre trésors",
+  "score": 1
+ },
+ "ta tour a trois trésors.": {
+  "file": "d919f4bf-b27e4b.mp3",
+  "text": "Ta tour a trois trésors.",
+  "sent": "Ta tour a trois trésors.",
+  "dur": 1.92,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta tour a trois trésors",
+  "score": 1
+ },
+ "ta tour a cinq trésors.": {
+  "file": "06cd50b7-e0bb4f.mp3",
+  "text": "Ta tour a cinq trésors.",
+  "sent": "Ta tour a cinq trésors.",
+  "dur": 2,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Ta tour a cinq trésors",
+  "score": 1
+ },
+ "ta tour a sept trésors.": {
+  "file": "a5deaa9a-312fa7.mp3",
+  "text": "Ta tour a sept trésors.",
+  "sent": "Ta tour a sept trésors.",
+  "dur": 2,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Ta tour a sept trésors",
+  "score": 1
+ },
+ "ta tour a six trésors.": {
+  "file": "682bcc88-041bc5.mp3",
+  "text": "Ta tour a six trésors.",
+  "sent": "Ta tour a six trésors.",
+  "dur": 1.92,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a six trésors",
+  "score": 1
+ },
+ "l'espace!": {
+  "file": "dce6843a-0591f2.mp3",
+  "text": "L'espace !",
+  "sent": "L'espace !",
+  "dur": 1.2,
+  "cost": 4,
+  "sttCost": 0,
+  "score": 1
+ },
+ "avec les modules, tu construis ta base spatiale.": {
+  "file": "86aaf1d5-dbf823.mp3",
+  "text": "Avec les modules, tu construis ta base spatiale.",
+  "sent": "Avec les modules, tu construis ta base spatiale.",
+  "dur": 3.04,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Avec les modules, tu construis ta base spatiale",
+  "score": 1
+ },
+ "tu peux construire ta base spatiale!": {
+  "file": "b466c646-695646.mp3",
+  "text": "Tu peux construire ta base spatiale !",
+  "sent": "Tu peux construire ta base spatiale !",
+  "dur": 2.48,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Tu peux construire ta base spatiale",
+  "score": 1
+ },
+ "tu peux colorier tes amis, ou construire ta base spatiale!": {
+  "file": "6afa2ba1-379e45.mp3",
+  "text": "Tu peux colorier tes amis, ou construire ta base spatiale !",
+  "sent": "Tu peux colorier tes amis, ou construire ta base spatiale !",
+  "dur": 3.76,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Tu peux colorier tes amis ou construire ta base spatiale",
+  "score": 1
+ },
+ "tu as gagné 1 module!": {
+  "file": "73b5f9bf-70785b.mp3",
+  "text": "Tu as gagné 1 module !",
+  "sent": "Tu as gagné 1 module !",
+  "dur": 1.68,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as gagné au module",
+  "score": 0.88
+ },
+ "tu as gagné 2 modules!": {
+  "file": "10e0fd83-5b1ed1.mp3",
+  "text": "Tu as gagné 2 modules !",
+  "sent": "Tu as gagné 2 modules !",
+  "dur": 1.76,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as gagné deux modules",
+  "score": 1
+ },
+ "tu as gagné 3 modules!": {
+  "file": "5f88461e-a66d31.mp3",
+  "text": "Tu as gagné 3 modules !",
+  "sent": "Tu as gagné 3 modules !",
+  "dur": 1.84,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Tu as gagné trois modules",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: fusée!": {
+  "file": "1c50a03e-8c456f.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée !",
+  "sent": "Des modules spéciaux pour ta base spatiale : fusée !",
+  "dur": 3.36,
+  "cost": 21,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Fusée",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: fusée, et planète!": {
+  "file": "4089ec74-a249a2.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée, et planète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : fusée, et planète !",
+  "dur": 4.32,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, fusée et planète",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: fusée, et comète!": {
+  "file": "b2a7ad46-67df4f.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée, et comète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : fusée, et comète !",
+  "dur": 4.32,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, fusée et comète",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: planète!": {
+  "file": "c15a8bf0-7d5715.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : planète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : planète !",
+  "dur": 3.44,
+  "cost": 22,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Planète",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: fusée, et cristal de lune!": {
+  "file": "5580477e-abda76.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée, et cristal de lune !",
+  "sent": "Des modules spéciaux pour ta base spatiale : fusée, et cristal de lune !",
+  "dur": 4.64,
+  "cost": 29,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, fusée et cristal de lune",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: planète, et fusée!": {
+  "file": "7a3536b4-8adab9.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : planète, et fusée !",
+  "sent": "Des modules spéciaux pour ta base spatiale : planète, et fusée !",
+  "dur": 4.24,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, planètes et fusées",
+  "score": 0.96
+ },
+ "des modules spéciaux pour ta base spatiale: planète, et comète!": {
+  "file": "2995c43c-fcfe6f.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : planète, et comète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : planète, et comète !",
+  "dur": 4.4,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, planètes et comètes",
+  "score": 0.96
+ },
+ "des modules spéciaux pour ta base spatiale: comète!": {
+  "file": "b2a51f8a-054f0f.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : comète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : comète !",
+  "dur": 3.52,
+  "cost": 21,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Comète",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: planète, et cristal de lune!": {
+  "file": "9475b068-d323f4.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : planète, et cristal de lune !",
+  "sent": "Des modules spéciaux pour ta base spatiale : planète, et cristal de lune !",
+  "dur": 4.8,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Planète et cristal de lune",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: comète, et fusée!": {
+  "file": "515498be-358f7c.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : comète, et fusée !",
+  "sent": "Des modules spéciaux pour ta base spatiale : comète, et fusée !",
+  "dur": 4.24,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, comète et fusée",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: comète, et cristal de lune!": {
+  "file": "3f1a55e2-41ecaf.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : comète, et cristal de lune !",
+  "sent": "Des modules spéciaux pour ta base spatiale : comète, et cristal de lune !",
+  "dur": 4.64,
+  "cost": 29,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Comète et cristal de lune",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: comète, et planète!": {
+  "file": "262f0870-66f158.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : comète, et planète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : comète, et planète !",
+  "dur": 4.32,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale : Comète et Planète",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: cristal de lune!": {
+  "file": "ece82062-6f4c53.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune !",
+  "sent": "Des modules spéciaux pour ta base spatiale : cristal de lune !",
+  "dur": 3.92,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Cristal de lune",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: cristal de lune, et fusée!": {
+  "file": "248a90a6-0540a8.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune, et fusée !",
+  "sent": "Des modules spéciaux pour ta base spatiale : cristal de lune, et fusée !",
+  "dur": 4.64,
+  "cost": 29,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale, cristal de lune et fusée",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: cristal de lune, et planète!": {
+  "file": "041d8dd8-f6220d.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune, et planète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : cristal de lune, et planète !",
+  "dur": 4.8,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale : cristal de lune et planète",
+  "score": 1
+ },
+ "et des pépites d'or!": {
+  "file": "2bce9302-ebaf05.mp3",
+  "text": "Et des pépites d'or !",
+  "sent": "Et des pépites d'or !",
+  "dur": 1.68,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Et des pépites d'or",
+  "score": 1
+ },
+ "roche de lune": {
+  "file": "92e7d08f-032490.mp3",
+  "text": "Roche de lune",
+  "sent": "Roche de lune.",
+  "dur": 1.2,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Roche de lune",
+  "score": 1
+ },
+ "des modules spéciaux pour ta base spatiale: cristal de lune, et comète!": {
+  "file": "2d7d0602-33d01c.mp3",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune, et comète !",
+  "sent": "Des modules spéciaux pour ta base spatiale : cristal de lune, et comète !",
+  "dur": 4.8,
+  "cost": 29,
+  "sttCost": 1,
+  "stt": "Des modules spéciaux pour ta base spatiale. Cristal de lune et comète",
+  "score": 1
+ },
+ "tu n'as pas encore de roches de lune.": {
+  "file": "aa6d02c1-adc25d.mp3",
+  "text": "Tu n'as pas encore de roches de lune.",
+  "sent": "Tu n'as pas encore de roches de lune.",
+  "dur": 2,
+  "cost": 15,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de roche de lune",
+  "score": 0.96
+ },
+ "tu n'as pas encore de métal.": {
+  "file": "acde9680-2cc879.mp3",
+  "text": "Tu n'as pas encore de métal.",
+  "sent": "Tu n'as pas encore de métal.",
+  "dur": 1.76,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de métal",
+  "score": 1
+ },
+ "hublot": {
+  "file": "a4c517eb-a2d612.mp3",
+  "text": "Hublot",
+  "sent": "[calmly] /yblo/.",
+  "dur": 0.96,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Hublot",
+  "score": 1
+ },
+ "tu n'as pas encore d'hublots.": {
+  "file": "5cf5ae63-84bb2f.mp3",
+  "text": "Tu n'as pas encore d'hublots.",
+  "sent": "Tu n'as pas encore d'hublots.",
+  "dur": 1.52,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore Dublot",
+  "score": 0.91
+ },
+ "panneau solaire": {
+  "file": "de81e6da-a83a22.mp3",
+  "text": "Panneau solaire",
+  "sent": "[calmly] /pano sɔlɛʁ/.",
+  "dur": 1.28,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Panneaux solaires",
+  "score": 1
+ },
+ "tu n'as pas encore de panneaux solaires.": {
+  "file": "8d02f48e-26075a.mp3",
+  "text": "Tu n'as pas encore de panneaux solaires.",
+  "sent": "Tu n'as pas encore de panneaux solaires.",
+  "dur": 2,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de panneaux solaires",
+  "score": 1
+ },
+ "tuyau": {
+  "file": "63bfcbcf-0ea0be.mp3",
+  "text": "Tuyau",
+  "sent": "[calmly] /tɥijo/.",
+  "dur": 0.96,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Tuyau",
+  "score": 1
+ },
+ "métal": {
+  "file": "535c1429-4dcd3f.mp3",
+  "text": "Métal",
+  "sent": "Métal.",
+  "dur": 0.8,
+  "cost": 23,
+  "sttCost": 3,
+  "score": 1
+ },
+ "tu n'as pas encore de tuyaux.": {
+  "file": "39fde308-4b3f96.mp3",
+  "text": "Tu n'as pas encore de tuyaux.",
+  "sent": "Tu n'as pas encore de tuyaux.",
+  "dur": 1.6,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de tuyau",
+  "score": 0.95
+ },
+ "pépite d'or": {
+  "file": "aab6b4c9-1c6608.mp3",
+  "text": "Pépite d'or",
+  "sent": "[calmly] /pepit dɔʁ/.",
+  "dur": 1.36,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Pépites d'or",
+  "score": 1
+ },
+ "tu n'as pas encore de pépites d'or.": {
+  "file": "06abfb9d-4b0938.mp3",
+  "text": "Tu n'as pas encore de pépites d'or.",
+  "sent": "Tu n'as pas encore de pépites d'or.",
+  "dur": 2,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de pépites d'or",
+  "score": 1
+ },
+ "planète": {
+  "file": "9d387c8e-c0e779.mp3",
+  "text": "Planète",
+  "sent": "[calmly] /planɛt/.",
+  "dur": 1.2,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Planet",
+  "score": 1
+ },
+ "tu n'as pas encore de fusées.": {
+  "file": "7d7de832-228f94.mp3",
+  "text": "Tu n'as pas encore de fusées.",
+  "sent": "Tu n'as pas encore de fusées.",
+  "dur": 1.84,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de fusée",
+  "score": 0.95
+ },
+ "comète": {
+  "file": "f0ddcbea-32459f.mp3",
+  "text": "Comète",
+  "sent": "[calmly] /kɔmɛt/.",
+  "dur": 1.04,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Comète",
+  "score": 1
+ },
+ "tu n'as pas encore de planètes.": {
+  "file": "d65b38f8-c73a88.mp3",
+  "text": "Tu n'as pas encore de planètes.",
+  "sent": "Tu n'as pas encore de planètes.",
+  "dur": 1.92,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de planète",
+  "score": 0.96
+ },
+ "tu n'as pas encore de comètes.": {
+  "file": "80e2a56e-e02883.mp3",
+  "text": "Tu n'as pas encore de comètes.",
+  "sent": "Tu n'as pas encore de comètes.",
+  "dur": 1.76,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de comète ?",
+  "score": 0.96
+ },
+ "cristal de lune": {
+  "file": "98a545fe-a8adc9.mp3",
+  "text": "Cristal de lune",
+  "sent": "Cristal de lune.",
+  "dur": 1.44,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Cristal de lune",
+  "score": 1
+ },
+ "tu n'as pas encore de cristal de lune.": {
+  "file": "f2b0ef3b-1439c1.mp3",
+  "text": "Tu n'as pas encore de cristal de lune.",
+  "sent": "Tu n'as pas encore de cristal de lune.",
+  "dur": 2.08,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de cristal de lune",
+  "score": 1
+ },
+ "choisis un module en bas, puis touche l'espace pour le poser!": {
+  "file": "d5e38fb3-fdce7d.mp3",
+  "text": "Choisis un module en bas, puis touche l'espace pour le poser !",
+  "sent": "Choisis un module en bas, puis touche l'espace pour le poser !",
+  "dur": 3.44,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Choisis un module en bas, puis touche l'espace pour le poser",
+  "score": 1
+ },
+ "tu n'as plus de modules.": {
+  "file": "6060643b-7caeab.mp3",
+  "text": "Tu n'as plus de modules.",
+  "sent": "Tu n'as plus de modules.",
+  "dur": 1.6,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Tu n'as plus de module",
+  "score": 0.94
+ },
+ "touche un module posé pour le reprendre.": {
+  "file": "12001cd6-1b44eb.mp3",
+  "text": "Touche un module posé pour le reprendre.",
+  "sent": "Touche un module posé pour le reprendre.",
+  "dur": 2.32,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Touche un module posé pour le reprendre",
+  "score": 1
+ },
+ "tu veux ranger tous les modules?": {
+  "file": "f14b5846-21c41c.mp3",
+  "text": "Tu veux ranger tous les modules ?",
+  "sent": "Tu veux ranger tous les modules ?",
+  "dur": 1.68,
+  "cost": 13,
+  "sttCost": 0,
+  "stt": "Tu veux ranger tous les modules",
+  "score": 1
+ },
+ "construis une tour de trois modules!": {
+  "file": "1802134b-1901d0.mp3",
+  "text": "Construis une tour de trois modules !",
+  "sent": "Construis une tour de trois modules !",
+  "dur": 2.08,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de trois modules",
+  "score": 0.97
+ },
+ "ta base spatiale va disparaître.": {
+  "file": "a0cdafed-faaeae.mp3",
+  "text": "Ta base spatiale va disparaître.",
+  "sent": "Ta base spatiale va disparaître.",
+  "dur": 2.08,
+  "cost": 13,
+  "sttCost": 1,
+  "stt": "Ta base spatiale va disparaître",
+  "score": 1
+ },
+ "une tour de trois modules!": {
+  "file": "b735e479-a52ded.mp3",
+  "text": "Une tour de trois modules !",
+  "sent": "Une tour de trois modules !",
+  "dur": 2,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Une tour de trois modules",
+  "score": 1
+ },
+ "une tour de quatre modules!": {
+  "file": "11df16ae-29f24e.mp3",
+  "text": "Une tour de quatre modules !",
+  "sent": "Une tour de quatre modules !",
+  "dur": 2,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Une tour de quatre modules",
+  "score": 1
+ },
+ "construis une tour de quatre modules!": {
+  "file": "76aa8a44-4d7972.mp3",
+  "text": "Construis une tour de quatre modules !",
+  "sent": "Construis une tour de quatre modules !",
+  "dur": 2.24,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de quatre modules",
+  "score": 0.97
+ },
+ "construis une tour de cinq modules!": {
+  "file": "76945a7d-90fb99.mp3",
+  "text": "Construis une tour de cinq modules !",
+  "sent": "Construis une tour de cinq modules !",
+  "dur": 2.24,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de cinq modules",
+  "score": 0.97
+ },
+ "une tour de cinq modules!": {
+  "file": "ef4bad03-ddb542.mp3",
+  "text": "Une tour de cinq modules !",
+  "sent": "Une tour de cinq modules !",
+  "dur": 2,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de cinq modules",
+  "score": 1
+ },
+ "construis une tour de six modules!": {
+  "file": "3d4f731e-4d4486.mp3",
+  "text": "Construis une tour de six modules !",
+  "sent": "Construis une tour de six modules !",
+  "dur": 2.32,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de six modules",
+  "score": 0.96
+ },
+ "une tour de six modules!": {
+  "file": "2ac0ef9c-e800a9.mp3",
+  "text": "Une tour de six modules !",
+  "sent": "Une tour de six modules !",
+  "dur": 2,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de six modules",
+  "score": 1
+ },
+ "construis une tour de sept modules!": {
+  "file": "e3624c4a-d15469.mp3",
+  "text": "Construis une tour de sept modules !",
+  "sent": "Construis une tour de sept modules !",
+  "dur": 2.24,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de sept modules",
+  "score": 0.97
+ },
+ "une tour de sept modules!": {
+  "file": "e2279794-a0e84e.mp3",
+  "text": "Une tour de sept modules !",
+  "sent": "Une tour de sept modules !",
+  "dur": 2,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de sept modules",
+  "score": 1
+ },
+ "ta tour a un module.": {
+  "file": "c94cac44-a873b2.mp3",
+  "text": "Ta tour a un module.",
+  "sent": "Ta tour a un module.",
+  "dur": 1.84,
+  "cost": 8,
+  "sttCost": 1,
+  "stt": "Ta tour a un module",
+  "score": 1
+ },
+ "ta tour a deux modules.": {
+  "file": "c5011da4-d3cdfb.mp3",
+  "text": "Ta tour a deux modules.",
+  "sent": "Ta tour a deux modules.",
+  "dur": 1.76,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a deux modules",
+  "score": 1
+ },
+ "ta tour a trois modules.": {
+  "file": "ab13c8e1-8a522c.mp3",
+  "text": "Ta tour a trois modules.",
+  "sent": "Ta tour a trois modules.",
+  "dur": 1.76,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta tour a trois modules",
+  "score": 1
+ },
+ "ta tour a quatre modules.": {
+  "file": "cdf0e6d0-136012.mp3",
+  "text": "Ta tour a quatre modules.",
+  "sent": "Ta tour a quatre modules.",
+  "dur": 1.92,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta tour a quatre modules",
+  "score": 1
+ },
+ "ta tour a cinq modules.": {
+  "file": "245f3859-9d4f01.mp3",
+  "text": "Ta tour a cinq modules.",
+  "sent": "Ta tour a cinq modules.",
+  "dur": 1.84,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Ta tour a cinq modules",
+  "score": 1
+ },
+ "ta tour a six modules.": {
+  "file": "21536ca8-453330.mp3",
+  "text": "Ta tour a six modules.",
+  "sent": "Ta tour a six modules.",
+  "dur": 1.92,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a six modules",
+  "score": 1
+ },
+ "ta tour a sept modules.": {
+  "file": "8973ec56-3ed26b.mp3",
+  "text": "Ta tour a sept modules.",
+  "sent": "Ta tour a sept modules.",
+  "dur": 1.84,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a sept modules",
+  "score": 1
+ },
+ "avec les trouvailles, tu construis ta cabane.": {
+  "file": "36ca773e-1eec78.mp3",
+  "text": "Avec les trouvailles, tu construis ta cabane.",
+  "sent": "Avec les trouvailles, tu construis ta cabane.",
+  "dur": 2.56,
+  "cost": 18,
+  "sttCost": 1,
+  "stt": "Avec les trouvailles, tu construis ta cabane",
+  "score": 1
+ },
+ "la forêt enchantée!": {
+  "file": "205d7ea3-b8d67c.mp3",
+  "text": "La forêt enchantée !",
+  "sent": "La forêt enchantée !",
+  "dur": 1.76,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "La forêt enchantée",
+  "score": 1
+ },
+ "tu peux construire ta cabane!": {
+  "file": "13102510-719f64.mp3",
+  "text": "Tu peux construire ta cabane !",
+  "sent": "Tu peux construire ta cabane !",
+  "dur": 1.92,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu peux construire ta cabane",
+  "score": 1
+ },
+ "tu as gagné 1 trouvaille!": {
+  "file": "faafd1b4-13c8fa.mp3",
+  "text": "Tu as gagné 1 trouvaille !",
+  "sent": "Tu as gagné 1 trouvaille !",
+  "dur": 1.84,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Tu as gagné une trouvaille",
+  "score": 0.95
+ },
+ "tu peux colorier tes amis, ou construire ta cabane!": {
+  "file": "7c209cb1-d1139c.mp3",
+  "text": "Tu peux colorier tes amis, ou construire ta cabane !",
+  "sent": "Tu peux colorier tes amis, ou construire ta cabane !",
+  "dur": 3.04,
+  "cost": 21,
+  "sttCost": 1,
+  "stt": "Tu peux colorier tes amis ou construire ta cabane",
+  "score": 1
+ },
+ "tu as gagné 2 trouvailles!": {
+  "file": "bc6506ee-cf62f0.mp3",
+  "text": "Tu as gagné 2 trouvailles !",
+  "sent": "Tu as gagné 2 trouvailles !",
+  "dur": 1.76,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu as gagné deux trouvailles",
+  "score": 1
+ },
+ "tu as gagné 3 trouvailles!": {
+  "file": "484262e3-b1472e.mp3",
+  "text": "Tu as gagné 3 trouvailles !",
+  "sent": "Tu as gagné 3 trouvailles !",
+  "dur": 1.92,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu as gagné trois trouvailles",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: champignon!": {
+  "file": "dc765b72-fa410d.mp3",
+  "text": "Des trouvailles rares pour ta cabane : champignon !",
+  "sent": "Des trouvailles rares pour ta cabane : champignon !",
+  "dur": 2.96,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Champignons",
+  "score": 0.98
+ },
+ "des trouvailles rares pour ta cabane: champignon, et nid!": {
+  "file": "c7e0671c-51b409.mp3",
+  "text": "Des trouvailles rares pour ta cabane : champignon, et nid !",
+  "sent": "Des trouvailles rares pour ta cabane : champignon, et nid !",
+  "dur": 3.76,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Champignons et nids",
+  "score": 0.96
+ },
+ "des trouvailles rares pour ta cabane: champignon, et lanterne!": {
+  "file": "3d283b78-def56f.mp3",
+  "text": "Des trouvailles rares pour ta cabane : champignon, et lanterne !",
+  "sent": "Des trouvailles rares pour ta cabane : champignon, et lanterne !",
+  "dur": 4,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane : champignons et lanternes",
+  "score": 0.96
+ },
+ "des trouvailles rares pour ta cabane: champignon, et luciole!": {
+  "file": "ddc2dcd0-ca831e.mp3",
+  "text": "Des trouvailles rares pour ta cabane : champignon, et luciole !",
+  "sent": "Des trouvailles rares pour ta cabane : champignon, et luciole !",
+  "dur": 4.16,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane : champignons et lucioles",
+  "score": 0.96
+ },
+ "des trouvailles rares pour ta cabane: nid!": {
+  "file": "76bbac4f-6ef310.mp3",
+  "text": "Des trouvailles rares pour ta cabane : nid !",
+  "sent": "Des trouvailles rares pour ta cabane : nid !",
+  "dur": 2.96,
+  "cost": 18,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Nid",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: nid, et champignon!": {
+  "file": "146e8dc0-8d95a8.mp3",
+  "text": "Des trouvailles rares pour ta cabane : nid, et champignon !",
+  "sent": "Des trouvailles rares pour ta cabane : nid, et champignon !",
+  "dur": 3.76,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Nids et champignons",
+  "score": 0.96
+ },
+ "des trouvailles rares pour ta cabane: nid, et lanterne!": {
+  "file": "122eb06b-2319ef.mp3",
+  "text": "Des trouvailles rares pour ta cabane : nid, et lanterne !",
+  "sent": "Des trouvailles rares pour ta cabane : nid, et lanterne !",
+  "dur": 3.76,
+  "cost": 23,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane, nid et lanterne",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: nid, et luciole!": {
+  "file": "d1328069-d6b1b8.mp3",
+  "text": "Des trouvailles rares pour ta cabane : nid, et luciole !",
+  "sent": "Des trouvailles rares pour ta cabane : nid, et luciole !",
+  "dur": 3.84,
+  "cost": 22,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Nid et luciole",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: lanterne!": {
+  "file": "c161a27d-cf95d1.mp3",
+  "text": "Des trouvailles rares pour ta cabane : lanterne !",
+  "sent": "Des trouvailles rares pour ta cabane : lanterne !",
+  "dur": 3.2,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Lanterne",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: lanterne, et champignon!": {
+  "file": "7c30c916-f08e61.mp3",
+  "text": "Des trouvailles rares pour ta cabane : lanterne, et champignon !",
+  "sent": "Des trouvailles rares pour ta cabane : lanterne, et champignon !",
+  "dur": 4.16,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Lanterne et champignon",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: lanterne, et nid!": {
+  "file": "d61b0f93-8b34d5.mp3",
+  "text": "Des trouvailles rares pour ta cabane : lanterne, et nid !",
+  "sent": "Des trouvailles rares pour ta cabane : lanterne, et nid !",
+  "dur": 3.92,
+  "cost": 23,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane : lanterne et nid",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: lanterne, et luciole!": {
+  "file": "dda8087f-0a308e.mp3",
+  "text": "Des trouvailles rares pour ta cabane : lanterne, et luciole !",
+  "sent": "Des trouvailles rares pour ta cabane : lanterne, et luciole !",
+  "dur": 4,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Lanterne et luciole",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: luciole!": {
+  "file": "28cbcf73-10d5d0.mp3",
+  "text": "Des trouvailles rares pour ta cabane : luciole !",
+  "sent": "Des trouvailles rares pour ta cabane : luciole !",
+  "dur": 3.04,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Luciole",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: luciole, et nid!": {
+  "file": "04eb7ff5-f2cfa4.mp3",
+  "text": "Des trouvailles rares pour ta cabane : luciole, et nid !",
+  "sent": "Des trouvailles rares pour ta cabane : luciole, et nid !",
+  "dur": 3.76,
+  "cost": 22,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Luciole et Ny",
+  "score": 0.95
+ },
+ "des trouvailles rares pour ta cabane: luciole, et champignon!": {
+  "file": "8b3e542c-e475c7.mp3",
+  "text": "Des trouvailles rares pour ta cabane : luciole, et champignon !",
+  "sent": "Des trouvailles rares pour ta cabane : luciole, et champignon !",
+  "dur": 4,
+  "cost": 25,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane : luciole et champignon",
+  "score": 1
+ },
+ "des trouvailles rares pour ta cabane: luciole, et lanterne!": {
+  "file": "bb8a736f-c82be6.mp3",
+  "text": "Des trouvailles rares pour ta cabane : luciole, et lanterne !",
+  "sent": "Des trouvailles rares pour ta cabane : luciole, et lanterne !",
+  "dur": 4,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Des trouvailles rares pour ta cabane. Luciole et lanterne",
+  "score": 1
+ },
+ "et des glands d'or!": {
+  "file": "d82e7956-0cf596.mp3",
+  "text": "Et des glands d'or !",
+  "sent": "Et des glands d'or !",
+  "dur": 1.44,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Et des glands d'or",
+  "score": 1
+ },
+ "tu n'as pas encore de mousse.": {
+  "file": "8802ff74-029aa5.mp3",
+  "text": "Tu n'as pas encore de mousse.",
+  "sent": "Tu n'as pas encore de mousse.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de mousse",
+  "score": 1
+ },
+ "écorce": {
+  "file": "73a76697-370c21.mp3",
+  "text": "Écorce",
+  "sent": "[calmly] /ekɔʁs/.",
+  "dur": 1.2,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Écorce",
+  "score": 1
+ },
+ "tu n'as pas encore d'écorce.": {
+  "file": "de24242a-a46da1.mp3",
+  "text": "Tu n'as pas encore d'écorce.",
+  "sent": "Tu n'as pas encore d'écorce.",
+  "dur": 1.76,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore d'écorce",
+  "score": 1
+ },
+ "planche": {
+  "file": "b4d32f5c-7c47b0.mp3",
+  "text": "Planche",
+  "sent": "[calmly] /plɑ̃ʃ/.",
+  "dur": 1.12,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Blanche",
+  "score": 1
+ },
+ "tu n'as pas encore de planches.": {
+  "file": "026e8c98-35a283.mp3",
+  "text": "Tu n'as pas encore de planches.",
+  "sent": "Tu n'as pas encore de planches.",
+  "dur": 1.84,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de planche",
+  "score": 0.96
+ },
+ "feuillage": {
+  "file": "f7b40601-f13846.mp3",
+  "text": "Feuillage",
+  "sent": "[calmly] /fœjaʒ/.",
+  "dur": 1.28,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Feuillage",
+  "score": 1
+ },
+ "mousse": {
+  "file": "07627731-05c327.mp3",
+  "text": "Mousse",
+  "sent": "Mousse.",
+  "dur": 0.8,
+  "cost": 21,
+  "sttCost": 3,
+  "score": 1
+ },
+ "liane": {
+  "file": "7eff78dc-7fe28b.mp3",
+  "text": "Liane",
+  "sent": "Liane.",
+  "dur": 0.8,
+  "cost": 2,
+  "sttCost": 0,
+  "score": 1
+ },
+ "tu n'as pas encore de feuillage.": {
+  "file": "f8fafbbe-98da69.mp3",
+  "text": "Tu n'as pas encore de feuillage.",
+  "sent": "Tu n'as pas encore de feuillage.",
+  "dur": 1.76,
+  "cost": 13,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de feuillage",
+  "score": 1
+ },
+ "tu n'as pas encore de lianes.": {
+  "file": "6709eee8-d098c3.mp3",
+  "text": "Tu n'as pas encore de lianes.",
+  "sent": "Tu n'as pas encore de lianes.",
+  "dur": 1.76,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de liane",
+  "score": 0.95
+ },
+ "gland d'or": {
+  "file": "1fd79d81-ece008.mp3",
+  "text": "Gland d'or",
+  "sent": "[calmly] /ɡlɑ̃ dɔʁ/.",
+  "dur": 1.28,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Glandor",
+  "score": 1
+ },
+ "tu n'as pas encore de glands d'or.": {
+  "file": "ee4632d5-a4d14b.mp3",
+  "text": "Tu n'as pas encore de glands d'or.",
+  "sent": "Tu n'as pas encore de glands d'or.",
+  "dur": 2,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de gland d'or",
+  "score": 0.96
+ },
+ "tu n'as pas encore de champignons.": {
+  "file": "ede93df1-8bc79f.mp3",
+  "text": "Tu n'as pas encore de champignons.",
+  "sent": "Tu n'as pas encore de champignons.",
+  "dur": 1.84,
+  "cost": 14,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de champignon",
+  "score": 0.96
+ },
+ "nid": {
+  "file": "15a40584-ed8206.mp3",
+  "text": "Nid",
+  "sent": "[calmly] /ni/.",
+  "dur": 1.12,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Oui",
+  "score": 1
+ },
+ "tu n'as pas encore de nids.": {
+  "file": "febf195c-feb92c.mp3",
+  "text": "Tu n'as pas encore de nids.",
+  "sent": "Tu n'as pas encore de nids.",
+  "dur": 1.6,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de nid",
+  "score": 0.95
+ },
+ "lanterne": {
+  "file": "6c908f7e-2d2c7c.mp3",
+  "text": "Lanterne",
+  "sent": "[calmly] /lɑ̃tɛʁn/.",
+  "dur": 1.28,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Lanterne",
+  "score": 1
+ },
+ "luciole": {
+  "file": "951bcf70-6ec5af.mp3",
+  "text": "Luciole",
+  "sent": "[calmly] /lysjɔl/.",
+  "dur": 1.12,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Luciole",
+  "score": 1
+ },
+ "tu n'as pas encore de lanternes.": {
+  "file": "b3ee2bc8-91019a.mp3",
+  "text": "Tu n'as pas encore de lanternes.",
+  "sent": "Tu n'as pas encore de lanternes.",
+  "dur": 1.92,
+  "cost": 13,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de lanterne",
+  "score": 0.96
+ },
+ "tu n'as pas encore de lucioles.": {
+  "file": "8ac6f500-34ef6a.mp3",
+  "text": "Tu n'as pas encore de lucioles.",
+  "sent": "Tu n'as pas encore de lucioles.",
+  "dur": 1.92,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de luciole",
+  "score": 0.96
+ },
+ "tu n'as plus de trouvailles.": {
+  "file": "8c99020e-8ffd0c.mp3",
+  "text": "Tu n'as plus de trouvailles.",
+  "sent": "Tu n'as plus de trouvailles.",
+  "dur": 1.68,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as plus de trouvailles",
+  "score": 1
+ },
+ "touche une trouvaille posée pour la reprendre.": {
+  "file": "34eb3b97-fb09f3.mp3",
+  "text": "Touche une trouvaille posée pour la reprendre.",
+  "sent": "Touche une trouvaille posée pour la reprendre.",
+  "dur": 2.4,
+  "cost": 18,
+  "sttCost": 1,
+  "stt": "Touche une trouvaille posée pour la reprendre",
+  "score": 1
+ },
+ "choisis une trouvaille en bas, puis touche le ciel pour la poser!": {
+  "file": "5e165625-5bf250.mp3",
+  "text": "Choisis une trouvaille en bas, puis touche le ciel pour la poser !",
+  "sent": "Choisis une trouvaille en bas, puis touche le ciel pour la poser !",
+  "dur": 3.52,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Choisis une trouvaille en bas, puis touche le ciel pour la poser",
+  "score": 1
+ },
+ "ta cabane va disparaître.": {
+  "file": "fb106add-ce9c13.mp3",
+  "text": "Ta cabane va disparaître.",
+  "sent": "Ta cabane va disparaître.",
+  "dur": 1.76,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta cabane va disparaître",
+  "score": 1
+ },
+ "tu veux ranger toutes les trouvailles?": {
+  "file": "8200c144-46bbb3.mp3",
+  "text": "Tu veux ranger toutes les trouvailles ?",
+  "sent": "Tu veux ranger toutes les trouvailles ?",
+  "dur": 1.76,
+  "cost": 16,
+  "sttCost": 0,
+  "stt": "Tu veux ranger toutes les trouvailles ?",
+  "score": 1
+ },
+ "construis une tour de trois trouvailles!": {
+  "file": "691b9ec6-176d22.mp3",
+  "text": "Construis une tour de trois trouvailles !",
+  "sent": "Construis une tour de trois trouvailles !",
+  "dur": 2.24,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Construit une tour de trois trouvailles",
+  "score": 0.97
+ },
+ "une tour de trois trouvailles!": {
+  "file": "216f1a84-f47b73.mp3",
+  "text": "Une tour de trois trouvailles !",
+  "sent": "Une tour de trois trouvailles !",
+  "dur": 2,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Une tour de trois trouvailles",
+  "score": 1
+ },
+ "construis une tour de quatre trouvailles!": {
+  "file": "577515a9-054c2f.mp3",
+  "text": "Construis une tour de quatre trouvailles !",
+  "sent": "Construis une tour de quatre trouvailles !",
+  "dur": 2.32,
+  "cost": 17,
+  "sttCost": 1,
+  "stt": "Construit une tour de quatre trouvailles",
+  "score": 0.97
+ },
+ "une tour de quatre trouvailles!": {
+  "file": "66e05d13-d62084.mp3",
+  "text": "Une tour de quatre trouvailles !",
+  "sent": "Une tour de quatre trouvailles !",
+  "dur": 2.08,
+  "cost": 13,
+  "sttCost": 1,
+  "stt": "Une tour de quatre trouvailles",
+  "score": 1
+ },
+ "construis une tour de cinq trouvailles!": {
+  "file": "bf694760-90e94b.mp3",
+  "text": "Construis une tour de cinq trouvailles !",
+  "sent": "Construis une tour de cinq trouvailles !",
+  "dur": 2.24,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Construit une tour de cinq trouvailles",
+  "score": 0.97
+ },
+ "une tour de cinq trouvailles!": {
+  "file": "ecab2e6e-ca551a.mp3",
+  "text": "Une tour de cinq trouvailles !",
+  "sent": "Une tour de cinq trouvailles !",
+  "dur": 2.16,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Une tour de cinq trouvailles",
+  "score": 1
+ },
+ "construis une tour de six trouvailles!": {
+  "file": "c28f5fe3-948836.mp3",
+  "text": "Construis une tour de six trouvailles !",
+  "sent": "Construis une tour de six trouvailles !",
+  "dur": 2.16,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Construit une tour de six trouvailles",
+  "score": 0.97
+ },
+ "une tour de six trouvailles!": {
+  "file": "c0579b11-38b73b.mp3",
+  "text": "Une tour de six trouvailles !",
+  "sent": "Une tour de six trouvailles !",
+  "dur": 2.08,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Une tour de six trouvailles",
+  "score": 1
+ },
+ "construis une tour de sept trouvailles!": {
+  "file": "1fd9b1c7-5e0636.mp3",
+  "text": "Construis une tour de sept trouvailles !",
+  "sent": "Construis une tour de sept trouvailles !",
+  "dur": 2.32,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Construit une tour de sept trouvailles",
+  "score": 0.97
+ },
+ "une tour de sept trouvailles!": {
+  "file": "e195f1d9-127c20.mp3",
+  "text": "Une tour de sept trouvailles !",
+  "sent": "Une tour de sept trouvailles !",
+  "dur": 2.16,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Une tour de sept trouvailles",
+  "score": 1
+ },
+ "ta tour a une trouvaille.": {
+  "file": "9ba07114-1f78ca.mp3",
+  "text": "Ta tour a une trouvaille.",
+  "sent": "Ta tour a une trouvaille.",
+  "dur": 1.76,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta tour a une trouvaille",
+  "score": 1
+ },
+ "ta tour a deux trouvailles.": {
+  "file": "cd81e759-c05080.mp3",
+  "text": "Ta tour a deux trouvailles.",
+  "sent": "Ta tour a deux trouvailles.",
+  "dur": 2,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Ta tour a deux trouvailles",
+  "score": 1
+ },
+ "ta tour a trois trouvailles.": {
+  "file": "2e50b64c-824388.mp3",
+  "text": "Ta tour a trois trouvailles.",
+  "sent": "Ta tour a trois trouvailles.",
+  "dur": 1.84,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Ta tour a trois trouvailles",
+  "score": 1
+ },
+ "ta tour a quatre trouvailles.": {
+  "file": "caa0770d-ce5f4c.mp3",
+  "text": "Ta tour a quatre trouvailles.",
+  "sent": "Ta tour a quatre trouvailles.",
+  "dur": 1.92,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Ta tour a quatre trouvailles",
+  "score": 1
+ },
+ "ta tour a cinq trouvailles.": {
+  "file": "baff2c14-f8680e.mp3",
+  "text": "Ta tour a cinq trouvailles.",
+  "sent": "Ta tour a cinq trouvailles.",
+  "dur": 2.08,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Ta tour a cinq trouvailles",
+  "score": 1
+ },
+ "ta tour a six trouvailles.": {
+  "file": "7091cb75-e0d718.mp3",
+  "text": "Ta tour a six trouvailles.",
+  "sent": "Ta tour a six trouvailles.",
+  "dur": 1.84,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta tour a six trouvailles",
+  "score": 1
+ },
+ "la pâtisserie!": {
+  "file": "1e7ad012-5dfc1e.mp3",
+  "text": "La pâtisserie !",
+  "sent": "La pâtisserie !",
+  "dur": 1.28,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "La pâtisserie",
+  "score": 1
+ },
+ "ta tour a sept trouvailles.": {
+  "file": "c89aa8a3-e2843c.mp3",
+  "text": "Ta tour a sept trouvailles.",
+  "sent": "Ta tour a sept trouvailles.",
+  "dur": 2,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Ta tour a sept trouvailles",
+  "score": 1
+ },
+ "avec les douceurs, tu construis ton gâteau géant.": {
+  "file": "4e62be63-c13f72.mp3",
+  "text": "Avec les douceurs, tu construis ton gâteau géant.",
+  "sent": "Avec les douceurs, tu construis ton gâteau géant.",
+  "dur": 3.28,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "Avec les douceurs, tu construis ton gâteau géant",
+  "score": 1
+ },
+ "tu peux construire ton gâteau géant!": {
+  "file": "51c1155d-4a9662.mp3",
+  "text": "Tu peux construire ton gâteau géant !",
+  "sent": "Tu peux construire ton gâteau géant !",
+  "dur": 2.72,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Tu peux construire ton gâteau géant",
+  "score": 1
+ },
+ "tu as gagné 1 douceur!": {
+  "file": "3b1ca776-8b0a6a.mp3",
+  "text": "Tu as gagné 1 douceur !",
+  "sent": "Tu as gagné 1 douceur !",
+  "dur": 2.08,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Tu as gagné une douceur",
+  "score": 0.95
+ },
+ "tu peux colorier tes amis, ou construire ton gâteau géant!": {
+  "file": "bf04125a-0a53c8.mp3",
+  "text": "Tu peux colorier tes amis, ou construire ton gâteau géant !",
+  "sent": "Tu peux colorier tes amis, ou construire ton gâteau géant !",
+  "dur": 3.68,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Tu peux colorier tes amis ou construire ton gâteau géant",
+  "score": 1
+ },
+ "tu as gagné 2 douceurs!": {
+  "file": "03f925ca-cf144c.mp3",
+  "text": "Tu as gagné 2 douceurs !",
+  "sent": "Tu as gagné 2 douceurs !",
+  "dur": 1.84,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Tu as gagné deux douceurs",
+  "score": 1
+ },
+ "tu as gagné 3 douceurs!": {
+  "file": "0eb254c9-ec54cb.mp3",
+  "text": "Tu as gagné 3 douceurs !",
+  "sent": "Tu as gagné 3 douceurs !",
+  "dur": 2.08,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Tu as gagné trois douceurs",
+  "score": 1
+ },
+ "des douceurs spéciales pour ton gâteau géant: fraise!": {
+  "file": "ac94c220-cbdec3.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : fraise !",
+  "dur": 3.68,
+  "cost": 22,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Fraise",
+  "score": 1
+ },
+ "des douceurs spéciales pour ton gâteau géant: fraise, et cerise!": {
+  "file": "c27a2e44-6f9632.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise, et cerise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : fraise, et cerise !",
+  "dur": 4.4,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Fraises et cerises",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: fraise, et bonbon!": {
+  "file": "ebb21f25-8043f5.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise, et bonbon !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : fraise, et bonbon !",
+  "dur": 4.4,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Fraises et bonbons",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: fraise, et meringue!": {
+  "file": "951f992d-84621d.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise, et meringue !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : fraise, et meringue !",
+  "dur": 4.48,
+  "cost": 27,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant : fraises et meringue",
+  "score": 0.98
+ },
+ "des douceurs spéciales pour ton gâteau géant: cerise!": {
+  "file": "d9da8dc9-c12a2e.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : cerise !",
+  "dur": 3.6,
+  "cost": 22,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Cerises",
+  "score": 0.98
+ },
+ "des douceurs spéciales pour ton gâteau géant: cerise, et fraise!": {
+  "file": "2f8f115a-1bb6fe.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise, et fraise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : cerise, et fraise !",
+  "dur": 4.56,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Cerises et fraises",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: cerise, et bonbon!": {
+  "file": "1e019c22-98ac29.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise, et bonbon !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : cerise, et bonbon !",
+  "dur": 4.56,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Cerises et bonbons",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: cerise, et meringue!": {
+  "file": "c3ad2aae-46182f.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise, et meringue !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : cerise, et meringue !",
+  "dur": 4.56,
+  "cost": 27,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant : cerises et meringues",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: bonbon!": {
+  "file": "05b5982c-bd1e9b.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : bonbon !",
+  "dur": 3.52,
+  "cost": 22,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Bonbon",
+  "score": 1
+ },
+ "des douceurs spéciales pour ton gâteau géant: bonbon, et fraise!": {
+  "file": "f885566d-f912b3.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon, et fraise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : bonbon, et fraise !",
+  "dur": 4.4,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Bonbons et fraises",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: bonbon, et cerise!": {
+  "file": "458f12e0-54622b.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon, et cerise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : bonbon, et cerise !",
+  "dur": 4.64,
+  "cost": 26,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Bonbons et cerises",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: bonbon, et meringue!": {
+  "file": "aa2ce909-c22c05.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon, et meringue !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : bonbon, et meringue !",
+  "dur": 4.64,
+  "cost": 27,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Bonbons et meringue",
+  "score": 0.98
+ },
+ "des douceurs spéciales pour ton gâteau géant: meringue!": {
+  "file": "f54e4404-65a0cf.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : meringue !",
+  "dur": 3.76,
+  "cost": 23,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Meringue",
+  "score": 1
+ },
+ "des douceurs spéciales pour ton gâteau géant: meringue, et fraise!": {
+  "file": "dc888bb5-55aa7b.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue, et fraise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : meringue, et fraise !",
+  "dur": 4.48,
+  "cost": 27,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Meringue et fraise",
+  "score": 1
+ },
+ "des douceurs spéciales pour ton gâteau géant: meringue, et cerise!": {
+  "file": "cc27b068-e43433.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue, et cerise !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : meringue, et cerise !",
+  "dur": 4.64,
+  "cost": 27,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Meringues et cerises",
+  "score": 0.96
+ },
+ "des douceurs spéciales pour ton gâteau géant: meringue, et bonbon!": {
+  "file": "31317129-3390d1.mp3",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue, et bonbon !",
+  "sent": "Des douceurs spéciales pour ton gâteau géant : meringue, et bonbon !",
+  "dur": 4.4,
+  "cost": 27,
+  "sttCost": 1,
+  "stt": "Des douceurs spéciales pour ton gâteau géant. Meringues et bonbons",
+  "score": 0.96
+ },
+ "et des paillettes d'or!": {
+  "file": "ee67d936-db8c9b.mp3",
+  "text": "Et des paillettes d'or !",
+  "sent": "Et des paillettes d'or !",
+  "dur": 1.52,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Et des paillettes d'or",
+  "score": 1
+ },
+ "génoise": {
+  "file": "13b30acc-23f621.mp3",
+  "text": "Génoise",
+  "sent": "[calmly] /ʒenwaz/.",
+  "dur": 1.2,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Génoise",
+  "score": 1
+ },
+ "tu n'as pas encore de génoise.": {
+  "file": "45336153-87b9bf.mp3",
+  "text": "Tu n'as pas encore de génoise.",
+  "sent": "Tu n'as pas encore de génoise.",
+  "dur": 1.76,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de génoise",
+  "score": 1
+ },
+ "chocolat": {
+  "file": "f96890c6-bff5ef.mp3",
+  "text": "Chocolat",
+  "sent": "[calmly] /ʃɔkɔla/.",
+  "dur": 1.2,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Chocolat",
+  "score": 1
+ },
+ "tu n'as pas encore de chocolat.": {
+  "file": "8085342d-d11fc5.mp3",
+  "text": "Tu n'as pas encore de chocolat.",
+  "sent": "Tu n'as pas encore de chocolat.",
+  "dur": 1.84,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de chocolat",
+  "score": 1
+ },
+ "biscuit": {
+  "file": "a873b9e0-ed6928.mp3",
+  "text": "Biscuit",
+  "sent": "[calmly] /biskɥi/.",
+  "dur": 1.2,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Biscuit",
+  "score": 1
+ },
+ "tu n'as pas encore de biscuits.": {
+  "file": "cbe5aba4-277ed2.mp3",
+  "text": "Tu n'as pas encore de biscuits.",
+  "sent": "Tu n'as pas encore de biscuits.",
+  "dur": 1.84,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de biscuit",
+  "score": 0.96
+ },
+ "crème": {
+  "file": "d9a88c7d-c6f263.mp3",
+  "text": "Crème",
+  "sent": "[calmly] /kʁɛm/.",
+  "dur": 1.04,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Crème",
+  "score": 1
+ },
+ "tu n'as pas encore de crème.": {
+  "file": "376494cc-c29cd8.mp3",
+  "text": "Tu n'as pas encore de crème.",
+  "sent": "Tu n'as pas encore de crème.",
+  "dur": 1.68,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de crème",
+  "score": 1
+ },
+ "gelée": {
+  "file": "ed2ba076-b245d4.mp3",
+  "text": "Gelée",
+  "sent": "[calmly] /ʒəle/.",
+  "dur": 1.2,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Joli",
+  "score": 1
+ },
+ "tu n'as pas encore de gelée.": {
+  "file": "e28aba6d-f6db5a.mp3",
+  "text": "Tu n'as pas encore de gelée.",
+  "sent": "Tu n'as pas encore de gelée.",
+  "dur": 1.76,
+  "cost": 11,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de gelée",
+  "score": 1
+ },
+ "paillettes d'or": {
+  "file": "9f81a110-070649.mp3",
+  "text": "Paillettes d'or",
+  "sent": "[calmly] /pajɛt dɔʁ/.",
+  "dur": 1.36,
+  "cost": 8,
+  "sttCost": 0,
+  "stt": "Paillettes d'or",
+  "score": 1
+ },
+ "tu n'as pas encore de paillettes d'or.": {
+  "file": "933ba7dd-eb14ca.mp3",
+  "text": "Tu n'as pas encore de paillettes d'or.",
+  "sent": "Tu n'as pas encore de paillettes d'or.",
+  "dur": 2,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de paillettes d'or",
+  "score": 1
+ },
+ "fraise": {
+  "file": "e38f7267-092f0d.mp3",
+  "text": "Fraise",
+  "sent": "[calmly] /fʁɛz/.",
+  "dur": 1.2,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Fraise",
+  "score": 1
+ },
+ "tu n'as pas encore de fraises.": {
+  "file": "f9a5fddd-736356.mp3",
+  "text": "Tu n'as pas encore de fraises.",
+  "sent": "Tu n'as pas encore de fraises.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de fraises",
+  "score": 1
+ },
+ "tu n'as pas encore de cerises.": {
+  "file": "d5fbf03a-582091.mp3",
+  "text": "Tu n'as pas encore de cerises.",
+  "sent": "Tu n'as pas encore de cerises.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de cerises",
+  "score": 1
+ },
+ "tu n'as pas encore de bonbons.": {
+  "file": "c535d7ed-a67f53.mp3",
+  "text": "Tu n'as pas encore de bonbons.",
+  "sent": "Tu n'as pas encore de bonbons.",
+  "dur": 1.68,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Tu n'as pas encore de bonbons",
+  "score": 1
+ },
+ "meringue": {
+  "file": "a93413e3-c3ea5f.mp3",
+  "text": "Meringue",
+  "sent": "[calmly] /məʁɛ̃ɡ/.",
+  "dur": 1.12,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Ne rien dire",
+  "score": 1
+ },
+ "tu n'as pas encore de meringues.": {
+  "file": "651c1049-cee061.mp3",
+  "text": "Tu n'as pas encore de meringues.",
+  "sent": "Tu n'as pas encore de meringues.",
+  "dur": 1.84,
+  "cost": 13,
+  "sttCost": 1,
+  "stt": "Tu n'as pas encore de meringue",
+  "score": 0.96
+ },
+ "touche une douceur posée pour la reprendre.": {
+  "file": "6785b43b-6ab3b8.mp3",
+  "text": "Touche une douceur posée pour la reprendre.",
+  "sent": "Touche une douceur posée pour la reprendre.",
+  "dur": 2.56,
+  "cost": 17,
+  "sttCost": 1,
+  "stt": "Touche une douceur posée pour la reprendre",
+  "score": 1
+ },
+ "choisis une douceur en bas, puis touche une case vide pour la poser!": {
+  "file": "43b3eea9-dc2483.mp3",
+  "text": "Choisis une douceur en bas, puis touche une case vide pour la poser !",
+  "sent": "Choisis une douceur en bas, puis touche une case vide pour la poser !",
+  "dur": 3.84,
+  "cost": 28,
+  "sttCost": 1,
+  "stt": "Choisis une douceur en bas, puis touche une case vide pour la poser",
+  "score": 1
+ },
+ "tu n'as plus de douceurs.": {
+  "file": "93fc6bf0-5bf1e8.mp3",
+  "text": "Tu n'as plus de douceurs.",
+  "sent": "Tu n'as plus de douceurs.",
+  "dur": 1.6,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Tu n'as plus de douceur",
+  "score": 0.95
+ },
+ "tu veux ranger toutes les douceurs?": {
+  "file": "c76595c8-09dc25.mp3",
+  "text": "Tu veux ranger toutes les douceurs ?",
+  "sent": "Tu veux ranger toutes les douceurs ?",
+  "dur": 1.76,
+  "cost": 14,
+  "sttCost": 0,
+  "stt": "Tu veux ranger toutes les douceurs ?",
+  "score": 1
+ },
+ "ton gâteau géant va disparaître.": {
+  "file": "b80316be-216457.mp3",
+  "text": "Ton gâteau géant va disparaître.",
+  "sent": "Ton gâteau géant va disparaître.",
+  "dur": 2.16,
+  "cost": 13,
+  "sttCost": 1,
+  "stt": "Ton gâteau géant va disparaître",
+  "score": 1
+ },
+ "construis une tour de trois douceurs!": {
+  "file": "0c73dd02-2e355e.mp3",
+  "text": "Construis une tour de trois douceurs !",
+  "sent": "Construis une tour de trois douceurs !",
+  "dur": 2.24,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de trois douceurs",
+  "score": 0.97
+ },
+ "une tour de trois douceurs!": {
+  "file": "63172a84-10bdd0.mp3",
+  "text": "Une tour de trois douceurs !",
+  "sent": "Une tour de trois douceurs !",
+  "dur": 2.08,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Une tour de trois douceurs",
+  "score": 1
+ },
+ "construis une tour de quatre douceurs!": {
+  "file": "11cf104b-c840e8.mp3",
+  "text": "Construis une tour de quatre douceurs !",
+  "sent": "Construis une tour de quatre douceurs !",
+  "dur": 2.56,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Construis une tour de quatre douceurs",
+  "score": 1
+ },
+ "une tour de quatre douceurs!": {
+  "file": "a8eabdf9-981187.mp3",
+  "text": "Une tour de quatre douceurs !",
+  "sent": "Une tour de quatre douceurs !",
+  "dur": 2.16,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Une tour de quatre douceurs",
+  "score": 1
+ },
+ "construis une tour de cinq douceurs!": {
+  "file": "5cf428d8-ba336a.mp3",
+  "text": "Construis une tour de cinq douceurs !",
+  "sent": "Construis une tour de cinq douceurs !",
+  "dur": 2.4,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de cinq douceurs",
+  "score": 0.97
+ },
+ "une tour de cinq douceurs!": {
+  "file": "a5eb6c4a-4fd8eb.mp3",
+  "text": "Une tour de cinq douceurs !",
+  "sent": "Une tour de cinq douceurs !",
+  "dur": 1.92,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Une tour de cinq douceurs",
+  "score": 1
+ },
+ "construis une tour de six douceurs!": {
+  "file": "2f3e2bc9-8e91d7.mp3",
+  "text": "Construis une tour de six douceurs !",
+  "sent": "Construis une tour de six douceurs !",
+  "dur": 2.32,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Construit une tour de six douceurs",
+  "score": 0.97
+ },
+ "une tour de six douceurs!": {
+  "file": "e5b0b4d3-21fe01.mp3",
+  "text": "Une tour de six douceurs !",
+  "sent": "Une tour de six douceurs !",
+  "dur": 1.92,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Une tour de six douceurs",
+  "score": 1
+ },
+ "construis une tour de sept douceurs!": {
+  "file": "6497ae65-67a75f.mp3",
+  "text": "Construis une tour de sept douceurs !",
+  "sent": "Construis une tour de sept douceurs !",
+  "dur": 2.48,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Construit une tour de cette douceur",
+  "score": 0.83
+ },
+ "une tour de sept douceurs!": {
+  "file": "6128df7b-39438a.mp3",
+  "text": "Une tour de sept douceurs !",
+  "sent": "Une tour de sept douceurs !",
+  "dur": 2,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Une tour de cette douceur",
+  "score": 0.81
+ },
+ "ta tour a une douceur.": {
+  "file": "36a31400-f77f12.mp3",
+  "text": "Ta tour a une douceur.",
+  "sent": "Ta tour a une douceur.",
+  "dur": 2.08,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a une douceur",
+  "score": 1
+ },
+ "ta tour a deux douceurs.": {
+  "file": "e5ebcd59-4fca59.mp3",
+  "text": "Ta tour a deux douceurs.",
+  "sent": "Ta tour a deux douceurs.",
+  "dur": 1.84,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ta tour a deux douceurs",
+  "score": 1
+ },
+ "ta tour a trois douceurs.": {
+  "file": "8333748a-62adbf.mp3",
+  "text": "Ta tour a trois douceurs.",
+  "sent": "Ta tour a trois douceurs.",
+  "dur": 1.84,
+  "cost": 10,
+  "sttCost": 0,
+  "stt": "Ta tour a trois douceurs",
+  "score": 1
+ },
+ "ta tour a quatre douceurs.": {
+  "file": "94397f55-2f37bd.mp3",
+  "text": "Ta tour a quatre douceurs.",
+  "sent": "Ta tour a quatre douceurs.",
+  "dur": 1.92,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ta tour a quatre douceurs",
+  "score": 1
+ },
+ "ta tour a cinq douceurs.": {
+  "file": "ebd054d2-3fa54b.mp3",
+  "text": "Ta tour a cinq douceurs.",
+  "sent": "Ta tour a cinq douceurs.",
+  "dur": 1.92,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ta tour a cinq douceurs",
+  "score": 1
+ },
+ "ta tour a six douceurs.": {
+  "file": "5ecb065d-56d2c4.mp3",
+  "text": "Ta tour a six douceurs.",
+  "sent": "Ta tour a six douceurs.",
+  "dur": 1.92,
+  "cost": 9,
+  "sttCost": 0,
+  "stt": "Ta tour a six douceurs",
+  "score": 1
+ },
+ "ta tour a sept douceurs.": {
+  "file": "944ba8ff-b9335b.mp3",
+  "text": "Ta tour a sept douceurs.",
+  "sent": "Ta tour a sept douceurs.",
+  "dur": 1.92,
+  "cost": 30,
+  "sttCost": 3,
+  "stt": "Ta tour a cette douceur",
+  "score": 0.79
+ },
  "j'avais avancé d'une case de trop!": {
   "file": "b8c6db0f-35c075.mp3",
   "text": "J'avais avancé d'une case de trop !",

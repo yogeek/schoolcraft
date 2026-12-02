@@ -678,26 +678,6 @@
   "text": "Tu peux encore jouer si tu veux !"
  },
  {
-  "key": "coucou!",
-  "text": "Coucou !"
- },
- {
-  "key": "je suis pixel.",
-  "text": "Je suis Pixel."
- },
- {
-  "key": "chaque jour, on part à l'aventure: on lit, on écrit et on compte!",
-  "text": "Chaque jour, on part à l’aventure : on lit, on écrit et on compte !"
- },
- {
-  "key": "avec tes étoiles, tu réveilles tes amis.",
-  "text": "Avec tes étoiles, tu réveilles tes amis."
- },
- {
-  "key": "avec les blocs, tu construis ta maison.",
-  "text": "Avec les blocs, tu construis ta maison."
- },
- {
   "key": "bravo, tu as fini l'aventure du jour!",
   "text": "Bravo, tu as fini l'aventure du jour !"
  },
@@ -714,18 +694,6 @@
   "text": "Touche l'aventure du jour pour commencer !"
  },
  {
-  "key": "tu peux colorier tes amis, ou construire ta maison!",
-  "text": "Tu peux colorier tes amis, ou construire ta maison !"
- },
- {
-  "key": "touche un bloc posé pour le reprendre.",
-  "text": "Touche un bloc posé pour le reprendre."
- },
- {
-  "key": "choisis un bloc en bas, puis touche le ciel pour le poser!",
-  "text": "Choisis un bloc en bas, puis touche le ciel pour le poser !"
- },
- {
   "key": "et après, qu'est-ce qui vient?",
   "text": "Et après, qu'est-ce qui vient ?"
  },
@@ -738,28 +706,8 @@
   "text": "Bravo, tu as réussi le défi !"
  },
  {
-  "key": "tu n'as plus de blocs.",
-  "text": "Tu n'as plus de blocs."
- },
- {
-  "key": "joue à lire ou à compter pour en gagner!",
-  "text": "Joue à lire ou à compter pour en gagner !"
- },
- {
-  "key": "tu veux ranger tous les blocs?",
-  "text": "Tu veux ranger tous les blocs ?"
- },
- {
-  "key": "ta maison va disparaître.",
-  "text": "Ta maison va disparaître."
- },
- {
   "key": "tout est rangé!",
   "text": "Tout est rangé !"
- },
- {
-  "key": "et de l'or!",
-  "text": "Et de l'or !"
  },
  {
   "key": "et une clé!",
@@ -888,10 +836,6 @@
  {
   "key": "tu veux colorier un ami?",
   "text": "Tu veux colorier un ami ?"
- },
- {
-  "key": "tu peux construire ta maison!",
-  "text": "Tu peux construire ta maison !"
  },
  {
   "key": "niveau 1.",
@@ -1282,58 +1226,6 @@
   "text": "La course jusqu'à vingt !"
  },
  {
-  "key": "tu as gagné 0 bloc!",
-  "text": "Tu as gagné 0 bloc !"
- },
- {
-  "key": "tu as gagné 1 bloc!",
-  "text": "Tu as gagné 1 bloc !"
- },
- {
-  "key": "tu as gagné 2 blocs!",
-  "text": "Tu as gagné 2 blocs !"
- },
- {
-  "key": "tu as gagné 3 blocs!",
-  "text": "Tu as gagné 3 blocs !"
- },
- {
-  "key": "tu as gagné 4 blocs!",
-  "text": "Tu as gagné 4 blocs !"
- },
- {
-  "key": "tu as gagné 5 blocs!",
-  "text": "Tu as gagné 5 blocs !"
- },
- {
-  "key": "tu as gagné 6 blocs!",
-  "text": "Tu as gagné 6 blocs !"
- },
- {
-  "key": "tu as gagné 7 blocs!",
-  "text": "Tu as gagné 7 blocs !"
- },
- {
-  "key": "tu as gagné 8 blocs!",
-  "text": "Tu as gagné 8 blocs !"
- },
- {
-  "key": "tu as gagné 9 blocs!",
-  "text": "Tu as gagné 9 blocs !"
- },
- {
-  "key": "tu as gagné 10 blocs!",
-  "text": "Tu as gagné 10 blocs !"
- },
- {
-  "key": "tu as gagné 11 blocs!",
-  "text": "Tu as gagné 11 blocs !"
- },
- {
-  "key": "tu as gagné 12 blocs!",
-  "text": "Tu as gagné 12 blocs !"
- },
- {
   "key": "et tu passes au niveau 2!",
   "text": "Et tu passes au niveau 2 !"
  },
@@ -1596,150 +1488,6 @@
  {
   "key": "encore un peu d'entraînement et tu réussiras ce niveau!",
   "text": "Encore un peu d'entraînement et tu réussiras ce niveau !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: brique!",
-  "text": "Des blocs spéciaux pour ta maison : brique !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: brique, et feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : brique, et feuilles !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: brique, et fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : brique, et fleurs !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: brique, et cristal!",
-  "text": "Des blocs spéciaux pour ta maison : brique, et cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: feuilles, et brique!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles, et brique !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: feuilles, et fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles, et fleurs !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: feuilles, et cristal!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles, et cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs, et brique!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs, et brique !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs, et feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs, et feuilles !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs, et cristal!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs, et cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal!",
-  "text": "Des blocs spéciaux pour ta maison : cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal, et brique!",
-  "text": "Des blocs spéciaux pour ta maison : cristal, et brique !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal, et feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : cristal, et feuilles !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal, et fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : cristal, et fleurs !"
- },
- {
-  "key": "herbe",
-  "text": "Herbe"
- },
- {
-  "key": "tu n'as pas encore de blocs d'herbe.",
-  "text": "Tu n'as pas encore de blocs d'herbe."
- },
- {
-  "key": "terre",
-  "text": "Terre"
- },
- {
-  "key": "tu n'as pas encore de blocs de terre.",
-  "text": "Tu n'as pas encore de blocs de terre."
- },
- {
-  "key": "bois",
-  "text": "Bois"
- },
- {
-  "key": "tu n'as pas encore de blocs de bois.",
-  "text": "Tu n'as pas encore de blocs de bois."
- },
- {
-  "key": "pierre",
-  "text": "Pierre"
- },
- {
-  "key": "tu n'as pas encore de blocs de pierre.",
-  "text": "Tu n'as pas encore de blocs de pierre."
- },
- {
-  "key": "verre",
-  "text": "Verre"
- },
- {
-  "key": "tu n'as pas encore de blocs de verre.",
-  "text": "Tu n'as pas encore de blocs de verre."
- },
- {
-  "key": "or",
-  "text": "Or"
- },
- {
-  "key": "tu n'as pas encore de blocs d'or.",
-  "text": "Tu n'as pas encore de blocs d'or."
- },
- {
-  "key": "brique",
-  "text": "Brique"
- },
- {
-  "key": "tu n'as pas encore de blocs de brique.",
-  "text": "Tu n'as pas encore de blocs de brique."
- },
- {
-  "key": "feuilles",
-  "text": "Feuilles"
- },
- {
-  "key": "tu n'as pas encore de blocs de feuilles.",
-  "text": "Tu n'as pas encore de blocs de feuilles."
- },
- {
-  "key": "fleurs",
-  "text": "Fleurs"
- },
- {
-  "key": "tu n'as pas encore de blocs de fleurs.",
-  "text": "Tu n'as pas encore de blocs de fleurs."
- },
- {
-  "key": "cristal",
-  "text": "Cristal"
- },
- {
-  "key": "tu n'as pas encore de blocs de cristal.",
-  "text": "Tu n'as pas encore de blocs de cristal."
  },
  {
   "key": "tu as réveillé kaze, le petit ninja!",
@@ -2982,74 +2730,6 @@
  {
   "key": "ça, c'est en bas.",
   "text": "Ça, c'est en bas."
- },
- {
-  "key": "construis une tour de trois blocs!",
-  "text": "Construis une tour de trois blocs !"
- },
- {
-  "key": "une tour de trois blocs!",
-  "text": "Une tour de trois blocs !"
- },
- {
-  "key": "construis une tour de quatre blocs!",
-  "text": "Construis une tour de quatre blocs !"
- },
- {
-  "key": "une tour de quatre blocs!",
-  "text": "Une tour de quatre blocs !"
- },
- {
-  "key": "construis une tour de cinq blocs!",
-  "text": "Construis une tour de cinq blocs !"
- },
- {
-  "key": "une tour de cinq blocs!",
-  "text": "Une tour de cinq blocs !"
- },
- {
-  "key": "construis une tour de six blocs!",
-  "text": "Construis une tour de six blocs !"
- },
- {
-  "key": "une tour de six blocs!",
-  "text": "Une tour de six blocs !"
- },
- {
-  "key": "construis une tour de sept blocs!",
-  "text": "Construis une tour de sept blocs !"
- },
- {
-  "key": "une tour de sept blocs!",
-  "text": "Une tour de sept blocs !"
- },
- {
-  "key": "ta tour a un bloc.",
-  "text": "Ta tour a un bloc."
- },
- {
-  "key": "ta tour a deux blocs.",
-  "text": "Ta tour a deux blocs."
- },
- {
-  "key": "ta tour a trois blocs.",
-  "text": "Ta tour a trois blocs."
- },
- {
-  "key": "ta tour a quatre blocs.",
-  "text": "Ta tour a quatre blocs."
- },
- {
-  "key": "ta tour a cinq blocs.",
-  "text": "Ta tour a cinq blocs."
- },
- {
-  "key": "ta tour a six blocs.",
-  "text": "Ta tour a six blocs."
- },
- {
-  "key": "ta tour a sept blocs.",
-  "text": "Ta tour a sept blocs."
  },
  {
   "key": "pas tout à fait.",
@@ -16428,5 +16108,1413 @@
  {
   "key": "dix moins quatre, ça fait six!",
   "text": "dix moins quatre, ça fait six !"
+ },
+ {
+  "key": "choisis ton monde!",
+  "text": "Choisis ton monde !"
+ },
+ {
+  "key": "touche une image pour écouter.",
+  "text": "Touche une image pour écouter."
+ },
+ {
+  "key": "coucou!",
+  "text": "Coucou !"
+ },
+ {
+  "key": "je suis pixel.",
+  "text": "Je suis Pixel."
+ },
+ {
+  "key": "chaque jour, on part à l'aventure: on lit, on écrit et on compte!",
+  "text": "Chaque jour, on part à l’aventure : on lit, on écrit et on compte !"
+ },
+ {
+  "key": "avec tes étoiles, tu réveilles tes amis.",
+  "text": "Avec tes étoiles, tu réveilles tes amis."
+ },
+ {
+  "key": "le monde en blocs!",
+  "text": "Le monde en blocs !"
+ },
+ {
+  "key": "avec les blocs, tu construis ta maison.",
+  "text": "Avec les blocs, tu construis ta maison."
+ },
+ {
+  "key": "tu peux construire ta maison!",
+  "text": "Tu peux construire ta maison !"
+ },
+ {
+  "key": "tu peux colorier tes amis, ou construire ta maison!",
+  "text": "Tu peux colorier tes amis, ou construire ta maison !"
+ },
+ {
+  "key": "tu as gagné 0 bloc!",
+  "text": "Tu as gagné 0 bloc !"
+ },
+ {
+  "key": "tu as gagné 1 bloc!",
+  "text": "Tu as gagné 1 bloc !"
+ },
+ {
+  "key": "tu as gagné 2 blocs!",
+  "text": "Tu as gagné 2 blocs !"
+ },
+ {
+  "key": "tu as gagné 3 blocs!",
+  "text": "Tu as gagné 3 blocs !"
+ },
+ {
+  "key": "tu as gagné 4 blocs!",
+  "text": "Tu as gagné 4 blocs !"
+ },
+ {
+  "key": "tu as gagné 5 blocs!",
+  "text": "Tu as gagné 5 blocs !"
+ },
+ {
+  "key": "tu as gagné 6 blocs!",
+  "text": "Tu as gagné 6 blocs !"
+ },
+ {
+  "key": "tu as gagné 7 blocs!",
+  "text": "Tu as gagné 7 blocs !"
+ },
+ {
+  "key": "tu as gagné 8 blocs!",
+  "text": "Tu as gagné 8 blocs !"
+ },
+ {
+  "key": "tu as gagné 9 blocs!",
+  "text": "Tu as gagné 9 blocs !"
+ },
+ {
+  "key": "tu as gagné 10 blocs!",
+  "text": "Tu as gagné 10 blocs !"
+ },
+ {
+  "key": "tu as gagné 11 blocs!",
+  "text": "Tu as gagné 11 blocs !"
+ },
+ {
+  "key": "tu as gagné 12 blocs!",
+  "text": "Tu as gagné 12 blocs !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: brique!",
+  "text": "Des blocs spéciaux pour ta maison : brique !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: brique, et feuilles!",
+  "text": "Des blocs spéciaux pour ta maison : brique, et feuilles !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: brique, et fleurs!",
+  "text": "Des blocs spéciaux pour ta maison : brique, et fleurs !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: brique, et cristal!",
+  "text": "Des blocs spéciaux pour ta maison : brique, et cristal !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: feuilles!",
+  "text": "Des blocs spéciaux pour ta maison : feuilles !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: feuilles, et brique!",
+  "text": "Des blocs spéciaux pour ta maison : feuilles, et brique !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: feuilles, et fleurs!",
+  "text": "Des blocs spéciaux pour ta maison : feuilles, et fleurs !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: feuilles, et cristal!",
+  "text": "Des blocs spéciaux pour ta maison : feuilles, et cristal !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: fleurs!",
+  "text": "Des blocs spéciaux pour ta maison : fleurs !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: fleurs, et brique!",
+  "text": "Des blocs spéciaux pour ta maison : fleurs, et brique !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: fleurs, et feuilles!",
+  "text": "Des blocs spéciaux pour ta maison : fleurs, et feuilles !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: fleurs, et cristal!",
+  "text": "Des blocs spéciaux pour ta maison : fleurs, et cristal !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: cristal!",
+  "text": "Des blocs spéciaux pour ta maison : cristal !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: cristal, et brique!",
+  "text": "Des blocs spéciaux pour ta maison : cristal, et brique !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: cristal, et feuilles!",
+  "text": "Des blocs spéciaux pour ta maison : cristal, et feuilles !"
+ },
+ {
+  "key": "des blocs spéciaux pour ta maison: cristal, et fleurs!",
+  "text": "Des blocs spéciaux pour ta maison : cristal, et fleurs !"
+ },
+ {
+  "key": "et de l'or!",
+  "text": "Et de l'or !"
+ },
+ {
+  "key": "herbe",
+  "text": "Herbe"
+ },
+ {
+  "key": "tu n'as pas encore de blocs d'herbe.",
+  "text": "Tu n'as pas encore de blocs d'herbe."
+ },
+ {
+  "key": "terre",
+  "text": "Terre"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de terre.",
+  "text": "Tu n'as pas encore de blocs de terre."
+ },
+ {
+  "key": "bois",
+  "text": "Bois"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de bois.",
+  "text": "Tu n'as pas encore de blocs de bois."
+ },
+ {
+  "key": "pierre",
+  "text": "Pierre"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de pierre.",
+  "text": "Tu n'as pas encore de blocs de pierre."
+ },
+ {
+  "key": "verre",
+  "text": "Verre"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de verre.",
+  "text": "Tu n'as pas encore de blocs de verre."
+ },
+ {
+  "key": "or",
+  "text": "Or"
+ },
+ {
+  "key": "tu n'as pas encore de blocs d'or.",
+  "text": "Tu n'as pas encore de blocs d'or."
+ },
+ {
+  "key": "brique",
+  "text": "Brique"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de brique.",
+  "text": "Tu n'as pas encore de blocs de brique."
+ },
+ {
+  "key": "feuilles",
+  "text": "Feuilles"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de feuilles.",
+  "text": "Tu n'as pas encore de blocs de feuilles."
+ },
+ {
+  "key": "fleurs",
+  "text": "Fleurs"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de fleurs.",
+  "text": "Tu n'as pas encore de blocs de fleurs."
+ },
+ {
+  "key": "cristal",
+  "text": "Cristal"
+ },
+ {
+  "key": "tu n'as pas encore de blocs de cristal.",
+  "text": "Tu n'as pas encore de blocs de cristal."
+ },
+ {
+  "key": "choisis un bloc en bas, puis touche le ciel pour le poser!",
+  "text": "Choisis un bloc en bas, puis touche le ciel pour le poser !"
+ },
+ {
+  "key": "touche un bloc posé pour le reprendre.",
+  "text": "Touche un bloc posé pour le reprendre."
+ },
+ {
+  "key": "tu n'as plus de blocs.",
+  "text": "Tu n'as plus de blocs."
+ },
+ {
+  "key": "joue à lire ou à compter pour en gagner!",
+  "text": "Joue à lire ou à compter pour en gagner !"
+ },
+ {
+  "key": "tu veux ranger tous les blocs?",
+  "text": "Tu veux ranger tous les blocs ?"
+ },
+ {
+  "key": "ta maison va disparaître.",
+  "text": "Ta maison va disparaître."
+ },
+ {
+  "key": "construis une tour de trois blocs!",
+  "text": "Construis une tour de trois blocs !"
+ },
+ {
+  "key": "une tour de trois blocs!",
+  "text": "Une tour de trois blocs !"
+ },
+ {
+  "key": "construis une tour de quatre blocs!",
+  "text": "Construis une tour de quatre blocs !"
+ },
+ {
+  "key": "une tour de quatre blocs!",
+  "text": "Une tour de quatre blocs !"
+ },
+ {
+  "key": "construis une tour de cinq blocs!",
+  "text": "Construis une tour de cinq blocs !"
+ },
+ {
+  "key": "une tour de cinq blocs!",
+  "text": "Une tour de cinq blocs !"
+ },
+ {
+  "key": "construis une tour de six blocs!",
+  "text": "Construis une tour de six blocs !"
+ },
+ {
+  "key": "une tour de six blocs!",
+  "text": "Une tour de six blocs !"
+ },
+ {
+  "key": "construis une tour de sept blocs!",
+  "text": "Construis une tour de sept blocs !"
+ },
+ {
+  "key": "une tour de sept blocs!",
+  "text": "Une tour de sept blocs !"
+ },
+ {
+  "key": "ta tour a un bloc.",
+  "text": "Ta tour a un bloc."
+ },
+ {
+  "key": "ta tour a deux blocs.",
+  "text": "Ta tour a deux blocs."
+ },
+ {
+  "key": "ta tour a trois blocs.",
+  "text": "Ta tour a trois blocs."
+ },
+ {
+  "key": "ta tour a quatre blocs.",
+  "text": "Ta tour a quatre blocs."
+ },
+ {
+  "key": "ta tour a cinq blocs.",
+  "text": "Ta tour a cinq blocs."
+ },
+ {
+  "key": "ta tour a six blocs.",
+  "text": "Ta tour a six blocs."
+ },
+ {
+  "key": "ta tour a sept blocs.",
+  "text": "Ta tour a sept blocs."
+ },
+ {
+  "key": "l'océan!",
+  "text": "L'océan !"
+ },
+ {
+  "key": "avec les trésors, tu construis ton récif.",
+  "text": "Avec les trésors, tu construis ton récif."
+ },
+ {
+  "key": "tu peux construire ton récif!",
+  "text": "Tu peux construire ton récif !"
+ },
+ {
+  "key": "tu peux colorier tes amis, ou construire ton récif!",
+  "text": "Tu peux colorier tes amis, ou construire ton récif !"
+ },
+ {
+  "key": "tu as gagné 1 trésor!",
+  "text": "Tu as gagné 1 trésor !"
+ },
+ {
+  "key": "tu as gagné 2 trésors!",
+  "text": "Tu as gagné 2 trésors !"
+ },
+ {
+  "key": "tu as gagné 3 trésors!",
+  "text": "Tu as gagné 3 trésors !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: coquillage!",
+  "text": "Des trésors rares pour ton récif : coquillage !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: coquillage, et étoile de mer!",
+  "text": "Des trésors rares pour ton récif : coquillage, et étoile de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: coquillage, et anémone!",
+  "text": "Des trésors rares pour ton récif : coquillage, et anémone !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: coquillage, et cristal de mer!",
+  "text": "Des trésors rares pour ton récif : coquillage, et cristal de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: étoile de mer!",
+  "text": "Des trésors rares pour ton récif : étoile de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: étoile de mer, et coquillage!",
+  "text": "Des trésors rares pour ton récif : étoile de mer, et coquillage !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: étoile de mer, et anémone!",
+  "text": "Des trésors rares pour ton récif : étoile de mer, et anémone !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: étoile de mer, et cristal de mer!",
+  "text": "Des trésors rares pour ton récif : étoile de mer, et cristal de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: anémone!",
+  "text": "Des trésors rares pour ton récif : anémone !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: anémone, et coquillage!",
+  "text": "Des trésors rares pour ton récif : anémone, et coquillage !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: anémone, et étoile de mer!",
+  "text": "Des trésors rares pour ton récif : anémone, et étoile de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: anémone, et cristal de mer!",
+  "text": "Des trésors rares pour ton récif : anémone, et cristal de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: cristal de mer!",
+  "text": "Des trésors rares pour ton récif : cristal de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: cristal de mer, et coquillage!",
+  "text": "Des trésors rares pour ton récif : cristal de mer, et coquillage !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: cristal de mer, et étoile de mer!",
+  "text": "Des trésors rares pour ton récif : cristal de mer, et étoile de mer !"
+ },
+ {
+  "key": "des trésors rares pour ton récif: cristal de mer, et anémone!",
+  "text": "Des trésors rares pour ton récif : cristal de mer, et anémone !"
+ },
+ {
+  "key": "et des perles!",
+  "text": "Et des perles !"
+ },
+ {
+  "key": "algue",
+  "text": "Algue",
+  "say": "[calmly] /alɡ/."
+ },
+ {
+  "key": "tu n'as pas encore d'algues.",
+  "text": "Tu n'as pas encore d'algues."
+ },
+ {
+  "key": "sable",
+  "text": "Sable",
+  "say": "[calmly] /sabl/."
+ },
+ {
+  "key": "tu n'as pas encore de sable.",
+  "text": "Tu n'as pas encore de sable."
+ },
+ {
+  "key": "corail",
+  "text": "Corail",
+  "say": "[calmly] /kɔʁaj/."
+ },
+ {
+  "key": "tu n'as pas encore de corail.",
+  "text": "Tu n'as pas encore de corail."
+ },
+ {
+  "key": "rocher",
+  "text": "Rocher",
+  "say": "[calmly] /ʁɔʃe/."
+ },
+ {
+  "key": "tu n'as pas encore de rochers.",
+  "text": "Tu n'as pas encore de rochers."
+ },
+ {
+  "key": "bulle",
+  "text": "Bulle",
+  "say": "[calmly] /byl/."
+ },
+ {
+  "key": "tu n'as pas encore de bulles.",
+  "text": "Tu n'as pas encore de bulles."
+ },
+ {
+  "key": "perle",
+  "text": "Perle",
+  "say": "[calmly] /pɛʁl/."
+ },
+ {
+  "key": "tu n'as pas encore de perles.",
+  "text": "Tu n'as pas encore de perles."
+ },
+ {
+  "key": "coquillage",
+  "text": "Coquillage",
+  "say": "[calmly] /kɔkijaʒ/."
+ },
+ {
+  "key": "tu n'as pas encore de coquillages.",
+  "text": "Tu n'as pas encore de coquillages."
+ },
+ {
+  "key": "étoile de mer",
+  "text": "Étoile de mer",
+  "say": "[calmly] /etwal də mɛʁ/."
+ },
+ {
+  "key": "tu n'as pas encore d'étoiles de mer.",
+  "text": "Tu n'as pas encore d'étoiles de mer."
+ },
+ {
+  "key": "anémone",
+  "text": "Anémone",
+  "say": "[calmly] /anemɔn/."
+ },
+ {
+  "key": "tu n'as pas encore d'anémones.",
+  "text": "Tu n'as pas encore d'anémones."
+ },
+ {
+  "key": "cristal de mer",
+  "text": "Cristal de mer",
+  "say": "[calmly] /kʁistal də mɛʁ/."
+ },
+ {
+  "key": "tu n'as pas encore de cristal de mer.",
+  "text": "Tu n'as pas encore de cristal de mer."
+ },
+ {
+  "key": "choisis un trésor en bas, puis touche l'eau pour le poser!",
+  "text": "Choisis un trésor en bas, puis touche l'eau pour le poser !"
+ },
+ {
+  "key": "touche un trésor posé pour le reprendre.",
+  "text": "Touche un trésor posé pour le reprendre."
+ },
+ {
+  "key": "tu n'as plus de trésors.",
+  "text": "Tu n'as plus de trésors."
+ },
+ {
+  "key": "tu veux ranger tous les trésors?",
+  "text": "Tu veux ranger tous les trésors ?"
+ },
+ {
+  "key": "ton récif va disparaître.",
+  "text": "Ton récif va disparaître."
+ },
+ {
+  "key": "construis une tour de trois trésors!",
+  "text": "Construis une tour de trois trésors !"
+ },
+ {
+  "key": "une tour de trois trésors!",
+  "text": "Une tour de trois trésors !"
+ },
+ {
+  "key": "construis une tour de quatre trésors!",
+  "text": "Construis une tour de quatre trésors !"
+ },
+ {
+  "key": "une tour de quatre trésors!",
+  "text": "Une tour de quatre trésors !"
+ },
+ {
+  "key": "construis une tour de cinq trésors!",
+  "text": "Construis une tour de cinq trésors !"
+ },
+ {
+  "key": "une tour de cinq trésors!",
+  "text": "Une tour de cinq trésors !"
+ },
+ {
+  "key": "construis une tour de six trésors!",
+  "text": "Construis une tour de six trésors !"
+ },
+ {
+  "key": "une tour de six trésors!",
+  "text": "Une tour de six trésors !"
+ },
+ {
+  "key": "construis une tour de sept trésors!",
+  "text": "Construis une tour de sept trésors !"
+ },
+ {
+  "key": "une tour de sept trésors!",
+  "text": "Une tour de sept trésors !"
+ },
+ {
+  "key": "ta tour a un trésor.",
+  "text": "Ta tour a un trésor."
+ },
+ {
+  "key": "ta tour a deux trésors.",
+  "text": "Ta tour a deux trésors."
+ },
+ {
+  "key": "ta tour a trois trésors.",
+  "text": "Ta tour a trois trésors."
+ },
+ {
+  "key": "ta tour a quatre trésors.",
+  "text": "Ta tour a quatre trésors."
+ },
+ {
+  "key": "ta tour a cinq trésors.",
+  "text": "Ta tour a cinq trésors."
+ },
+ {
+  "key": "ta tour a six trésors.",
+  "text": "Ta tour a six trésors."
+ },
+ {
+  "key": "ta tour a sept trésors.",
+  "text": "Ta tour a sept trésors."
+ },
+ {
+  "key": "l'espace!",
+  "text": "L'espace !"
+ },
+ {
+  "key": "avec les modules, tu construis ta base spatiale.",
+  "text": "Avec les modules, tu construis ta base spatiale."
+ },
+ {
+  "key": "tu peux construire ta base spatiale!",
+  "text": "Tu peux construire ta base spatiale !"
+ },
+ {
+  "key": "tu peux colorier tes amis, ou construire ta base spatiale!",
+  "text": "Tu peux colorier tes amis, ou construire ta base spatiale !"
+ },
+ {
+  "key": "tu as gagné 1 module!",
+  "text": "Tu as gagné 1 module !"
+ },
+ {
+  "key": "tu as gagné 2 modules!",
+  "text": "Tu as gagné 2 modules !"
+ },
+ {
+  "key": "tu as gagné 3 modules!",
+  "text": "Tu as gagné 3 modules !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: fusée!",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: fusée, et planète!",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée, et planète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: fusée, et comète!",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée, et comète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: fusée, et cristal de lune!",
+  "text": "Des modules spéciaux pour ta base spatiale : fusée, et cristal de lune !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: planète!",
+  "text": "Des modules spéciaux pour ta base spatiale : planète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: planète, et fusée!",
+  "text": "Des modules spéciaux pour ta base spatiale : planète, et fusée !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: planète, et comète!",
+  "text": "Des modules spéciaux pour ta base spatiale : planète, et comète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: planète, et cristal de lune!",
+  "text": "Des modules spéciaux pour ta base spatiale : planète, et cristal de lune !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: comète!",
+  "text": "Des modules spéciaux pour ta base spatiale : comète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: comète, et fusée!",
+  "text": "Des modules spéciaux pour ta base spatiale : comète, et fusée !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: comète, et planète!",
+  "text": "Des modules spéciaux pour ta base spatiale : comète, et planète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: comète, et cristal de lune!",
+  "text": "Des modules spéciaux pour ta base spatiale : comète, et cristal de lune !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: cristal de lune!",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: cristal de lune, et fusée!",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune, et fusée !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: cristal de lune, et planète!",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune, et planète !"
+ },
+ {
+  "key": "des modules spéciaux pour ta base spatiale: cristal de lune, et comète!",
+  "text": "Des modules spéciaux pour ta base spatiale : cristal de lune, et comète !"
+ },
+ {
+  "key": "et des pépites d'or!",
+  "text": "Et des pépites d'or !"
+ },
+ {
+  "key": "roche de lune",
+  "text": "Roche de lune",
+  "say": "[calmly] /ʁɔʃ də lyn/."
+ },
+ {
+  "key": "tu n'as pas encore de roches de lune.",
+  "text": "Tu n'as pas encore de roches de lune."
+ },
+ {
+  "key": "métal",
+  "text": "Métal",
+  "say": "[calmly] /metal/."
+ },
+ {
+  "key": "tu n'as pas encore de métal.",
+  "text": "Tu n'as pas encore de métal."
+ },
+ {
+  "key": "hublot",
+  "text": "Hublot",
+  "say": "[calmly] /yblo/."
+ },
+ {
+  "key": "tu n'as pas encore d'hublots.",
+  "text": "Tu n'as pas encore d'hublots."
+ },
+ {
+  "key": "panneau solaire",
+  "text": "Panneau solaire",
+  "say": "[calmly] /pano sɔlɛʁ/."
+ },
+ {
+  "key": "tu n'as pas encore de panneaux solaires.",
+  "text": "Tu n'as pas encore de panneaux solaires."
+ },
+ {
+  "key": "tuyau",
+  "text": "Tuyau",
+  "say": "[calmly] /tɥijo/."
+ },
+ {
+  "key": "tu n'as pas encore de tuyaux.",
+  "text": "Tu n'as pas encore de tuyaux."
+ },
+ {
+  "key": "pépite d'or",
+  "text": "Pépite d'or",
+  "say": "[calmly] /pepit dɔʁ/."
+ },
+ {
+  "key": "tu n'as pas encore de pépites d'or.",
+  "text": "Tu n'as pas encore de pépites d'or."
+ },
+ {
+  "key": "tu n'as pas encore de fusées.",
+  "text": "Tu n'as pas encore de fusées."
+ },
+ {
+  "key": "planète",
+  "text": "Planète",
+  "say": "[calmly] /planɛt/."
+ },
+ {
+  "key": "tu n'as pas encore de planètes.",
+  "text": "Tu n'as pas encore de planètes."
+ },
+ {
+  "key": "comète",
+  "text": "Comète",
+  "say": "[calmly] /kɔmɛt/."
+ },
+ {
+  "key": "tu n'as pas encore de comètes.",
+  "text": "Tu n'as pas encore de comètes."
+ },
+ {
+  "key": "cristal de lune",
+  "text": "Cristal de lune",
+  "say": "[calmly] /kʁistal də lyn/."
+ },
+ {
+  "key": "tu n'as pas encore de cristal de lune.",
+  "text": "Tu n'as pas encore de cristal de lune."
+ },
+ {
+  "key": "choisis un module en bas, puis touche l'espace pour le poser!",
+  "text": "Choisis un module en bas, puis touche l'espace pour le poser !"
+ },
+ {
+  "key": "touche un module posé pour le reprendre.",
+  "text": "Touche un module posé pour le reprendre."
+ },
+ {
+  "key": "tu n'as plus de modules.",
+  "text": "Tu n'as plus de modules."
+ },
+ {
+  "key": "tu veux ranger tous les modules?",
+  "text": "Tu veux ranger tous les modules ?"
+ },
+ {
+  "key": "ta base spatiale va disparaître.",
+  "text": "Ta base spatiale va disparaître."
+ },
+ {
+  "key": "construis une tour de trois modules!",
+  "text": "Construis une tour de trois modules !"
+ },
+ {
+  "key": "une tour de trois modules!",
+  "text": "Une tour de trois modules !"
+ },
+ {
+  "key": "construis une tour de quatre modules!",
+  "text": "Construis une tour de quatre modules !"
+ },
+ {
+  "key": "une tour de quatre modules!",
+  "text": "Une tour de quatre modules !"
+ },
+ {
+  "key": "construis une tour de cinq modules!",
+  "text": "Construis une tour de cinq modules !"
+ },
+ {
+  "key": "une tour de cinq modules!",
+  "text": "Une tour de cinq modules !"
+ },
+ {
+  "key": "construis une tour de six modules!",
+  "text": "Construis une tour de six modules !"
+ },
+ {
+  "key": "une tour de six modules!",
+  "text": "Une tour de six modules !"
+ },
+ {
+  "key": "construis une tour de sept modules!",
+  "text": "Construis une tour de sept modules !"
+ },
+ {
+  "key": "une tour de sept modules!",
+  "text": "Une tour de sept modules !"
+ },
+ {
+  "key": "ta tour a un module.",
+  "text": "Ta tour a un module."
+ },
+ {
+  "key": "ta tour a deux modules.",
+  "text": "Ta tour a deux modules."
+ },
+ {
+  "key": "ta tour a trois modules.",
+  "text": "Ta tour a trois modules."
+ },
+ {
+  "key": "ta tour a quatre modules.",
+  "text": "Ta tour a quatre modules."
+ },
+ {
+  "key": "ta tour a cinq modules.",
+  "text": "Ta tour a cinq modules."
+ },
+ {
+  "key": "ta tour a six modules.",
+  "text": "Ta tour a six modules."
+ },
+ {
+  "key": "ta tour a sept modules.",
+  "text": "Ta tour a sept modules."
+ },
+ {
+  "key": "la forêt enchantée!",
+  "text": "La forêt enchantée !"
+ },
+ {
+  "key": "avec les trouvailles, tu construis ta cabane.",
+  "text": "Avec les trouvailles, tu construis ta cabane."
+ },
+ {
+  "key": "tu peux construire ta cabane!",
+  "text": "Tu peux construire ta cabane !"
+ },
+ {
+  "key": "tu peux colorier tes amis, ou construire ta cabane!",
+  "text": "Tu peux colorier tes amis, ou construire ta cabane !"
+ },
+ {
+  "key": "tu as gagné 1 trouvaille!",
+  "text": "Tu as gagné 1 trouvaille !"
+ },
+ {
+  "key": "tu as gagné 2 trouvailles!",
+  "text": "Tu as gagné 2 trouvailles !"
+ },
+ {
+  "key": "tu as gagné 3 trouvailles!",
+  "text": "Tu as gagné 3 trouvailles !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: champignon!",
+  "text": "Des trouvailles rares pour ta cabane : champignon !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: champignon, et nid!",
+  "text": "Des trouvailles rares pour ta cabane : champignon, et nid !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: champignon, et lanterne!",
+  "text": "Des trouvailles rares pour ta cabane : champignon, et lanterne !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: champignon, et luciole!",
+  "text": "Des trouvailles rares pour ta cabane : champignon, et luciole !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: nid!",
+  "text": "Des trouvailles rares pour ta cabane : nid !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: nid, et champignon!",
+  "text": "Des trouvailles rares pour ta cabane : nid, et champignon !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: nid, et lanterne!",
+  "text": "Des trouvailles rares pour ta cabane : nid, et lanterne !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: nid, et luciole!",
+  "text": "Des trouvailles rares pour ta cabane : nid, et luciole !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: lanterne!",
+  "text": "Des trouvailles rares pour ta cabane : lanterne !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: lanterne, et champignon!",
+  "text": "Des trouvailles rares pour ta cabane : lanterne, et champignon !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: lanterne, et nid!",
+  "text": "Des trouvailles rares pour ta cabane : lanterne, et nid !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: lanterne, et luciole!",
+  "text": "Des trouvailles rares pour ta cabane : lanterne, et luciole !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: luciole!",
+  "text": "Des trouvailles rares pour ta cabane : luciole !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: luciole, et champignon!",
+  "text": "Des trouvailles rares pour ta cabane : luciole, et champignon !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: luciole, et nid!",
+  "text": "Des trouvailles rares pour ta cabane : luciole, et nid !"
+ },
+ {
+  "key": "des trouvailles rares pour ta cabane: luciole, et lanterne!",
+  "text": "Des trouvailles rares pour ta cabane : luciole, et lanterne !"
+ },
+ {
+  "key": "et des glands d'or!",
+  "text": "Et des glands d'or !"
+ },
+ {
+  "key": "mousse",
+  "text": "Mousse",
+  "say": "[calmly] /mus/."
+ },
+ {
+  "key": "tu n'as pas encore de mousse.",
+  "text": "Tu n'as pas encore de mousse."
+ },
+ {
+  "key": "écorce",
+  "text": "Écorce",
+  "say": "[calmly] /ekɔʁs/."
+ },
+ {
+  "key": "tu n'as pas encore d'écorce.",
+  "text": "Tu n'as pas encore d'écorce."
+ },
+ {
+  "key": "planche",
+  "text": "Planche",
+  "say": "[calmly] /plɑ̃ʃ/."
+ },
+ {
+  "key": "tu n'as pas encore de planches.",
+  "text": "Tu n'as pas encore de planches."
+ },
+ {
+  "key": "feuillage",
+  "text": "Feuillage",
+  "say": "[calmly] /fœjaʒ/."
+ },
+ {
+  "key": "tu n'as pas encore de feuillage.",
+  "text": "Tu n'as pas encore de feuillage."
+ },
+ {
+  "key": "liane",
+  "text": "Liane",
+  "say": "[calmly] /ljan/."
+ },
+ {
+  "key": "tu n'as pas encore de lianes.",
+  "text": "Tu n'as pas encore de lianes."
+ },
+ {
+  "key": "gland d'or",
+  "text": "Gland d'or",
+  "say": "[calmly] /ɡlɑ̃ dɔʁ/."
+ },
+ {
+  "key": "tu n'as pas encore de glands d'or.",
+  "text": "Tu n'as pas encore de glands d'or."
+ },
+ {
+  "key": "tu n'as pas encore de champignons.",
+  "text": "Tu n'as pas encore de champignons."
+ },
+ {
+  "key": "nid",
+  "text": "Nid",
+  "say": "[calmly] /ni/."
+ },
+ {
+  "key": "tu n'as pas encore de nids.",
+  "text": "Tu n'as pas encore de nids."
+ },
+ {
+  "key": "lanterne",
+  "text": "Lanterne",
+  "say": "[calmly] /lɑ̃tɛʁn/."
+ },
+ {
+  "key": "tu n'as pas encore de lanternes.",
+  "text": "Tu n'as pas encore de lanternes."
+ },
+ {
+  "key": "luciole",
+  "text": "Luciole",
+  "say": "[calmly] /lysjɔl/."
+ },
+ {
+  "key": "tu n'as pas encore de lucioles.",
+  "text": "Tu n'as pas encore de lucioles."
+ },
+ {
+  "key": "choisis une trouvaille en bas, puis touche le ciel pour la poser!",
+  "text": "Choisis une trouvaille en bas, puis touche le ciel pour la poser !"
+ },
+ {
+  "key": "touche une trouvaille posée pour la reprendre.",
+  "text": "Touche une trouvaille posée pour la reprendre."
+ },
+ {
+  "key": "tu n'as plus de trouvailles.",
+  "text": "Tu n'as plus de trouvailles."
+ },
+ {
+  "key": "tu veux ranger toutes les trouvailles?",
+  "text": "Tu veux ranger toutes les trouvailles ?"
+ },
+ {
+  "key": "ta cabane va disparaître.",
+  "text": "Ta cabane va disparaître."
+ },
+ {
+  "key": "construis une tour de trois trouvailles!",
+  "text": "Construis une tour de trois trouvailles !"
+ },
+ {
+  "key": "une tour de trois trouvailles!",
+  "text": "Une tour de trois trouvailles !"
+ },
+ {
+  "key": "construis une tour de quatre trouvailles!",
+  "text": "Construis une tour de quatre trouvailles !"
+ },
+ {
+  "key": "une tour de quatre trouvailles!",
+  "text": "Une tour de quatre trouvailles !"
+ },
+ {
+  "key": "construis une tour de cinq trouvailles!",
+  "text": "Construis une tour de cinq trouvailles !"
+ },
+ {
+  "key": "une tour de cinq trouvailles!",
+  "text": "Une tour de cinq trouvailles !"
+ },
+ {
+  "key": "construis une tour de six trouvailles!",
+  "text": "Construis une tour de six trouvailles !"
+ },
+ {
+  "key": "une tour de six trouvailles!",
+  "text": "Une tour de six trouvailles !"
+ },
+ {
+  "key": "construis une tour de sept trouvailles!",
+  "text": "Construis une tour de sept trouvailles !"
+ },
+ {
+  "key": "une tour de sept trouvailles!",
+  "text": "Une tour de sept trouvailles !"
+ },
+ {
+  "key": "ta tour a une trouvaille.",
+  "text": "Ta tour a une trouvaille."
+ },
+ {
+  "key": "ta tour a deux trouvailles.",
+  "text": "Ta tour a deux trouvailles."
+ },
+ {
+  "key": "ta tour a trois trouvailles.",
+  "text": "Ta tour a trois trouvailles."
+ },
+ {
+  "key": "ta tour a quatre trouvailles.",
+  "text": "Ta tour a quatre trouvailles."
+ },
+ {
+  "key": "ta tour a cinq trouvailles.",
+  "text": "Ta tour a cinq trouvailles."
+ },
+ {
+  "key": "ta tour a six trouvailles.",
+  "text": "Ta tour a six trouvailles."
+ },
+ {
+  "key": "ta tour a sept trouvailles.",
+  "text": "Ta tour a sept trouvailles."
+ },
+ {
+  "key": "la pâtisserie!",
+  "text": "La pâtisserie !"
+ },
+ {
+  "key": "avec les douceurs, tu construis ton gâteau géant.",
+  "text": "Avec les douceurs, tu construis ton gâteau géant."
+ },
+ {
+  "key": "tu peux construire ton gâteau géant!",
+  "text": "Tu peux construire ton gâteau géant !"
+ },
+ {
+  "key": "tu peux colorier tes amis, ou construire ton gâteau géant!",
+  "text": "Tu peux colorier tes amis, ou construire ton gâteau géant !"
+ },
+ {
+  "key": "tu as gagné 1 douceur!",
+  "text": "Tu as gagné 1 douceur !"
+ },
+ {
+  "key": "tu as gagné 2 douceurs!",
+  "text": "Tu as gagné 2 douceurs !"
+ },
+ {
+  "key": "tu as gagné 3 douceurs!",
+  "text": "Tu as gagné 3 douceurs !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: fraise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: fraise, et cerise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise, et cerise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: fraise, et bonbon!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise, et bonbon !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: fraise, et meringue!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : fraise, et meringue !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: cerise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: cerise, et fraise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise, et fraise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: cerise, et bonbon!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise, et bonbon !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: cerise, et meringue!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : cerise, et meringue !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: bonbon!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: bonbon, et fraise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon, et fraise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: bonbon, et cerise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon, et cerise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: bonbon, et meringue!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : bonbon, et meringue !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: meringue!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: meringue, et fraise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue, et fraise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: meringue, et cerise!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue, et cerise !"
+ },
+ {
+  "key": "des douceurs spéciales pour ton gâteau géant: meringue, et bonbon!",
+  "text": "Des douceurs spéciales pour ton gâteau géant : meringue, et bonbon !"
+ },
+ {
+  "key": "et des paillettes d'or!",
+  "text": "Et des paillettes d'or !"
+ },
+ {
+  "key": "génoise",
+  "text": "Génoise",
+  "say": "[calmly] /ʒenwaz/."
+ },
+ {
+  "key": "tu n'as pas encore de génoise.",
+  "text": "Tu n'as pas encore de génoise."
+ },
+ {
+  "key": "chocolat",
+  "text": "Chocolat",
+  "say": "[calmly] /ʃɔkɔla/."
+ },
+ {
+  "key": "tu n'as pas encore de chocolat.",
+  "text": "Tu n'as pas encore de chocolat."
+ },
+ {
+  "key": "biscuit",
+  "text": "Biscuit",
+  "say": "[calmly] /biskɥi/."
+ },
+ {
+  "key": "tu n'as pas encore de biscuits.",
+  "text": "Tu n'as pas encore de biscuits."
+ },
+ {
+  "key": "crème",
+  "text": "Crème",
+  "say": "[calmly] /kʁɛm/."
+ },
+ {
+  "key": "tu n'as pas encore de crème.",
+  "text": "Tu n'as pas encore de crème."
+ },
+ {
+  "key": "gelée",
+  "text": "Gelée",
+  "say": "[calmly] /ʒəle/."
+ },
+ {
+  "key": "tu n'as pas encore de gelée.",
+  "text": "Tu n'as pas encore de gelée."
+ },
+ {
+  "key": "paillettes d'or",
+  "text": "Paillettes d'or",
+  "say": "[calmly] /pajɛt dɔʁ/."
+ },
+ {
+  "key": "tu n'as pas encore de paillettes d'or.",
+  "text": "Tu n'as pas encore de paillettes d'or."
+ },
+ {
+  "key": "fraise",
+  "text": "Fraise",
+  "say": "[calmly] /fʁɛz/."
+ },
+ {
+  "key": "tu n'as pas encore de fraises.",
+  "text": "Tu n'as pas encore de fraises."
+ },
+ {
+  "key": "tu n'as pas encore de cerises.",
+  "text": "Tu n'as pas encore de cerises."
+ },
+ {
+  "key": "tu n'as pas encore de bonbons.",
+  "text": "Tu n'as pas encore de bonbons."
+ },
+ {
+  "key": "meringue",
+  "text": "Meringue",
+  "say": "[calmly] /məʁɛ̃ɡ/."
+ },
+ {
+  "key": "tu n'as pas encore de meringues.",
+  "text": "Tu n'as pas encore de meringues."
+ },
+ {
+  "key": "choisis une douceur en bas, puis touche une case vide pour la poser!",
+  "text": "Choisis une douceur en bas, puis touche une case vide pour la poser !"
+ },
+ {
+  "key": "touche une douceur posée pour la reprendre.",
+  "text": "Touche une douceur posée pour la reprendre."
+ },
+ {
+  "key": "tu n'as plus de douceurs.",
+  "text": "Tu n'as plus de douceurs."
+ },
+ {
+  "key": "tu veux ranger toutes les douceurs?",
+  "text": "Tu veux ranger toutes les douceurs ?"
+ },
+ {
+  "key": "ton gâteau géant va disparaître.",
+  "text": "Ton gâteau géant va disparaître."
+ },
+ {
+  "key": "construis une tour de trois douceurs!",
+  "text": "Construis une tour de trois douceurs !"
+ },
+ {
+  "key": "une tour de trois douceurs!",
+  "text": "Une tour de trois douceurs !"
+ },
+ {
+  "key": "construis une tour de quatre douceurs!",
+  "text": "Construis une tour de quatre douceurs !"
+ },
+ {
+  "key": "une tour de quatre douceurs!",
+  "text": "Une tour de quatre douceurs !"
+ },
+ {
+  "key": "construis une tour de cinq douceurs!",
+  "text": "Construis une tour de cinq douceurs !"
+ },
+ {
+  "key": "une tour de cinq douceurs!",
+  "text": "Une tour de cinq douceurs !"
+ },
+ {
+  "key": "construis une tour de six douceurs!",
+  "text": "Construis une tour de six douceurs !"
+ },
+ {
+  "key": "une tour de six douceurs!",
+  "text": "Une tour de six douceurs !"
+ },
+ {
+  "key": "construis une tour de sept douceurs!",
+  "text": "Construis une tour de sept douceurs !"
+ },
+ {
+  "key": "une tour de sept douceurs!",
+  "text": "Une tour de sept douceurs !"
+ },
+ {
+  "key": "ta tour a une douceur.",
+  "text": "Ta tour a une douceur."
+ },
+ {
+  "key": "ta tour a deux douceurs.",
+  "text": "Ta tour a deux douceurs."
+ },
+ {
+  "key": "ta tour a trois douceurs.",
+  "text": "Ta tour a trois douceurs."
+ },
+ {
+  "key": "ta tour a quatre douceurs.",
+  "text": "Ta tour a quatre douceurs."
+ },
+ {
+  "key": "ta tour a cinq douceurs.",
+  "text": "Ta tour a cinq douceurs."
+ },
+ {
+  "key": "ta tour a six douceurs.",
+  "text": "Ta tour a six douceurs."
+ },
+ {
+  "key": "ta tour a sept douceurs.",
+  "text": "Ta tour a sept douceurs."
  }
 ]

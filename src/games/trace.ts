@@ -7,7 +7,7 @@
 import { NUMBER_WORDS } from '../content/counting';
 import { glyph, LETTER_SPEECH, type Glyph, type WritingLevel } from '../content/writing';
 import type { Game, Round } from '../game';
-import { blockTexture } from '../pixel';
+import { pieceSrc } from '../theme';
 import { COMMON_BLOCKS, pickWeighted } from '../state';
 import { blockImg, h, rand, reducedMotion } from '../ui';
 
@@ -258,7 +258,8 @@ export function writingGame(level: WritingLevel): Game {
             seen.add(k);
             order.push({ x: Math.floor(p.x / cell) * cell, y: Math.floor(p.y / cell) * cell });
           }
-        const tex = blockTexture(rand(COMMON_BLOCKS));
+        // the traced glyph turns into a wall of the child's pieces
+        const tex = pieceSrc(rand(COMMON_BLOCKS));
         order.forEach((p, i) => {
           const img = svg('image', { href: tex, x: p.x, y: p.y, width: cell, height: cell, class: 'trace-block' });
           img.style.animationDelay = `${i * 12}ms`;
