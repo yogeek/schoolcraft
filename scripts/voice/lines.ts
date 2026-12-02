@@ -181,7 +181,7 @@ for (const s of [
   'On compte ensemble !',
 ])
   add(s);
-for (const s of ["Ça, c'est la gauche.", "Ça, c'est la droite.", "Ça, c'est en haut.", "Ça, c'est en bas.", 'Trouve le chemin du trésor !', 'Le trésor !', "Oh non, ce n'est pas le trésor. On recommence !", 'Suis les pointillés !']) add(s);
+for (const s of ["Ça, c'est la gauche.", "Ça, c'est la droite.", "Ça, c'est en haut.", "Ça, c'est en bas.", 'Trouve le chemin du trésor !', "Oh non, ce n'est pas le trésor. On recommence !", 'Suis les pointillés !']) add(s);
 
 // Pixel's building challenges (challenge.ts, screens/build.ts)
 for (const n of ['trois', 'quatre', 'cinq', 'six', 'sept']) add(`Il en faut ${n}.`);
