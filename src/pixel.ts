@@ -201,3 +201,97 @@ export function chestSVG(size = 120, open = false): string {
   );
   return `<svg class="chest" viewBox="0 0 16 10" width="${size}" height="${(size * 10) / 16}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
 }
+
+/** A sprite drawn from rows of letters (`.` is empty), one colour per letter. */
+function spriteSVG(rows: string[], colors: Record<string, string>): string {
+  let rects = '';
+  rows.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      const col = colors[ch];
+      if (col) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col}"/>`;
+    }),
+  );
+  return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
+// Corail's treasure map: what stands in the water around the way
+const OBSTACLES = {
+  rock: [
+    '............',
+    '...kkkkk....',
+    '..kllgggk...',
+    '.kllgggggk..',
+    '.klgggggggk.',
+    'kgggggggggdk',
+    'kggggggggddk',
+    'kgggggggdddk',
+    '.kgggggddddk',
+    '..kkddddddk.',
+    '....kkkkkk..',
+    '............',
+  ],
+  palm: [
+    '...ff..ff...',
+    '.fffFffFfff.',
+    'ff..fFFf..ff',
+    'f..ffccff..f',
+    '...f.tc.f...',
+    '.....t......',
+    '.....tt.....',
+    '......t.....',
+    '......t.....',
+    '...ssstsss..',
+    '.ssssssssSs.',
+    '..SSSSSSSS..',
+  ],
+  tree: [
+    '....kkkk....',
+    '..kkfflfkk..',
+    '.kffllfffFk.',
+    '.kflfffffFk.',
+    'kfffffffFFFk',
+    'kffffffFFFFk',
+    '.kFfffFFFFk.',
+    '..kkFFFFkk..',
+    '.....tt.....',
+    '...sstts....',
+    '.ssssssssSs.',
+    '..SSSSSSSS..',
+  ],
+  lily: [
+    '............',
+    '............',
+    '.....pp.....',
+    '....pPPp....',
+    '...pPwwPp...',
+    '..kkpPPpkk..',
+    '.kfffppfffk.',
+    'kfflffffffFk',
+    'kffff.ffFFFk',
+    'kfff...FFFFk',
+    '.kFF...FFFk.',
+    '..kk...kkk..',
+  ],
+} satisfies Record<string, string[]>;
+export type Obstacle = keyof typeof OBSTACLES;
+export const OBSTACLE_KINDS = Object.keys(OBSTACLES) as Obstacle[];
+const OBSTACLE_COLORS: Record<string, string> = {
+  k: '#2b2b2b',
+  l: '#b3bac6',
+  g: '#8a93a3',
+  d: '#5c6370',
+  f: '#4caf50',
+  F: '#2e7d32',
+  t: '#8d5a32',
+  c: '#6b4423',
+  s: '#f2d38a',
+  S: '#d9b25e',
+  p: '#f8a5c2',
+  P: '#e05a8a',
+  w: '#fff3b0',
+};
+// the tree's light leaves are green, not the rock's grey
+const TREE_COLORS = { ...OBSTACLE_COLORS, l: '#8bd17c' };
+export function obstacleSVG(kind: Obstacle): string {
+  return spriteSVG(OBSTACLES[kind], kind === 'rock' ? OBSTACLE_COLORS : TREE_COLORS);
+}
