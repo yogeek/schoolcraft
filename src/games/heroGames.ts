@@ -11,7 +11,7 @@ import { LETTER_SPEECH } from '../content/writing';
 import type { Game, Round } from '../game';
 import type { GameHero } from '../heroGames';
 import { heroSVG } from '../heroArt';
-import { chestSVG } from '../pixel';
+import { chestSVG, obstacleSVG, type Obstacle } from '../pixel';
 import { pickWeighted } from '../state';
 import { h, rand, reducedMotion, shuffle } from '../ui';
 import { astroGame, brumeGame, bulleGame, glaconGame, lunaGame, orageonGame, pousseGame, roboGame, taoGame } from './heroGames2';
@@ -209,13 +209,23 @@ type Dir = 'left' | 'right' | 'up' | 'down';
 const DIRS: Dir[] = ['left', 'right', 'up', 'down'];
 const STEP: Record<Dir, [number, number]> = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 const OPPOSITE: Record<Dir, Dir> = { left: 'right', right: 'left', up: 'down', down: 'up' };
-const ARROW: Record<Dir, string> = { left: '←', right: '→', up: '↑', down: '↓' };
+/** a chunky arrow drawn in SVG (the text arrows ← → come from a fallback font, which sits off
+ * centre in its box on some tablets), turned to point the right way */
+const TURN: Record<Dir, number> = { right: 0, down: 90, left: 180, up: 270 };
+const arrowIcon = (d: Dir) =>
+  h('span', {
+    class: 'arrow-icon',
+    'aria-hidden': 'true',
+    html: `<svg viewBox="0 0 10 10" style="transform:rotate(${TURN[d]}deg)"><path d="M1 3.8h4.2V1.2L9.2 5 5.2 8.8V6.2H1z" fill="currentColor"/></svg>`,
+  });
 /** « à droite », « en haut » */
 export const DIR_WORD: Record<Dir, string> = { left: 'à gauche', right: 'à droite', up: 'en haut', down: 'en bas' };
 /** « Ça, c'est la gauche. » */
 export const DIR_THIS: Record<Dir, string> = { left: "Ça, c'est la gauche.", right: "Ça, c'est la droite.", up: "Ça, c'est en haut.", down: "Ça, c'est en bas." };
 export const goLine = (moves: Dir[]) => (moves.length === 1 ? `Va ${DIR_WORD[moves[0]]} !` : `Va ${DIR_WORD[moves[0]]}, puis ${DIR_WORD[moves[1]]} !`);
 export const CORAIL_DIRS = DIRS;
+/** the obstacles around the way: rocks a little more often than plants */
+const OBSTACLE_MIX: Obstacle[] = ['rock', 'palm', 'rock', 'tree', 'lily'];
 
 function corailGame(tier: number): Game {
   const size = tier === 0 ? 4 : 5;
@@ -296,15 +306,19 @@ function corailGame(tier: number): Game {
         way.add(`${wx},${wy}`);
       }
       rocks = new Set(range(0, size * size - 1).map((i) => `${i % size},${Math.floor(i / size)}`).filter((k) => !way.has(k)));
-      for (const key of rocks) {
+      // rocks, palm trees, trees on little islands and water lilies, mixed
+      const kinds = shuffle(range(0, rocks.size - 1).map((i) => OBSTACLE_MIX[i % OBSTACLE_MIX.length]));
+      [...rocks].forEach((key, i) => {
         const [x, y] = key.split(',').map(Number);
-        cells[y * size + x].classList.add('rock');
-      }
+        const c = cells[y * size + x];
+        c.classList.add('rock');
+        c.append(h('div', { class: `obstacle ${kinds[i]}`, html: obstacleSVG(kinds[i]) }));
+      });
       place();
       r.stage.append(map);
       arrows = Object.fromEntries(
         DIRS.map((d) => {
-          const b = h('button', { class: `arrow arrow-${d}`, 'aria-label': DIR_WORD[d] }, ARROW[d]);
+          const b = h('button', { class: `arrow arrow-${d}`, 'aria-label': DIR_WORD[d] }, arrowIcon(d));
           b.onclick = () => void press(r, d, b);
           return [d, b];
         }),
@@ -360,7 +374,7 @@ function corailGame(tier: number): Game {
     if (tier === 2) {
       if (program.length >= 8) return;
       program.push(d);
-      strip.append(h('span', { class: 'step' }, ARROW[d]));
+      strip.append(h('span', { class: 'step', 'aria-label': DIR_WORD[d] }, arrowIcon(d)));
       sfx.tap();
       return;
     }

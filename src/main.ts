@@ -1,7 +1,7 @@
 import './style.css';
 import { prefetchVoice, sfx, stopSpeech } from './audio';
 import { HEROES } from './content/heroes';
-import { GAME_HEROES } from './heroGames';
+import { GAME_HEROES, isGameHero } from './heroGames';
 import { heroSVG } from './heroArt';
 import { currentLevel, parentSetLevel, unlockAll } from './levels';
 import { beginScreen } from './nav';
@@ -10,7 +10,7 @@ import { activityScreen } from './screens/activity';
 import { buildScreen } from './screens/build';
 import { chestReady, missionStrip, nextInMission, openChest, restScreen } from './screens/chest';
 import { colorScreen, currentHero, heroesScreen } from './screens/heroes';
-import { heroGameScreen } from './screens/heroGame';
+import { heroGameScreen, playHeroGame } from './screens/heroGame';
 import { mapScreen } from './screens/map';
 import { askWhoOnce, whoButton } from './screens/profiles';
 import { parentGate, parentsScreen, pauseScreen } from './screens/parents';
@@ -188,13 +188,21 @@ if (exploring) {
   for (const id of GAME_HEROES) if (!state.games.open.includes(id)) state.games.open.push(id);
   document.body.append(h('div', { class: 'explore-banner', role: 'status' }, 'Mode parent : tous les niveaux, les amis et leurs jeux sont ouverts. Appui long sur le logo pour revenir.'));
 }
-// dev only: #play=sounds:7 opens a level directly (for testing; not in production builds)
+// dev only: #play=sounds:7 opens a level directly, #play=game:corail:2 a friend's game at a tier
+// (for testing; not in production builds)
 const jump = import.meta.env.DEV ? /^#play=(sounds|write|count):(\d+)$/.exec(location.hash) : null;
+const gameJump = import.meta.env.DEV ? /^#play=game:([a-z]+):([0-2])$/.exec(location.hash) : null;
 if (jump) {
   const a = jump[1] as ActivityId;
   state.settings.grade ??= 'MS';
   parentSetLevel(a, Number(jump[2]));
   go(a);
+} else if (gameJump && isGameHero(gameJump[1])) {
+  const id = gameJump[1];
+  state.settings.grade ??= 'MS';
+  if (!state.games.open.includes(id)) state.games.open.push(id);
+  state.games.medals[id] = Number(gameJump[2]);
+  playHeroGame({ go } as Ctx, id);
 } else go('home');
 
 // the voice must not go on when the app is put in the background
