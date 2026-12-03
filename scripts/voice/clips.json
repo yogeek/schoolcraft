@@ -12814,16 +12814,6 @@
   "stt": "Elle fait « meuh » et elle donne du lait",
   "score": 1
  },
- "il part très haut dans le ciel, vers la lune.": {
-  "file": "654179f2-cee3f9.mp3",
-  "text": "Il part très haut dans le ciel, vers la lune.",
-  "sent": "Il part très haut dans le ciel, vers la lune.",
-  "dur": 2.88,
-  "cost": 18,
-  "sttCost": 1,
-  "stt": "Il part très haut dans le ciel, vers la lune",
-  "score": 1
- },
  "il est très chaud et il fait des flammes.": {
   "file": "8036a9e0-740db7.mp3",
   "text": "Il est très chaud et il fait des flammes.",
@@ -12833,16 +12823,6 @@
   "sttCost": 1,
   "stt": "Il est très chaud et il fait des flammes",
   "score": 1
- },
- "on le met aux pieds avant les chaussures.": {
-  "file": "94823dea-281e42.mp3",
-  "text": "On le met aux pieds avant les chaussures.",
-  "sent": "On le met aux pieds avant les chaussures.",
-  "dur": 2.16,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "On le met au pied avant les chaussures",
-  "score": 0.94
  },
  "une syllabe!": {
   "file": "7be9ad92-7e69ef.mp3",
@@ -48381,5 +48361,25 @@
   "sttCost": 1,
   "stt": "Quelle image finit comme le mur",
   "score": 1
+ },
+ "elle part très haut dans le ciel, vers la lune.": {
+  "file": "d018b9b5-efe418.mp3",
+  "text": "Elle part très haut dans le ciel, vers la lune.",
+  "sent": "Elle part très haut dans le ciel, vers la lune.",
+  "dur": 2.96,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Elle part très haut dans le ciel, vers la lune",
+  "score": 1
+ },
+ "on la met aux pieds avant les chaussures.": {
+  "file": "efaccf6e-2485d5.mp3",
+  "text": "On la met aux pieds avant les chaussures.",
+  "sent": "On la met aux pieds avant les chaussures.",
+  "dur": 2.16,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "On la met au pied avant les chaussures",
+  "score": 0.94
  }
 }
