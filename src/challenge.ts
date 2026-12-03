@@ -132,6 +132,21 @@ export function freshTower(fresh: Set<string>): number {
 }
 
 /**
+ * New blocks stacked on (or under) blocks that were already in the house: a column that holds both.
+ * Such a column never makes the tower (all its blocks must be new): the child should build beside
+ * the house, and is told so instead of hearing a count that includes the old blocks.
+ */
+export function onOldBlocks(fresh: Set<string>): boolean {
+  for (const key of fresh) {
+    const [r, c] = key.split(',').map(Number);
+    if (!state.world[r]?.[c]) continue;
+    const { top, bottom } = columnRun(r, c);
+    for (let k = top; k <= bottom; k++) if (!fresh.has(`${k},${c}`)) return true;
+  }
+  return false;
+}
+
+/**
  * A finished but wrong pattern: a row of new blocks as long as the goal or longer that is not the
  * pattern. Returns what it is made of (to tell it once), or null.
  */

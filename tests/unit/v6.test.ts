@@ -251,3 +251,19 @@ describe('display settings', () => {
     expect(document.body.classList.contains('spaced')).toBe(false);
   });
 });
+
+describe("the parents' tools in the save", () => {
+  it('keeps valid fluency minutes, check-ins, stories and extra minutes, and drops broken ones', async () => {
+    const { state } = await loadWith({
+      version: 6,
+      dayExtra: { day: '2026-12-03', min: 10 },
+      fluency: [{ day: '2026-12-01', wcpm: 22, read: 25, errors: 3, secs: 60 }, { day: 'hier', wcpm: 5 }, null],
+      checkins: [{ day: '2026-12-02', activity: 'sounds', items: [{ label: 'ch', ok: true }, { nope: 1 }] }, { day: '2026-12-02', activity: 'x', items: [] }],
+      stories: { kaze: true, 'bad key!': true, luna: 'oui' },
+    });
+    expect(state.dayExtra).toEqual({ day: '2026-12-03', min: 10 });
+    expect(state.fluency).toEqual([{ day: '2026-12-01', wcpm: 22, read: 25, errors: 3, secs: 60 }]);
+    expect(state.checkins).toEqual([{ day: '2026-12-02', activity: 'sounds', items: [{ label: 'ch', ok: true }] }]);
+    expect(state.stories).toEqual({ kaze: true });
+  });
+});

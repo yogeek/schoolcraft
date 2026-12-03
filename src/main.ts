@@ -5,7 +5,7 @@ import { GAME_HEROES, isGameHero } from './heroGames';
 import { heroSVG } from './heroArt';
 import { currentLevel, parentSetLevel, unlockAll } from './levels';
 import { beginScreen } from './nav';
-import { overLimit, startPlayClock, tickPlayClock } from './playtime';
+import { nearLimit, overLimit, startPlayClock, tickPlayClock } from './playtime';
 import { activityScreen } from './screens/activity';
 import { buildScreen } from './screens/build';
 import { chestReady, missionStrip, nextInMission, openChest, restScreen } from './screens/chest';
@@ -96,6 +96,8 @@ function homeScreen(ctx: Ctx): void {
     html: last ? heroSVG(last, 'all', 84, 'idle') : heroSVG(next, new Set(state.heroes.filled[next.id] ?? []), 84),
   });
 
+  // the last minutes before a time limit: nothing invites the child to start something new
+  const quiet = nearLimit();
   // today's adventure: one game of each activity, then a chest
   const todo = nextInMission();
   const ready = chestReady();
@@ -117,7 +119,7 @@ function homeScreen(ctx: Ctx): void {
   };
 
   const fox = mascot(130, () => void ctx.say(welcome));
-  const bub = bubble(ready ? 'Un coffre t’attend !' : 'Coucou ! On joue ?');
+  const bub = bubble(quiet ? 'Bientôt la pause !' : ready ? 'Un coffre t’attend !' : 'Coucou ! On joue ?');
   const parents = h('button', { class: `parents${parentsSeen() ? '' : ' unseen'}` }, 'Parents');
   parents.onclick = () => parentGate(() => ctx.go('parents'));
   const who = exploring ? null : whoButton();
@@ -126,7 +128,7 @@ function homeScreen(ctx: Ctx): void {
   ctx.root.append(
     h(
       'main',
-      { class: 'screen home' },
+      { class: `screen home${quiet ? ' quiet' : ''}` },
       h('header', { class: 'topbar' }, h('div', { class: 'top-left' }, parents, who ?? ''), logo, counter()),
       h('div', { class: 'hero' }, fox, bub),
       adventure,
@@ -150,7 +152,7 @@ function homeScreen(ctx: Ctx): void {
     if (!userTouched() || performance.now() - homeSpoke < 3000) return;
     homeSpoke = performance.now();
     const started = mission().done.length > 0;
-    const next = ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : 'Tu peux colorier tes amis, ou construire ta maison !';
+    const next = quiet ? "Bientôt l'heure de la pause !" : ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : 'Tu peux colorier tes amis, ou construire ta maison !';
     if (!introduced && brandNew()) {
       introduced = true;
       setBubble(bub, 'Coucou ! Je suis Pixel !');

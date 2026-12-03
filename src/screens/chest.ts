@@ -8,7 +8,7 @@ import { openNextGame } from '../heroGames';
 import { ACTIVITY_NAMES } from '../levels';
 import { BLOCK_NAMES, chestSVG, foxSVG } from '../pixel';
 import { ACTIVITIES, mission, save, SPECIAL_BLOCKS, state, type ActivityId, type BlockType } from '../state';
-import { blockImg, bubble, bumpCounter, h, HOUSE_SVG, mascot, reducedMotion, shuffle, topBar } from '../ui';
+import { blockImg, bubble, bumpCounter, h, HOUSE_SVG, mascot, reducedMotion, topBar } from '../ui';
 import type { Ctx } from './types';
 
 /** The next activity of today's adventure, or null when all three are done. */
@@ -27,7 +27,10 @@ export function openChest(ctx: Ctx, then: () => void): void {
   const m = mission();
   // a new day began since the chest was offered (midnight): today's chest waits for today's games
   if (m.chest || nextInMission() !== null) return then();
-  const specials = shuffle([...SPECIAL_BLOCKS]).slice(0, 2);
+  // no lottery: always five blocks, the special ones in turn (bricks and leaves, then leaves and
+  // flowers…), so a chest is a known reward for the day's work, not a draw to come back for
+  const k = state.chests;
+  const specials = [SPECIAL_BLOCKS[k % SPECIAL_BLOCKS.length], SPECIAL_BLOCKS[(k + 1) % SPECIAL_BLOCKS.length]];
   const loot: BlockType[] = [specials[0], specials[0], specials[1], 'gold', 'gold'];
   m.chest = true;
   state.chests++;

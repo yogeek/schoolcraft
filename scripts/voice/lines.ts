@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COUNT_LEVELS, GIVE_THINGS, NUMBER_WORDS as W, ORDINALS, SHAPES, STORY_THINGS, THINGS, numberWord } from '../../src/content/counting.ts';
-import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
+import { GAME_INTROS, HEROES, STORIES } from '../../src/content/heroes.ts';
 import {
   DECOY_SYLLABLES,
   PIC_WORDS,
@@ -607,6 +607,16 @@ add('Combien Léo en a-t-il de plus que Tom ?');
 add('Quel nombre montre la flèche ?');
 for (const t of range(2, 9)) add(`Compte les traits à partir de ${numberWord(10 * t)}.`);
 add('Et après ?');
+
+// ---------------------------------------------------------------- the friends' stories (screens/heroes.ts)
+// told when a friend wakes up, and from the album; the three pictures reuse the « mouton… » clips
+for (const hero of HEROES) {
+  const story = STORIES[hero.id];
+  if (!story) continue;
+  add(`Écoute l'histoire ${/^[aeiouyéèh]/i.test(hero.name) ? `d'${hero.name}` : `de ${hero.name}`} !`);
+  for (const l of story.lines) add(l);
+  add(story.question);
+}
 
 const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');

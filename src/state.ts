@@ -94,6 +94,12 @@ export interface GameState {
   stepBack: Partial<Record<ActivityId, number>>;
   /** reading levels whose « imagier » (the pictures, named) was shown before their first game */
   imagier: number[];
+  /** parents' area (src/assess.ts, src/playtime.ts): extra minutes given today past the daily limit,
+   *  the reading-fluency minutes, the check-ins, and the friends' stories (answered on the first try) */
+  dayExtra?: { day: string; min: number };
+  fluency?: { day: string; wcpm: number; read: number; errors: number; secs: number }[];
+  checkins?: { day: string; activity: ActivityId; items: { label: string; ok: boolean }[] }[];
+  stories?: Record<string, boolean>;
   settings: {
     /** play-time limit in minutes, 0 = no limit */
     limitMin: number;
@@ -455,6 +461,24 @@ function sanitize(raw: unknown): GameState {
     if (n > 1) base.stepBack[a] = Math.min(999, n);
   }
   if (Array.isArray(s.imagier)) base.imagier = [...new Set(s.imagier.map(count).filter((n) => n > 0 && n < 1000))];
+  // the parents' tools (no version bump: they are new and optional)
+  if (s.dayExtra && isDay(s.dayExtra.day) && count(s.dayExtra.min) > 0) base.dayExtra = { day: s.dayExtra.day, min: Math.min(600, count(s.dayExtra.min)) };
+  if (Array.isArray(s.fluency)) {
+    base.fluency = s.fluency
+      .filter((r) => !!r && isDay(r.day) && typeof r.wcpm === 'number')
+      .map((r) => ({ day: r.day, wcpm: Math.min(999, count(r.wcpm)), read: count(r.read), errors: count(r.errors), secs: Math.min(600, count(r.secs)) }))
+      .slice(-30);
+  }
+  if (Array.isArray(s.checkins)) {
+    base.checkins = s.checkins
+      .filter((c) => !!c && isDay(c.day) && isActivity(c.activity) && Array.isArray(c.items))
+      .map((c) => ({ day: c.day, activity: c.activity, items: c.items.filter((i) => !!i && typeof i.label === 'string').map((i) => ({ label: i.label.slice(0, 80), ok: i.ok === true })).slice(0, 20) }))
+      .slice(-30);
+  }
+  if (s.stories && typeof s.stories === 'object') {
+    base.stories = {};
+    for (const [k, v] of Object.entries(s.stories as Record<string, unknown>)) if (/^[\w-]{1,40}$/.test(k) && typeof v === 'boolean') base.stories[k] = v;
+  }
 
   base.settings.limitMin = [0, 10, 15, 20, 30, 45].includes(count(s.settings?.limitMin)) ? count(s.settings?.limitMin) : 0;
   const g = s.settings?.grade;
