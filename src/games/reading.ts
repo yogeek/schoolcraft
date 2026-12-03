@@ -161,13 +161,20 @@ function keyWord(p: Present): (Node | string)[] {
 /** the card shown before the question: the letters big, the key word and its picture, the blend */
 function presentCard(p: Present): HTMLButtonElement {
   const blend = p.vowel ? h('div', { class: 'present-blend', 'aria-hidden': 'true' }, h('span', { class: 'pb-c' }, p.g), h('span', { class: 'pb-v' }, p.vowel)) : null;
-  return h(
+  const card = h(
     'button',
     { class: 'present-card', 'aria-label': `Nouveau son : ${p.g}, comme ${p.word}. Toucher pour passer.` },
     h('span', { class: 'present-g', lang: 'fr' }, p.g),
     h('span', { class: 'present-key' }, h('span', { class: 'present-pic', 'aria-hidden': 'true' }, p.pic), h('span', { class: 'present-word', lang: 'fr' }, ...keyWord(p))),
     ...(blend ? [blend] : []),
   );
+  // a tap skips it, even during the level's intro: the question comes at once
+  card.onclick = () => {
+    if (card.classList.contains('skipped')) return;
+    card.classList.add('skipped');
+    stopSpeech();
+  };
+  return card;
 }
 
 /**
@@ -176,23 +183,17 @@ function presentCard(p: Present): HTMLButtonElement {
  * About five seconds; a tap on the card skips it. The answers wait meanwhile.
  */
 async function presentIt(r: Round, p: Present, card: HTMLButtonElement, target: Item): Promise<void> {
-  let skipped = false;
-  const going = async () => !skipped && (await r.wait(0));
+  const going = async () => !card.classList.contains('skipped') && (await r.wait(0));
   r.hold(true);
-  card.onclick = () => {
-    if (skipped) return;
-    skipped = true;
-    stopSpeech();
-  };
   r.bubble(`« ${p.g} »`);
   card.classList.add('on');
-  await r.say(presentLine(p));
+  if (await going()) await r.say(presentLine(p));
   card.classList.remove('on');
   if (p.vowel && (await going())) {
     const blend = card.querySelector('.present-blend');
     const [c, v] = [blend?.querySelector('.pb-c'), blend?.querySelector('.pb-v')];
     blend?.classList.add('shown');
-    if (await r.wait(250)) {
+    if ((await r.wait(250)) && (await going())) {
       await r.say(blendLine(p, target.speak), {
         onMark: (i) => {
           c?.classList.toggle('lit', i === 0);
