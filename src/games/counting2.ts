@@ -285,17 +285,17 @@ export const twistWord = (id: string, v: Variant): string => (v === 'étiré' ? 
 
 /** a shape drawn in a 100 × 100 box */
 export function shapeSVG(id: string, v: Variant, color: string): string {
-  const k = v === 'petit' ? 0.55 : 1;
+  const k = v === 'petit' ? 0.62 : 1;
   const turn = v === 'tourné' ? (id === 'carre' ? 30 : id === 'rectangle' ? 60 : 180) : 0;
   let body = '';
-  if (id === 'carre') body = `<rect x="${50 - 34 * k}" y="${50 - 34 * k}" width="${68 * k}" height="${68 * k}"/>`;
-  else if (id === 'rond') body = `<circle cx="50" cy="50" r="${38 * k}"/>`;
+  if (id === 'carre') body = `<rect x="${50 - 35 * k}" y="${50 - 35 * k}" width="${70 * k}" height="${70 * k}"/>`;
+  else if (id === 'rond') body = `<circle cx="50" cy="50" r="${44 * k}"/>`;
   else if (id === 'rectangle') {
-    const [w, hh] = v === 'étiré' ? [88, 26] : [84 * k, 46 * k];
+    const [w, hh] = v === 'étiré' ? [94, 30] : [92 * k, 52 * k];
     body = `<rect x="${50 - w / 2}" y="${50 - hh / 2}" width="${w}" height="${hh}"/>`;
   } else {
     // a right triangle when stretched, else equilateral (pointing down when turned)
-    const pts = v === 'étiré' ? '12,82 88,82 12,30' : `${50},${50 - 40 * k} ${50 + 42 * k},${50 + 30 * k} ${50 - 42 * k},${50 + 30 * k}`;
+    const pts = v === 'étiré' ? '6,84 94,84 6,24' : `${50},${50 - 44 * k} ${50 + 47 * k},${50 + 34 * k} ${50 - 47 * k},${50 + 34 * k}`;
     body = `<polygon points="${pts}"/>`;
   }
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${color}" stroke="#2b2118" stroke-width="5" stroke-linejoin="round" transform="rotate(${turn} 50 50)">${body}</g></svg>`;

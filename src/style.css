@@ -5009,7 +5009,7 @@ button span,
 /* shapes */
 .choice.shape-btn {
   background: var(--paper);
-  padding: 6%;
+  padding: 3%;
 }
 .choice.shape-btn svg {
   display: block;
@@ -5453,5 +5453,12 @@ button span,
   }
   .line-zoom {
     margin: 30px 0 28px;
+  }
+}
+/* four shapes on one row of a phone held upright */
+@media (orientation: portrait) {
+  .choices.kind-shape {
+    --size: clamp(64px, min(20vw, 17vh), 140px);
+    gap: 10px;
   }
 }
