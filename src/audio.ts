@@ -194,7 +194,10 @@ async function clipUrl(file: string): Promise<string | null> {
 
 /** Download every clip once, in the background, so the voice works offline (production only). */
 export function prefetchVoice(): void {
-  if (!('caches' in window) || (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  // about 30 MB: not on a mobile data plan, a slow line or with data saving on (Android tells; the
+  // clips a game plays are still fetched and kept as it goes). A later launch on Wi-Fi does it.
+  const net = (navigator as unknown as { connection?: { saveData?: boolean; type?: string; effectiveType?: string } }).connection;
+  if (!('caches' in window) || net?.saveData || net?.type === 'cellular' || /(^|-)(2g|3g)$/.test(net?.effectiveType ?? '')) return;
   void clipsReady.then(async () => {
     if (!clipList) return;
     try {

@@ -386,7 +386,7 @@ function raceGame(level: CountLevel): Game {
           }
           return;
         }
-        squares.forEach((s) => s.classList.remove('glow'));
+        squares.forEach((s) => s.classList.remove('glow', 'hint'));
         r.hold(true);
         await hop(me, pos, target, true);
         pos = target;

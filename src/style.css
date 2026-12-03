@@ -165,7 +165,10 @@ img.block.mini {
 .parents {
   font-size: 0.9rem;
   color: #fff;
-  opacity: 0.85;
+  /* discreet, but readable by an adult (white on the sky alone was 2.3:1) */
+  text-shadow:
+    0 0 3px rgb(0 0 0 / 0.7),
+    0 1px 1px rgb(0 0 0 / 0.6);
   padding: 8px 10px;
   min-width: 80px;
   min-height: 44px;
@@ -966,6 +969,7 @@ img.block.mini {
   padding: 0 8px;
   border: 2px solid var(--ink);
   font-weight: 700;
+  color: var(--ink); /* inside a .muted line the grey on pastel was under 4.5:1 */
 }
 .chip.box3 {
   background: #a5e3a0;
@@ -1173,7 +1177,7 @@ img.block.mini {
   touch-action: manipulation;
 }
 .hero-stage svg {
-  width: min(220px, 55vw);
+  width: min(220px, 55vw, 30vh);
   height: auto;
   filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.2));
 }
@@ -1189,6 +1193,13 @@ img.block.mini {
 }
 .hero-panel .actions {
   margin: 8px 0 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+/* parent mode: three buttons (Jouer, Colorier, Fermer), above the banner */
+body:has(.explore-banner) .hero-overlay {
+  padding-bottom: 40px;
 }
 .move-jump.play svg {
   animation: m-jump 0.9s ease-out;
@@ -4734,5 +4745,69 @@ button span,
   }
   .btn.tidy {
     padding: 4px 12px;
+  }
+}
+
+/* very short windows (a small phone held sideways): the reward fits with its three buttons */
+@media (max-height: 380px) {
+  .reward .actions {
+    gap: 8px;
+  }
+  .reward .btn.big {
+    font-size: 1.05rem;
+    padding: 6px 12px;
+  }
+  .reward .fox-btn svg {
+    width: 76px;
+    height: auto;
+  }
+  .reward .stars.big {
+    font-size: 1.4rem;
+  }
+}
+/* colouring sideways: the colours wrap in their column instead of running off its left edge */
+@media (orientation: landscape) and (max-height: 600px) {
+  .screen.color > .paint-palette {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* a dialog takes the focus when it opens (keyboard, screen readers); no ring around the whole panel */
+.panel:focus {
+  outline: none;
+}
+/* a small phone held sideways: ten candles fit in their column; the home tiles keep off the edge */
+@media (orientation: landscape) and (max-height: 600px) {
+  .candle {
+    width: clamp(24px, 4.6vw, 36px);
+  }
+  .candles {
+    gap: clamp(4px, 1vw, 8px);
+  }
+}
+@media (max-height: 340px) {
+  .home .tiles {
+    margin-bottom: 10px;
+  }
+}
+/* the friend's card on a short window: smaller picture and title, so its buttons stay on screen */
+@media (max-height: 420px) {
+  .hero-panel {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+  .hero-panel .hero-stage svg {
+    width: min(220px, 20vh);
+  }
+  .hero-panel .hero-name {
+    font-size: 1.4rem;
+  }
+  .hero-panel .medals {
+    margin: 2px 0 4px;
+  }
+  .hero-panel .actions .btn {
+    padding: 6px 14px;
+    font-size: 1.1rem;
   }
 }

@@ -162,9 +162,16 @@ export function modal(opts: { title: string; body?: (Node | string)[]; actions: 
   });
   const panel = h('div', { class: `panel ${opts.cls ?? ''}`.trim(), role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title }, h('h2', {}, fr(opts.title)), ...(opts.body ?? []), h('div', { class: 'panel-actions' }, ...buttons));
   const overlay = h('div', { class: 'overlay' }, panel);
-  const close = () => overlay.remove();
+  // keyboard and screen readers: focus goes into the dialog, and back where it was when it closes
+  const before = document.activeElement as HTMLElement | null;
+  panel.tabIndex = -1;
+  const close = () => {
+    overlay.remove();
+    if (before?.isConnected) before.focus({ preventScroll: true });
+  };
   if (opts.dismissable !== false) overlay.onclick = (e) => e.target === overlay && close();
   document.body.append(overlay);
+  panel.focus({ preventScroll: true });
   return { close, panel };
 }
 
@@ -268,6 +275,24 @@ export function installTapFix(): void {
     },
     true,
   );
+
+  // Tab stays inside an open dialog (the welcome dialog, the parents' question…): the buttons of
+  // the screen behind it must not be reachable
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const dialogs = document.querySelectorAll<HTMLElement>('.overlay [aria-modal="true"], .overlay [role="dialog"]');
+    const dlg = dialogs[dialogs.length - 1];
+    if (!dlg) return;
+    const items = [...dlg.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, textarea, [href], [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const inside = dlg.contains(document.activeElement);
+    if (!inside || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
 
   // no "save image" / context menu on long press
   document.addEventListener('contextmenu', (e) => {
