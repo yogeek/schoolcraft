@@ -4871,3 +4871,89 @@ body.spaced .word-card.sentence {
   word-spacing: 0.35em;
   line-height: 1.5;
 }
+
+/* ===== V2 Écrire ===== */
+/* the model fades within a game: a lighter dashed line, then (last question of a cursive level) only
+   the green dot once Pixel has shown the letter */
+.trace-board .trace-dash {
+  transition: opacity 0.6s;
+}
+.trace-board.model-light .trace-dash {
+  opacity: 0.35;
+}
+.trace-board.model-hide .trace-dash {
+  opacity: 0;
+}
+.trace-board.model-hide .trace-road {
+  stroke: #f1ece0;
+  stroke-width: 11;
+}
+/* a word in cursive: the board takes the word's shape (--ratio = width / height, set by the game) */
+.trace-board.wide {
+  --bw: min(calc(var(--board) * var(--ratio)), 92vw, 900px);
+  width: var(--bw);
+  height: calc(var(--bw) / var(--ratio));
+}
+.choice.static.word {
+  width: calc(var(--size) * 1.7);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .trace-board.wide {
+    --bw: min(calc(var(--board) * var(--ratio)), calc(72vw - 130px));
+  }
+}
+/* « Trois façons d'écrire »: the letter shown, and the answers; cursive is drawn with its strokes */
+.stage.forms-stage {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.choice.static.form-model {
+  --size: clamp(80px, min(30vw, 19vh), 170px);
+  width: var(--size);
+  height: var(--size);
+  outline: 4px dashed var(--ink);
+  outline-offset: 5px;
+  margin: 10px 0 14px;
+}
+.choice.static.form-model .glyph {
+  --size: clamp(80px, min(30vw, 19vh), 170px);
+}
+.glyph.cursive {
+  padding: 4%;
+}
+.glyph.cursive svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.glyph.cursive path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.form-strip {
+  display: flex;
+  gap: 12px;
+}
+.form-strip .choice.static {
+  --size: clamp(60px, min(24vw, 15vh), 120px);
+  width: var(--size);
+  height: var(--size);
+  outline: 4px solid var(--gold);
+}
+.form-strip .choice.static .glyph {
+  --size: clamp(60px, min(24vw, 15vh), 120px);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .choice.static.form-model,
+  .choice.static.form-model .glyph {
+    --size: clamp(52px, 22vh, 100px);
+  }
+  .form-strip .choice.static,
+  .form-strip .choice.static .glyph {
+    --size: clamp(52px, 24vh, 100px);
+  }
+}
