@@ -157,7 +157,7 @@ function word(spec: string, pic?: string): Item {
 /** Mots simples (consonne + voyelle), pour écouter et construire. */
 export const SIMPLE_WORDS: Item[] = [
   'mo-to', 'la-ma', 'vé-lo', 'so-fa', 'ju-do', 'pa-pa', 'do-do', 'ra-di-o', 'do-mi-no', 'bé-bé',
-  'pi-ja-ma', 'tu-tu', 'lo-to', 'vi-dé-o', 'sa-la-mi', 'jo-li', 'pu-ma', 'a-mi',
+  'tu-tu', 'lo-to', 'vi-dé-o', 'sa-la-mi', 'jo-li', 'pu-ma', 'a-mi',
 ].map((w) => word(w));
 
 /** Mots simples avec image, pour lire seul. */
@@ -594,7 +594,8 @@ export const PIC_WORDS: PicWord[] = [
   pw('main', '✋', 'main', 'in', 'm'),
   pw('pain', '🍞', 'pain', 'in', 'p'),
   pw('feu', '🔥', 'feu', 'eu', 'f'),
-  pw('roi', '👑', 'roi', 'oi', 'r'),
+  // « roi » and « parapluie » end with /a/ and /i/: no rime, or they would be wrong answers that rhyme
+  pw('roi', '👑', 'roi', undefined, 'r'),
   pw('bouche', '👄', 'bouche', 'ouche', 'b'),
   pw('douche', '🚿', 'douche', 'ouche', 'd'),
   pw('pomme', '🍎', 'pomme', 'ome', 'p'),
@@ -627,8 +628,9 @@ export const PIC_WORDS: PicWord[] = [
   pw('cochon', '🐷', 'co-chon', 'on', 'k'),
   pw('poisson', '🐟', 'poi-sson', 'on', 'p'),
   pw('citron', '🍋', 'ci-tron', 'on', 's'),
-  pw('avion', '✈️', 'a-vion', 'on'),
-  pw('camion', '🚚', 'ca-mion', 'on', 'k'),
+  // i before a vowel: « a-vion » or « a-vi-on », both heard at school (like « piano »), so not clapped
+  pw('avion', '✈️', 'a-vion', 'on', undefined, true),
+  pw('camion', '🚚', 'ca-mion', 'on', 'k', true),
   pw('bonbon', '🍬', 'bon-bon', 'on', 'b'),
   pw('maison', '🏠', 'mai-zon', 'on', 'm'),
   pw('lapin', '🐰', 'la-pin', 'in', 'l'),
@@ -669,10 +671,10 @@ export const PIC_WORDS: PicWord[] = [
   pw('champignon', '🍄', 'chan-pi-gnon', 'on', 'ch'),
   pw('escargot', '🐌', 'ès-car-go', 'o'),
   pw('dinosaure', '🦕', 'di-no-zor', 'or', 'd'),
-  pw('parapluie', '☂️', 'pa-ra-pluie', 'ui', 'p'),
+  pw('parapluie', '☂️', 'pa-ra-pluie', undefined, 'p'),
   pw('koala', '🐨', 'ko-a-la', 'a', 'k'),
   pw('coccinelle', '🐞', 'cok-si-nèl', 'elle', 'k'),
-  pw('télévision', '📺', 'té-lé-vi-zion', 'on', 't'),
+  pw('télévision', '📺', 'té-lé-vi-zion', 'on', 't', true),
   pw('hippopotame', '🦛', 'i-po-po-tame', 'ame'),
   pw('ordinateur', '💻', 'or-di-na-teur', 'eur'),
 ];
@@ -715,7 +717,7 @@ export function graphemes(text: string, parts: string[] = [text]): string[] {
 /** Mots simples, sans lettre muette, pour les premiers mots écrits. */
 export const SPELL_WORDS: Item[] = [
   'mo-to', 'la-ma', 'vé-lo', 'so-fa', 'ju-do', 'pa-pa', 'do-do', 'bé-bé', 'ra-di-o', 'do-mi-no',
-  'tu-tu', 'lo-to', 'su-mo', 'vi-dé-o', 'pu-ma', 'a-mi', 'jo-li', 'pi-ja-ma',
+  'tu-tu', 'lo-to', 'su-mo', 'vi-dé-o', 'pu-ma', 'a-mi', 'jo-li',
 ].map((w) => word(w));
 
 /** Mots à écrire avec des sons à plusieurs lettres (une tuile par son : ch, ou, eau…), sans lettre muette. */

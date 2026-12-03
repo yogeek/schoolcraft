@@ -227,7 +227,14 @@ export function installTapFix(): void {
       clear();
       const r = el.getBoundingClientRect();
       const inside = e.clientX >= r.left - SLOP && e.clientX <= r.right + SLOP && e.clientY >= r.top - SLOP && e.clientY <= r.bottom + SLOP;
-      if (!inside || !el.isConnected) return;
+      if (!el.isConnected) {
+        // the pressed button was replaced (next question) before the finger lifted: the browser's
+        // own click would land on whatever is there now, a new answer the child never chose
+        handled = true;
+        swallowUntil = performance.now() + 1000;
+        return;
+      }
+      if (!inside) return;
       handled = true;
       swallowUntil = performance.now() + 1000;
       el.click();

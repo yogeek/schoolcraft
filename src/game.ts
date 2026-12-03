@@ -56,6 +56,9 @@ export interface Game {
 
 const PRAISE = ['Bravo !', 'Super !', 'Génial !', 'Oui, bien joué !', 'Trop bien !', 'Magnifique !'];
 /** after a mistake: praise the effort, not the child (process praise) */
+/** a second miss within this time after one is a bounce or a double tap, not a new answer */
+const MISS_COOLDOWN_MS = 600;
+
 const RETRY_PRAISE = ['Tu as réessayé, et tu as trouvé !', "Bravo, tu n'as rien lâché !", 'Oui ! En cherchant bien, tu as trouvé.', 'Bien joué, tu as continué !'];
 
 const ROUNDS: Record<ActivityId, number> = { sounds: 6, write: 5, count: 5 };
@@ -99,7 +102,10 @@ export function runSession(ctx: Ctx, spec: SessionSpec): void {
   const screen = h('main', { class: `screen activity act-${activity}` });
   const fox = mascot(90, () => repeat());
   const repeat = () => {
-    if (!locked && !held) void (current().repeat ?? current().ask).call(current(), r);
+    if (locked || held) return;
+    // during the level intro: ask the question now (the engine would ask it again after the intro)
+    if (!asked) return ask();
+    void (current().repeat ?? current().ask).call(current(), r);
   };
   const current = () => plan[index];
 
@@ -125,14 +131,33 @@ export function runSession(ctx: Ctx, spec: SessionSpec): void {
   function makeRound(): Round {
     const my = seq;
     const shown = () => ctx.alive() && my === seq;
+    // A second tap right after a miss (a double tap, a finger that bounces) must not count as a
+    // second mistake: it would cut the first help and jump straight to the next one. Answers stay
+    // closed for 600 ms after a miss (less when the help sentence is over sooner). Code that runs in
+    // the same task as the miss (the game's own help, `shine()`…) still sees the round open.
+    let missAt = 0;
+    let missTask = false;
+    const cooling = () => missAt > 0 && !missTask && performance.now() - missAt < MISS_COOLDOWN_MS;
+    // speech or a pause begun after the miss (the help) reopens the answers once it is over;
+    // the question cut short by the help must not
+    const settles = () => {
+      const at = missAt;
+      return <T>(v: T): T => {
+        if (at && at === missAt) missAt = 0;
+        return v;
+      };
+    };
     return {
       stage,
       choices,
       review: current() !== game,
       bubble: (text) => setBubble(bub, text),
-      say: (text, opts) => (shown() ? ctx.say(text, opts) : Promise.resolve()),
-      open: () => shown() && !locked && !held,
-      wait: async (ms) => (await ctx.wait(ms)) && shown(),
+      say: (text, opts) => (shown() ? ctx.say(text, opts).then(settles()) : Promise.resolve()),
+      open: () => shown() && !locked && !held && !cooling(),
+      wait: async (ms) => {
+        const done = settles();
+        return done(await ctx.wait(ms)) && shown();
+      },
       get misses() {
         return misses;
       },
@@ -140,7 +165,10 @@ export function runSession(ctx: Ctx, spec: SessionSpec): void {
         held = on;
       },
       miss(el) {
-        if (!shown() || locked) return;
+        if (!shown() || locked || cooling()) return;
+        missAt = performance.now();
+        missTask = true;
+        queueMicrotask(() => (missTask = false));
         if (misses === 0) record(key, false); // a question counts as missed once
         misses++;
         sfx.oops();
@@ -166,7 +194,10 @@ export function runSession(ctx: Ctx, spec: SessionSpec): void {
         react('cheer');
         el?.classList.add('good');
         progress.children[index]?.classList.add('done');
-        const praise = misses === 0 ? rand(current().praise ?? PRAISE) : rand(RETRY_PRAISE);
+        // after the answer was shown (it shines), « Tu as réessayé, et tu as trouvé ! » would not be
+        // true: a plain « Oui ! » (praise that does not match what happened can backfire)
+        const shownAnswer = el instanceof Element && el.classList.contains('hint');
+        const praise = misses === 0 ? rand(current().praise ?? PRAISE) : shownAnswer ? 'Oui !' : rand(RETRY_PRAISE);
         setBubble(bub, praise);
         // praise and item are said separately: no liaison can glue them together
         await ctx.say(praise);

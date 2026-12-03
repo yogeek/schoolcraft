@@ -5,12 +5,22 @@ import { logTime, save, state } from './state';
 export const BREAK_MS = 30 * 60 * 1000;
 const TICK_MS = 5000;
 
-/** Add the time elapsed since the last tick (capped, so time spent closed or hidden is not counted). */
-export function tickPlayClock(now = Date.now()): void {
+/**
+ * Add the time elapsed since the last tick (capped, so time spent closed or hidden is not counted).
+ * `resting`: the pause screen is shown; that time is a break, not play.
+ */
+export function tickPlayClock(now = Date.now(), resting = false): void {
   const p = state.play;
-  // a hidden tab writes nothing: it must not overwrite what the child does in another tab
-  if (document.hidden) {
-    p.last = now;
+  // a hidden tab writes nothing: it must not overwrite what the child does in another tab. Its
+  // `last` stays as it was, so time spent hidden counts as a break.
+  if (document.hidden) return;
+  if (resting) {
+    // the pause screen: the break goes on; after 30 minutes a new sitting may start
+    if (p.last && now - p.last >= BREAK_MS) {
+      p.ms = 0;
+      p.last = now;
+      save();
+    }
     return;
   }
   if (!p.last || now - p.last >= BREAK_MS) p.ms = 0;
@@ -39,10 +49,10 @@ export function playedMinutes(): number {
   return Math.floor(state.play.ms / 60_000);
 }
 
-export function startPlayClock(onTick: () => void): void {
-  tickPlayClock();
+export function startPlayClock(onTick: () => void, resting: () => boolean = () => false): void {
+  tickPlayClock(Date.now(), resting());
   setInterval(() => {
-    tickPlayClock();
+    tickPlayClock(Date.now(), resting());
     onTick();
   }, TICK_MS);
 }

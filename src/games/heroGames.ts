@@ -403,11 +403,15 @@ function corailGame(tier: number): Game {
     r.hold(true);
     for (const d of program) if (!(await move(r, d))) break;
     const [tx, ty] = moves.reduce<[number, number]>((p, d) => [p[0] + STEP[d][0], p[1] + STEP[d][1]], [...start]);
-    r.hold(false);
-    if (pos[0] === tx && pos[1] === ty) return r.win(treasure);
+    if (pos[0] === tx && pos[1] === ty) {
+      r.hold(false);
+      return r.win(treasure);
+    }
     r.miss(btn);
-    // back to the start, the path is cleared
-    if (!(await r.wait(500))) return;
+    // back to the start, the path is cleared (▶ and the arrows stay closed until then)
+    const back = await r.wait(500);
+    r.hold(false);
+    if (!back) return;
     pos = [...start];
     place();
     program = [];

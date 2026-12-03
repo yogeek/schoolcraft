@@ -59,6 +59,11 @@ let homeSpoke = -1e9;
 /** Pixel introduced itself in this visit (a child who has not played yet hears it on each launch) */
 let introduced = false;
 
+// Safari before 16.4 has no navigator.userActivation: note the first touch ourselves
+let touchedOnce = false;
+document.addEventListener('pointerdown', () => (touchedOnce = true), { capture: true, once: true });
+const userTouched = () => navigator.userActivation?.hasBeenActive ?? touchedOnce;
+
 /** this child has not finished a single game yet */
 function brandNew(): boolean {
   return Object.keys(state.stats).length === 0 && Object.values(state.stars).every((l) => l.length === 0);
@@ -104,8 +109,10 @@ function homeScreen(ctx: Ctx): void {
   adventure.onclick = () => {
     sfx.unlock();
     sfx.tap();
-    if (ready) return openChest(ctx, () => ctx.go('home'));
-    if (todo) return ctx.go(todo); // straight into the game: its level intro speaks
+    // home may have stayed open overnight: look at today's adventure again
+    const todoNow = nextInMission();
+    if (chestReady()) return openChest(ctx, () => ctx.go('home'));
+    if (todoNow) return ctx.go(todoNow); // straight into the game: its level intro speaks
     void ctx.say(adventureSpeech);
   };
 
@@ -140,7 +147,7 @@ function homeScreen(ctx: Ctx): void {
   // A child who has not played yet first hears Pixel introduce itself. Home drawn again right away
   // (class chosen, child picked) does not say it twice.
   const speak = () => {
-    if (!navigator.userActivation?.hasBeenActive || performance.now() - homeSpoke < 3000) return;
+    if (!userTouched() || performance.now() - homeSpoke < 3000) return;
     homeSpoke = performance.now();
     const started = mission().done.length > 0;
     const next = ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : 'Tu peux colorier tes amis, ou construire ta maison !';
@@ -211,9 +218,14 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // time limit: free-play screens have no natural end, so the pause comes to them
-startPlayClock(() => {
-  if (overLimit() && (shown === 'home' || shown === 'heroes' || shown === 'build' || shown === 'map')) go('pause');
-});
+// (time on the pause screen is a break: after 30 minutes the child can play again)
+startPlayClock(
+  () => {
+    if (shown === 'pause' && !overLimit()) return go('home');
+    if (overLimit() && (shown === 'home' || shown === 'heroes' || shown === 'build' || shown === 'map')) go('pause');
+  },
+  () => shown === 'pause',
+);
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {

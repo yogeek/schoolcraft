@@ -278,6 +278,8 @@ export function parentsScreen(ctx: Ctx): void {
           cls: 'danger',
           onClick: () => {
             resetAll();
+            // the class is kept: start again at its first levels, not at level 1
+            if (state.settings.grade) applyGrade(state.settings.grade);
             ctx.go('home');
           },
         },

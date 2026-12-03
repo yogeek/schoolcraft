@@ -93,8 +93,10 @@ function loadProfiles(): { current: string; list: Profile[] } {
           .slice(0, MAX_PROFILES)
           .map((p) => ({ id: p.id!, name: typeof p.name === 'string' ? p.name.slice(0, 20) : '', avatar: typeof p.avatar === 'number' ? Math.max(0, Math.floor(p.avatar)) : 0 }))
       : [];
-    if (!list.some((p) => p.id === 'p1')) list.unshift(first);
-    const current = list.find((p) => p.id === raw?.current)?.id ?? 'p1';
+    // no list yet (saves made before profiles existed are the first child's); the first child can
+    // be removed later like any other
+    if (!list.length) list.push(first);
+    const current = list.find((p) => p.id === raw?.current)?.id ?? list[0].id;
     return { current, list };
   } catch {
     return { current: 'p1', list: [first] };
@@ -363,11 +365,18 @@ function sanitize(raw: unknown): GameState {
   return base;
 }
 
+/** The save was written by a newer version of the app (an old build still cached by the browser):
+ *  this page plays with it but never writes it back, or the newer data would be lost. */
+let newerSave = false;
+
 function load(): GameState {
   let raw: string | null = null;
   try {
     raw = localStorage.getItem(KEY);
-    return raw ? sanitize(JSON.parse(raw)) : fresh();
+    if (!raw) return fresh();
+    const data = JSON.parse(raw) as { version?: unknown } | null;
+    newerSave = typeof data?.version === 'number' && data.version > fresh().version;
+    return sanitize(data);
   } catch {
     // unreadable: start afresh, but keep the old save aside, since the next save() overwrites it
     try {
@@ -418,6 +427,7 @@ export function keepSaves(): void {
 }
 
 export function save(): void {
+  if (newerSave) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
@@ -465,7 +475,9 @@ export function newGame(): void {
  * e.g. « au » and « eau » are the same sound).
  */
 export function pickWeighted<T>(items: readonly T[], key: (item: T) => string, avoid?: T, same: (item: T) => string = key): T {
-  const pool = items.length > 1 && avoid !== undefined ? items.filter((i) => i !== avoid) : items.slice();
+  // with two items, never asking the previous one again would be a strict alternation (sur, sous,
+  // sur, sous…) that a child can follow without listening
+  const pool = items.length > 2 && avoid !== undefined ? items.filter((i) => i !== avoid) : items.slice();
   const least = Math.min(...pool.map((i) => asked.get(same(i)) ?? 0));
   const fresh = pool.filter((i) => (asked.get(same(i)) ?? 0) === least);
   const weights = fresh.map((i) => [0, 6, 3, 1][boxOf(key(i))] || 1);

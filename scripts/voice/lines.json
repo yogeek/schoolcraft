@@ -5304,42 +5304,6 @@
   "say": "Cherche : /bebe/."
  },
  {
-  "key": "pi… ja… ma… ça fait: pijama!",
-  "text": "pi… ja… ma… ça fait : pijama !",
-  "say": "[calmly] /pi/. /ʒa/. /ma/. Ça fait : pijama !",
-  "marks": [
-   10,
-   16,
-   22,
-   37
-  ]
- },
- {
-  "key": "écoute: pi… ja… ma.",
-  "text": "Écoute : pi… ja… ma.",
-  "say": "Écoute : /pi/. /ʒa/. /ma/.",
-  "marks": [
-   10,
-   16,
-   22
-  ]
- },
- {
-  "key": "touche le mot: pijama!",
-  "text": "Touche le mot : pijama !",
-  "say": "Touche le mot : /piʒama/ !"
- },
- {
-  "key": "celui-là, c'est: pijama.",
-  "text": "Celui-là, c'est : pijama.",
-  "say": "Celui-là, c'est : /piʒama/."
- },
- {
-  "key": "cherche: pijama.",
-  "text": "Cherche : pijama.",
-  "say": "Cherche : /piʒama/."
- },
- {
   "key": "tu… tu… ça fait: tutu!",
   "text": "tu… tu… ça fait : tutu !",
   "say": "[calmly] /ty/. /ty/. Ça fait : tutu !",
@@ -5620,10 +5584,6 @@
  {
   "key": "construis le mot: bébé!",
   "text": "Construis le mot : bébé !"
- },
- {
-  "key": "construis le mot: pijama!",
-  "text": "Construis le mot : pijama !"
  },
  {
   "key": "construis le mot: tutu!",
@@ -5955,15 +5915,6 @@
   "key": "écoute bien: joli.",
   "text": "Écoute bien : joli.",
   "say": "Écoute bien : /ʒoli/."
- },
- {
-  "key": "écris le mot: pijama!",
-  "text": "Écris le mot : pijama !"
- },
- {
-  "key": "écoute bien: pijama.",
-  "text": "Écoute bien : pijama.",
-  "say": "Écoute bien : /piʒama/."
  },
  {
   "key": "la lune!",
@@ -12606,31 +12557,6 @@
   "text": "Ça fait : citron !"
  },
  {
-  "key": "tape les syllabes du mot: avion!",
-  "text": "Tape les syllabes du mot : avion !"
- },
- {
-  "key": "ça fait: avion!",
-  "text": "Ça fait : avion !"
- },
- {
-  "key": "écoute: a… vion.",
-  "text": "Écoute : a… vion.",
-  "say": "Écoute : /a/. /vjɔ̃/.",
-  "marks": [
-   10,
-   15
-  ]
- },
- {
-  "key": "tape les syllabes du mot: camion!",
-  "text": "Tape les syllabes du mot : camion !"
- },
- {
-  "key": "ça fait: camion!",
-  "text": "Ça fait : camion !"
- },
- {
   "key": "tape les syllabes du mot: bonbon!",
   "text": "Tape les syllabes du mot : bonbon !"
  },
@@ -12946,25 +12872,6 @@
    10,
    16,
    21
-  ]
- },
- {
-  "key": "tape les syllabes du mot: télévision!",
-  "text": "Tape les syllabes du mot : télévision !"
- },
- {
-  "key": "ça fait: télévision!",
-  "text": "Ça fait : télévision !"
- },
- {
-  "key": "écoute: té… lé… vi… zion.",
-  "text": "Écoute : té… lé… vi… zion.",
-  "say": "Écoute : /te/. /le/. /vi/. /zjɔ̃/.",
-  "marks": [
-   10,
-   16,
-   22,
-   28
   ]
  },
  {

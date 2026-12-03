@@ -25,7 +25,8 @@ export function chestReady(): boolean {
 /** Open today's chest (once a day). */
 export function openChest(ctx: Ctx, then: () => void): void {
   const m = mission();
-  if (m.chest) return then();
+  // a new day began since the chest was offered (midnight): today's chest waits for today's games
+  if (m.chest || nextInMission() !== null) return then();
   const specials = shuffle([...SPECIAL_BLOCKS]).slice(0, 2);
   const loot: BlockType[] = [specials[0], specials[0], specials[1], 'gold', 'gold'];
   m.chest = true;

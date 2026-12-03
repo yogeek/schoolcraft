@@ -164,6 +164,7 @@ function countGame(level: CountLevel): Game {
           flashSeq++;
           pile.classList.remove('covered');
           pile.querySelectorAll('.counted').forEach((b) => b.classList.remove('counted'));
+          counted = 0;
           await r.say(`Ça, c'est le nombre ${W[k]}.`);
           if (r.misses >= 3) return shine(r, numberEl(r, target));
           await countTogether(r, [...pile.querySelectorAll('.pile-block, .frame-cell.full')]);
@@ -229,7 +230,7 @@ function compareGame(level: CountLevel): Game {
             if (n === want) {
               return r.win(b, async () => {
                 r.bubble(more ? `${big} > ${small}` : `${small} < ${big}`);
-                await r.say(more ? `${W[big]}, c'est plus que ${W[small]} !` : `${W[small]}, c'est moins que ${W[big]} !`);
+                await r.say(more ? `${W[big]}, c'est plus ${small === 1 ? "qu'un" : `que ${W[small]}`} !` : `${W[small]}, c'est moins que ${W[big]} !`);
               });
             }
             r.miss(b);
@@ -929,6 +930,7 @@ function stickGame(level: CountLevel): Game {
         if (r.misses >= 2) {
           // the block sticks (look and check), and Pixel counts the tower with the child
           await stick(r);
+          if (!r.open()) return; // the right answer was touched during the animation
           label.textContent = '?';
           await countTogether(r, [...tower.querySelectorAll('.nt-block')]);
           if (r.open()) await r.say('Combien de blocs dans la tour ?');

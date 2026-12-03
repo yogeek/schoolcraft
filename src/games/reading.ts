@@ -470,6 +470,8 @@ function clapGame(words: PicWord[]): Game {
         // then Pixel taps them with the child
         await r.say(taps < n ? 'Il en manque !' : "C'est trop !");
         if (r.misses >= 3) await r.say('On compte ensemble !');
+        // one syllable: the beat alone does not say the word again (the picture card's clip does)
+        if (n === 1) await r.say(`Écoute : ${target.word}.`);
         await light(n);
         if (r.misses >= 2) await r.say(n === 1 ? 'Une syllabe !' : `${['', '', 'Deux', 'Trois', 'Quatre'][n]} syllabes !`);
         await r.wait(400);
