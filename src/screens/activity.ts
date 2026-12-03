@@ -3,7 +3,7 @@
 import { COUNT_LEVELS } from '../content/counting';
 import { READING_LEVELS } from '../content/reading';
 import { WRITING_LEVELS } from '../content/writing';
-import { runSession, type Game, type PreviewItem } from '../game';
+import { roundsOf, runSession, type Game, type PreviewItem } from '../game';
 import { countingGame } from '../games/counting';
 import { readingGame } from '../games/reading';
 import { writingGame } from '../games/trace';
@@ -42,8 +42,8 @@ const PREVIEW_KINDS = ['read', 'rhyme', 'initial'];
  * The pictures of a reading level, for its imagier: the game's own list (`Game.preview`), or the
  * pictures of the level's items / words. Read defensively: the content may change shape.
  */
-export function previewOf(n: number, game?: Game): PreviewItem[] {
-  if (game?.preview) return game.preview();
+export function previewOf(n: number, game?: Game, rounds = 6): PreviewItem[] {
+  if (game?.preview) return game.preview(rounds);
   const level = READING_LEVELS[n - 1] as unknown as { kind?: string; items?: unknown; words?: unknown } | undefined;
   if (!level || !PREVIEW_KINDS.includes(level.kind ?? '')) return [];
   const out: PreviewItem[] = [];
@@ -72,7 +72,8 @@ export function activityScreen(ctx: Ctx, a: ActivityId): void {
   // the imagier: once per reading level, before its first game (a level already won skips it)
   let preview: PreviewItem[] | null = null;
   if (a === 'sounds' && !state.imagier.includes(n) && starsOf(a, n) === 0) {
-    const pics = previewOf(n, game);
+    // the game plans its questions now: the pictures named are the ones it will show
+    const pics = previewOf(n, game, roundsOf(a, game));
     if (pics.length) {
       preview = sample(pics, 8);
       state.imagier.push(n);

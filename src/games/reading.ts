@@ -243,11 +243,19 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
   // the new graphemes, presented one before each of the first questions (never in a review question)
   const toPresent = [...(level.present ?? [])];
   let presenting: { p: Present; card: HTMLButtonElement } | null = null;
+  // the game planned when its pictures were named first (the imagier): its words, asked in turn,
+  // and the pictures the wrong answers are taken from first, so the child knows every name
+  let planned: Item[] = [];
+  let pictured: Item[] = [];
 
   function distractors(n: number): Item[] {
     // never another way to write the same sound (o, au, eau): both would be right
     const sound = (i: Item) => i.group ?? i.text;
-    const others = level.items.filter((i) => i.text !== target.text && sound(i) !== sound(target));
+    const ok = (i: Item) => i.text !== target.text && sound(i) !== sound(target);
+    const known = pictured.filter(ok);
+    // the named pictures first; too few of them (short games): all of them, then others
+    const others =
+      known.length >= n ? known : known.length ? [...known, ...shuffle(level.items.filter((i) => ok(i) && !known.includes(i))).slice(0, n - known.length)] : level.items.filter(ok);
     if (level.similar) {
       // half alike, half random, so it stays fair
       const alike = shuffle([...others]).sort((a, b) => likeness(target, b) - likeness(target, a));
@@ -303,10 +311,20 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
 
   return {
     praise: level.kind === 'read' ? ['Bien lu !', 'Bravo, tu as lu le mot !', 'Super lecture !', 'Oui, bravo !'] : undefined,
+    preview:
+      level.kind === 'read'
+        ? (rounds) => {
+            const pool = level.items.filter((it) => it.pic);
+            for (let k = 0; k < Math.min(rounds, pool.length, 8); k++) planned.push(pickWeighted(pool, statKey, planned[k - 1], sameSound));
+            pictured = [...planned];
+            return planned.map((it) => ({ pic: it.pic!, word: it.speak }));
+          }
+        : undefined,
     setup(r) {
       const p = !r.review && toPresent.length ? toPresent.shift()! : null;
       const shown = p ? level.items.filter((it) => it.text === p.target) : [];
-      target = pickWeighted(shown.length ? shown : level.items, statKey, prev, sameSound);
+      const next = !r.review && !shown.length ? planned.shift() : undefined;
+      target = next ?? pickWeighted(shown.length ? shown : level.items, statKey, prev, sameSound);
       prev = target;
       presenting = p ? { p, card: presentCard(p) } : null;
       if (presenting) {
@@ -941,6 +959,19 @@ function soundPicGame(words: PicWord[], kind: 'rhyme' | 'initial', choices: numb
   let prev: PicWord | undefined;
   let options: { w: PicWord; el: HTMLElement }[] = [];
   const question = () => (kind === 'rhyme' ? `Quelle image finit comme : ${model.word} ?` : `Quelle image commence comme : ${model.word} ?`);
+  // the questions planned when the pictures were named first (the imagier)
+  const planned: { model: PicWord; answer: PicWord; wrong: PicWord[] }[] = [];
+
+  /** a question: the model, a picture with the same sound, and wrong ones (another sound, and
+   *  not the same last (or first) syllable either) */
+  function plan(m: PicWord): { model: PicWord; answer: PicWord; wrong: PicWord[] } {
+    const same = PIC_WORDS.filter((w) => w !== m && prop(w) === prop(m));
+    const syl = (w: PicWord) => (kind === 'rhyme' ? w.syl[w.syl.length - 1] : w.syl[0]);
+    const others = shuffle(PIC_WORDS.filter((w) => w !== m && prop(w) && prop(w) !== prop(m) && syl(w) !== syl(m)));
+    const wrong: PicWord[] = [];
+    for (const w of others) if (wrong.length < choices - 1 && !wrong.some((x) => prop(x) === prop(w))) wrong.push(w);
+    return { model: m, answer: rand(same), wrong };
+  }
 
   /** the voice names each picture while it lights up (the child cannot read) */
   async function name(r: Round): Promise<void> {
@@ -956,16 +987,18 @@ function soundPicGame(words: PicWord[], kind: 'rhyme' | 'initial', choices: numb
 
   return {
     praise: kind === 'rhyme' ? ['Oui, ça rime !', 'Bravo, bien écouté !', 'Super oreille !'] : ['Oui, le même son !', 'Bravo, bien écouté !', 'Super oreille !'],
+    preview(rounds) {
+      // the game is planned now, and the imagier names its model pictures, then its answers
+      for (let k = 0; k < Math.min(rounds, words.length); k++) planned.push(plan(pickWeighted(words, key, planned[k - 1]?.model)));
+      const pics = [...planned.map((q) => q.model), ...planned.map((q) => q.answer)].filter((w, i, all) => all.indexOf(w) === i);
+      return pics.slice(0, 8).map((w) => ({ pic: w.pic, word: w.word }));
+    },
     setup(r) {
-      model = pickWeighted(words, key, prev);
+      const q = (!r.review && planned.shift()) || plan(pickWeighted(words, key, prev));
+      model = q.model;
+      answer = q.answer;
+      const wrong = q.wrong;
       prev = model;
-      const same = PIC_WORDS.filter((w) => w !== model && prop(w) === prop(model));
-      answer = rand(same);
-      // wrong pictures: another sound, and not the same last (or first) syllable either
-      const syl = (w: PicWord) => (kind === 'rhyme' ? w.syl[w.syl.length - 1] : w.syl[0]);
-      const others = shuffle(PIC_WORDS.filter((w) => w !== model && prop(w) && prop(w) !== prop(model) && syl(w) !== syl(model)));
-      const wrong: PicWord[] = [];
-      for (const w of others) if (wrong.length < choices - 1 && !wrong.some((x) => prop(x) === prop(w))) wrong.push(w);
       r.bubble(kind === 'rhyme' ? 'Ça rime ?' : 'Le même début ?');
       const card = h('button', { class: 'pic-card', 'aria-label': `${model.word} : réécouter` }, h('span', { 'aria-hidden': 'true' }, model.pic));
       card.onclick = () => void r.say(`Écoute : ${model.word}.`);

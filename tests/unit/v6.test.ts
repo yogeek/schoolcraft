@@ -239,6 +239,38 @@ describe('the imagier', () => {
     expect(previewOf(sound)).toEqual([]);
     expect(previewOf(read, { setup: () => '', ask: async () => {}, preview: () => [{ pic: '🐱', word: 'chat' }] })).toEqual([{ pic: '🐱', word: 'chat' }]);
   });
+
+  it('names only pictures the game then shows, and every question of a read level uses them', async () => {
+    await loadWith();
+    const { READING_LEVELS } = await import('../../src/content/reading');
+    const { readingGame } = await import('../../src/games/reading');
+    const { newGame } = await import('../../src/state');
+    // jsdom draws nothing: the block textures need a canvas context that does nothing
+    const g = new Proxy({}, { get: () => () => {}, set: () => true });
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(g as never);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:,');
+    READING_LEVELS.forEach((level) => {
+      if (!['read', 'rhyme', 'initial'].includes(level.kind)) return;
+      for (let run = 0; run < 20; run++) {
+        const game = readingGame(level);
+        const named = game.preview!(6);
+        expect(named.length, level.name).toBeGreaterThan(0);
+        expect(named.length).toBeLessThanOrEqual(8);
+        newGame();
+        let shown = '';
+        for (let q = 0; q < 6; q++) {
+          const r = { stage: document.createElement('div'), choices: document.createElement('div'), bubble: () => {}, review: false } as never;
+          game.setup(r);
+          const text = (r as { stage: HTMLElement }).stage.textContent! + (r as { choices: HTMLElement }).choices.textContent!;
+          shown += text;
+          // a read level: the pictures of every question are named ones
+          if (level.kind === 'read' && named.length > level.choices)
+            for (const b of (r as { choices: HTMLElement }).choices.querySelectorAll('button')) expect(named.map((n) => n.pic), `${level.name}: ${b.textContent}`).toContain(b.textContent!.trim());
+        }
+        for (const n of named) expect(shown, `${level.name}: ${n.word}`).toContain(n.pic);
+      }
+    });
+  });
 });
 
 describe('display settings', () => {

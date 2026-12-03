@@ -250,7 +250,7 @@ export const SOUND_WORDS: Item[] = [
   word('bon-bon', '🍬'),
   word('four-mi', '🐜'),
   word('pou-l[e]', '🐔'),
-  word('roi', '👑'),
+  word('roi', '🤴'),
   word('é-toi-l[e]', '⭐'),
   word('sa-pin', '🎄'),
   word('pan-da', '🐼'),
@@ -316,7 +316,7 @@ export const CLUSTER_WORDS: Item[] = [
   word('dra-peau', '🚩'),
   word('fleur', '🌸'),
   word('fro-ma-g[e]', '🧀'),
-  word('gla-c[e]', '🧊'),
+  word('gla-c[e]', '🍦'),
   word('pla-g[e]', '🏖️'),
   word('clé', '🔑'),
   word('bra[s]', '💪'),
@@ -647,7 +647,7 @@ export const PIC_WORDS: PicWord[] = [
   pw('pain', '🍞', 'pain', 'in', 'p'),
   pw('feu', '🔥', 'feu', 'eu', 'f'),
   // « roi » and « parapluie » end with /a/ and /i/: no rime, or they would be wrong answers that rhyme
-  pw('roi', '👑', 'roi', undefined, 'r'),
+  pw('roi', '🤴', 'roi', undefined, 'r'),
   pw('bouche', '👄', 'bouche', 'ouche', 'b'),
   pw('douche', '🚿', 'douche', 'ouche', 'd'),
   pw('pomme', '🍎', 'pomme', 'ome', 'p'),
@@ -921,9 +921,9 @@ export const RIDDLES: Riddle[] = [
   { text: 'Il roule sur les rails et il fait tchou-tchou.', pic: '🚂', wrong: ['🚲', '🐮'] },
   { text: 'On dort dedans.', pic: '🛏️', wrong: ['🍌', '🚀'] },
   { text: 'Elle fait meuh et elle donne du lait.', pic: '🐮', wrong: ['🐦', '🐟'] },
-  { text: 'Il part très haut dans le ciel, vers la lune.', pic: '🚀', wrong: ['🐢', '🛏️'] },
+  { text: 'Elle part très haut dans le ciel, vers la lune.', pic: '🚀', wrong: ['🐢', '🛏️'] },
   { text: 'Il est très chaud et il fait des flammes.', pic: '🔥', wrong: ['🧊', '🐟'] },
-  { text: 'On le met aux pieds avant les chaussures.', pic: '🧦', wrong: ['🎩', '🍞'] },
+  { text: 'On la met aux pieds avant les chaussures.', pic: '🧦', wrong: ['🎩', '🍞'] },
 ];
 
 // ---------------------------------------------------------------- niveaux
@@ -1054,7 +1054,7 @@ export const READING_LEVELS: ReadingLevel[] = [
   },
   {
     chapter: 4, name: 'b, oi', intro: 'Une nouvelle lettre, et deux lettres qui font un son !', items: B_OI, choices: 4, similar: true, kind: 'sound', teaches: ['b', 'oi'],
-    present: [present('b', 'b', 'be', 'bateau', '⛵', 'o'), present('oi', 'wa', 'oua', 'roi', '👑')],
+    present: [present('b', 'b', 'be', 'bateau', '⛵', 'o'), present('oi', 'wa', 'oua', 'roi', '🤴')],
     learned: 'Tu sais lire : b, et oi !',
   },
   { chapter: 4, name: 'Lire des mots', intro: 'Lis le mot. Pixel dit trois mots : touche celui qui est écrit !', items: DECODE_WORDS_2, choices: 3, similar: true, kind: 'decode', learned: 'Tu sais lire des mots avec p, t, et b !' },

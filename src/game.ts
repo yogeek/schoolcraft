@@ -76,8 +76,10 @@ export interface Game {
   twoChoice?: boolean;
   /** false: no « Écoute bien d'abord… » for a quick wrong answer (a game whose mistakes are not taps) */
   tapCheck?: boolean;
-  /** the pictures of the level, named before its first game (the imagier; at most 8 are shown) */
-  preview?: () => PreviewItem[];
+  /** the pictures of this game, named before a level's first game (the imagier; at most 8 are shown).
+   *  Called before the first question with the number of questions: the game then plans its
+   *  questions, so every picture named is one the child will see in the game. */
+  preview?: (rounds: number) => PreviewItem[];
 }
 
 const PRAISE = ['Bravo !', 'Super !', 'Génial !', 'Oui, bien joué !', 'Trop bien !', 'Magnifique !'];
@@ -104,6 +106,11 @@ const ROUNDS: Record<ActivityId, number> = { sounds: 6, write: 5, count: 5 };
 /** questions per level with the parents' « short games » setting */
 export const SHORT_ROUNDS = 4;
 
+/** the number of questions of a game (its own, else 6 / 5, 4 with the parents' « short games ») */
+export function roundsOf(activity: ActivityId, game: Game, free = false): number {
+  return game.rounds ?? (state.settings.shortGames && !free ? SHORT_ROUNDS : ROUNDS[activity]);
+}
+
 export interface SessionSpec {
   activity: ActivityId;
   levelNo: number;
@@ -122,7 +129,7 @@ export interface SessionSpec {
 
 export function runSession(ctx: Ctx, spec: SessionSpec): void {
   const { activity, levelNo, game } = spec;
-  const n = game.rounds ?? (state.settings.shortGames && !spec.free ? SHORT_ROUNDS : ROUNDS[activity]);
+  const n = roundsOf(activity, game, !!spec.free);
   newGame(); // nothing asked yet: no question comes twice while others are left
   // one review question near the end (spaced, interleaved practice); it does not count for passing
   const plan: Game[] = Array.from({ length: n }, () => game);
