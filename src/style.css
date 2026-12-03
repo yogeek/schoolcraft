@@ -5409,7 +5409,7 @@ button span,
 /* a phone held sideways: the new games give their room to the answers */
 @media (orientation: landscape) and (max-height: 600px) {
   .stage.give-stage {
-    --g: clamp(40px, 12vh, 60px);
+    --g: clamp(44px, 12vh, 60px);
   }
   .give-basket {
     min-height: calc(var(--g) + 8px);
@@ -5422,7 +5422,7 @@ button span,
     --size: clamp(56px, 20vh, 100px);
   }
   .queue {
-    --q: clamp(40px, 13vh, 64px);
+    --q: clamp(44px, 13vh, 64px);
     padding: 4px 6px 6px;
   }
   .choices.kind-length {
