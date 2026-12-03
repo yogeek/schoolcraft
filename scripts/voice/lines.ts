@@ -86,6 +86,16 @@ const maxLevel = Math.max(READING_LEVELS.length, WRITING_LEVELS.length, COUNT_LE
 for (const n of range(1, maxLevel)) add(`Niveau ${n}.`);
 for (const l of [...READING_LEVELS, ...WRITING_LEVELS, ...COUNT_LEVELS]) add(l.intro);
 add('Petite révision !');
+// V2 engine (game.ts, screens/activity.ts, screens/reward.ts): sentences held in constants
+add("Écoute bien d'abord…");
+add("On revoit le niveau d'avant, pour s'entraîner !");
+add('Regarde les images, et écoute leurs noms !');
+add('Va lire ce mot à un grand !');
+// what a passed level taught (`learned` of the content, said on the reward screen)
+for (const l of [...READING_LEVELS, ...WRITING_LEVELS, ...COUNT_LEVELS]) {
+  const learned = (l as { learned?: unknown }).learned;
+  if (typeof learned === 'string') add(learned);
+}
 
 // ---------------------------------------------------------------- reward screen
 for (const n of range(0, 12)) add(`Tu as gagné ${n} bloc${n > 1 ? 's' : ''} !`);
@@ -320,6 +330,9 @@ for (const level of READING_LEVELS) {
   if (level.kind === 'riddle') for (const x of level.riddles) add(x.text);
 }
 for (const n of ['Une syllabe !', 'Deux syllabes !', 'Trois syllabes !', 'Quatre syllabes !']) add(n);
+// the imagier before a level's first game (game.ts): the pictures of a read level, each named alone
+// (the phonology pictures are named below)
+for (const level of READING_LEVELS) if ('items' in level && level.kind === 'read') for (const it of level.items) if (it.pic) addSay(it.speak, `${wordIpa(it)}.`);
 // pictures: named one by one, compared piece by piece (« mouton… bateau… »), in IPA from their oral
 // syllables (« ca-nard », not the d of « canard »); the clap says the syllables after « Écoute : »
 const picIpa = (w: PicWord) => w.syl.map((s, i) => ipa(s, [], i === w.syl.length - 1, i === w.syl.length - 1));

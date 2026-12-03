@@ -6,7 +6,7 @@ afterEach(() => vi.useRealTimers());
 describe('loading a save', () => {
   it('starts afresh with 2 grass and 2 wood blocks', async () => {
     const { state } = await loadWith();
-    expect(state.version).toBe(5);
+    expect(state.version).toBe(6);
     expect(state.inventory.grass).toBe(2);
     expect(state.inventory.wood).toBe(2);
     expect(state.settings.grade).toBeNull();
@@ -76,9 +76,12 @@ describe('loading a save', () => {
 
 describe('Leitner boxes and spaced repetition', () => {
   it('a success moves an item up, a mistake sends it back to box 1', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 3, 10));
     const { record, boxOf } = await loadWith();
     record('snd:a', true);
     record('snd:a', true);
+    vi.setSystemTime(new Date(2026, 11, 4, 10)); // box 3 needs another day
     record('snd:a', true);
     expect(boxOf('snd:a')).toBe(3);
     record('snd:a', false);

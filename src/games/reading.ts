@@ -600,6 +600,7 @@ function sentenceGame(sentences: Sentence[]): Game {
 
   return {
     praise: ['Bien lu !', 'Bravo, tu as compris !', 'Super lecture !'],
+    twoChoice: true, // true or false: a first-try success counts half (game.ts)
     setup(r) {
       target = pickWeighted(sentences, key, prev);
       prev = target;

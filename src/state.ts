@@ -11,11 +11,19 @@ export type SpecialBlock = (typeof SPECIAL_BLOCKS)[number];
 export const WORLD_COLS = 8;
 export const WORLD_ROWS = 7;
 
-/** Leitner box per item: 1 = à revoir souvent, 3 = maîtrisé. */
+/**
+ * Leitner box per item: 1 = à revoir souvent, 3 = maîtrisé (« acquis » in the parents' area).
+ * Box 3 needs first-try successes on two different days: a success on the day the item reached box 2
+ * does not count toward box 3. A two-answer question (true/false, compare) counts half a success.
+ */
 export interface ItemStat {
   box: 1 | 2 | 3;
   ok: number;
   ko: number;
+  /** day (YYYY-MM-DD) the item last moved up a box */
+  day?: string;
+  /** part of a success already earned toward the next box (0 < part < 1; two-answer questions give 0.5) */
+  part?: number;
 }
 
 export const ACTIVITIES = ['sounds', 'write', 'count'] as const;
@@ -24,11 +32,26 @@ export type ActivityId = (typeof ACTIVITIES)[number];
 export type Grade = 'MS' | 'GS' | 'CP';
 
 export interface LevelState {
-  /** level being played */
+  /** level played last (picked on the map, or the next one after a pass) */
   current: number;
   /** highest level reached */
   unlocked: number;
+  /** the level the child is working on: home's « Niveau N » and the daily adventure open it. Passing
+   *  it moves it on; replaying an older level from the map does not move it back. */
+  frontier: number;
 }
+
+/** A note for the parents' area (worker D2 shows them). `stuck`: three failed games in a row on that level. */
+export interface ParentAlert {
+  activity: ActivityId;
+  level: number;
+  /** YYYY-MM-DD */
+  day: string;
+  kind: 'stuck';
+}
+/** failed games in a row on one level before the child is offered the level before (and the parents told) */
+export const STUCK_GAMES = 3;
+export const MAX_ALERTS = 20;
 
 /** One day of play, for the parents' summary. */
 export interface DayLog {
@@ -38,7 +61,7 @@ export interface DayLog {
 }
 
 export interface GameState {
-  version: 5;
+  version: 6;
   levels: Record<ActivityId, LevelState>;
   /** best stars (0–3) per level, index = level − 1 */
   stars: Record<ActivityId, number[]>;
@@ -59,11 +82,28 @@ export interface GameState {
   games: { open: string[]; medals: Record<string, number> };
   /** play per day (YYYY-MM-DD), last 60 days */
   history: Record<string, DayLog>;
+  /** notes for the parents (last MAX_ALERTS, oldest first) */
+  alerts: ParentAlert[];
+  /** failed games (< 80 %) in a row, per level: key `activity:level` (a passed game removes it) */
+  failStreak: Record<string, number>;
+  /** a level the child is stuck on, per activity: the next game of that level is played one level
+   *  lower once (« On revoit le niveau d'avant »), then the entry is removed */
+  stepBack: Partial<Record<ActivityId, number>>;
+  /** reading levels whose « imagier » (the pictures, named) was shown before their first game */
+  imagier: number[];
   settings: {
     /** play-time limit in minutes, 0 = no limit */
     limitMin: number;
     /** class of the child, chosen by the parents (null = not asked yet) */
     grade: Grade | null;
+    /** tracing: a wider road (more tolerance) */
+    wideTrace: boolean;
+    /** reading text spaced out (body.spaced, applyDisplaySettings() in ui.ts) */
+    letterSpacing: boolean;
+    /** 4 questions per level instead of 5 or 6 */
+    shortGames: boolean;
+    /** daily play cap in minutes (null = none; the play clock in playtime.ts reads it) */
+    dayLimitMin: number | null;
   };
   /** time played in the current sitting (resets after a long break) */
   play: { ms: number; last: number };
@@ -214,8 +254,8 @@ function fresh(): GameState {
   inventory.grass = 2;
   inventory.wood = 2;
   return {
-    version: 5,
-    levels: { sounds: { current: 1, unlocked: 1 }, write: { current: 1, unlocked: 1 }, count: { current: 1, unlocked: 1 } },
+    version: 6,
+    levels: { sounds: { current: 1, unlocked: 1, frontier: 1 }, write: { current: 1, unlocked: 1, frontier: 1 }, count: { current: 1, unlocked: 1, frontier: 1 } },
     stars: { sounds: [], write: [], count: [] },
     inventory,
     world: emptyWorld(),
@@ -226,7 +266,11 @@ function fresh(): GameState {
     challenges: 0,
     games: { open: [], medals: {} },
     history: {},
-    settings: { limitMin: 0, grade: null },
+    alerts: [],
+    failStreak: {},
+    stepBack: {},
+    imagier: [],
+    settings: { limitMin: 0, grade: null, wideTrace: false, letterSpacing: false, shortGames: false, dayLimitMin: null },
     play: { ms: 0, last: 0 },
   };
 }
@@ -257,12 +301,28 @@ const V4_READING = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18
  */
 const V5_COUNT = [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18];
 
+// ===== v5 → v6 level renumbering: INTEGRATOR, plug the maps in here =====
+// The content files export V6_READING_MAP, V6_COUNT_MAP and V6_WRITE_MAP (index = v5 level number,
+// value = the same level in v6, index 0 = 0). Until they are plugged in, every map is the identity:
+//   import { V6_READING_MAP } from './content/reading'; (and the two others)
+//   const V6_MAPS: Partial<Record<ActivityId, number[]>> = { sounds: V6_READING_MAP, count: V6_COUNT_MAP, write: V6_WRITE_MAP };
+// Levels, unlocked levels and stars of v5 saves go through it (sanitize()); the v6 fields (frontier,
+// failStreak, stepBack, imagier, alerts) are new, so nothing else needs mapping.
+const V6_MAPS: Partial<Record<ActivityId, number[]>> = {};
+
+/** A v5 level number in v6 numbering (identity while V6_MAPS is empty). */
+export function migrateV6Levels(a: ActivityId, n: number): number {
+  const map = V6_MAPS[a];
+  return map && map.length > 1 ? map[Math.min(n, map.length - 1)] : n;
+}
+
 /** A level number of an older save, in today's numbering. */
 function migrateLevel(a: ActivityId, n: number, version: number): number {
   const v3 = V3_LEVELS[a];
   if (version < 3 && v3) n = v3[Math.min(n, v3.length - 1)];
   if (version < 4 && a === 'sounds') n = V4_READING[Math.min(n, V4_READING.length - 1)];
   if (version < 5 && a === 'count') n = V5_COUNT[Math.min(n, V5_COUNT.length - 1)];
+  if (version < 6) n = migrateV6Levels(a, n);
   return n;
 }
 
@@ -302,13 +362,14 @@ function sanitize(raw: unknown): GameState {
     // levels.ts clamps to the real count later; a bound here keeps a corrupt number from freezing the load
     let unlocked = Math.min(999, Math.max(1, count(l?.unlocked)));
     let current = Math.min(Math.max(1, count(l?.current)), unlocked);
-    if (version < 5 && l) {
+    if (version < 6 && l) {
       // every old level up to `unlocked` stays open in its new place
       const opened = Array.from({ length: unlocked }, (_, i) => migrateLevel(a, i + 1, version));
       current = migrateLevel(a, current, version);
       unlocked = Math.max(...opened);
     }
-    base.levels[a] = { unlocked: Math.max(unlocked, current), current };
+    // frontier: set below, once the stars are known
+    base.levels[a] = { unlocked: Math.max(unlocked, current), current, frontier: version >= 6 ? count(l?.frontier) : 0 };
   }
 
   // stars
@@ -319,7 +380,17 @@ function sanitize(raw: unknown): GameState {
     // stars came with v3: only the later renumberings apply
     if (version < 4 && a === 'sounds') stars = moveStars(stars, V4_READING);
     if (version < 5 && a === 'count') stars = moveStars(stars, V5_COUNT);
+    const v6 = V6_MAPS[a];
+    if (version < 6 && v6 && v6.length > 1) stars = moveStars(stars, v6);
     base.stars[a] = stars;
+  }
+
+  // frontier (v6): saves made before it get the level after the highest one passed (2 stars or
+  // more), or the level being played if it is higher; never above the levels reached
+  for (const a of ACTIVITIES) {
+    const l = base.levels[a];
+    const afterPassed = base.stars[a].reduce((m, v, i) => (v >= 2 ? i + 2 : m), 1);
+    l.frontier = Math.min(l.unlocked, Math.max(1, l.frontier || Math.max(l.current, afterPassed)));
   }
 
   // stats: keep only well-formed, prefixed keys (v1 also stored unused keys like "3" or "a")
@@ -327,7 +398,10 @@ function sanitize(raw: unknown): GameState {
     for (const [k, v] of Object.entries(s.stats as Record<string, Partial<ItemStat>>)) {
       if (!k.includes(':') || !v || typeof v !== 'object') continue;
       const box = v.box === 2 || v.box === 3 ? v.box : 1;
-      base.stats[k] = { box, ok: count(v.ok), ko: count(v.ko) };
+      const st: ItemStat = { box, ok: count(v.ok), ko: count(v.ko) };
+      if (isDay(v.day)) st.day = v.day;
+      if (typeof v.part === 'number' && v.part > 0 && v.part < 1) st.part = v.part;
+      base.stats[k] = st;
     }
   }
 
@@ -358,9 +432,32 @@ function sanitize(raw: unknown): GameState {
     }
   }
 
+  // v6: notes for the parents, the levels a child is stuck on, the imagiers already shown
+  if (Array.isArray(s.alerts)) {
+    base.alerts = (s.alerts as Partial<ParentAlert>[])
+      .filter((x) => !!x && isActivity(x.activity) && count(x.level) > 0 && isDay(x.day) && x.kind === 'stuck')
+      .map((x) => ({ activity: x.activity!, level: Math.min(999, count(x.level)), day: x.day!, kind: 'stuck' as const }))
+      .slice(-MAX_ALERTS);
+  }
+  if (s.failStreak && typeof s.failStreak === 'object') {
+    for (const [k, v] of Object.entries(s.failStreak as Record<string, unknown>)) {
+      if (/^(sounds|write|count):[1-9]\d{0,2}$/.test(k) && count(v) > 0) base.failStreak[k] = Math.min(STUCK_GAMES, count(v));
+    }
+  }
+  for (const a of ACTIVITIES) {
+    const n = count((s.stepBack as Record<string, unknown> | undefined)?.[a]);
+    if (n > 1) base.stepBack[a] = Math.min(999, n);
+  }
+  if (Array.isArray(s.imagier)) base.imagier = [...new Set(s.imagier.map(count).filter((n) => n > 0 && n < 1000))];
+
   base.settings.limitMin = [0, 10, 15, 20, 30, 45].includes(count(s.settings?.limitMin)) ? count(s.settings?.limitMin) : 0;
   const g = s.settings?.grade;
   base.settings.grade = g === 'MS' || g === 'GS' || g === 'CP' ? g : null;
+  base.settings.wideTrace = s.settings?.wideTrace === true;
+  base.settings.letterSpacing = s.settings?.letterSpacing === true;
+  base.settings.shortGames = s.settings?.shortGames === true;
+  const daily = s.settings?.dayLimitMin;
+  base.settings.dayLimitMin = typeof daily === 'number' && Number.isFinite(daily) && daily >= 5 && daily <= 600 ? Math.round(daily) : null;
   base.play = { ms: count(s.play?.ms), last: count(s.play?.last) };
   return base;
 }
@@ -444,15 +541,28 @@ export function boxOf(id: string): ItemStat['box'] {
   return state.stats[id]?.box ?? 1;
 }
 
-/** Success moves the item up a box, a mistake sends it back to box 1. */
-export function record(id: string, success: boolean): void {
+/**
+ * A first-try success moves the item up a box (`weight` 0.5, a two-answer question: half a box), a
+ * mistake sends it back to box 1. Box 3 (« acquis ») needs a success on another day than the one
+ * the item reached box 2: successes earned that same day do not count toward it.
+ */
+export function record(id: string, success: boolean, weight = 1): void {
   const s = (state.stats[id] ??= { box: 1, ok: 0, ko: 0 });
+  const d = today();
   if (success) {
     s.ok++;
-    s.box = Math.min(3, s.box + 1) as ItemStat['box'];
+    if (s.box < 3 && !(s.box === 2 && s.day === d)) {
+      const part = (s.part ?? 0) + Math.min(1, Math.max(0, weight));
+      if (part >= 1 - 1e-9) {
+        s.box = (s.box + 1) as ItemStat['box'];
+        s.day = d;
+        delete s.part;
+      } else s.part = part;
+    }
   } else {
     s.ko++;
     s.box = 1;
+    delete s.part;
   }
   save();
 }

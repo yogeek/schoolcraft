@@ -36,6 +36,20 @@ export function shuffle<T>(arr: T[]): T[] {
 
 export const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/**
+ * Display settings of the parents' area, on <body>: `spaced` (reading text spaced out). Called at
+ * startup (below) and by the parents' area after a change.
+ */
+export function applyDisplaySettings(): void {
+  try {
+    document.body.classList.toggle('spaced', state.settings.letterSpacing);
+    document.body.classList.toggle('wide-trace', state.settings.wideTrace);
+  } catch {
+    /* no document (content checks under Node) */
+  }
+}
+if (typeof document !== 'undefined' && document.body) applyDisplaySettings();
+
 export function reducedMotion(): boolean {
   try {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -298,4 +312,46 @@ export function installTapFix(): void {
   document.addEventListener('contextmenu', (e) => {
     if ((e.target as Element | null)?.closest('#app, .overlay')) e.preventDefault();
   });
+
+  keepFocus();
+}
+
+// ---------- keyboard focus across re-renders ----------
+// The games rebuild their answers for each question (and the screens their whole page): the focused
+// button leaves the page and the focus falls back to <body>, so a keyboard user had to tab through
+// the top bar again. When that happens to a keyboard user, the focus goes to the same button if it
+// is still there (same label), else to the first answer of the new question.
+function keepFocus(): void {
+  let last: { el: HTMLElement; label: string; area: string } | null = null;
+  let keyboard = false;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) keyboard = true;
+  }, true);
+  document.addEventListener('pointerdown', () => (keyboard = false), true);
+  const AREAS = '.choices, .stage, .actions, .tiles, .map, .topbar';
+  document.addEventListener('focusin', (e) => {
+    const el = e.target as HTMLElement | null;
+    if (!el || el === document.body || !el.matches?.('button, [tabindex]')) return;
+    let visible = keyboard;
+    try {
+      visible ||= el.matches(':focus-visible');
+    } catch {
+      /* old browsers */
+    }
+    last = visible ? { el, label: el.getAttribute('aria-label') ?? el.textContent ?? '', area: el.closest(AREAS)?.className.split(' ')[0] ?? '' } : null;
+  });
+  const app = document.getElementById('app') ?? document.body;
+  new MutationObserver(() => {
+    if (!last || last.el.isConnected || !keyboard) return;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const lost = last;
+    last = null;
+    const ok = (b: HTMLElement) => b.offsetParent !== null && !(b as HTMLButtonElement).disabled;
+    const buttons = [...app.querySelectorAll<HTMLElement>('button')].filter(ok);
+    const area = (b: HTMLElement) => b.closest(AREAS)?.className.split(' ')[0] ?? '';
+    const same = buttons.find((b) => (b.getAttribute('aria-label') ?? b.textContent ?? '') === lost.label && area(b) === lost.area);
+    const next = same ?? buttons.find((b) => b.closest('.choices')) ?? buttons.find((b) => b.closest('.stage')) ?? buttons.find((b) => b.closest('main'));
+    next?.focus({ preventScroll: true });
+  }).observe(app, { childList: true, subtree: true });
 }

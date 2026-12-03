@@ -60,6 +60,10 @@
   "text": "Petite révision !"
  },
  {
+  "key": "regarde les images, et écoute leurs noms!",
+  "text": "Regarde les images, et écoute leurs noms !"
+ },
+ {
   "key": "regarde encore!",
   "text": "Regarde encore !"
  },
@@ -1280,6 +1284,18 @@
  {
   "key": "la course jusqu'à vingt!",
   "text": "La course jusqu'à vingt !"
+ },
+ {
+  "key": "écoute bien d'abord…",
+  "text": "Écoute bien d'abord…"
+ },
+ {
+  "key": "on revoit le niveau d'avant, pour s'entraîner!",
+  "text": "On revoit le niveau d'avant, pour s'entraîner !"
+ },
+ {
+  "key": "va lire ce mot à un grand!",
+  "text": "Va lire ce mot à un grand !"
  },
  {
   "key": "tu as gagné 0 bloc!",
@@ -10898,43 +10914,103 @@
   "text": "Quatre syllabes !"
  },
  {
-  "key": "chat",
-  "text": "chat",
-  "say": "[calmly] /ʃa/."
+  "key": "moto",
+  "text": "moto",
+  "say": "[calmly] /moto/."
  },
  {
-  "key": "chat…",
-  "text": "chat…",
-  "say": "[calmly] /ʃa/."
+  "key": "lama",
+  "text": "lama",
+  "say": "[calmly] /lama/."
  },
  {
-  "key": "rat",
-  "text": "rat",
-  "say": "[calmly] /ʁa/."
+  "key": "vélo",
+  "text": "vélo",
+  "say": "[calmly] /velo/."
  },
  {
-  "key": "rat…",
-  "text": "rat…",
-  "say": "[calmly] /ʁa/."
+  "key": "sofa",
+  "text": "sofa",
+  "say": "[calmly] /sofa/."
  },
  {
-  "key": "loup",
-  "text": "loup",
-  "say": "[calmly] /lu/."
+  "key": "radio",
+  "text": "radio",
+  "say": "[calmly] /ʁadjo/."
  },
  {
-  "key": "loup…",
-  "text": "loup…",
-  "say": "[calmly] /lu/."
+  "key": "bébé",
+  "text": "bébé",
+  "say": "[calmly] /bebe/."
+ },
+ {
+  "key": "judo",
+  "text": "judo",
+  "say": "[calmly] /ʒydo/."
+ },
+ {
+  "key": "dé",
+  "text": "dé",
+  "say": "[calmly] /de/."
+ },
+ {
+  "key": "mur",
+  "text": "mur",
+  "say": "[calmly] /myʁ/."
+ },
+ {
+  "key": "bol",
+  "text": "bol",
+  "say": "[calmly] /bol/."
+ },
+ {
+  "key": "piano",
+  "text": "piano",
+  "say": "[calmly] /pjano/."
+ },
+ {
+  "key": "fil",
+  "text": "fil",
+  "say": "[calmly] /fil/."
+ },
+ {
+  "key": "bus",
+  "text": "bus",
+  "say": "[calmly] /by/."
+ },
+ {
+  "key": "lune",
+  "text": "lune",
+  "say": "[calmly] /lyn/."
+ },
+ {
+  "key": "tomate",
+  "text": "tomate",
+  "say": "[calmly] /tomat/."
+ },
+ {
+  "key": "banane",
+  "text": "banane",
+  "say": "[calmly] /banan/."
+ },
+ {
+  "key": "tulipe",
+  "text": "tulipe",
+  "say": "[calmly] /tylip/."
+ },
+ {
+  "key": "salade",
+  "text": "salade",
+  "say": "[calmly] /salad/."
+ },
+ {
+  "key": "robot",
+  "text": "robot",
+  "say": "[calmly] /ʁobo/."
  },
  {
   "key": "lit",
   "text": "lit",
-  "say": "[calmly] /li/."
- },
- {
-  "key": "lit…",
-  "text": "lit…",
   "say": "[calmly] /li/."
  },
  {
@@ -10943,14 +11019,449 @@
   "say": "[calmly] /ʁi/."
  },
  {
+  "key": "chat",
+  "text": "chat",
+  "say": "[calmly] /ʃa/."
+ },
+ {
+  "key": "rat",
+  "text": "rat",
+  "say": "[calmly] /ʁa/."
+ },
+ {
+  "key": "vache",
+  "text": "vache",
+  "say": "[calmly] /vaʃ/."
+ },
+ {
+  "key": "pirate",
+  "text": "pirate",
+  "say": "[calmly] /piʁat/."
+ },
+ {
+  "key": "mouton",
+  "text": "mouton",
+  "say": "[calmly] /mutɔ̃/."
+ },
+ {
+  "key": "lapin",
+  "text": "lapin",
+  "say": "[calmly] /lapɛ̃/."
+ },
+ {
+  "key": "loup",
+  "text": "loup",
+  "say": "[calmly] /lu/."
+ },
+ {
+  "key": "bonbon",
+  "text": "bonbon",
+  "say": "[calmly] /bɔ̃bɔ̃/."
+ },
+ {
+  "key": "fourmi",
+  "text": "fourmi",
+  "say": "[calmly] /fuʁmi/."
+ },
+ {
+  "key": "poule",
+  "text": "poule",
+  "say": "[calmly] /pul/."
+ },
+ {
+  "key": "roi",
+  "text": "roi",
+  "say": "[calmly] /ʁwa/."
+ },
+ {
+  "key": "étoile",
+  "text": "étoile",
+  "say": "[calmly] /etwal/."
+ },
+ {
+  "key": "sapin",
+  "text": "sapin",
+  "say": "[calmly] /sapɛ̃/."
+ },
+ {
+  "key": "panda",
+  "text": "panda",
+  "say": "[calmly] /pɑ̃da/."
+ },
+ {
+  "key": "lion",
+  "text": "lion",
+  "say": "[calmly] /ljɔ̃/."
+ },
+ {
+  "key": "ruban",
+  "text": "ruban",
+  "say": "[calmly] /ʁybɑ̃/."
+ },
+ {
+  "key": "souris",
+  "text": "souris",
+  "say": "[calmly] /suʁi/."
+ },
+ {
+  "key": "violon",
+  "text": "violon",
+  "say": "[calmly] /vjolɔ̃/."
+ },
+ {
+  "key": "nounours",
+  "text": "nounours",
+  "say": "[calmly] /nunuʁ/."
+ },
+ {
+  "key": "hibou",
+  "text": "hibou",
+  "say": "[calmly] /ibu/."
+ },
+ {
+  "key": "douche",
+  "text": "douche",
+  "say": "[calmly] /duʃ/."
+ },
+ {
+  "key": "bouche",
+  "text": "bouche",
+  "say": "[calmly] /buʃ/."
+ },
+ {
+  "key": "mouche",
+  "text": "mouche",
+  "say": "[calmly] /muʃ/."
+ },
+ {
+  "key": "feu",
+  "text": "feu",
+  "say": "[calmly] /fø/."
+ },
+ {
+  "key": "loupe",
+  "text": "loupe",
+  "say": "[calmly] /lup/."
+ },
+ {
+  "key": "cadeau",
+  "text": "cadeau",
+  "say": "[calmly] /kado/."
+ },
+ {
+  "key": "bateau",
+  "text": "bateau",
+  "say": "[calmly] /bato/."
+ },
+ {
+  "key": "gâteau",
+  "text": "gâteau",
+  "say": "[calmly] /gato/."
+ },
+ {
+  "key": "chapeau",
+  "text": "chapeau",
+  "say": "[calmly] /ʃapo/."
+ },
+ {
+  "key": "chameau",
+  "text": "chameau",
+  "say": "[calmly] /ʃamo/."
+ },
+ {
+  "key": "maison",
+  "text": "maison",
+  "say": "[calmly] /mɛzɔ̃/."
+ },
+ {
+  "key": "camion",
+  "text": "camion",
+  "say": "[calmly] /kamjɔ̃/."
+ },
+ {
+  "key": "cochon",
+  "text": "cochon",
+  "say": "[calmly] /koʃɔ̃/."
+ },
+ {
+  "key": "oiseau",
+  "text": "oiseau",
+  "say": "[calmly] /wazo/."
+ },
+ {
+  "key": "dauphin",
+  "text": "dauphin",
+  "say": "[calmly] /dofɛ̃/."
+ },
+ {
+  "key": "soleil",
+  "text": "soleil",
+  "say": "[calmly] /solɛj/."
+ },
+ {
+  "key": "abeille",
+  "text": "abeille",
+  "say": "[calmly] /abɛj/."
+ },
+ {
+  "key": "gorille",
+  "text": "gorille",
+  "say": "[calmly] /goʁij/."
+ },
+ {
+  "key": "girafe",
+  "text": "girafe",
+  "say": "[calmly] /ʒiʁaf/."
+ },
+ {
+  "key": "canard",
+  "text": "canard",
+  "say": "[calmly] /kanaʁ/."
+ },
+ {
+  "key": "cerise",
+  "text": "cerise",
+  "say": "[calmly] /səʁiz/."
+ },
+ {
+  "key": "valise",
+  "text": "valise",
+  "say": "[calmly] /valiz/."
+ },
+ {
+  "key": "fusée",
+  "text": "fusée",
+  "say": "[calmly] /fyze/."
+ },
+ {
+  "key": "pomme",
+  "text": "pomme",
+  "say": "[calmly] /pom/."
+ },
+ {
+  "key": "ballon",
+  "text": "ballon",
+  "say": "[calmly] /balɔ̃/."
+ },
+ {
+  "key": "poisson",
+  "text": "poisson",
+  "say": "[calmly] /pwasɔ̃/."
+ },
+ {
+  "key": "poussin",
+  "text": "poussin",
+  "say": "[calmly] /pusɛ̃/."
+ },
+ {
+  "key": "carotte",
+  "text": "carotte",
+  "say": "[calmly] /kaʁot/."
+ },
+ {
+  "key": "guitare",
+  "text": "guitare",
+  "say": "[calmly] /gitaʁ/."
+ },
+ {
+  "key": "café",
+  "text": "café",
+  "say": "[calmly] /kafe/."
+ },
+ {
+  "key": "pingouin",
+  "text": "pingouin",
+  "say": "[calmly] /pɛ̃gwɛ̃/."
+ },
+ {
+  "key": "montagne",
+  "text": "montagne",
+  "say": "[calmly] /mɔ̃taɲ/."
+ },
+ {
+  "key": "raisin",
+  "text": "raisin",
+  "say": "[calmly] /ʁɛzɛ̃/."
+ },
+ {
+  "key": "baleine",
+  "text": "baleine",
+  "say": "[calmly] /balɛn/."
+ },
+ {
+  "key": "cheval",
+  "text": "cheval",
+  "say": "[calmly] /ʃəval/."
+ },
+ {
+  "key": "serpent",
+  "text": "serpent",
+  "say": "[calmly] /sɛʁpɑ̃/."
+ },
+ {
+  "key": "dent",
+  "text": "dent",
+  "say": "[calmly] /dɑ̃/."
+ },
+ {
+  "key": "gant",
+  "text": "gant",
+  "say": "[calmly] /gɑ̃/."
+ },
+ {
+  "key": "pain",
+  "text": "pain",
+  "say": "[calmly] /pɛ̃/."
+ },
+ {
+  "key": "lait",
+  "text": "lait",
+  "say": "[calmly] /lɛ/."
+ },
+ {
+  "key": "quille",
+  "text": "quille",
+  "say": "[calmly] /kij/."
+ },
+ {
+  "key": "voiture",
+  "text": "voiture",
+  "say": "[calmly] /vwatyʁ/."
+ },
+ {
+  "key": "citron",
+  "text": "citron",
+  "say": "[calmly] /sitʁɔ̃/."
+ },
+ {
+  "key": "crabe",
+  "text": "crabe",
+  "say": "[calmly] /kʁab/."
+ },
+ {
+  "key": "crocodile",
+  "text": "crocodile",
+  "say": "[calmly] /kʁokodil/."
+ },
+ {
+  "key": "drapeau",
+  "text": "drapeau",
+  "say": "[calmly] /dʁapo/."
+ },
+ {
+  "key": "fleur",
+  "text": "fleur",
+  "say": "[calmly] /flœʁ/."
+ },
+ {
+  "key": "fromage",
+  "text": "fromage",
+  "say": "[calmly] /fʁomaʒ/."
+ },
+ {
+  "key": "glace",
+  "text": "glace",
+  "say": "[calmly] /glas/."
+ },
+ {
+  "key": "plage",
+  "text": "plage",
+  "say": "[calmly] /plaʒ/."
+ },
+ {
+  "key": "clé",
+  "text": "clé",
+  "say": "[calmly] /kle/."
+ },
+ {
+  "key": "bras",
+  "text": "bras",
+  "say": "[calmly] /bʁa/."
+ },
+ {
+  "key": "tracteur",
+  "text": "tracteur",
+  "say": "[calmly] /tʁaktœʁ/."
+ },
+ {
+  "key": "train",
+  "text": "train",
+  "say": "[calmly] /tʁɛ̃/."
+ },
+ {
+  "key": "grenouille",
+  "text": "grenouille",
+  "say": "[calmly] /gʁənuj/."
+ },
+ {
+  "key": "prise",
+  "text": "prise",
+  "say": "[calmly] /pʁiz/."
+ },
+ {
+  "key": "arbre",
+  "text": "arbre",
+  "say": "[calmly] /aʁbʁ/."
+ },
+ {
+  "key": "livre",
+  "text": "livre",
+  "say": "[calmly] /livʁ/."
+ },
+ {
+  "key": "brocoli",
+  "text": "brocoli",
+  "say": "[calmly] /bʁokoli/."
+ },
+ {
+  "key": "fraise",
+  "text": "fraise",
+  "say": "[calmly] /fʁɛz/."
+ },
+ {
+  "key": "planète",
+  "text": "planète",
+  "say": "[calmly] /planɛt/."
+ },
+ {
+  "key": "dragon",
+  "text": "dragon",
+  "say": "[calmly] /dʁagɔ̃/."
+ },
+ {
+  "key": "grue",
+  "text": "grue",
+  "say": "[calmly] /gʁy/."
+ },
+ {
+  "key": "princesse",
+  "text": "princesse",
+  "say": "[calmly] /pʁɛ̃sɛs/."
+ },
+ {
+  "key": "chat…",
+  "text": "chat…",
+  "say": "[calmly] /ʃa/."
+ },
+ {
+  "key": "rat…",
+  "text": "rat…",
+  "say": "[calmly] /ʁa/."
+ },
+ {
+  "key": "loup…",
+  "text": "loup…",
+  "say": "[calmly] /lu/."
+ },
+ {
+  "key": "lit…",
+  "text": "lit…",
+  "say": "[calmly] /li/."
+ },
+ {
   "key": "riz…",
   "text": "riz…",
   "say": "[calmly] /ʁi/."
- },
- {
-  "key": "dé",
-  "text": "dé",
-  "say": "[calmly] /de/."
  },
  {
   "key": "dé…",
@@ -11003,19 +11514,9 @@
   "say": "Écoute : /fe/."
  },
  {
-  "key": "dent",
-  "text": "dent",
-  "say": "[calmly] /dɑ̃/."
- },
- {
   "key": "dent…",
   "text": "dent…",
   "say": "[calmly] /dɑ̃/."
- },
- {
-  "key": "gant",
-  "text": "gant",
-  "say": "[calmly] /gɑ̃/."
  },
  {
   "key": "gant…",
@@ -11038,19 +11539,9 @@
   "say": "Écoute : /mɛ̃/."
  },
  {
-  "key": "pain",
-  "text": "pain",
-  "say": "[calmly] /pɛ̃/."
- },
- {
   "key": "pain…",
   "text": "pain…",
   "say": "[calmly] /pɛ̃/."
- },
- {
-  "key": "feu",
-  "text": "feu",
-  "say": "[calmly] /fø/."
  },
  {
   "key": "feu…",
@@ -11058,19 +11549,9 @@
   "say": "[calmly] /fø/."
  },
  {
-  "key": "roi",
-  "text": "roi",
-  "say": "[calmly] /ʁwa/."
- },
- {
   "key": "roi…",
   "text": "roi…",
   "say": "[calmly] /ʁwa/."
- },
- {
-  "key": "bouche",
-  "text": "bouche",
-  "say": "[calmly] /buʃ/."
  },
  {
   "key": "bouche…",
@@ -11078,19 +11559,9 @@
   "say": "[calmly] /buʃ/."
  },
  {
-  "key": "douche",
-  "text": "douche",
-  "say": "[calmly] /duʃ/."
- },
- {
   "key": "douche…",
   "text": "douche…",
   "say": "[calmly] /duʃ/."
- },
- {
-  "key": "pomme",
-  "text": "pomme",
-  "say": "[calmly] /pom/."
  },
  {
   "key": "pomme…",
@@ -11098,29 +11569,14 @@
   "say": "[calmly] /pom/."
  },
  {
-  "key": "lune",
-  "text": "lune",
-  "say": "[calmly] /lyn/."
- },
- {
   "key": "lune…",
   "text": "lune…",
   "say": "[calmly] /lyn/."
  },
  {
-  "key": "vache",
-  "text": "vache",
-  "say": "[calmly] /vaʃ/."
- },
- {
   "key": "vache…",
   "text": "vache…",
   "say": "[calmly] /vaʃ/."
- },
- {
-  "key": "poule",
-  "text": "poule",
-  "say": "[calmly] /pul/."
  },
  {
   "key": "poule…",
@@ -11143,11 +11599,6 @@
   "say": "Écoute : /kœʁ/."
  },
  {
-  "key": "panda",
-  "text": "panda",
-  "say": "[calmly] /pɑ̃da/."
- },
- {
   "key": "panda…",
   "text": "panda…",
   "say": "[calmly] /pɑ̃da/."
@@ -11156,11 +11607,6 @@
   "key": "écoute: panda.",
   "text": "Écoute : panda.",
   "say": "Écoute : /pɑ̃da/."
- },
- {
-  "key": "lama",
-  "text": "lama",
-  "say": "[calmly] /lama/."
  },
  {
   "key": "lama…",
@@ -11173,11 +11619,6 @@
   "say": "Écoute : /lama/."
  },
  {
-  "key": "sofa",
-  "text": "sofa",
-  "say": "[calmly] /sofa/."
- },
- {
   "key": "sofa…",
   "text": "sofa…",
   "say": "[calmly] /sofa/."
@@ -11186,11 +11627,6 @@
   "key": "écoute: sofa.",
   "text": "Écoute : sofa.",
   "say": "Écoute : /sofa/."
- },
- {
-  "key": "hibou",
-  "text": "hibou",
-  "say": "[calmly] /ibu/."
  },
  {
   "key": "hibou…",
@@ -11216,11 +11652,6 @@
   "key": "écoute: bisou.",
   "text": "Écoute : bisou.",
   "say": "Écoute : /bizu/."
- },
- {
-  "key": "souris",
-  "text": "souris",
-  "say": "[calmly] /suʁi/."
  },
  {
   "key": "souris…",
@@ -11263,11 +11694,6 @@
   "say": "Écoute : /taksi/."
  },
  {
-  "key": "fourmi",
-  "text": "fourmi",
-  "say": "[calmly] /fuʁmi/."
- },
- {
   "key": "fourmi…",
   "text": "fourmi…",
   "say": "[calmly] /fuʁmi/."
@@ -11276,11 +11702,6 @@
   "key": "écoute: fourmi.",
   "text": "Écoute : fourmi.",
   "say": "Écoute : /fuʁmi/."
- },
- {
-  "key": "moto",
-  "text": "moto",
-  "say": "[calmly] /moto/."
  },
  {
   "key": "moto…",
@@ -11293,11 +11714,6 @@
   "say": "Écoute : /moto/."
  },
  {
-  "key": "vélo",
-  "text": "vélo",
-  "say": "[calmly] /velo/."
- },
- {
   "key": "vélo…",
   "text": "vélo…",
   "say": "[calmly] /velo/."
@@ -11306,11 +11722,6 @@
   "key": "écoute: vélo.",
   "text": "Écoute : vélo.",
   "say": "Écoute : /velo/."
- },
- {
-  "key": "robot",
-  "text": "robot",
-  "say": "[calmly] /ʁobo/."
  },
  {
   "key": "robot…",
@@ -11323,11 +11734,6 @@
   "say": "Écoute : /ʁobo/."
  },
  {
-  "key": "bateau",
-  "text": "bateau",
-  "say": "[calmly] /bato/."
- },
- {
   "key": "bateau…",
   "text": "bateau…",
   "say": "[calmly] /bato/."
@@ -11336,11 +11742,6 @@
   "key": "écoute: bateau.",
   "text": "Écoute : bateau.",
   "say": "Écoute : /bato/."
- },
- {
-  "key": "gâteau",
-  "text": "gâteau",
-  "say": "[calmly] /gato/."
  },
  {
   "key": "gâteau…",
@@ -11353,11 +11754,6 @@
   "say": "Écoute : /gato/."
  },
  {
-  "key": "chapeau",
-  "text": "chapeau",
-  "say": "[calmly] /ʃapo/."
- },
- {
   "key": "chapeau…",
   "text": "chapeau…",
   "say": "[calmly] /ʃapo/."
@@ -11366,11 +11762,6 @@
   "key": "écoute: chapeau.",
   "text": "Écoute : chapeau.",
   "say": "Écoute : /ʃapo/."
- },
- {
-  "key": "chameau",
-  "text": "chameau",
-  "say": "[calmly] /ʃamo/."
  },
  {
   "key": "chameau…",
@@ -11383,11 +11774,6 @@
   "say": "Écoute : /ʃamo/."
  },
  {
-  "key": "cadeau",
-  "text": "cadeau",
-  "say": "[calmly] /kado/."
- },
- {
   "key": "cadeau…",
   "text": "cadeau…",
   "say": "[calmly] /kado/."
@@ -11396,11 +11782,6 @@
   "key": "écoute: cadeau.",
   "text": "Écoute : cadeau.",
   "say": "Écoute : /kado/."
- },
- {
-  "key": "oiseau",
-  "text": "oiseau",
-  "say": "[calmly] /wazo/."
  },
  {
   "key": "oiseau…",
@@ -11413,11 +11794,6 @@
   "say": "Écoute : /wazo/."
  },
  {
-  "key": "piano",
-  "text": "piano",
-  "say": "[calmly] /pjano/."
- },
- {
   "key": "piano…",
   "text": "piano…",
   "say": "[calmly] /pjano/."
@@ -11426,11 +11802,6 @@
   "key": "écoute: piano.",
   "text": "Écoute : piano.",
   "say": "Écoute : /pjano/."
- },
- {
-  "key": "mouton",
-  "text": "mouton",
-  "say": "[calmly] /mutɔ̃/."
  },
  {
   "key": "mouton…",
@@ -11443,11 +11814,6 @@
   "say": "Écoute : /mutɔ̃/."
  },
  {
-  "key": "ballon",
-  "text": "ballon",
-  "say": "[calmly] /balɔ̃/."
- },
- {
   "key": "ballon…",
   "text": "ballon…",
   "say": "[calmly] /balɔ̃/."
@@ -11456,11 +11822,6 @@
   "key": "écoute: ballon.",
   "text": "Écoute : ballon.",
   "say": "Écoute : /balɔ̃/."
- },
- {
-  "key": "cochon",
-  "text": "cochon",
-  "say": "[calmly] /koʃɔ̃/."
  },
  {
   "key": "cochon…",
@@ -11473,11 +11834,6 @@
   "say": "Écoute : /koʃɔ̃/."
  },
  {
-  "key": "poisson",
-  "text": "poisson",
-  "say": "[calmly] /pwasɔ̃/."
- },
- {
   "key": "poisson…",
   "text": "poisson…",
   "say": "[calmly] /pwasɔ̃/."
@@ -11486,11 +11842,6 @@
   "key": "écoute: poisson.",
   "text": "Écoute : poisson.",
   "say": "Écoute : /pwasɔ̃/."
- },
- {
-  "key": "citron",
-  "text": "citron",
-  "say": "[calmly] /sitʁɔ̃/."
  },
  {
   "key": "citron…",
@@ -11518,11 +11869,6 @@
   "say": "Écoute : /avjɔ̃/."
  },
  {
-  "key": "camion",
-  "text": "camion",
-  "say": "[calmly] /kamjɔ̃/."
- },
- {
   "key": "camion…",
   "text": "camion…",
   "say": "[calmly] /kamjɔ̃/."
@@ -11531,11 +11877,6 @@
   "key": "écoute: camion.",
   "text": "Écoute : camion.",
   "say": "Écoute : /kamjɔ̃/."
- },
- {
-  "key": "bonbon",
-  "text": "bonbon",
-  "say": "[calmly] /bɔ̃bɔ̃/."
  },
  {
   "key": "bonbon…",
@@ -11548,11 +11889,6 @@
   "say": "Écoute : /bɔ̃bɔ̃/."
  },
  {
-  "key": "maison",
-  "text": "maison",
-  "say": "[calmly] /mɛzɔ̃/."
- },
- {
   "key": "maison…",
   "text": "maison…",
   "say": "[calmly] /mɛzɔ̃/."
@@ -11561,11 +11897,6 @@
   "key": "écoute: maison.",
   "text": "Écoute : maison.",
   "say": "Écoute : /mɛzɔ̃/."
- },
- {
-  "key": "lapin",
-  "text": "lapin",
-  "say": "[calmly] /lapɛ̃/."
  },
  {
   "key": "lapin…",
@@ -11578,11 +11909,6 @@
   "say": "Écoute : /lapɛ̃/."
  },
  {
-  "key": "poussin",
-  "text": "poussin",
-  "say": "[calmly] /pusɛ̃/."
- },
- {
   "key": "poussin…",
   "text": "poussin…",
   "say": "[calmly] /pusɛ̃/."
@@ -11591,11 +11917,6 @@
   "key": "écoute: poussin.",
   "text": "Écoute : poussin.",
   "say": "Écoute : /pusɛ̃/."
- },
- {
-  "key": "dauphin",
-  "text": "dauphin",
-  "say": "[calmly] /dofɛ̃/."
  },
  {
   "key": "dauphin…",
@@ -11608,11 +11929,6 @@
   "say": "Écoute : /dofɛ̃/."
  },
  {
-  "key": "sapin",
-  "text": "sapin",
-  "say": "[calmly] /sapɛ̃/."
- },
- {
   "key": "sapin…",
   "text": "sapin…",
   "say": "[calmly] /sapɛ̃/."
@@ -11621,11 +11937,6 @@
   "key": "écoute: sapin.",
   "text": "Écoute : sapin.",
   "say": "Écoute : /sapɛ̃/."
- },
- {
-  "key": "raisin",
-  "text": "raisin",
-  "say": "[calmly] /ʁɛzɛ̃/."
  },
  {
   "key": "raisin…",
@@ -11638,11 +11949,6 @@
   "say": "Écoute : /ʁɛzɛ̃/."
  },
  {
-  "key": "fusée",
-  "text": "fusée",
-  "say": "[calmly] /fyze/."
- },
- {
   "key": "fusée…",
   "text": "fusée…",
   "say": "[calmly] /fyze/."
@@ -11651,11 +11957,6 @@
   "key": "écoute: fusée.",
   "text": "Écoute : fusée.",
   "say": "Écoute : /fyze/."
- },
- {
-  "key": "bébé",
-  "text": "bébé",
-  "say": "[calmly] /bebe/."
  },
  {
   "key": "bébé…",
@@ -11668,11 +11969,6 @@
   "say": "Écoute : /bebe/."
  },
  {
-  "key": "café",
-  "text": "café",
-  "say": "[calmly] /kafe/."
- },
- {
   "key": "café…",
   "text": "café…",
   "say": "[calmly] /kafe/."
@@ -11683,11 +11979,6 @@
   "say": "Écoute : /kafe/."
  },
  {
-  "key": "serpent",
-  "text": "serpent",
-  "say": "[calmly] /sɛʁpɑ̃/."
- },
- {
   "key": "serpent…",
   "text": "serpent…",
   "say": "[calmly] /sɛʁpɑ̃/."
@@ -11696,11 +11987,6 @@
   "key": "écoute: serpent.",
   "text": "Écoute : serpent.",
   "say": "Écoute : /sɛʁpɑ̃/."
- },
- {
-  "key": "canard",
-  "text": "canard",
-  "say": "[calmly] /kanaʁ/."
  },
  {
   "key": "canard…",
@@ -11758,11 +12044,6 @@
   "say": "Écoute : /nyaʒ/."
  },
  {
-  "key": "fromage",
-  "text": "fromage",
-  "say": "[calmly] /fʁomaʒ/."
- },
- {
   "key": "fromage…",
   "text": "fromage…",
   "say": "[calmly] /fʁomaʒ/."
@@ -11818,11 +12099,6 @@
   "say": "Écoute : /lynɛt/."
  },
  {
-  "key": "cerise",
-  "text": "cerise",
-  "say": "[calmly] /səʁiz/."
- },
- {
   "key": "cerise…",
   "text": "cerise…",
   "say": "[calmly] /səʁiz/."
@@ -11831,11 +12107,6 @@
   "key": "écoute: cerise.",
   "text": "Écoute : cerise.",
   "say": "Écoute : /səʁiz/."
- },
- {
-  "key": "valise",
-  "text": "valise",
-  "say": "[calmly] /valiz/."
  },
  {
   "key": "valise…",
@@ -11863,11 +12134,6 @@
   "say": "Écoute : /ʃəmiz/."
  },
  {
-  "key": "voiture",
-  "text": "voiture",
-  "say": "[calmly] /vwatyʁ/."
- },
- {
   "key": "voiture…",
   "text": "voiture…",
   "say": "[calmly] /vwatyʁ/."
@@ -11893,11 +12159,6 @@
   "say": "Écoute : /toʁty/."
  },
  {
-  "key": "tomate",
-  "text": "tomate",
-  "say": "[calmly] /tomat/."
- },
- {
   "key": "tomate…",
   "text": "tomate…",
   "say": "[calmly] /tomat/."
@@ -11906,11 +12167,6 @@
   "key": "écoute: tomate.",
   "text": "Écoute : tomate.",
   "say": "Écoute : /tomat/."
- },
- {
-  "key": "banane",
-  "text": "banane",
-  "say": "[calmly] /banan/."
  },
  {
   "key": "banane…",
@@ -11923,11 +12179,6 @@
   "say": "Écoute : /banan/."
  },
  {
-  "key": "soleil",
-  "text": "soleil",
-  "say": "[calmly] /solɛj/."
- },
- {
   "key": "soleil…",
   "text": "soleil…",
   "say": "[calmly] /solɛj/."
@@ -11936,11 +12187,6 @@
   "key": "écoute: soleil.",
   "text": "Écoute : soleil.",
   "say": "Écoute : /solɛj/."
- },
- {
-  "key": "abeille",
-  "text": "abeille",
-  "say": "[calmly] /abɛj/."
  },
  {
   "key": "abeille…",
@@ -11953,11 +12199,6 @@
   "say": "Écoute : /abɛj/."
  },
  {
-  "key": "cheval",
-  "text": "cheval",
-  "say": "[calmly] /ʃəval/."
- },
- {
   "key": "cheval…",
   "text": "cheval…",
   "say": "[calmly] /ʃəval/."
@@ -11966,11 +12207,6 @@
   "key": "écoute: cheval.",
   "text": "Écoute : cheval.",
   "say": "Écoute : /ʃəval/."
- },
- {
-  "key": "gorille",
-  "text": "gorille",
-  "say": "[calmly] /goʁij/."
  },
  {
   "key": "gorille…",
@@ -11983,11 +12219,6 @@
   "say": "Écoute : /goʁij/."
  },
  {
-  "key": "girafe",
-  "text": "girafe",
-  "say": "[calmly] /ʒiʁaf/."
- },
- {
   "key": "girafe…",
   "text": "girafe…",
   "say": "[calmly] /ʒiʁaf/."
@@ -11998,11 +12229,6 @@
   "say": "Écoute : /ʒiʁaf/."
  },
  {
-  "key": "tulipe",
-  "text": "tulipe",
-  "say": "[calmly] /tylip/."
- },
- {
   "key": "tulipe…",
   "text": "tulipe…",
   "say": "[calmly] /tylip/."
@@ -12011,11 +12237,6 @@
   "key": "écoute: tulipe.",
   "text": "Écoute : tulipe.",
   "say": "Écoute : /tylip/."
- },
- {
-  "key": "salade",
-  "text": "salade",
-  "say": "[calmly] /salad/."
  },
  {
   "key": "salade…",

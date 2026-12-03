@@ -2,7 +2,7 @@
 // cours brille, les niveaux réussis montrent leurs étoiles, les suivants sont fermés.
 // L'enfant voit où il en est et choisit parmi les niveaux déjà atteints.
 import { sfx } from '../audio';
-import { ACTIVITY_NAMES, CHAPTERS, chapterOf, currentLevel, LEVEL_NAMES, MAX_LEVEL, setLevel, starsOf, unlockedLevel } from '../levels';
+import { ACTIVITY_NAMES, CHAPTERS, chapterOf, currentLevel, LEVEL_NAMES, MAX_LEVEL, pickLevel, starsOf, unlockedLevel } from '../levels';
 import { foxSVG } from '../pixel';
 import type { ActivityId } from '../state';
 import { bubble, h, mascot, reducedMotion, topBar } from '../ui';
@@ -48,7 +48,7 @@ export function mapScreen(ctx: Ctx, a: ActivityId): void {
         return;
       }
       sfx.tap();
-      setLevel(a, n);
+      pickLevel(a, n); // an older level is replayed without moving the frontier back
       ctx.go(a);
     };
     section.append(node);

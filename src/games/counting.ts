@@ -204,6 +204,7 @@ function compareGame(level: CountLevel): Game {
 
   return {
     praise: COUNTED,
+    twoChoice: true, // two piles or numbers: a first-try success counts half (game.ts)
     setup(r) {
       pair = pickWeighted(pairs, key, prev);
       prev = pair;
