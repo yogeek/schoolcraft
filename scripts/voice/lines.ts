@@ -390,7 +390,7 @@ for (const x of ['le plus', 'le moins']) {
 }
 for (const big of range(1, 10))
   for (const small of range(1, big - 1)) {
-    add(`${W[big]}, c'est plus que ${W[small]} !`);
+    add(`${W[big]}, c'est plus ${small === 1 ? "qu'un" : `que ${W[small]}`} !`);
     add(`${W[small]}, c'est moins que ${W[big]} !`);
   }
 for (const t of range(6, 10)) add(`Cinq… et ${W[t - 5]}… ${W[t]} !`);

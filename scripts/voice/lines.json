@@ -14493,16 +14493,16 @@
   "text": "Touche le tas qui a le moins de blocs !"
  },
  {
-  "key": "deux, c'est plus que un!",
-  "text": "deux, c'est plus que un !"
+  "key": "deux, c'est plus qu'un!",
+  "text": "deux, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que deux!",
   "text": "un, c'est moins que deux !"
  },
  {
-  "key": "trois, c'est plus que un!",
-  "text": "trois, c'est plus que un !"
+  "key": "trois, c'est plus qu'un!",
+  "text": "trois, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que trois!",
@@ -14517,8 +14517,8 @@
   "text": "deux, c'est moins que trois !"
  },
  {
-  "key": "quatre, c'est plus que un!",
-  "text": "quatre, c'est plus que un !"
+  "key": "quatre, c'est plus qu'un!",
+  "text": "quatre, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que quatre!",
@@ -14541,8 +14541,8 @@
   "text": "trois, c'est moins que quatre !"
  },
  {
-  "key": "cinq, c'est plus que un!",
-  "text": "cinq, c'est plus que un !"
+  "key": "cinq, c'est plus qu'un!",
+  "text": "cinq, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que cinq!",
@@ -14573,8 +14573,8 @@
   "text": "quatre, c'est moins que cinq !"
  },
  {
-  "key": "six, c'est plus que un!",
-  "text": "six, c'est plus que un !"
+  "key": "six, c'est plus qu'un!",
+  "text": "six, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que six!",
@@ -14613,8 +14613,8 @@
   "text": "cinq, c'est moins que six !"
  },
  {
-  "key": "sept, c'est plus que un!",
-  "text": "sept, c'est plus que un !"
+  "key": "sept, c'est plus qu'un!",
+  "text": "sept, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que sept!",
@@ -14661,8 +14661,8 @@
   "text": "six, c'est moins que sept !"
  },
  {
-  "key": "huit, c'est plus que un!",
-  "text": "huit, c'est plus que un !"
+  "key": "huit, c'est plus qu'un!",
+  "text": "huit, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que huit!",
@@ -14717,8 +14717,8 @@
   "text": "sept, c'est moins que huit !"
  },
  {
-  "key": "neuf, c'est plus que un!",
-  "text": "neuf, c'est plus que un !"
+  "key": "neuf, c'est plus qu'un!",
+  "text": "neuf, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que neuf!",
@@ -14781,8 +14781,8 @@
   "text": "huit, c'est moins que neuf !"
  },
  {
-  "key": "dix, c'est plus que un!",
-  "text": "dix, c'est plus que un !"
+  "key": "dix, c'est plus qu'un!",
+  "text": "dix, c'est plus qu'un !"
  },
  {
   "key": "un, c'est moins que dix!",
