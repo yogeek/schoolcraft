@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// E2E_PORT: run several copies of the repo side by side (each its own dev server)
+const PORT = Number(process.env.E2E_PORT ?? 5199);
+
 // End-to-end tests (npm run e2e): the dev server with the test hooks (?mute, #play=…), in Chromium.
 // First time on a computer: npx playwright install chromium
 export default defineConfig({
@@ -10,7 +13,7 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   timeout: 60_000,
   use: {
-    baseURL: 'http://localhost:5199',
+    baseURL: `http://localhost:${PORT}`,
     trace: 'off',
     hasTouch: true,
     locale: 'fr-FR',
@@ -22,8 +25,8 @@ export default defineConfig({
     { name: 'tablet', testIgnore: /levels/, use: { ...devices['Desktop Chrome'], viewport: { width: 768, height: 950 }, hasTouch: true } },
   ],
   webServer: {
-    command: 'npx vite --port 5199 --strictPort',
-    url: 'http://localhost:5199',
+    command: `npx vite --port ${PORT} --strictPort`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
   },
 });
