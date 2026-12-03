@@ -21,8 +21,9 @@ describe('v5 → v6 save', () => {
       stars: { sounds: [3, 2, 3, 2, 1], count: [3, 3], write: [] },
     });
     expect(state.version).toBe(6);
-    expect(state.levels.sounds.frontier).toBe(5);
-    expect(currentLevel('sounds')).toBe(5);
+    // old levels 1–4 passed: old 4 is now 8, so the frontier is 9 (and old 6 unlocked is now 10)
+    expect(state.levels.sounds.frontier).toBe(9);
+    expect(currentLevel('sounds')).toBe(9);
     expect(state.levels.sounds.current).toBe(2);
     expect(state.levels.count.frontier).toBe(7); // played higher than passed (the parents' choice)
     expect(state.levels.write.frontier).toBe(3);
@@ -42,11 +43,14 @@ describe('v5 → v6 save', () => {
     expect(m.state.levels.sounds.frontier).toBe(4);
   });
 
-  it('maps v5 levels through migrateV6Levels (the identity until the maps are plugged in)', async () => {
-    const { migrateV6Levels, state } = await loadWith({ version: 5, levels: { sounds: { current: 9, unlocked: 12 } }, stars: { sounds: [3, 3, 3] } });
-    for (const n of [1, 5, 12]) expect(migrateV6Levels('sounds', n)).toBe(n);
-    expect(state.levels.sounds).toMatchObject({ current: 9, unlocked: 12 });
-    expect(state.stars.sounds).toEqual([3, 3, 3]);
+  it('maps v5 levels through migrateV6Levels, keeping the best stars when levels merge', async () => {
+    const stars = Array(17).fill(0);
+    stars[14] = 1; stars[15] = 3; stars[16] = 2; // old reading levels 15, 16 and 17 all become 27
+    const { migrateV6Levels, state } = await loadWith({ version: 5, levels: { sounds: { current: 9, unlocked: 12 }, write: { current: 12, unlocked: 12 } }, stars: { sounds: stars } });
+    expect([1, 3, 4, 12, 31].map((n) => migrateV6Levels('sounds', n))).toEqual([1, 3, 8, 19, 46]);
+    expect(state.levels.sounds).toMatchObject({ current: 16, unlocked: 19 });
+    expect(state.levels.write).toMatchObject({ current: 15, unlocked: 15 });
+    expect(state.stars.sounds[26]).toBe(3);
   });
 
   it('repairs the v6 fields', async () => {

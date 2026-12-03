@@ -9,7 +9,33 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COUNT_LEVELS, NUMBER_WORDS as W, THINGS } from '../../src/content/counting.ts';
 import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
-import { DECOY_SYLLABLES, PIC_WORDS, READING_LEVELS, foundLine, ipa, listenLine, soundIpa, spokenParts, spokenSyllables, wordLine, type Item, type PicWord } from '../../src/content/reading.ts';
+import {
+  DECOY_SYLLABLES,
+  PIC_WORDS,
+  READING_LEVELS,
+  blendLine,
+  finalFound,
+  finalQuestion,
+  finalSound,
+  foundLine,
+  ipa,
+  listenLine,
+  optionLine,
+  phonemeIpa,
+  picIpa,
+  picPhonemes,
+  presenceQuestion,
+  presentLine,
+  soundCount,
+  soundIpa,
+  soundsLine,
+  spokenParts,
+  spokenSyllables,
+  wordLine,
+  type Item,
+  type PicWord,
+  type Present,
+} from '../../src/content/reading.ts';
 import { CURSIVE_WORDS, LETTER_SPEECH, letterSound, wordDone, wordIntro, WRITING_LEVELS } from '../../src/content/writing.ts';
 import { BLOCK_NAMES } from '../../src/pixel.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
@@ -275,6 +301,15 @@ function listen(it: Item): void {
   }
   else addSay(listenLine(it), `Écoute : ${wordIpa(it)}.`);
 }
+/** a grapheme's sound alone: held when it can be, « ij » for ill, two sounds as they are (« wa ») */
+const presentIpa = (p: Present) => (p.g === 'ill' ? 'ij' : [...p.ipa].filter((c) => !/[\u0300-\u036f]/.test(c)).length > 1 ? p.ipa : phonemeIpa(p.ipa));
+function present(p: Present, it: Item): void {
+  addSay(presentLine(p), `Voici le son : /${presentIpa(p)}/, comme : ${p.word} !`);
+  if (p.vowel) {
+    const { say, marks } = sylSay([presentIpa(p), soundIpa(p.vowel), soundIpa(it.text)], '', '');
+    addSay(blendLine(p, it.speak), `${say.replace(/\.$/, '')} !`, marks);
+  }
+}
 for (const level of READING_LEVELS) {
   if ('items' in level) {
     for (const it of level.items) {
@@ -287,6 +322,15 @@ for (const level of READING_LEVELS) {
           addSay(`Cherche : ${s}.`, `Cherche le son : ${sound(it)}.`);
           if (it.example) addSay(`${s}, ${it.example}.`, `${sound(it)}, ${it.example}.`);
           else addSay(`${s} !`, `Le son : ${sound(it)} !`);
+          break;
+        case 'decode':
+          // three readings said in turn (« Un : fa. »), any item at any place
+          for (const i of [0, 1, 2]) addSay(optionLine(i, it), `${optionLine(i, it).split(':')[0]}: ${it.parts && it.parts.length > 1 ? wordIpa(it) : sound(it)}.`);
+          addSay(`Ça, c'est : ${s}.`, `Ça, c'est : ${it.parts && it.parts.length > 1 ? wordIpa(it) : sound(it)}.`);
+          if (it.parts && it.parts.length > 1) {
+            found(it);
+            listen(it);
+          } else addSay(`${s} !`, `Le son : ${sound(it)} !`);
           break;
         case 'word':
           found(it);
@@ -325,6 +369,8 @@ for (const level of READING_LEVELS) {
       }
     }
   }
+  // a new grapheme presented: its sound held and a key word, then put together with a vowel
+  if ('items' in level) for (const p of level.present ?? []) present(p, level.items.find((it) => it.text === p.target)!);
   if (level.kind === 'build') for (const d of DECOY_SYLLABLES) addSay(`Celui-là, c'est : ${d}.`, `Celui-là, c'est : ${sylIpa(d)}.`);
   if (level.kind === 'sentence') for (const s of level.sentences) add(s.text);
   if (level.kind === 'riddle') for (const x of level.riddles) add(x.text);
@@ -335,12 +381,38 @@ for (const n of ['Une syllabe !', 'Deux syllabes !', 'Trois syllabes !', 'Quatre
 for (const level of READING_LEVELS) if ('items' in level && level.kind === 'read') for (const it of level.items) if (it.pic) addSay(it.speak, `${wordIpa(it)}.`);
 // pictures: named one by one, compared piece by piece (« mouton… bateau… »), in IPA from their oral
 // syllables (« ca-nard », not the d of « canard »); the clap says the syllables after « Écoute : »
-const picIpa = (w: PicWord) => w.syl.map((s, i) => ipa(s, [], i === w.syl.length - 1, i === w.syl.length - 1));
-const picSay = (w: PicWord) => `/${picIpa(w).join('')}/`;
+const picSay = (w: PicWord) => `/${w.pho ?? picIpa(w).join('')}/`;
 for (const w of PIC_WORDS) {
   addSay(w.word, `${picSay(w)}.`);
   addSay(`${w.word}…`, `${picSay(w)}.`);
   addSay(`Écoute : ${w.word}.`, `Écoute : ${picSay(w)}.`);
+}
+// the sounds of words (GS): each sound said alone and held when it can be (« /ʃː/. /a/. »)
+function sounds(w: PicWord): void {
+  const { say, marks } = sylSay(picPhonemes(w).map(phonemeIpa), 'Écoute : ', '');
+  addSay(soundsLine(w), say, marks);
+}
+const phonemeSay = (p: string) => `/${phonemeIpa(p)}/`;
+for (const level of READING_LEVELS) {
+  if (level.kind === 'final')
+    for (const w of level.words) {
+      addSay(finalQuestion(finalSound(w)), finalQuestion(finalSound(w)).replace(/: [^:]*\?$/, `: ${phonemeSay(finalSound(w))} ?`));
+      addSay(finalFound(finalSound(w)), finalFound(finalSound(w)).replace(/: [^:]*!$/, `: ${phonemeSay(finalSound(w))} !`));
+    }
+  if (level.kind === 'presence')
+    for (const c of level.checks) addSay(presenceQuestion(c.p), presenceQuestion(c.p).replace(/: [^:]*\?$/, `: ${phonemeSay(c.p)} ?`));
+  if (level.kind === 'blend')
+    for (const w of level.words) {
+      sounds(w);
+      add(wordLine(w.word));
+    }
+  if (level.kind === 'segment')
+    for (const w of level.words) {
+      sounds(w);
+      add(`Tape les sons du mot : ${w.word} !`);
+      add(wordLine(w.word));
+      add(soundCount(picPhonemes(w).length));
+    }
 }
 for (const level of READING_LEVELS) {
   if (level.kind !== 'clap' && level.kind !== 'rhyme' && level.kind !== 'initial') continue;

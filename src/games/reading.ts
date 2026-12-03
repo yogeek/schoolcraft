@@ -1,34 +1,52 @@
 // Jeux de l'activité « Lire » (contenu : src/content/reading.ts).
 //   clap     : la voix dit un mot (image) → taper une fois par syllabe sur le tambour
 //   rhyme    : quelle image finit comme le mot ? · initial : laquelle commence pareil ?
-//   sound    : la voix dit un son / une syllabe → toucher le bon bloc
+//   final    : quelle image finit par le son… ? · presence : entends-tu le son… dans ce mot ? (oui / non)
+//   blend    : la voix dit les sons un à un → l'image du mot · segment : un coup de tambour par son
+//   sound    : la voix dit un son / une syllabe → toucher le bon bloc (une lettre nouvelle est d'abord
+//              présentée : son, mot repère, assemblage « fff… a… fa ! »)
+//   decode   : une syllabe ou un mot écrit, la voix dit trois réponses → toucher celle qui est écrite
 //   word     : la voix dit un mot → toucher le mot écrit
 //   build    : la voix dit un mot → poser les syllabes dans l'ordre
 //   spell    : la voix dit une syllabe ou un mot → l'écrire avec des lettres (encodage)
 //   read     : le mot est écrit, la voix ne le dit pas → toucher la bonne image
 //   sentence : lire une phrase → vrai ou faux ?  · riddle : lire une devinette → la bonne image
-// La voix ne lit jamais ce que l'enfant doit lire lui-même, sauf pour l'aider après une erreur.
-import { sfx } from '../audio';
+// La voix ne lit jamais ce que l'enfant doit lire lui-même, sauf pour l'aider après une erreur (et dans
+// « decode », où elle dit trois lectures possibles : l'enfant choisit celle qui est écrite).
+import { sfx, stopSpeech } from '../audio';
 import {
+  blendLine,
+  decode,
   DECOY_SYLLABLES,
+  finalFound,
+  finalQuestion,
+  finalSound,
   graphemes,
   LOOKALIKE,
+  optionLine,
   PIC_WORDS,
+  picPhonemes,
+  presenceQuestion,
+  presentLine,
   foundLine,
   segments,
   listenLine,
   READING_LEVELS,
+  soundCount,
+  soundsLine,
   spokenSyllables,
   wordLine,
   type Item,
   type PicWord,
+  type Present,
   type ReadingLevel,
   type Riddle,
   type Sentence,
+  type SoundCheck,
 } from '../content/reading';
 import type { Game, Round } from '../game';
 import { pickWeighted } from '../state';
-import { blockImg, h, rand, shuffle } from '../ui';
+import { blockImg, h, rand, reducedMotion, shuffle } from '../ui';
 
 /** A block with a letter, syllable, word or picture on it. */
 export function plaque(text: string, cls = '', label = text, content: (Node | string)[] = [text]): HTMLButtonElement {
@@ -98,20 +116,99 @@ export function readingGame(level: ReadingLevel): Game {
     case 'word':
     case 'read':
       return choiceGame(level);
+    case 'decode':
+      return decodeGame(level);
     case 'build':
-      return buildGame(level.items);
+      return buildGame(level.items, knownAt(level));
     case 'spell':
-      return spellGame(level.items);
+      return spellGame(level.items, knownAt(level));
     case 'clap':
-      return clapGame(level.words);
+      return clapGame(level.words, 'syl');
+    case 'segment':
+      return clapGame(level.words, 'pho');
     case 'rhyme':
     case 'initial':
       return soundPicGame(level.words, level.kind, level.choices);
+    case 'final':
+      return finalGame(level.words, level.choices);
+    case 'blend':
+      return blendGame(level.words, level.choices);
+    case 'presence':
+      return presenceGame(level.checks);
     case 'sentence':
       return sentenceGame(level.sentences);
     case 'riddle':
       return riddleGame(level.riddles);
   }
+}
+
+/** what a child can read at a level (codes of `decode()`): decoys are taken among them */
+function knownAt(level: ReadingLevel): Set<string> | null {
+  const at = READING_LEVELS.indexOf(level);
+  if (at < 0) return null;
+  return new Set(READING_LEVELS.slice(0, at + 1).flatMap((l) => l.teaches ?? []));
+}
+const readable = (known: Set<string> | null, text: string) => !known || decode(text).every((c) => known.has(c));
+
+// ---------------------------------------------------------------- a new grapheme, presented
+/** the key word with its grapheme in gold (« f » of « fusée ») */
+function keyWord(p: Present): (Node | string)[] {
+  const at = p.word.indexOf(p.g);
+  if (at < 0) return [p.word];
+  return [p.word.slice(0, at), h('span', { class: 'lead' }, p.g), p.word.slice(at + p.g.length)];
+}
+
+/** the card shown before the question: the letters big, the key word and its picture, the blend */
+function presentCard(p: Present): HTMLButtonElement {
+  const blend = p.vowel ? h('div', { class: 'present-blend', 'aria-hidden': 'true' }, h('span', { class: 'pb-c' }, p.g), h('span', { class: 'pb-v' }, p.vowel)) : null;
+  const card = h(
+    'button',
+    { class: 'present-card', 'aria-label': `Nouveau son : ${p.g}, comme ${p.word}. Toucher pour passer.` },
+    h('span', { class: 'present-g', lang: 'fr' }, p.g),
+    h('span', { class: 'present-key' }, h('span', { class: 'present-pic', 'aria-hidden': 'true' }, p.pic), h('span', { class: 'present-word', lang: 'fr' }, ...keyWord(p))),
+    ...(blend ? [blend] : []),
+  );
+  // a tap skips it, even during the level's intro: the question comes at once
+  card.onclick = () => {
+    if (card.classList.contains('skipped')) return;
+    card.classList.add('skipped');
+    stopSpeech();
+  };
+  return card;
+}
+
+/**
+ * Explicit teaching of a grapheme (CSEN, Kalulu): its sound held, a key word with its picture, then
+ * the sound put together with a vowel while the two letters slide together (« fff… a… fa ! »).
+ * About five seconds; a tap on the card skips it. The answers wait meanwhile.
+ */
+async function presentIt(r: Round, p: Present, card: HTMLButtonElement, target: Item): Promise<void> {
+  const going = async () => !card.classList.contains('skipped') && (await r.wait(0));
+  r.hold(true);
+  r.bubble(`« ${p.g} »`);
+  card.classList.add('on');
+  if (await going()) await r.say(presentLine(p));
+  card.classList.remove('on');
+  if (p.vowel && (await going())) {
+    const blend = card.querySelector('.present-blend');
+    const [c, v] = [blend?.querySelector('.pb-c'), blend?.querySelector('.pb-v')];
+    blend?.classList.add('shown');
+    if ((await r.wait(250)) && (await going())) {
+      await r.say(blendLine(p, target.speak), {
+        onMark: (i) => {
+          c?.classList.toggle('lit', i === 0);
+          v?.classList.toggle('lit', i === 1);
+          if (i === 2) blend?.classList.add('joined');
+        },
+        marks: 3,
+      });
+      blend?.classList.add('joined');
+    }
+  }
+  if (await going()) await r.wait(reducedMotion() ? 200 : 600);
+  card.remove();
+  r.choices.classList.remove('presenting');
+  r.hold(false);
 }
 
 // ---------------------------------------------------------------- sound / word / read
@@ -143,6 +240,9 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
   let target: Item = level.items[0];
   let prev: Item | undefined;
   let answer: HTMLElement | null = null;
+  // the new graphemes, presented one before each of the first questions (never in a review question)
+  const toPresent = [...(level.present ?? [])];
+  let presenting: { p: Present; card: HTMLButtonElement } | null = null;
 
   function distractors(n: number): Item[] {
     // never another way to write the same sound (o, au, eau): both would be right
@@ -204,8 +304,15 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
   return {
     praise: level.kind === 'read' ? ['Bien lu !', 'Bravo, tu as lu le mot !', 'Super lecture !', 'Oui, bravo !'] : undefined,
     setup(r) {
-      target = pickWeighted(level.items, statKey, prev, sameSound);
+      const p = !r.review && toPresent.length ? toPresent.shift()! : null;
+      const shown = p ? level.items.filter((it) => it.text === p.target) : [];
+      target = pickWeighted(shown.length ? shown : level.items, statKey, prev, sameSound);
       prev = target;
+      presenting = p ? { p, card: presentCard(p) } : null;
+      if (presenting) {
+        r.stage.append(presenting.card);
+        r.choices.classList.add('presenting');
+      }
       r.choices.classList.add(`kind-${level.kind}`);
       if (level.kind === 'read') {
         r.bubble('Lis le mot !');
@@ -230,7 +337,13 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
       }
       return statKey(target);
     },
-    ask(r) {
+    async ask(r) {
+      if (presenting) {
+        const { p, card } = presenting;
+        presenting = null;
+        await presentIt(r, p, card, target);
+        if (!(await r.wait(100))) return;
+      }
       // never print the answer before the child finds it (except in "read" mode, where reading IS the task)
       switch (level.kind) {
         case 'sound':
@@ -247,8 +360,310 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
   };
 }
 
+// ---------------------------------------------------------------- written → oral (decode)
+const isWord = (it: Item) => !!it.parts && it.parts.length > 1;
+
+/** a written syllable or word; the voice says three readings in turn, the child touches the one written */
+function decodeGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
+  let target: Item = level.items[0];
+  let prev: Item | undefined;
+  let options: { it: Item; el: HTMLElement }[] = [];
+  let card: HTMLElement | null = null;
+  const key = (it: Item) => `dec:${it.text}`;
+
+  /** the three readings, each button lighting up while it is said */
+  async function name(r: Round): Promise<void> {
+    for (const [i, o] of options.entries()) {
+      if (o.el.classList.contains('out')) continue;
+      if (!(await r.wait(0))) break;
+      o.el.classList.add('naming');
+      await r.say(optionLine(i, o.it));
+      o.el.classList.remove('naming');
+      if (!(await r.wait(200))) break;
+    }
+    options.forEach((o) => o.el.classList.remove('naming'));
+  }
+
+  /** the help after a 2nd mistake: the written word cut into its sounds (graphemes), in two colours */
+  function split(): void {
+    if (!card) return;
+    const segs = segments(target.text, target.mute);
+    const kids: (Node | string)[] = [];
+    let at = 0;
+    segs.forEach((g, k) => {
+      if (g.at > at) kids.push(h('span', { class: 'mute' }, target.text.slice(at, g.at)));
+      kids.push(h('span', { class: `gr gr${k % 2}` }, target.text.slice(g.at, g.at + g.len)));
+      at = g.at + g.len;
+    });
+    if (at < target.text.length) kids.push(h('span', { class: 'mute' }, target.text.slice(at)));
+    card.replaceChildren(...kids);
+    card.classList.add('split');
+  }
+
+  async function pick(r: Round, it: Item, el: HTMLElement): Promise<void> {
+    if (!r.open()) return;
+    sfx.unlock();
+    if (it === target) {
+      return r.win(el, async () => {
+        r.bubble(`« ${target.text} »`);
+        if (isWord(target)) return sayWord(r, target);
+        el.classList.add('saying');
+        await r.say(`${target.speak} !`);
+        el.classList.remove('saying');
+      });
+    }
+    r.miss(el);
+    el.classList.add('tried');
+    // help grows: what was heard; then fewer answers and the word cut into its sounds; then it shines
+    if (r.misses >= 3) {
+      await showAnswer(r, options.find((o) => o.it === target)?.el);
+    } else if (r.misses === 2) {
+      fadeTried(r);
+      split();
+      await r.say('Lis lettre par lettre, puis écoute encore !');
+      await name(r);
+    } else await r.say(`Ça, c'est : ${it.speak}. Lis encore !`);
+  }
+
+  return {
+    praise: ['Bien lu !', 'Bravo, tu as lu !', 'Super lecture !', 'Oui, bravo !'],
+    setup(r) {
+      target = pickWeighted(level.items, key, prev);
+      prev = target;
+      r.bubble('Lis !');
+      card = h('div', { class: 'word-card decode-card', lang: 'fr', 'aria-label': target.text }, ...letters(target.text, target.mute));
+      r.stage.append(card);
+      // the other readings: syllables with syllables, words with words, and alike (fa / va / fo)
+      const others = level.items.filter((x) => x !== target && isWord(x) === isWord(target) && x.speak !== target.speak);
+      const alike = shuffle([...others]).sort((a, b) => likeness(target, b) - likeness(target, a));
+      const wrong = [alike[0], ...shuffle(alike.slice(1)).slice(0, level.choices - 2)].filter(Boolean);
+      r.choices.classList.add('kind-decode');
+      options = shuffle([target, ...wrong]).map((it, i) => {
+        const b = h(
+          'button',
+          { class: 'choice listen', 'aria-label': `Réponse ${i + 1}` },
+          blockImg('plaque'),
+          h('span', { class: 'glyph listen-glyph', 'aria-hidden': 'true' }, h('span', { class: 'listen-ear' }, '🔊'), h('span', { class: 'listen-n' }, String(i + 1))),
+        );
+        b.onclick = () => void pick(r, it, b);
+        return { it, el: b };
+      });
+      r.choices.append(...options.map((o) => o.el));
+      return key(target);
+    },
+    async ask(r) {
+      r.bubble('Lis !');
+      await r.say('Lis, puis écoute bien.');
+      await name(r);
+      if (r.open()) r.bubble('Lequel est écrit ?');
+    },
+  };
+}
+
+// ---------------------------------------------------------------- the sounds of words (GS)
+/** the voice names each picture while it lights up (the child cannot read) */
+async function namePictures(r: Round, options: { w: PicWord; el: HTMLElement }[]): Promise<void> {
+  for (const o of options) {
+    if (o.el.classList.contains('out')) continue;
+    if (!(await r.wait(0))) break;
+    o.el.classList.add('naming');
+    await r.say(o.w.word);
+    o.el.classList.remove('naming');
+    if (!(await r.wait(150))) break;
+  }
+  options.forEach((o) => o.el.classList.remove('naming'));
+}
+
+/** a big ear: touching it says the question again */
+const earCard = (label: string) => h('button', { class: 'pic-card ear-card', 'aria-label': label }, h('span', { 'aria-hidden': 'true' }, '👂'));
+
+/** « Quelle image finit par le son : lll ? » (the last sound, not the rhyme: « bol », « fil ») */
+function finalGame(words: PicWord[], choices: number): Game {
+  let target: PicWord = words[0];
+  let prev: PicWord | undefined;
+  let options: { w: PicWord; el: HTMLElement }[] = [];
+  const key = (w: PicWord) => `fin:${w.word}`;
+  const sound = () => finalSound(target);
+
+  return {
+    praise: ['Oui, bien écouté !', 'Bravo, super oreille !', 'Oui, bravo !'],
+    setup(r) {
+      target = pickWeighted(words, key, prev);
+      prev = target;
+      // wrong pictures: other last sounds, each different, never the same rhyme either
+      const wrong: PicWord[] = [];
+      for (const w of shuffle(words.filter((x) => x !== target && finalSound(x) !== sound() && x.rime !== target.rime)))
+        if (wrong.length < choices - 1 && !wrong.some((x) => finalSound(x) === finalSound(w))) wrong.push(w);
+      r.bubble('Écoute la fin !');
+      const ear = earCard('Réécouter la question');
+      ear.onclick = () => void r.say(finalQuestion(sound()));
+      r.stage.append(ear);
+      r.choices.classList.add('kind-pic');
+      options = shuffle([target, ...wrong]).map((w) => {
+        const b = picture(w.pic, w.word);
+        b.onclick = async () => {
+          if (!r.open()) return;
+          sfx.unlock();
+          if (w === target) {
+            return r.win(b, async () => {
+              b.classList.add('naming');
+              await r.say(`${w.word}…`);
+              b.classList.remove('naming');
+              await r.say(finalFound(sound()));
+            });
+          }
+          r.miss(b);
+          b.classList.add('tried');
+          // help grows: the word touched, slowly; then fewer pictures, named again; then the answer shines
+          await r.say(`${w.word}…`, slowly);
+          if (r.misses >= 3) await showAnswer(r, options.find((o) => o.w === target)?.el);
+          else if (r.misses === 2) {
+            fadeTried(r);
+            await r.say(finalQuestion(sound()));
+            await namePictures(r, options);
+          } else {
+            await r.say('Écoute bien la fin du mot !');
+            await r.say(finalQuestion(sound()));
+          }
+        };
+        return { w, el: b };
+      });
+      r.choices.append(...options.map((o) => o.el));
+      return key(target);
+    },
+    async ask(r) {
+      r.bubble('Écoute la fin !');
+      r.hold(true);
+      await r.say(finalQuestion(sound()));
+      r.hold(false);
+      await namePictures(r, options);
+    },
+  };
+}
+
+/** « Écoute : lune. Tu entends le son : lll ? » : oui or non */
+function presenceGame(checks: SoundCheck[]): Game {
+  let target: SoundCheck = checks[0];
+  let prev: SoundCheck | undefined;
+  const key = (c: SoundCheck) => `pho:${c.w.word}:${c.p}`;
+
+  return {
+    praise: ['Oui, bien écouté !', 'Bravo, super oreille !', 'Oui, bravo !'],
+    setup(r) {
+      target = pickWeighted(checks, key, prev);
+      prev = target;
+      r.bubble('Tu entends le son ?');
+      const card = h('button', { class: 'pic-card', 'aria-label': `${target.w.word} : réécouter` }, h('span', { 'aria-hidden': 'true' }, target.w.pic));
+      card.onclick = () => void r.say(`Écoute : ${target.w.word}.`);
+      r.stage.append(card);
+      r.choices.classList.add('kind-truth');
+      let right: HTMLElement | undefined;
+      const make = (yes: boolean) => {
+        const b = h('button', { class: `truth ${yes ? 'yes' : 'no'}`, 'aria-label': yes ? 'Oui' : 'Non' }, h('span', { class: 'truth-icon', 'aria-hidden': 'true' }, yes ? '✔' : '✘'), h('span', {}, yes ? 'Oui' : 'Non'));
+        if (yes === target.yes) right = b;
+        b.onclick = async () => {
+          if (!r.open()) return;
+          sfx.unlock();
+          if (yes === target.yes) {
+            return r.win(b, async () => {
+              await r.say(`${target.w.word}…`);
+              await r.say(target.yes ? "Oui, on l'entend !" : "Non, on ne l'entend pas !");
+            });
+          }
+          r.miss(b);
+          // two answers only: the word again, slowly, and the question; then the answer shines
+          if (r.misses >= 2) return showAnswer(r, right);
+          await r.say(`${target.w.word}…`, slowly);
+          await r.say(presenceQuestion(target.p));
+        };
+        return b;
+      };
+      r.choices.append(make(true), make(false));
+      return key(target);
+    },
+    async ask(r) {
+      r.bubble('Tu entends le son ?');
+      await r.say(`Écoute : ${target.w.word}.`);
+      await r.say(presenceQuestion(target.p));
+    },
+  };
+}
+
+/** the voice says the sounds one by one (« fff… é »), a dot lighting up with each: which picture is it? */
+function blendGame(words: PicWord[], choices: number): Game {
+  let target: PicWord = words[0];
+  let prev: PicWord | undefined;
+  let options: { w: PicWord; el: HTMLElement }[] = [];
+  let beats: HTMLElement | null = null;
+  const key = (w: PicWord) => `fus:${w.word}`;
+
+  async function sounds(r: Round): Promise<void> {
+    const n = picPhonemes(target).length;
+    beats?.replaceChildren(...Array.from({ length: n }, () => h('span', { class: 'beat' })));
+    await r.say(soundsLine(target), { onMark: (i) => beats?.children[i]?.classList.add('on'), marks: n });
+  }
+
+  return {
+    praise: ['Oui, bien assemblé !', 'Bravo, super oreille !', 'Oui, bravo !'],
+    setup(r) {
+      target = pickWeighted(words, key, prev);
+      prev = target;
+      const ph = picPhonemes(target).join('');
+      // wrong pictures: a word that shares a sound with it (same first or last sound), then others
+      const first = picPhonemes(target)[0];
+      const last = finalSound(target);
+      const near = shuffle(PIC_WORDS.filter((w) => w !== target && picPhonemes(w).join('') !== ph && w.syl.length <= 2 && (picPhonemes(w)[0] === first || finalSound(w) === last)));
+      const far = shuffle(words.filter((w) => w !== target && w !== near[0]));
+      const wrong = [...near.slice(0, 1), ...far].slice(0, choices - 1);
+      r.bubble('Assemble les sons !');
+      r.stage.classList.add('clap-stage');
+      const ear = earCard('Réécouter les sons');
+      ear.onclick = () => {
+        if (r.open()) void sounds(r);
+      };
+      beats = h('div', { class: 'beats', 'aria-hidden': 'true' });
+      r.stage.append(ear, beats);
+      r.choices.classList.add('kind-pic');
+      options = shuffle([target, ...wrong]).map((w) => {
+        const b = picture(w.pic, w.word);
+        b.onclick = async () => {
+          if (!r.open()) return;
+          sfx.unlock();
+          if (w === target) return r.win(b, () => r.say(wordLine(target.word)));
+          r.miss(b);
+          b.classList.add('tried');
+          // help grows: the picture touched; then fewer pictures, the sounds and the names again; then it shines
+          await r.say(`${w.word}…`, slowly);
+          if (r.misses >= 3) await showAnswer(r, options.find((o) => o.w === target)?.el);
+          else if (r.misses === 2) {
+            fadeTried(r);
+            await sounds(r);
+            await namePictures(r, options);
+          } else {
+            await r.say('Écoute encore, et colle les sons ensemble !');
+            await sounds(r);
+          }
+        };
+        return { w, el: b };
+      });
+      r.choices.append(...options.map((o) => o.el));
+      return key(target);
+    },
+    async ask(r) {
+      r.bubble('Assemble les sons !');
+      r.hold(true);
+      await sounds(r);
+      await r.say('Quelle image ça fait ?');
+      r.hold(false);
+      await namePictures(r, options);
+    },
+  };
+}
+
 // ---------------------------------------------------------------- build words from syllables
-function buildGame(items: Item[]): Game {
+function buildGame(items: Item[], known: Set<string> | null): Game {
+  // decoys the child can read (a syllable with a letter not taught yet would be a guess)
+  const pool = DECOY_SYLLABLES.filter((s) => readable(known, s));
   let target: Item = items[0];
   let prev: Item | undefined;
   let built = 0;
@@ -264,7 +679,7 @@ function buildGame(items: Item[]): Game {
       const slots = h('div', { class: 'slots' });
       parts.forEach(() => slots.append(h('div', { class: 'slot-box' })));
       r.stage.append(slots);
-      const decoys = shuffle(DECOY_SYLLABLES.filter((s) => !parts.includes(s))).slice(0, Math.max(2, 5 - parts.length));
+      const decoys = shuffle((pool.length >= 4 ? pool : DECOY_SYLLABLES).filter((s) => !parts.includes(s))).slice(0, Math.max(2, 5 - parts.length));
       r.choices.append(
         ...shuffle([...parts, ...decoys]).map((s) => {
           const b = plaque(s);
@@ -316,7 +731,8 @@ function buildGame(items: Item[]): Game {
 /** how the voice says each sound taught in the sound levels (« Cherche : euh. » is recorded for them) */
 const SOUNDS = new Map(READING_LEVELS.flatMap((l) => (l.kind === 'sound' ? l.items.map((it) => [it.text, it.speak] as const) : [])));
 
-function spellGame(items: Item[]): Game {
+function spellGame(items: Item[], known: Set<string> | null): Game {
+  const knownLetter = (l: string) => !known || known.has(l);
   let target: Item = items[0];
   let prev: Item | undefined;
   let built = 0;
@@ -337,8 +753,8 @@ function spellGame(items: Item[]): Game {
       r.stage.append(slots);
       // pièges : lettres qui se ressemblent, puis d'autres lettres
       const decoys = new Set<string>();
-      for (const x of gs) for (const l of LOOKALIKE[x] ?? '') if (!gs.includes(l)) decoys.add(l);
-      for (const l of shuffle([...'mlrsptaioué'])) if (decoys.size < Math.max(3, 7 - gs.length) && !gs.includes(l)) decoys.add(l);
+      for (const x of gs) for (const l of LOOKALIKE[x] ?? '') if (!gs.includes(l) && knownLetter(l)) decoys.add(l);
+      for (const l of shuffle([...'mlrsfvptaioué'])) if (decoys.size < Math.max(3, 7 - gs.length) && !gs.includes(l) && knownLetter(l)) decoys.add(l);
       const tiles = shuffle([...gs, ...shuffle([...decoys]).slice(0, Math.max(2, 7 - gs.length))]);
       r.choices.append(
         ...tiles.map((t) => {
@@ -392,10 +808,14 @@ function spellGame(items: Item[]): Game {
 }
 
 // ---------------------------------------------------------------- clap the syllables
-function clapGame(words: PicWord[]): Game {
+/** `syl`: one tap per syllable; `pho`: one tap per sound (« chat »: ch, a) */
+function clapGame(words: PicWord[], mode: 'syl' | 'pho'): Game {
   let target: PicWord = words[0];
   let prev: PicWord | undefined;
-  const key = (w: PicWord) => `clap:${w.word}`;
+  const pho = mode === 'pho';
+  const key = (w: PicWord) => `${pho ? 'seg' : 'clap'}:${w.word}`;
+  const units = (w: PicWord) => (pho ? picPhonemes(w).length : w.syl.length);
+  const counted = (n: number) => (pho ? soundCount(n) : n === 1 ? 'Une syllabe !' : `${['', '', 'Deux', 'Trois', 'Quatre'][n]} syllabes !`);
   let drum: HTMLButtonElement | null = null;
   /** the drum waits for the end of the instruction (a child taps as soon as it shows) */
   const ready = (on: boolean) => {
@@ -416,14 +836,14 @@ function clapGame(words: PicWord[]): Game {
       prev = target;
       let taps = 0;
       let tapSeq = 0;
-      const n = target.syl.length;
-      r.bubble('Tape les syllabes !');
+      const n = units(target);
+      r.bubble(pho ? 'Tape les sons !' : 'Tape les syllabes !');
       const card = h('button', { class: 'pic-card', 'aria-label': `${target.word} : réécouter` }, h('span', { 'aria-hidden': 'true' }, target.pic));
       card.onclick = () => void r.say(`Écoute : ${target.word}.`);
       const beats = h('div', { class: 'beats', 'aria-live': 'polite' });
       r.stage.classList.add('clap-stage');
       r.stage.append(card, beats);
-      const d = h('button', { class: 'drum waiting', 'aria-label': 'Tambour : taper une syllabe', 'aria-disabled': 'true' }, h('span', { 'aria-hidden': 'true' }, '🥁'));
+      const d = h('button', { class: 'drum waiting', 'aria-label': pho ? 'Tambour : taper un son' : 'Tambour : taper une syllabe', 'aria-disabled': 'true' }, h('span', { 'aria-hidden': 'true' }, '🥁'));
       drum = d;
       r.choices.classList.add('kind-clap');
       r.choices.append(d);
@@ -438,6 +858,7 @@ function clapGame(words: PicWord[]): Game {
           sfx.drum();
         };
         if (count === 1) on(0);
+        else if (pho) await r.say(soundsLine(target), { onMark: on, marks: count });
         else await r.say(`Écoute : ${target.syl.join('… ')}.`, { onMark: on, marks: count });
       };
 
@@ -459,9 +880,9 @@ function clapGame(words: PicWord[]): Game {
         if (!(await r.wait(2200)) || my !== tapSeq || !r.open()) return;
         if (taps === n) {
           return r.win(d, async () => {
-            r.bubble(`${n} syllabe${n > 1 ? 's' : ''}`);
+            r.bubble(pho ? `${n} son${n > 1 ? 's' : ''}` : `${n} syllabe${n > 1 ? 's' : ''}`);
             await light(n);
-            await r.say(`${wordLine(target.word)} ${n === 1 ? 'Une syllabe' : `${['', '', 'Deux', 'Trois', 'Quatre'][n]} syllabes`} !`);
+            await r.say(`${wordLine(target.word)} ${counted(n)}`);
           });
         }
         r.miss(d);
@@ -473,22 +894,22 @@ function clapGame(words: PicWord[]): Game {
         // one syllable: the beat alone does not say the word again (the picture card's clip does)
         if (n === 1) await r.say(`Écoute : ${target.word}.`);
         await light(n);
-        if (r.misses >= 2) await r.say(n === 1 ? 'Une syllabe !' : `${['', '', 'Deux', 'Trois', 'Quatre'][n]} syllabes !`);
+        if (r.misses >= 2) await r.say(counted(n));
         await r.wait(400);
         beats.replaceChildren();
         if (r.misses >= 2) for (let i = 0; i < n; i++) beats.append(h('span', { class: 'beat' }));
         taps = 0;
         r.hold(false);
-        if (r.open()) await r.say('À toi ! Tape les syllabes.');
+        if (r.open()) await r.say(pho ? 'À toi ! Tape les sons.' : 'À toi ! Tape les syllabes.');
       };
       return key(target);
     },
     async ask(r) {
       r.bubble('Écoute bien…');
       ready(false);
-      await r.say(`Tape les syllabes du mot : ${target.word} !`);
+      await r.say(pho ? `Tape les sons du mot : ${target.word} !` : `Tape les syllabes du mot : ${target.word} !`);
       ready(true);
-      r.bubble('Tape les syllabes !');
+      r.bubble(pho ? 'Tape les sons !' : 'Tape les syllabes !');
     },
   };
 }

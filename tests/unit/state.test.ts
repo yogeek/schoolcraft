@@ -58,8 +58,8 @@ describe('loading a save', () => {
 
   it('moves a v2 save through every renumbering', async () => {
     const { state } = await loadWith({ version: 2, levels: { sounds: { current: 3, unlocked: 5 }, count: { current: 2, unlocked: 2 } } });
-    // v2 reading 3 → v3 6 → v4 6; v2 counting 2 → v3 2 → v5 3
-    expect(state.levels.sounds.current).toBe(6);
+    // v2 reading 3 → v3 6 → v4 6 → v6 10; v2 counting 2 → v3 2 → v5 3
+    expect(state.levels.sounds.current).toBe(10);
     expect(state.levels.count.current).toBe(3);
   });
 

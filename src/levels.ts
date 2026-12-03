@@ -1,7 +1,7 @@
 // Level progression shared by the activities.
 // A session passed with ≥ 80 % of answers right on the first try opens the next level.
 import { COUNT_CHAPTERS, COUNT_LEVELS } from './content/counting';
-import { READING_CHAPTERS, READING_LEVELS } from './content/reading';
+import { READING_CHAPTERS, READING_LEVELS, READING_GRADE_START } from './content/reading';
 import { WRITING_CHAPTERS, WRITING_LEVELS } from './content/writing';
 import { MAX_ALERTS, save, state, STUCK_GAMES, today, type ActivityId, type Grade } from './state';
 
@@ -138,8 +138,8 @@ export function unlockAll(): void {
 /** Where a child of each class starts (the levels below stay open, to review). */
 export const GRADE_START: Record<Grade, Record<ActivityId, number>> = {
   MS: { sounds: 1, write: 1, count: 1 },
-  GS: { sounds: 4, write: 4, count: 6 },
-  CP: { sounds: 6, write: 6, count: 11 },
+  GS: { sounds: READING_GRADE_START.GS, write: 4, count: 6 },
+  CP: { sounds: READING_GRADE_START.CP, write: 6, count: 11 },
 };
 
 export const GRADE_NAMES: Record<Grade, string> = { MS: 'Moyenne section', GS: 'Grande section', CP: 'CP' };

@@ -1,4 +1,6 @@
 // Game state, saved on the device only (localStorage). No account, no server.
+import { V6_READING_MAP } from './content/reading';
+import { V6_WRITE_MAP } from './content/writing';
 
 /** Blocks won by answering. The special ones only come from chests (the daily adventure). */
 export const COMMON_BLOCKS = ['grass', 'dirt', 'wood', 'stone', 'glass'] as const;
@@ -308,7 +310,7 @@ const V5_COUNT = [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18];
 //   const V6_MAPS: Partial<Record<ActivityId, number[]>> = { sounds: V6_READING_MAP, count: V6_COUNT_MAP, write: V6_WRITE_MAP };
 // Levels, unlocked levels and stars of v5 saves go through it (sanitize()); the v6 fields (frontier,
 // failStreak, stepBack, imagier, alerts) are new, so nothing else needs mapping.
-const V6_MAPS: Partial<Record<ActivityId, number[]>> = {};
+const V6_MAPS: Partial<Record<ActivityId, number[]>> = { sounds: V6_READING_MAP, write: V6_WRITE_MAP };
 
 /** A v5 level number in v6 numbering (identity while V6_MAPS is empty). */
 export function migrateV6Levels(a: ActivityId, n: number): number {
@@ -329,7 +331,11 @@ function migrateLevel(a: ActivityId, n: number, version: number): number {
 /** Stars of an older save (index = level − 1), moved to today's numbering. */
 function moveStars(stars: number[], map: number[]): number[] {
   const moved: number[] = [];
-  stars.forEach((v, i) => (moved[map[Math.min(i + 1, map.length - 1)] - 1] = v));
+  // several old levels can become one: it keeps the best star count
+  stars.forEach((v, i) => {
+    const j = map[Math.min(i + 1, map.length - 1)] - 1;
+    moved[j] = Math.max(moved[j] ?? 0, v);
+  });
   return Array.from(moved, (v) => v ?? 0);
 }
 
