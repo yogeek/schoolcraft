@@ -301,6 +301,21 @@
   "text": "Combien en a-t-il maintenant ?"
  },
  {
+  "key": "bravo, tu as reconnu la lettre!",
+  "text": "Bravo, tu as reconnu la lettre !",
+  "tag": "praise"
+ },
+ {
+  "key": "bien vu!",
+  "text": "Bien vu !",
+  "tag": "praise"
+ },
+ {
+  "key": "oui, bien regardé!",
+  "text": "Oui, bien regardé !",
+  "tag": "praise"
+ },
+ {
   "key": "quand c'est prêt, touche le bouton vert!",
   "text": "Quand c’est prêt, touche le bouton vert !"
  },
@@ -366,11 +381,6 @@
  {
   "key": "bravo, quelle mémoire!",
   "text": "Bravo, quelle mémoire !",
-  "tag": "praise"
- },
- {
-  "key": "oui, bien regardé!",
-  "text": "Oui, bien regardé !",
   "tag": "praise"
  },
  {
@@ -656,6 +666,14 @@
  {
   "key": "reste sur le chemin, et continue au point vert.",
   "text": "Reste sur le chemin, et continue au point vert."
+ },
+ {
+  "key": "le chemin se cache!",
+  "text": "Le chemin se cache !"
+ },
+ {
+  "key": "à toi, de mémoire.",
+  "text": "À toi, de mémoire."
  },
  {
   "key": "écris-la de mémoire.",
@@ -1170,6 +1188,10 @@
   "text": "Des lettres avec des ponts !"
  },
  {
+  "key": "une lettre peut s'écrire de trois façons: en capitale, en script, et en attaché.",
+  "text": "Une lettre peut s'écrire de trois façons : en capitale, en script, et en attaché."
+ },
+ {
   "key": "des lettres avec des boucles.",
   "text": "Des lettres avec des boucles."
  },
@@ -1180,6 +1202,18 @@
  {
   "key": "des lettres un peu spéciales.",
   "text": "Des lettres un peu spéciales."
+ },
+ {
+  "key": "les lettres se donnent la main!",
+  "text": "Les lettres se donnent la main !"
+ },
+ {
+  "key": "le doigt ne se lève pas avant la fin du mot.",
+  "text": "Le doigt ne se lève pas avant la fin du mot."
+ },
+ {
+  "key": "des mots plus longs, sans lever le doigt!",
+  "text": "Des mots plus longs, sans lever le doigt !"
  },
  {
   "key": "maintenant, le chemin se cache!",
@@ -13682,28 +13716,55 @@
   "text": "a, comme ananas !"
  },
  {
-  "key": "voici la lettre: b, comme ballon.",
-  "text": "Voici la lettre : b, comme ballon."
+  "key": "cherche la lettre: a.",
+  "text": "Cherche la lettre : a."
+ },
+ {
+  "key": "voici la lettre: b.",
+  "text": "Voici la lettre : b."
+ },
+ {
+  "key": "elle fait: beu, comme ballon.",
+  "text": "Elle fait : beu, comme ballon.",
+  "say": "Elle fait : /bə/, comme ballon."
  },
  {
   "key": "b, comme ballon!",
   "text": "b, comme ballon !"
  },
  {
-  "key": "voici la lettre: c, comme canard.",
-  "text": "Voici la lettre : c, comme canard."
+  "key": "voici la lettre: c.",
+  "text": "Voici la lettre : c."
+ },
+ {
+  "key": "elle fait: keu, comme canard.",
+  "text": "Elle fait : keu, comme canard.",
+  "say": "Elle fait : /kə/, comme canard."
  },
  {
   "key": "c, comme canard!",
   "text": "c, comme canard !"
  },
  {
-  "key": "voici la lettre: d, comme dauphin.",
-  "text": "Voici la lettre : d, comme dauphin."
+  "key": "cherche la lettre: c.",
+  "text": "Cherche la lettre : c."
+ },
+ {
+  "key": "voici la lettre: d.",
+  "text": "Voici la lettre : d."
+ },
+ {
+  "key": "elle fait: deu, comme dauphin.",
+  "text": "Elle fait : deu, comme dauphin.",
+  "say": "Elle fait : /də/, comme dauphin."
  },
  {
   "key": "d, comme dauphin!",
   "text": "d, comme dauphin !"
+ },
+ {
+  "key": "cherche la lettre: d.",
+  "text": "Cherche la lettre : d."
  },
  {
   "key": "voici la lettre: euh, comme cheval.",
@@ -13716,28 +13777,46 @@
   "say": "[calmly] /ə/, comme cheval !"
  },
  {
-  "key": "voici la lettre: f, comme fusée.",
-  "text": "Voici la lettre : f, comme fusée."
+  "key": "voici la lettre: f.",
+  "text": "Voici la lettre : f."
+ },
+ {
+  "key": "elle fait: fff, comme fusée.",
+  "text": "Elle fait : fff, comme fusée.",
+  "say": "Elle fait : /fː/, comme fusée."
  },
  {
   "key": "f, comme fusée!",
   "text": "f, comme fusée !"
  },
  {
-  "key": "voici la lettre: g, comme gâteau.",
-  "text": "Voici la lettre : g, comme gâteau."
+  "key": "voici la lettre: g.",
+  "text": "Voici la lettre : g."
+ },
+ {
+  "key": "elle fait: gueu, comme gâteau.",
+  "text": "Elle fait : gueu, comme gâteau.",
+  "say": "Elle fait : /ɡə/, comme gâteau."
  },
  {
   "key": "g, comme gâteau!",
   "text": "g, comme gâteau !"
  },
  {
-  "key": "voici la lettre: hache, comme hibou.",
-  "text": "Voici la lettre : hache, comme hibou."
+  "key": "voici la lettre: hache.",
+  "text": "Voici la lettre : hache."
+ },
+ {
+  "key": "elle ne fait pas de bruit, comme hibou.",
+  "text": "Elle ne fait pas de bruit, comme hibou."
  },
  {
   "key": "hache, comme hibou!",
   "text": "hache, comme hibou !"
+ },
+ {
+  "key": "cherche la lettre: hache.",
+  "text": "Cherche la lettre : hache."
  },
  {
   "key": "voici la lettre: i, comme souris.",
@@ -13748,9 +13827,18 @@
   "text": "i, comme souris !"
  },
  {
-  "key": "voici la lettre: j, comme judo.",
-  "text": "Voici la lettre : j, comme judo.",
-  "say": "Voici la lettre : /ʒi/, comme judo."
+  "key": "cherche la lettre: i.",
+  "text": "Cherche la lettre : i."
+ },
+ {
+  "key": "voici la lettre: j.",
+  "text": "Voici la lettre : j.",
+  "say": "Voici la lettre : /ʒi/."
+ },
+ {
+  "key": "elle fait: jjj, comme judo.",
+  "text": "Elle fait : jjj, comme judo.",
+  "say": "Elle fait : /ʒː/, comme judo."
  },
  {
   "key": "j, comme judo!",
@@ -13758,9 +13846,14 @@
   "say": "[calmly] /ʒi/, comme judo !"
  },
  {
-  "key": "voici la lettre: k, comme kiwi.",
-  "text": "Voici la lettre : k, comme kiwi.",
-  "say": "Voici la lettre : /ka/, comme kiwi."
+  "key": "voici la lettre: k.",
+  "text": "Voici la lettre : k.",
+  "say": "Voici la lettre : /ka/."
+ },
+ {
+  "key": "elle fait: keu, comme kiwi.",
+  "text": "Elle fait : keu, comme kiwi.",
+  "say": "Elle fait : /kə/, comme kiwi."
  },
  {
   "key": "k, comme kiwi!",
@@ -13768,28 +13861,51 @@
   "say": "[calmly] /ka/, comme kiwi !"
  },
  {
-  "key": "voici la lettre: l, comme lune.",
-  "text": "Voici la lettre : l, comme lune."
+  "key": "voici la lettre: l.",
+  "text": "Voici la lettre : l."
+ },
+ {
+  "key": "elle fait: lll, comme lune.",
+  "text": "Elle fait : lll, comme lune.",
+  "say": "Elle fait : /lː/, comme lune."
  },
  {
   "key": "l, comme lune!",
   "text": "l, comme lune !"
  },
  {
-  "key": "voici la lettre: m, comme moto.",
-  "text": "Voici la lettre : m, comme moto."
+  "key": "voici la lettre: m.",
+  "text": "Voici la lettre : m."
+ },
+ {
+  "key": "elle fait: mmm, comme moto.",
+  "text": "Elle fait : mmm, comme moto.",
+  "say": "Elle fait : /mː/, comme moto."
  },
  {
   "key": "m, comme moto!",
   "text": "m, comme moto !"
  },
  {
-  "key": "voici la lettre: n, comme nuage.",
-  "text": "Voici la lettre : n, comme nuage."
+  "key": "cherche la lettre: m.",
+  "text": "Cherche la lettre : m."
+ },
+ {
+  "key": "voici la lettre: n.",
+  "text": "Voici la lettre : n."
+ },
+ {
+  "key": "elle fait: nnn, comme nuage.",
+  "text": "Elle fait : nnn, comme nuage.",
+  "say": "Elle fait : /nː/, comme nuage."
  },
  {
   "key": "n, comme nuage!",
   "text": "n, comme nuage !"
+ },
+ {
+  "key": "cherche la lettre: n.",
+  "text": "Cherche la lettre : n."
  },
  {
   "key": "voici la lettre: o, comme orange.",
@@ -13800,17 +13916,35 @@
   "text": "o, comme orange !"
  },
  {
-  "key": "voici la lettre: p, comme pomme.",
-  "text": "Voici la lettre : p, comme pomme."
+  "key": "cherche la lettre: o.",
+  "text": "Cherche la lettre : o."
+ },
+ {
+  "key": "voici la lettre: p.",
+  "text": "Voici la lettre : p."
+ },
+ {
+  "key": "elle fait: peu, comme pomme.",
+  "text": "Elle fait : peu, comme pomme.",
+  "say": "Elle fait : /pə/, comme pomme."
  },
  {
   "key": "p, comme pomme!",
   "text": "p, comme pomme !"
  },
  {
-  "key": "voici la lettre: q, comme quatre.",
-  "text": "Voici la lettre : q, comme quatre.",
-  "say": "Voici la lettre : /ky/, comme quatre."
+  "key": "cherche la lettre: p.",
+  "text": "Cherche la lettre : p."
+ },
+ {
+  "key": "voici la lettre: q.",
+  "text": "Voici la lettre : q.",
+  "say": "Voici la lettre : /ky/."
+ },
+ {
+  "key": "elle fait: keu, comme quatre.",
+  "text": "Elle fait : keu, comme quatre.",
+  "say": "Elle fait : /kə/, comme quatre."
  },
  {
   "key": "q, comme quatre!",
@@ -13818,28 +13952,47 @@
   "say": "[calmly] /ky/, comme quatre !"
  },
  {
-  "key": "voici la lettre: r, comme robot.",
-  "text": "Voici la lettre : r, comme robot."
+  "key": "voici la lettre: r.",
+  "text": "Voici la lettre : r."
+ },
+ {
+  "key": "elle fait: rrr, comme robot.",
+  "text": "Elle fait : rrr, comme robot.",
+  "say": "Elle fait : /ʁː/, comme robot."
  },
  {
   "key": "r, comme robot!",
   "text": "r, comme robot !"
  },
  {
-  "key": "voici la lettre: s, comme soleil.",
-  "text": "Voici la lettre : s, comme soleil."
+  "key": "voici la lettre: s.",
+  "text": "Voici la lettre : s."
+ },
+ {
+  "key": "elle fait: sss, comme soleil.",
+  "text": "Elle fait : sss, comme soleil.",
+  "say": "Elle fait : /sː/, comme soleil."
  },
  {
   "key": "s, comme soleil!",
   "text": "s, comme soleil !"
  },
  {
-  "key": "voici la lettre: t, comme tortue.",
-  "text": "Voici la lettre : t, comme tortue."
+  "key": "voici la lettre: t.",
+  "text": "Voici la lettre : t."
+ },
+ {
+  "key": "elle fait: teu, comme tortue.",
+  "text": "Elle fait : teu, comme tortue.",
+  "say": "Elle fait : /tə/, comme tortue."
  },
  {
   "key": "t, comme tortue!",
   "text": "t, comme tortue !"
+ },
+ {
+  "key": "cherche la lettre: t.",
+  "text": "Cherche la lettre : t."
  },
  {
   "key": "voici la lettre: u, comme lune.",
@@ -13850,41 +14003,70 @@
   "text": "u, comme lune !"
  },
  {
-  "key": "voici la lettre: v, comme vélo.",
-  "text": "Voici la lettre : v, comme vélo."
+  "key": "cherche la lettre: u.",
+  "text": "Cherche la lettre : u."
+ },
+ {
+  "key": "voici la lettre: v.",
+  "text": "Voici la lettre : v."
+ },
+ {
+  "key": "elle fait: vvv, comme vélo.",
+  "text": "Elle fait : vvv, comme vélo.",
+  "say": "Elle fait : /vː/, comme vélo."
  },
  {
   "key": "v, comme vélo!",
   "text": "v, comme vélo !"
  },
  {
-  "key": "voici la lettre: double vé, comme wagon.",
-  "text": "Voici la lettre : double vé, comme wagon."
+  "key": "voici la lettre: double vé.",
+  "text": "Voici la lettre : double vé."
+ },
+ {
+  "key": "elle fait: vvv, comme wagon.",
+  "text": "Elle fait : vvv, comme wagon.",
+  "say": "Elle fait : /vː/, comme wagon."
  },
  {
   "key": "double vé, comme wagon!",
   "text": "double vé, comme wagon !"
  },
  {
-  "key": "voici la lettre: x, comme taxi.",
-  "text": "Voici la lettre : x, comme taxi."
+  "key": "voici la lettre: x.",
+  "text": "Voici la lettre : x."
+ },
+ {
+  "key": "elle fait: ks, comme taxi.",
+  "text": "Elle fait : ks, comme taxi.",
+  "say": "Elle fait : /ks/, comme taxi."
  },
  {
   "key": "x, comme taxi!",
   "text": "x, comme taxi !"
  },
  {
-  "key": "voici la lettre: i grec, comme yoyo.",
-  "text": "Voici la lettre : i grec, comme yoyo."
+  "key": "voici la lettre: i grec.",
+  "text": "Voici la lettre : i grec."
+ },
+ {
+  "key": "elle fait: ye, comme yoyo.",
+  "text": "Elle fait : ye, comme yoyo.",
+  "say": "Elle fait : /jə/, comme yoyo."
  },
  {
   "key": "i grec, comme yoyo!",
   "text": "i grec, comme yoyo !"
  },
  {
-  "key": "voici la lettre: z, comme zèbre.",
-  "text": "Voici la lettre : z, comme zèbre.",
-  "say": "Voici la lettre : /zɛd/, comme zèbre."
+  "key": "voici la lettre: z.",
+  "text": "Voici la lettre : z.",
+  "say": "Voici la lettre : /zɛd/."
+ },
+ {
+  "key": "elle fait: zzz, comme zèbre.",
+  "text": "Elle fait : zzz, comme zèbre.",
+  "say": "Elle fait : /zː/, comme zèbre."
  },
  {
   "key": "z, comme zèbre!",
@@ -13930,6 +14112,188 @@
  {
   "key": "voici le chiffre: neuf.",
   "text": "Voici le chiffre : neuf."
+ },
+ {
+  "key": "voici le mot: le.",
+  "text": "Voici le mot : le.",
+  "say": "Voici le mot : /lə/."
+ },
+ {
+  "key": "tu as écrit: le!",
+  "text": "Tu as écrit : le !",
+  "say": "Tu as écrit : /lə/ !"
+ },
+ {
+  "key": "voici le mot: la.",
+  "text": "Voici le mot : la.",
+  "say": "Voici le mot : /la/."
+ },
+ {
+  "key": "tu as écrit: la!",
+  "text": "Tu as écrit : la !",
+  "say": "Tu as écrit : /la/ !"
+ },
+ {
+  "key": "voici le mot: il.",
+  "text": "Voici le mot : il.",
+  "say": "Voici le mot : /il/."
+ },
+ {
+  "key": "tu as écrit: il!",
+  "text": "Tu as écrit : il !",
+  "say": "Tu as écrit : /il/ !"
+ },
+ {
+  "key": "voici le mot: un.",
+  "text": "Voici le mot : un.",
+  "say": "Voici le mot : /œ̃/."
+ },
+ {
+  "key": "tu as écrit: un!",
+  "text": "Tu as écrit : un !",
+  "say": "Tu as écrit : /œ̃/ !"
+ },
+ {
+  "key": "voici le mot: et.",
+  "text": "Voici le mot : et.",
+  "say": "Voici le mot : /e/."
+ },
+ {
+  "key": "tu as écrit: et!",
+  "text": "Tu as écrit : et !",
+  "say": "Tu as écrit : /e/ !"
+ },
+ {
+  "key": "voici le mot: ma.",
+  "text": "Voici le mot : ma.",
+  "say": "Voici le mot : /ma/."
+ },
+ {
+  "key": "tu as écrit: ma!",
+  "text": "Tu as écrit : ma !",
+  "say": "Tu as écrit : /ma/ !"
+ },
+ {
+  "key": "voici le mot: une.",
+  "text": "Voici le mot : une.",
+  "say": "Voici le mot : /yn/."
+ },
+ {
+  "key": "tu as écrit: une!",
+  "text": "Tu as écrit : une !",
+  "say": "Tu as écrit : /yn/ !"
+ },
+ {
+  "key": "voici le mot: ami.",
+  "text": "Voici le mot : ami.",
+  "say": "Voici le mot : /ami/."
+ },
+ {
+  "key": "tu as écrit: ami!",
+  "text": "Tu as écrit : ami !",
+  "say": "Tu as écrit : /ami/ !"
+ },
+ {
+  "key": "voici le mot: lune.",
+  "text": "Voici le mot : lune.",
+  "say": "Voici le mot : /lyn/."
+ },
+ {
+  "key": "tu as écrit: lune!",
+  "text": "Tu as écrit : lune !",
+  "say": "Tu as écrit : /lyn/ !"
+ },
+ {
+  "key": "voici le mot: lui.",
+  "text": "Voici le mot : lui.",
+  "say": "Voici le mot : /lɥi/."
+ },
+ {
+  "key": "tu as écrit: lui!",
+  "text": "Tu as écrit : lui !",
+  "say": "Tu as écrit : /lɥi/ !"
+ },
+ {
+  "key": "voici le mot: elle.",
+  "text": "Voici le mot : elle.",
+  "say": "Voici le mot : /ɛl/."
+ },
+ {
+  "key": "tu as écrit: elle!",
+  "text": "Tu as écrit : elle !",
+  "say": "Tu as écrit : /ɛl/ !"
+ },
+ {
+  "key": "trouve la même lettre, en capitale!",
+  "text": "Trouve la même lettre, en capitale !"
+ },
+ {
+  "key": "trouve la même lettre, en script!",
+  "text": "Trouve la même lettre, en script !"
+ },
+ {
+  "key": "trouve la même lettre, en attaché!",
+  "text": "Trouve la même lettre, en attaché !"
+ },
+ {
+  "key": "tu sais tracer des traits bien droits!",
+  "text": "Tu sais tracer des traits bien droits !"
+ },
+ {
+  "key": "tu sais tracer des traits penchés!",
+  "text": "Tu sais tracer des traits penchés !"
+ },
+ {
+  "key": "tu sais écrire les grandes lettres rondes!",
+  "text": "Tu sais écrire les grandes lettres rondes !"
+ },
+ {
+  "key": "tu sais écrire les chiffres jusqu'à cinq!",
+  "text": "Tu sais écrire les chiffres jusqu'à cinq !"
+ },
+ {
+  "key": "tu sais écrire tous les chiffres!",
+  "text": "Tu sais écrire tous les chiffres !"
+ },
+ {
+  "key": "tu sais écrire les lettres rondes attachées!",
+  "text": "Tu sais écrire les lettres rondes attachées !"
+ },
+ {
+  "key": "tu sais écrire des lettres qui montent et qui descendent!",
+  "text": "Tu sais écrire des lettres qui montent et qui descendent !"
+ },
+ {
+  "key": "tu sais faire les ponts des lettres attachées!",
+  "text": "Tu sais faire les ponts des lettres attachées !"
+ },
+ {
+  "key": "tu reconnais une lettre, de trois façons!",
+  "text": "Tu reconnais une lettre, de trois façons !"
+ },
+ {
+  "key": "tu sais faire les boucles des lettres attachées!",
+  "text": "Tu sais faire les boucles des lettres attachées !"
+ },
+ {
+  "key": "tu sais écrire sous la ligne!",
+  "text": "Tu sais écrire sous la ligne !"
+ },
+ {
+  "key": "tu sais écrire toutes les lettres attachées!",
+  "text": "Tu sais écrire toutes les lettres attachées !"
+ },
+ {
+  "key": "tu sais attacher les lettres!",
+  "text": "Tu sais attacher les lettres !"
+ },
+ {
+  "key": "tu sais écrire des mots attachés!",
+  "text": "Tu sais écrire des mots attachés !"
+ },
+ {
+  "key": "tu sais écrire de mémoire!",
+  "text": "Tu sais écrire de mémoire !"
  },
  {
   "key": "sept",

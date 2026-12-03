@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { COUNT_LEVELS, NUMBER_WORDS as W, THINGS } from '../../src/content/counting.ts';
 import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
 import { DECOY_SYLLABLES, PIC_WORDS, READING_LEVELS, foundLine, ipa, listenLine, soundIpa, spokenParts, spokenSyllables, wordLine, type Item, type PicWord } from '../../src/content/reading.ts';
-import { LETTER_SPEECH, WRITING_LEVELS } from '../../src/content/writing.ts';
+import { CURSIVE_WORDS, LETTER_SPEECH, letterSound, wordDone, wordIntro, WRITING_LEVELS } from '../../src/content/writing.ts';
 import { BLOCK_NAMES } from '../../src/pixel.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
@@ -349,17 +349,31 @@ for (const level of READING_LEVELS) {
 // ---------------------------------------------------------------- Écrire
 // letter names the voice got wrong when written (« euh » hesitant, « k » English): in IPA
 const LETTER_IPA: Record<string, string> = { euh: 'ə', j: 'ʒi', k: 'ka', q: 'ky', z: 'zɛd' }; // « j » written: the voice said « gé »
-for (const l of Object.values(LETTER_SPEECH)) {
+for (const [c, l] of Object.entries(LETTER_SPEECH)) {
   const x = LETTER_IPA[l.name];
-  if (x) {
-    addSay(`Voici la lettre : ${l.name}, comme ${l.ex}.`, `Voici la lettre : /${x}/, comme ${l.ex}.`);
-    addSay(`${l.name}, comme ${l.ex} !`, `/${x}/, comme ${l.ex} !`);
-  } else {
-    add(`Voici la lettre : ${l.name}, comme ${l.ex}.`);
-    add(`${l.name}, comme ${l.ex} !`);
+  const named = (t: string) => (x ? addSay(t.replace('NAME', l.name), t.replace('NAME', `/${x}/`)) : add(t.replace('NAME', l.name)));
+  // a vowel: its name with its word; a consonant: its name, then its sound with its word (letterIntro())
+  if (l.sound === undefined) named(`Voici la lettre : NAME, comme ${l.ex}.`);
+  else {
+    named('Voici la lettre : NAME.');
+    // the sound alone, in IPA (written out, « lll » or « beu » would be spelled or read as a word)
+    if (l.sound) addSay(letterSound(c), `Elle fait : /${l.ipa}/, comme ${l.ex}.`);
+    else add(letterSound(c));
   }
+  named(`NAME, comme ${l.ex} !`);
+  // « Trois façons d'écrire »: the clue after a 2nd mistake (« Ça, c'est la lettre : … » is Kaze's)
+  if (WRITING_LEVELS.some((v) => v.kind === 'forms' && v.chars.includes(c))) named('Cherche la lettre : NAME.');
 }
 for (const n of range(0, 9)) add(`Voici le chiffre : ${W[n]}.`);
+// words in cursive, said in IPA (a short word alone could sound English)
+for (const [w, x] of Object.entries(CURSIVE_WORDS)) {
+  addSay(wordIntro(w), `Voici le mot : /${x}/.`);
+  addSay(wordDone(w), `Tu as écrit : /${x}/ !`);
+}
+// « Trois façons d'écrire » (games/forms.ts: a record the scan does not follow)
+for (const f of ['en capitale', 'en script', 'en attaché']) add(`Trouve la même lettre, ${f} !`);
+// what each level taught, on the reward screen
+for (const l of WRITING_LEVELS) if (l.learned) add(l.learned);
 
 // ---------------------------------------------------------------- Compter
 // each template only with the numbers the games can use

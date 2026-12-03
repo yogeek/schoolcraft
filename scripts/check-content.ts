@@ -4,7 +4,7 @@ import { COUNT_CHAPTERS, COUNT_LEVELS, DICE, NUMBER_WORDS, THINGS } from '../src
 import { HEROES, regions } from '../src/content/heroes.ts';
 import { ARTICLES, decode, DECOY_SYLLABLES, graphemes, PIC_WORDS, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS } from '../src/content/reading.ts';
 import { TIPS } from '../src/content/tips.ts';
-import { GLYPHS, LETTER_SPEECH, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
+import { CURSIVE_WORDS, GLYPHS, LETTER_SPEECH, NO_JOIN_AFTER, V6_WRITE_MAP, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const errors: string[] = [];
@@ -184,20 +184,54 @@ for (const t of THINGS) {
 const isPath = /^M[\d\s.,MLHVCSQTAZmlhvcsqtaz-]+$/;
 for (const g of GLYPHS) {
   const who = `Tracé « ${g.char} » (${g.script})`;
+  const word = g.char.length > 1;
   if (!g.strokes.length) err(`${who} : aucun trait`);
   for (const d of g.strokes) {
     if (!isPath.test(d)) err(`${who} : trait invalide « ${d} »`);
+    if (/[a-z]/.test(d)) err(`${who} : coordonnées relatives (minuscules) dans « ${d} », seules les absolues sont prises en charge`);
     const nums = d.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
-    if (nums.some((n) => n < 0 || n > 100)) err(`${who} : un point sort de la boîte (0 à 100)`);
+    if (nums.some((n) => n < 0 || n > (word ? g.w : 100))) err(`${who} : un point sort de la boîte (0 à ${word ? g.w : 100})`);
   }
-  if (g.w < 30 || g.w > 100) err(`${who} : largeur ${g.w} (de 30 à 100)`);
-  if (g.script !== 'dig' && !LETTER_SPEECH[g.char.toLowerCase()]) err(`${who} : pas de nom pour la voix`);
+  if (word) {
+    // a word in cursive: one stroke for the word (then the dots and bars), its letters known, said in IPA
+    if (g.script !== 'cur') err(`${who} : un mot s'écrit en attaché`);
+    if (g.w < 30 || g.w > 220) err(`${who} : largeur ${g.w} (de 30 à 220 pour un mot)`);
+    if (!CURSIVE_WORDS[g.char]) err(`${who} : pas de prononciation (API) dans CURSIVE_WORDS`);
+    [...g.char.slice(0, -1)].forEach((c) => NO_JOIN_AFTER.includes(c) && err(`${who} : la lettre « ${c} » ne s'attache pas à la suivante ici`));
+    for (const c of g.char) if (!GLYPHS.some((x) => x.script === 'cur' && x.char === c)) err(`${who} : pas de tracé pour la lettre « ${c} »`);
+  } else {
+    if (g.w < 30 || g.w > 100) err(`${who} : largeur ${g.w} (de 30 à 100)`);
+    if (g.script !== 'dig' && !LETTER_SPEECH[g.char.toLowerCase()]) err(`${who} : pas de nom pour la voix`);
+  }
+}
+for (const [l, s] of Object.entries(LETTER_SPEECH)) {
+  // a consonant says its name, then its sound (in IPA for the recorded voice); a vowel, its name only
+  if (s.sound && !s.ipa) err(`Lettre « ${l} » : son « ${s.sound} » sans API pour la voix`);
+  if ('aeiou'.includes(l) !== (s.sound === undefined)) err(`Lettre « ${l} » : seules les consonnes ont un son à part (« Elle fait : … »)`);
 }
 WRITING_LEVELS.forEach((l, i) => {
   const where = `Écrire, niveau ${i + 1} (${l.name})`;
   if (!l.intro.trim()) err(`${where} : consigne vide`);
-  if (l.chars.length < 2) err(`${where} : au moins 2 lettres`);
+  // each game asks 5 questions and never asks the same thing twice while others are left
+  if (l.chars.length < 5) err(`${where} : ${l.chars.length} éléments, il en faut au moins 5 (une partie a 5 questions)`);
+  if (new Set(l.chars).size !== l.chars.length) err(`${where} : un élément est en double`);
   for (const c of l.chars) if (!GLYPHS.some((g) => g.script === l.script && g.char === c)) err(`${where} : pas de tracé pour « ${c} »`);
+  if (!l.learned?.trim()) err(`${where} : il manque la phrase « learned » (ce que l'enfant a appris)`);
+  else if (LIAISON.test(l.learned)) err(`${where} : « ${l.learned} » fait une liaison avant une voyelle`);
+  if (l.kind === 'forms') {
+    // three forms of each letter: capital and script come from the font, cursive from its strokes
+    if (l.script !== 'cur') err(`${where} : les trois écritures se cherchent parmi les lettres cursives`);
+    for (const c of l.chars) if (c.length !== 1 || !LETTER_SPEECH[c]) err(`${where} : « ${c} » n'est pas une lettre`);
+    // the cursive form of a letter must have been traced before this level
+    const before = new Set(WRITING_LEVELS.slice(0, i).filter((x) => x.script === 'cur' && x.kind !== 'forms').flatMap((x) => x.chars));
+    for (const c of l.chars) if (!before.has(c)) err(`${where} : « ${c} » n'a pas encore été tracée en attaché`);
+  }
+  if (l.memory && l.fade) err(`${where} : un niveau sans modèle n'a pas d'estompage`);
+});
+if (V6_WRITE_MAP.length !== 13 || V6_WRITE_MAP[0] !== 0) err(`Écrire : V6_WRITE_MAP doit avoir 13 cases (0, puis les 12 anciens niveaux)`);
+V6_WRITE_MAP.slice(1).forEach((n, i) => {
+  if (n < 1 || n > WRITING_LEVELS.length) err(`Écrire : V6_WRITE_MAP[${i + 1}] = ${n} n'est pas un niveau`);
+  if (i > 0 && n <= V6_WRITE_MAP[i]) err(`Écrire : V6_WRITE_MAP doit garder l'ordre des niveaux`);
 });
 
 // ---------------------------------------------------------------- idées pour les parents
