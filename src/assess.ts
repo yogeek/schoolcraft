@@ -116,8 +116,9 @@ export interface CheckIn {
 }
 
 /** Pick `n` different elements at random. */
-function pick<T>(list: T[], n: number, random: () => number): T[] {
-  const a = list.slice();
+function pick<T extends { label: string }>(list: T[], n: number, random: () => number): T[] {
+  // two levels can draw the same item (« compter 4 »): each label once
+  const a = list.filter((x, i) => list.findIndex((y) => y.label === x.label) === i);
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];

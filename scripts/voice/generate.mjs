@@ -174,7 +174,18 @@ function markChars(line, sent) {
   return out;
 }
 
-const W = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'];
+// speech-to-text writes numbers as digits: compare them as words, up to a hundred (« Niveau 32. », « cinquante-trois »)
+const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+const TENS = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante'];
+const word = (n) => {
+  if (n < 20) return UNITS[n];
+  if (n === 100) return 'cent';
+  if (n >= 80) return n === 80 ? 'quatre-vingts' : `quatre-vingt-${UNITS[n - 80]}`;
+  const t = n < 70 ? Math.floor(n / 10) : 6;
+  const u = n - t * 10;
+  return u === 0 ? TENS[t] : u === 1 || u === 11 ? `${TENS[t]} et ${UNITS[u]}` : `${TENS[t]}-${UNITS[u]}`;
+};
+const W = Array.from({ length: 101 }, (_, n) => word(n));
 const plain = (s) =>
   s
     .replace(/\b(\d+)\b/g, (d) => W[Number(d)] ?? d)
