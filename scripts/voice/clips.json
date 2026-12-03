@@ -48371,5 +48371,15 @@
   "sttCost": 1,
   "stt": "Puis il rentre à la maison pour raconter son voyage",
   "score": 1
+ },
+ "quelle image finit comme: mur?": {
+  "file": "e8a952fc-ad72e0.mp3",
+  "text": "Quelle image finit comme : mur ?",
+  "sent": "Quelle image finit comme : le mur ?",
+  "dur": 2.56,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Quelle image finit comme le mur",
+  "score": 1
  }
 }
