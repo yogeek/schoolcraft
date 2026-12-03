@@ -93,10 +93,11 @@ function kazeGame(tier: number): Game {
       while (options.size < count) options.add(rand(KAZE_LETTERS));
       r.choices.classList.add('kaze', `kz-n-${count}`, `kz-t-${tier}`);
       r.choices.style.setProperty('--n', String(count));
-      buttons = shuffle([...options]).map((l, i) => {
-        // a throwing star that spins, the letter upright in its middle; the star drifts around
+      buttons = shuffle([...options]).map((l) => {
+        // a throwing star that spins, the letter upright in its middle. The stars drift around all
+        // together (the same path, in step): they never come over one another, so a tap meant for
+        // one star never lands on its neighbour
         const b = h('button', { class: `choice shuriken tier-${tier}`, 'aria-label': `la lettre ${letterName(l)}` }, h('span', { class: 'star', html: STAR }), h('span', { class: 'glyph' }, shown(l)));
-        if (!reducedMotion()) b.style.animationDelay = `${-i * 1.3}s`;
         b.onclick = () => void pick(r, l, b);
         return b;
       });

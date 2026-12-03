@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COUNT_LEVELS, NUMBER_WORDS as W, THINGS } from '../../src/content/counting.ts';
-import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
+import { GAME_INTROS, HEROES, STORIES } from '../../src/content/heroes.ts';
 import { DECOY_SYLLABLES, PIC_WORDS, READING_LEVELS, foundLine, ipa, listenLine, soundIpa, spokenParts, spokenSyllables, wordLine, type Item, type PicWord } from '../../src/content/reading.ts';
 import { LETTER_SPEECH, WRITING_LEVELS } from '../../src/content/writing.ts';
 import { BLOCK_NAMES } from '../../src/pixel.ts';
@@ -427,6 +427,16 @@ for (const a of range(1, 10))
     if (a + b <= 10) add(`${W[a]} plus ${W[b]}, ça fait ${W[a + b]} !`);
     if (a - b >= 1) add(`${W[a]} moins ${W[b]}, ça fait ${W[a - b]} !`);
   }
+
+// ---------------------------------------------------------------- the friends' stories (screens/heroes.ts)
+// told when a friend wakes up, and from the album; the three pictures reuse the « mouton… » clips
+for (const hero of HEROES) {
+  const story = STORIES[hero.id];
+  if (!story) continue;
+  add(`Écoute l'histoire ${/^[aeiouyéèh]/i.test(hero.name) ? `d'${hero.name}` : `de ${hero.name}`} !`);
+  for (const l of story.lines) add(l);
+  add(story.question);
+}
 
 const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');

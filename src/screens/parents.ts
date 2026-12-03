@@ -6,11 +6,12 @@ import { HEROES } from '../content/heroes';
 import { TIPS } from '../content/tips';
 import { ACTIVITY_NAMES, applyGrade, CHAPTERS, chapterOf, currentLevel, GRADE_NAMES, LEVEL_NAMES, MAX_LEVEL, parentSetLevel, totalStars, unlockedLevel } from '../levels';
 import { foxSVG } from '../pixel';
-import { playedMinutes, resetPlayClock } from '../playtime';
+import { addExtraToday, DAY_LIMITS, dayLimitMin, EXTRA_MIN, limitKind, playedMinutes, resetPlayClock, setDayLimit, SITTING_LIMITS, todayMinutes } from '../playtime';
 import { currentProfile, keepSaves, profileName, profiles, resetAll, save, state, today, totalBlocks, type ActivityId, type Grade } from '../state';
 import { childrenCard } from './profiles';
 import { bubble, h, modal, topBar } from '../ui';
 import type { Ctx } from './types';
+import { adaptationsCard, alertsCard, checkInCard, fluencyCard, methodCard } from './parentsTools';
 import { markParentsSeen } from './welcome';
 
 /** The voice is the device's own: the parents can pick another one and listen to it. */
@@ -103,8 +104,6 @@ export function parentGate(onOk: () => void): void {
   });
   setTimeout(() => input.focus(), 50);
 }
-
-const LIMITS = [0, 10, 15, 20, 30, 45];
 
 /** Skills shown to the parents, grouped by the stats key prefixes the games use. */
 const SKILLS: Record<ActivityId, { label: string; prefixes: string[]; chips?: boolean }[]> = {
@@ -248,7 +247,7 @@ export function parentsScreen(ctx: Ctx): void {
 
   // play-time limit
   const limit = h('select', { 'aria-label': 'Temps de jeu' });
-  for (const m of LIMITS) {
+  for (const m of SITTING_LIMITS) {
     const opt = h('option', { value: String(m) }, m === 0 ? 'Pas de limite' : `${m} minutes`);
     if (m === state.settings.limitMin) opt.selected = true;
     limit.append(opt);
@@ -259,6 +258,18 @@ export function parentsScreen(ctx: Ctx): void {
     state.settings.limitMin = Number(limit.value);
     save();
     limitSaved.textContent = '✓ enregistré';
+  };
+  // daily limit, on top of the sitting
+  const dayLimit = h('select', { 'aria-label': 'Temps de jeu par jour' });
+  for (const m of DAY_LIMITS) {
+    const opt = h('option', { value: String(m) }, m === 0 ? 'Pas de limite' : `${m} minutes`);
+    if (m === dayLimitMin()) opt.selected = true;
+    dayLimit.append(opt);
+  }
+  const daySaved = h('span', { class: 'saved', role: 'status' }, '');
+  dayLimit.onchange = () => {
+    setDayLimit(Number(dayLimit.value));
+    daySaved.textContent = '✓ enregistré';
   };
   const restart = h('button', { class: 'btn small' }, 'Remettre le compteur à zéro');
   restart.onclick = () => {
@@ -296,6 +307,7 @@ export function parentsScreen(ctx: Ctx): void {
         'div',
         { class: 'cards' },
         childrenCard(ctx),
+        alertsCard() ?? '',
         h(
           'section',
           { class: 'card' },
@@ -320,22 +332,13 @@ export function parentsScreen(ctx: Ctx): void {
             h('span', { class: 'chip box1' }, 'à revoir'),
           ),
         ),
+        fluencyCard(),
+        checkInCard(),
         section('sounds'),
         section('write'),
         section('count'),
-        h(
-          'section',
-          { class: 'card' },
-          h('h2', {}, 'Notre méthode'),
-          h(
-            'ul',
-            { class: 'method' },
-            h('li', {}, h('b', {}, 'Lire : '), 'd’abord les sons de la langue à l’oral (syllabes, rimes, premier son), puis le lien lettre-son enseigné pas à pas, la fusion en syllabes, des mots déchiffrables, puis des phrases. La voix ne lit jamais à la place de l’enfant, sauf pour aider après une erreur (programmes 2025, guide du Conseil scientifique de l’Éducation nationale).'),
-            h('li', {}, h('b', {}, 'Écrire : '), 'voir, entendre et tracer la lettre en même temps aide à la reconnaître et à la lire (travaux de Bara, Gentaz et Colé ; Longcamp). Capitales, chiffres, puis cursive par familles de gestes. Le tracé au doigt complète le crayon, il ne le remplace pas.'),
-            h('li', {}, h('b', {}, 'Compter : '), 'un plateau en ligne où l’on dit les nombres en avançant (Siegler et Ramani), le coup d’œil sur les dés et le cadre de dix, la décomposition (« combien sont cachés ? », la situation de référence du guide CP), puis le calcul et les petits problèmes.'),
-            h('li', {}, h('b', {}, 'Motivation : '), 'des félicitations pour l’effort et la persévérance, jamais de punition, des récompenses liées au jeu, et des révisions espacées des notions fragiles.'),
-          ),
-        ),
+        methodCard(),
+        adaptationsCard(),
         voiceCard(ctx),
         h(
           'section',
@@ -349,6 +352,13 @@ export function parentsScreen(ctx: Ctx): void {
           ),
           playInfo,
           restart,
+          h('label', { class: 'field' }, 'Par jour, au plus ', dayLimit, ' ', daySaved),
+          h('p', {}, `Aujourd’hui : ${todayMinutes()} min de jeu.`),
+          h(
+            'p',
+            { class: 'muted' },
+            'L’Organisation mondiale de la santé (2019) conseille au plus une heure d’écran par jour avant 5 ans, et l’Académie américaine de pédiatrie environ une heure de programmes de qualité entre 2 et 5 ans, si possible avec un adulte. Quand la limite du jour est atteinte, le jeu dit « À demain » jusqu’au lendemain. Deux minutes avant une limite, Pixel n’invite plus à commencer un nouveau jeu.',
+          ),
         ),
         h(
           'section',
@@ -363,9 +373,10 @@ export function parentsScreen(ctx: Ctx): void {
   );
 }
 
-/** Time is up: a calm screen. Only a parent can start again. */
+/** Time is up: a calm screen. Only a parent can start again. The daily limit lasts until tomorrow. */
 export function pauseScreen(ctx: Ctx): void {
-  const speech = "C'est l'heure de faire une pause ! Pixel va faire une sieste. Reviens jouer plus tard !";
+  const day = limitKind() === 'day';
+  const speech = day ? "C'est fini pour aujourd'hui ! Pixel va dormir. On rejoue demain !" : "C'est l'heure de faire une pause ! Pixel va faire une sieste. Reviens jouer plus tard !";
   const fox = h('button', { class: 'fox-btn sleeping', 'aria-label': 'Pixel dort', html: foxSVG(160, true) });
   fox.onclick = () => {
     sfx.unlock();
@@ -376,13 +387,14 @@ export function pauseScreen(ctx: Ctx): void {
   parents.onclick = () =>
     parentGate(() =>
       modal({
-        title: 'Temps de jeu terminé',
-        body: [h('p', {}, `${playedMinutes()} min de jeu dans cette séance.`)],
+        title: day ? 'Temps de jeu du jour terminé' : 'Temps de jeu terminé',
+        body: [h('p', {}, day ? `${todayMinutes()} min de jeu aujourd’hui.` : `${playedMinutes()} min de jeu dans cette séance.`)],
         actions: [
           {
-            label: 'Laisser rejouer',
+            label: day ? `Encore ${EXTRA_MIN} minutes` : 'Laisser rejouer',
             cls: 'green',
             onClick: () => {
+              if (day) addExtraToday();
               resetPlayClock();
               ctx.go('home');
             },
@@ -394,11 +406,11 @@ export function pauseScreen(ctx: Ctx): void {
   ctx.root.append(
     h(
       'main',
-      { class: 'screen pause' },
+      { class: `screen pause${day ? ' day-over' : ''}` },
       h('div', { class: 'topbar' }),
       h('div', { class: 'zzz', 'aria-hidden': 'true' }, 'Z z z'),
-      h('div', { class: 'hero' }, fox, bubble("C'est l'heure de la pause !")),
-      h('p', { class: 'pause-note' }, 'Le temps de jeu choisi est terminé.'),
+      h('div', { class: 'hero' }, fox, bubble(day ? 'À demain !' : "C'est l'heure de la pause !")),
+      h('p', { class: 'pause-note' }, day ? 'Le temps de jeu de la journée est terminé.' : 'Le temps de jeu choisi est terminé.'),
       parents,
       h('div', { class: 'ground' }),
     ),

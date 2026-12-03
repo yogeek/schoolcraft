@@ -698,6 +698,10 @@
   "text": "Avec les blocs, tu construis ta maison."
  },
  {
+  "key": "bientôt l'heure de la pause!",
+  "text": "Bientôt l'heure de la pause !"
+ },
+ {
   "key": "bravo, tu as fini l'aventure du jour!",
   "text": "Bravo, tu as fini l'aventure du jour !"
  },
@@ -732,6 +736,10 @@
  {
   "key": "à toi de trouver la suite!",
   "text": "À toi de trouver la suite !"
+ },
+ {
+  "key": "construis ta tour à côté de ta maison!",
+  "text": "Construis ta tour à côté de ta maison !"
  },
  {
   "key": "bravo, tu as réussi le défi!",
@@ -842,6 +850,14 @@
   "text": "Touche celui qui brille pour le colorier."
  },
  {
+  "key": "bravo, tu as bien écouté!",
+  "text": "Bravo, tu as bien écouté !"
+ },
+ {
+  "key": "écoute bien!",
+  "text": "Écoute bien !"
+ },
+ {
   "key": "on continue le coloriage!",
   "text": "On continue le coloriage !"
  },
@@ -864,6 +880,18 @@
  {
   "key": "touche le mot: avion!",
   "text": "Touche le mot : avion !"
+ },
+ {
+  "key": "c'est fini pour aujourd'hui!",
+  "text": "C'est fini pour aujourd'hui !"
+ },
+ {
+  "key": "pixel va dormir.",
+  "text": "Pixel va dormir."
+ },
+ {
+  "key": "on rejoue demain!",
+  "text": "On rejoue demain !"
  },
  {
   "key": "c'est l'heure de faire une pause!",
@@ -1084,10 +1112,6 @@
  {
   "key": "le c, le k et le q font le même son.",
   "text": "Le c, le k et le q font le même son."
- },
- {
-  "key": "écoute bien!",
-  "text": "Écoute bien !"
  },
  {
   "key": "devant le e et le i, le c et le g changent de son!",
@@ -16335,5 +16359,349 @@
  {
   "key": "dix moins quatre, ça fait six!",
   "text": "dix moins quatre, ça fait six !"
+ },
+ {
+  "key": "écoute l'histoire de kaze!",
+  "text": "Écoute l'histoire de Kaze !"
+ },
+ {
+  "key": "kaze court dans la forêt, plus vite que le vent.",
+  "text": "Kaze court dans la forêt, plus vite que le vent."
+ },
+ {
+  "key": "soudain, il entend un petit bruit.",
+  "text": "Soudain, il entend un petit bruit."
+ },
+ {
+  "key": "un lapin est coincé sous une grosse branche!",
+  "text": "Un lapin est coincé sous une grosse branche !"
+ },
+ {
+  "key": "kaze soulève la branche, tout doucement.",
+  "text": "Kaze soulève la branche, tout doucement."
+ },
+ {
+  "key": "le lapin est libre, et il fait un bisou à kaze.",
+  "text": "Le lapin est libre, et il fait un bisou à Kaze."
+ },
+ {
+  "key": "qui était coincé sous la branche?",
+  "text": "Qui était coincé sous la branche ?"
+ },
+ {
+  "key": "écoute l'histoire de flammèche!",
+  "text": "Écoute l'histoire de Flammèche !"
+ },
+ {
+  "key": "c'est l'anniversaire de flammèche.",
+  "text": "C'est l'anniversaire de Flammèche."
+ },
+ {
+  "key": "ses amis ont fait un gâteau au chocolat.",
+  "text": "Ses amis ont fait un gâteau au chocolat."
+ },
+ {
+  "key": "mais il fait nuit, et on ne voit rien!",
+  "text": "Mais il fait nuit, et on ne voit rien !"
+ },
+ {
+  "key": "flammèche fait une petite lumière, toute douce.",
+  "text": "Flammèche fait une petite lumière, toute douce."
+ },
+ {
+  "key": "tout le monde voit le gâteau, et chante très fort.",
+  "text": "Tout le monde voit le gâteau, et chante très fort."
+ },
+ {
+  "key": "qu'est-ce que les amis ont fait pour flammèche?",
+  "text": "Qu'est-ce que les amis ont fait pour Flammèche ?"
+ },
+ {
+  "key": "écoute l'histoire de corail!",
+  "text": "Écoute l'histoire de Corail !"
+ },
+ {
+  "key": "corail navigue sur son bateau.",
+  "text": "Corail navigue sur son bateau."
+ },
+ {
+  "key": "elle regarde la mer avec ses lunettes.",
+  "text": "Elle regarde la mer avec ses lunettes."
+ },
+ {
+  "key": "là-bas, elle voit une petite île.",
+  "text": "Là-bas, elle voit une petite île."
+ },
+ {
+  "key": "sur la plage, il y a un coffre plein de bonbons!",
+  "text": "Sur la plage, il y a un coffre plein de bonbons !"
+ },
+ {
+  "key": "corail partage les bonbons avec tous ses amis.",
+  "text": "Corail partage les bonbons avec tous ses amis."
+ },
+ {
+  "key": "qu'est-ce qu'il y avait dans le coffre?",
+  "text": "Qu'est-ce qu'il y avait dans le coffre ?"
+ },
+ {
+  "key": "écoute l'histoire de bulle!",
+  "text": "Écoute l'histoire de Bulle !"
+ },
+ {
+  "key": "bulle flotte au-dessus de la rivière.",
+  "text": "Bulle flotte au-dessus de la rivière."
+ },
+ {
+  "key": "un petit poisson saute hors de l'eau.",
+  "text": "Un petit poisson saute hors de l’eau."
+ },
+ {
+  "key": "le poisson lui dit: bonjour bulle, on joue ensemble?",
+  "text": "Le poisson lui dit : Bonjour Bulle, on joue ensemble ?"
+ },
+ {
+  "key": "bulle et le poisson jouent à cache-cache dans les vagues.",
+  "text": "Bulle et le poisson jouent à cache-cache dans les vagues."
+ },
+ {
+  "key": "le soir, bulle s'endort sur une feuille.",
+  "text": "Le soir, Bulle s’endort sur une feuille."
+ },
+ {
+  "key": "avec qui bulle a-t-elle joué?",
+  "text": "Avec qui Bulle a-t-elle joué ?"
+ },
+ {
+  "key": "écoute l'histoire de tao!",
+  "text": "Écoute l'histoire de Tao !"
+ },
+ {
+  "key": "tao s'entraîne au kung-fu dans le jardin.",
+  "text": "Tao s'entraîne au kung-fu dans le jardin."
+ },
+ {
+  "key": "il voit une petite fourmi qui porte une miette de pain.",
+  "text": "Il voit une petite fourmi qui porte une miette de pain."
+ },
+ {
+  "key": "la miette est bien trop lourde pour elle!",
+  "text": "La miette est bien trop lourde pour elle !"
+ },
+ {
+  "key": "tao porte la miette jusqu'à la maison de la fourmi.",
+  "text": "Tao porte la miette jusqu’à la maison de la fourmi."
+ },
+ {
+  "key": "la fourmi dit merci.",
+  "text": "La fourmi dit merci."
+ },
+ {
+  "key": "tao est fort, et il est gentil!",
+  "text": "Tao est fort, et il est gentil !"
+ },
+ {
+  "key": "quel animal tao a-t-il aidé?",
+  "text": "Quel animal Tao a-t-il aidé ?"
+ },
+ {
+  "key": "écoute l'histoire de pousse!",
+  "text": "Écoute l'histoire de Pousse !"
+ },
+ {
+  "key": "pousse se promène dans un jardin tout gris.",
+  "text": "Pousse se promène dans un jardin tout gris."
+ },
+ {
+  "key": "il n'y a pas une seule fleur.",
+  "text": "Il n'y a pas une seule fleur."
+ },
+ {
+  "key": "pousse chante une chanson magique.",
+  "text": "Pousse chante une chanson magique."
+ },
+ {
+  "key": "aussitôt, des tulipes poussent partout!",
+  "text": "Aussitôt, des tulipes poussent partout !"
+ },
+ {
+  "key": "les papillons arrivent pour voir les belles couleurs.",
+  "text": "Les papillons arrivent pour voir les belles couleurs."
+ },
+ {
+  "key": "quelles fleurs ont poussé dans le jardin?",
+  "text": "Quelles fleurs ont poussé dans le jardin ?"
+ },
+ {
+  "key": "écoute l'histoire de luna!",
+  "text": "Écoute l'histoire de Luna !"
+ },
+ {
+  "key": "luna prépare un tour de magie.",
+  "text": "Luna prépare un tour de magie."
+ },
+ {
+  "key": "elle pose son grand chapeau sur la table.",
+  "text": "Elle pose son grand chapeau sur la table."
+ },
+ {
+  "key": "elle dit: abracadabra!",
+  "text": "Elle dit : Abracadabra !"
+ },
+ {
+  "key": "et hop, un petit poussin sort du chapeau!",
+  "text": "Et hop, un petit poussin sort du chapeau !"
+ },
+ {
+  "key": "tout le monde applaudit très fort.",
+  "text": "Tout le monde applaudit très fort."
+ },
+ {
+  "key": "qu'est-ce qui est sorti du chapeau?",
+  "text": "Qu'est-ce qui est sorti du chapeau ?"
+ },
+ {
+  "key": "écoute l'histoire d'orageon!",
+  "text": "Écoute l'histoire d'Orageon !"
+ },
+ {
+  "key": "orageon est un petit nuage tout gris.",
+  "text": "Orageon est un petit nuage tout gris."
+ },
+ {
+  "key": "dans le potager, les salades sont toutes sèches.",
+  "text": "Dans le potager, les salades sont toutes sèches."
+ },
+ {
+  "key": "les salades ont très soif!",
+  "text": "Les salades ont très soif !"
+ },
+ {
+  "key": "orageon fait tomber la pluie, tout doucement.",
+  "text": "Orageon fait tomber la pluie, tout doucement."
+ },
+ {
+  "key": "le soleil revient, et les salades sont toutes vertes.",
+  "text": "Le soleil revient, et les salades sont toutes vertes."
+ },
+ {
+  "key": "qui avait soif?",
+  "text": "Qui avait soif ?"
+ },
+ {
+  "key": "écoute l'histoire de robo!",
+  "text": "Écoute l'histoire de Robo !"
+ },
+ {
+  "key": "robo range sa chambre.",
+  "text": "Robo range sa chambre."
+ },
+ {
+  "key": "il trouve une chaussette sous son lit.",
+  "text": "Il trouve une chaussette sous son lit."
+ },
+ {
+  "key": "mais où est l'autre chaussette?",
+  "text": "Mais où est l'autre chaussette ?"
+ },
+ {
+  "key": "robo cherche partout, avec ses yeux qui clignotent.",
+  "text": "Robo cherche partout, avec ses yeux qui clignotent."
+ },
+ {
+  "key": "enfin, il la trouve dans sa valise!",
+  "text": "Enfin, il la trouve dans sa valise !"
+ },
+ {
+  "key": "qu'est-ce que robo cherchait?",
+  "text": "Qu'est-ce que Robo cherchait ?"
+ },
+ {
+  "key": "écoute l'histoire de glaçon!",
+  "text": "Écoute l'histoire de Glaçon !"
+ },
+ {
+  "key": "il fait très chaud.",
+  "text": "Il fait très chaud."
+ },
+ {
+  "key": "glaçon a peur de fondre!",
+  "text": "Glaçon a peur de fondre !"
+ },
+ {
+  "key": "il se cache dans le frigo, à côté du fromage.",
+  "text": "Il se cache dans le frigo, à côté du fromage."
+ },
+ {
+  "key": "là, il fait bien froid.",
+  "text": "Là, il fait bien froid."
+ },
+ {
+  "key": "glaçon s'endort, tout content.",
+  "text": "Glaçon s'endort, tout content."
+ },
+ {
+  "key": "à côté de quoi glaçon se cache-t-il?",
+  "text": "À côté de quoi Glaçon se cache-t-il ?"
+ },
+ {
+  "key": "écoute l'histoire de brume!",
+  "text": "Écoute l'histoire de Brume !"
+ },
+ {
+  "key": "brume joue à cache-cache avec un petit chat.",
+  "text": "Brume joue à cache-cache avec un petit chat."
+ },
+ {
+  "key": "brume se cache dans une valise.",
+  "text": "Brume se cache dans une valise."
+ },
+ {
+  "key": "le chat cherche, cherche partout.",
+  "text": "Le chat cherche, cherche partout."
+ },
+ {
+  "key": "brume sort de la valise en riant.",
+  "text": "Brume sort de la valise en riant."
+ },
+ {
+  "key": "le chat rit aussi.",
+  "text": "Le chat rit aussi."
+ },
+ {
+  "key": "quel bon jeu!",
+  "text": "Quel bon jeu !"
+ },
+ {
+  "key": "où brume se cachait-il?",
+  "text": "Où Brume se cachait-il ?"
+ },
+ {
+  "key": "écoute l'histoire d'astro!",
+  "text": "Écoute l'histoire d'Astro !"
+ },
+ {
+  "key": "astro monte dans sa fusée.",
+  "text": "Astro monte dans sa fusée."
+ },
+ {
+  "key": "trois, deux, un, décollage!",
+  "text": "Trois, deux, un, décollage !"
+ },
+ {
+  "key": "la fusée vole jusqu'à la lune.",
+  "text": "La fusée vole jusqu'à la lune."
+ },
+ {
+  "key": "sur la lune, astro fait de très grands sauts.",
+  "text": "Sur la lune, Astro fait de très grands sauts."
+ },
+ {
+  "key": "puis il rentre à la maison pour raconter son voyage.",
+  "text": "Puis il rentre à la maison pour raconter son voyage."
+ },
+ {
+  "key": "où astro est-il allé?",
+  "text": "Où Astro est-il allé ?"
  }
 ]

@@ -659,6 +659,179 @@ export const GAME_INTROS: Record<string, [string, string, string]> = {
   astro: ['Astro part dans l’espace ! Trouve le nombre qui manque dans le compte à rebours.', 'Maintenant, on compte à rebours à partir de dix !', 'Attention, il manque deux nombres !'],
 };
 
+/**
+ * A very short story told by Pixel when a friend wakes up (and again from the album), then one
+ * question with three pictures: listening comprehension. Simple words, short sentences, original.
+ * `answer` and `others` are words of PIC_WORDS (content/reading.ts), shown as their picture.
+ * `key` is the sentence that holds the answer: it is told again after a first mistake.
+ */
+export interface HeroStory {
+  lines: string[];
+  question: string;
+  answer: string;
+  others: [string, string];
+  key: number;
+}
+
+export const STORIES: Record<string, HeroStory> = {
+  kaze: {
+    lines: [
+      'Kaze court dans la forêt, plus vite que le vent.',
+      'Soudain, il entend un petit bruit.',
+      'Un lapin est coincé sous une grosse branche !',
+      'Kaze soulève la branche, tout doucement.',
+      'Le lapin est libre, et il fait un bisou à Kaze.',
+    ],
+    question: 'Qui était coincé sous la branche ?',
+    answer: 'lapin',
+    others: ['tortue', 'cochon'],
+    key: 2,
+  },
+  flammeche: {
+    lines: [
+      "C'est l'anniversaire de Flammèche.",
+      'Ses amis ont fait un gâteau au chocolat.',
+      'Mais il fait nuit, et on ne voit rien !',
+      'Flammèche fait une petite lumière, toute douce.',
+      'Tout le monde voit le gâteau, et chante très fort.',
+    ],
+    question: "Qu'est-ce que les amis ont fait pour Flammèche ?",
+    answer: 'gâteau',
+    others: ['cadeau', 'ballon'],
+    key: 1,
+  },
+  corail: {
+    lines: [
+      'Corail navigue sur son bateau.',
+      'Elle regarde la mer avec ses lunettes.',
+      'Là-bas, elle voit une petite île.',
+      'Sur la plage, il y a un coffre plein de bonbons !',
+      'Corail partage les bonbons avec tous ses amis.',
+    ],
+    question: "Qu'est-ce qu'il y avait dans le coffre ?",
+    answer: 'bonbon',
+    others: ['poisson', 'banane'],
+    key: 3,
+  },
+  bulle: {
+    lines: [
+      'Bulle flotte au-dessus de la rivière.',
+      'Un petit poisson saute hors de l’eau.',
+      'Le poisson lui dit : Bonjour Bulle, on joue ensemble ?',
+      'Bulle et le poisson jouent à cache-cache dans les vagues.',
+      'Le soir, Bulle s’endort sur une feuille.',
+    ],
+    question: 'Avec qui Bulle a-t-elle joué ?',
+    answer: 'poisson',
+    others: ['canard', 'dauphin'],
+    key: 1,
+  },
+  tao: {
+    lines: [
+      "Tao s'entraîne au kung-fu dans le jardin.",
+      'Il voit une petite fourmi qui porte une miette de pain.',
+      'La miette est bien trop lourde pour elle !',
+      'Tao porte la miette jusqu’à la maison de la fourmi.',
+      'La fourmi dit merci. Tao est fort, et il est gentil !',
+    ],
+    question: 'Quel animal Tao a-t-il aidé ?',
+    answer: 'fourmi',
+    others: ['abeille', 'coccinelle'],
+    key: 1,
+  },
+  pousse: {
+    lines: [
+      'Pousse se promène dans un jardin tout gris.',
+      "Il n'y a pas une seule fleur.",
+      'Pousse chante une chanson magique.',
+      'Aussitôt, des tulipes poussent partout !',
+      'Les papillons arrivent pour voir les belles couleurs.',
+    ],
+    question: 'Quelles fleurs ont poussé dans le jardin ?',
+    answer: 'tulipe',
+    others: ['champignon', 'sapin'],
+    key: 3,
+  },
+  luna: {
+    lines: [
+      'Luna prépare un tour de magie.',
+      'Elle pose son grand chapeau sur la table.',
+      'Elle dit : Abracadabra !',
+      'Et hop, un petit poussin sort du chapeau !',
+      'Tout le monde applaudit très fort.',
+    ],
+    question: "Qu'est-ce qui est sorti du chapeau ?",
+    answer: 'poussin',
+    others: ['lapin', 'oiseau'],
+    key: 3,
+  },
+  orageon: {
+    lines: [
+      'Orageon est un petit nuage tout gris.',
+      'Dans le potager, les salades sont toutes sèches.',
+      'Les salades ont très soif !',
+      'Orageon fait tomber la pluie, tout doucement.',
+      'Le soleil revient, et les salades sont toutes vertes.',
+    ],
+    question: 'Qui avait soif ?',
+    answer: 'salade',
+    others: ['tomate', 'banane'],
+    key: 2,
+  },
+  robo: {
+    lines: [
+      'Robo range sa chambre.',
+      'Il trouve une chaussette sous son lit.',
+      "Mais où est l'autre chaussette ?",
+      'Robo cherche partout, avec ses yeux qui clignotent.',
+      'Enfin, il la trouve dans sa valise !',
+    ],
+    question: "Qu'est-ce que Robo cherchait ?",
+    answer: 'chaussette',
+    others: ['chemise', 'lunettes'],
+    key: 1,
+  },
+  glacon: {
+    lines: [
+      'Il fait très chaud.',
+      'Glaçon a peur de fondre !',
+      'Il se cache dans le frigo, à côté du fromage.',
+      'Là, il fait bien froid.',
+      "Glaçon s'endort, tout content.",
+    ],
+    question: 'À côté de quoi Glaçon se cache-t-il ?',
+    answer: 'fromage',
+    others: ['tomate', 'gâteau'],
+    key: 2,
+  },
+  brume: {
+    lines: [
+      'Brume joue à cache-cache avec un petit chat.',
+      'Brume se cache dans une valise.',
+      'Le chat cherche, cherche partout.',
+      'Hou hou ! Brume sort de la valise en riant.',
+      'Le chat rit aussi. Quel bon jeu !',
+    ],
+    question: 'Où Brume se cachait-il ?',
+    answer: 'valise',
+    others: ['voiture', 'maison'],
+    key: 1,
+  },
+  astro: {
+    lines: [
+      'Astro monte dans sa fusée.',
+      'Trois, deux, un, décollage !',
+      "La fusée vole jusqu'à la lune.",
+      'Sur la lune, Astro fait de très grands sauts.',
+      'Puis il rentre à la maison pour raconter son voyage.',
+    ],
+    question: 'Où Astro est-il allé ?',
+    answer: 'lune',
+    others: ['soleil', 'nuage'],
+    key: 2,
+  },
+};
+
 /** Heroes from this index on (« saison 2 ») are coloured with additions. */
 export const ADDITION_HEROES_FROM = 12;
 

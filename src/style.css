@@ -4811,3 +4811,503 @@ button span,
     font-size: 1.1rem;
   }
 }
+
+/* ===== V2 parents area, play time, heroes' stories, tap targets (worker D2) ===== */
+
+/* ---------- the parents' area: larger text for adults (the app keeps user-scalable=no) ---------- */
+.parents-screen .cards {
+  font-size: 1.0625rem; /* 17 px */
+  max-width: 720px;
+}
+.parents-screen .card {
+  line-height: 1.6;
+  padding: 14px 18px;
+}
+.parents-screen .card h2 {
+  font-size: 1.4rem;
+}
+.parents-screen .card h3 {
+  font-size: 1.1rem;
+}
+.parents-screen .card select,
+.parents-screen .btn.small {
+  font-size: 1.0625rem;
+}
+.parents-screen .muted,
+.flu-panel .muted {
+  color: #4d4d4d; /* 7:1 on the paper */
+}
+.parents-screen .week-day {
+  font-size: 0.95rem;
+}
+@media (max-width: 420px) {
+  .parents-screen .card {
+    padding: 12px 12px;
+  }
+}
+
+/* a stuck child: the parents see it first */
+.alert-card {
+  background: #fff4dc;
+  border-color: #b86e00;
+}
+.alert + .alert {
+  border-top: 2px dashed #d8b277;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.alert ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
+/* adaptations: big check boxes */
+.toggle {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 6px 0;
+  min-height: 44px;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 2px 0 0;
+  accent-color: var(--green);
+}
+
+/* the method: levels by class and period */
+.period-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.period-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.period-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+.period-table th,
+.period-table td {
+  border: 1px solid #b9b3a3;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.period-table th {
+  background: #f1ece0;
+}
+.period-table td:first-child {
+  white-space: nowrap;
+}
+
+/* fluency minute and check-in: a large panel, the words big */
+.flu-overlay {
+  padding: 10px;
+}
+.flu-panel,
+.check-panel {
+  width: min(960px, 100%);
+  max-height: calc(100dvh - 20px);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  gap: 10px;
+}
+.check-panel {
+  width: min(560px, 100%);
+}
+.flu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.flu-head h2 {
+  text-align: left;
+  font-size: 1.3rem;
+}
+.flu-clock {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0 10px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.running .flu-clock {
+  background: #e3f6d8;
+}
+.flu-help {
+  margin: 0;
+  font-weight: 700;
+}
+.flu-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  padding: 4px;
+}
+.flu-word {
+  font: inherit;
+  font-size: clamp(1.6rem, min(6vw, 7vh), 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 48px;
+  padding: 2px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #c8c2b2;
+  touch-action: manipulation;
+}
+.flu-word.wrong {
+  color: #b3261e;
+  background: #fde0dc;
+  border-color: #b3261e;
+  text-decoration: line-through;
+}
+.pick-last .flu-word {
+  border: 2px dashed var(--ink);
+}
+.flu-word.after {
+  opacity: 0.35;
+}
+.flu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.flu-actions .btn {
+  align-self: auto;
+}
+.flu-result:empty {
+  display: none;
+}
+.flu-result p {
+  margin: 4px 0;
+}
+.flu-score {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.flu-chart {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+  height: 120px;
+  margin: 8px 0 0;
+}
+.flu-col {
+  flex: 1;
+  max-width: 56px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.flu-n {
+  font-weight: 700;
+}
+.flu-track {
+  flex: 1;
+  width: 70%;
+  display: flex;
+  align-items: flex-end;
+  background: #f1ece0;
+}
+.flu-bar {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  background: #6cc46a;
+}
+.flu-day {
+  white-space: nowrap;
+}
+.check-step {
+  font-weight: 700;
+  text-align: center;
+}
+.check-ask {
+  margin: 0;
+}
+.check-show {
+  display: grid;
+  place-items: center;
+  min-height: 1.4em;
+  padding: 6px 12px;
+  font-size: clamp(2.4rem, min(14vw, 16vh), 4.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+.check-show .check-sum {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+/* the pause for the day: the same calm screen */
+.pause.day-over .zzz {
+  opacity: 0.8;
+}
+
+/* the last minutes before a time limit: nothing glows to call the child */
+.quiet .adventure.ready,
+.quiet .hero-card.current,
+.quiet .hero-card.new-game {
+  animation: none;
+}
+
+/* ---------- a friend's story: listening, then a question with three pictures ---------- */
+.story-panel {
+  width: min(560px, 100%);
+  gap: 10px;
+}
+.story-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.story-hero svg {
+  display: block;
+  width: clamp(48px, 12vh, 72px);
+  height: auto;
+}
+.story-head .speaker {
+  width: 52px;
+  height: 52px;
+}
+.story-line {
+  margin: 0;
+  min-height: 2.8em;
+  font-size: clamp(1.05rem, 3.2vh, 1.35rem);
+  line-height: 1.4;
+  text-align: center;
+}
+.story-answers {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 18px);
+}
+.story-pic {
+  --size: clamp(64px, min(24vw, 18vh), 120px);
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+.story-pic .pic {
+  font-size: calc(var(--size) * 0.6);
+  line-height: 1;
+}
+.story-pic.lit {
+  outline: 5px solid var(--gold);
+  transform: translateY(-6px);
+}
+.story-pic.tried {
+  opacity: 0.4;
+}
+.story-pic.good {
+  background: #c9f2c0;
+}
+.story-pic.hint {
+  outline: 6px solid #fff;
+  animation: pop 1s ease-in-out infinite;
+}
+.story-btn .book {
+  display: inline-grid;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.story-btn .book svg {
+  display: block;
+}
+@media (max-height: 420px) {
+  .story-panel {
+    gap: 6px;
+    padding: 10px;
+  }
+  .story-panel .hero-name {
+    font-size: 1.3rem;
+  }
+  .story-line {
+    min-height: 2.6em;
+  }
+}
+
+/* ---------- Kaze: the stars drift all together, so they never come over one another ---------- */
+.choices.kaze .choice.shuriken,
+.choices.kaze .choice.shuriken:nth-child(n) {
+  animation: kz-drift var(--dur) ease-in-out infinite;
+  animation-delay: 0s;
+}
+/* a mistake shakes and the last help pops with properties of their own (`translate`, `scale`),
+   so the star keeps drifting with the others instead of jumping back to its place */
+.choices.kaze .choice.shuriken.shake {
+  animation:
+    kz-drift var(--dur) ease-in-out infinite,
+    kz-shake 0.4s;
+}
+.choices.kaze .choice.shuriken.hint {
+  animation:
+    kz-drift var(--dur) ease-in-out infinite,
+    kz-pop 1s ease-in-out infinite;
+}
+.choices.kaze .choice.shuriken.good {
+  animation:
+    kz-drift var(--dur) ease-in-out infinite,
+    kz-pop 0.4s;
+}
+.choices.kaze .choice.shuriken:nth-child(2n) .star {
+  animation-direction: reverse;
+}
+.choices.kaze .choice.shuriken:nth-child(3n) .star {
+  animation-duration: 1.4s;
+}
+@keyframes kz-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+@keyframes kz-pop {
+  50% {
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choices.kaze .choice.shuriken,
+  .choices.kaze .choice.shuriken:nth-child(n),
+  .choices.kaze .choice.shuriken.shake,
+  .choices.kaze .choice.shuriken.hint,
+  .choices.kaze .choice.shuriken.good {
+    animation: none;
+  }
+}
+
+/* ---------- bigger tap targets ---------- */
+/* Flammèche: candles at least 44 px wide; ten of them go on two rows of five on a narrow screen */
+.candle {
+  width: clamp(44px, 7vw, 52px);
+}
+.candles {
+  flex-wrap: wrap;
+  row-gap: clamp(30px, 5vh, 40px);
+  max-width: 100%;
+}
+@media (max-width: 620px) {
+  .candles:has(> .candle:nth-child(7)) {
+    max-width: calc(5 * 44px + 4 * clamp(4px, 1.5vw, 10px) + 20px);
+  }
+  .candles:has(> .candle:nth-child(7)) .candle {
+    height: clamp(36px, min(12vw, 7vh), 60px);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .candles:has(> .candle:nth-child(7)) .candle {
+    width: 44px;
+    height: clamp(34px, 11vh, 60px);
+  }
+}
+/* Corail: arrows of 48 px at least */
+.arrow-pad {
+  --arrow: max(48px, min(17vw, 80px, 6.6vh));
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .arrow-pad {
+    --arrow: clamp(48px, 15vh, 64px);
+    gap: 4px;
+  }
+}
+/* the top bar's buttons stay 44 px on the shortest phones held sideways */
+@media (orientation: landscape) and (max-height: 360px) {
+  .btn-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .level-btn {
+    min-height: 44px;
+  }
+}
+/* a short phone held upright, the path to program under the arrows: the map gives them the room */
+@media (orientation: portrait) and (max-height: 680px) {
+  .screen.activity:has(.program) .sea {
+    --sea-cell: max(26px, min(15vw, 60px, 4.4vh));
+  }
+}
+/* Flammèche on a phone held sideways: the number beside the cake, and ten candles on two rows of five */
+@media (orientation: landscape) and (max-height: 600px) {
+  .stage.cake-stage {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .stage.cake-stage .target-number {
+    margin-bottom: 0;
+  }
+  .candles:has(> .candle:nth-child(7)) {
+    max-width: calc(5 * 44px + 4 * clamp(4px, 1.5vw, 10px) + 20px);
+    row-gap: 26px;
+    padding-top: 26px;
+  }
+  .candles:has(> .candle:nth-child(7)) .candle {
+    height: clamp(30px, 9vh, 50px);
+  }
+}
+/* two rows of candles: smaller flames, so a lit candle's flame stays in the gap between the rows */
+@media (max-width: 620px), (orientation: landscape) and (max-height: 600px) {
+  .candles:has(> .candle:nth-child(7)) .candle .flame {
+    width: 20px;
+    margin-bottom: 3px;
+  }
+}
+/* the house: bigger cells on short windows, where the top and the palette leave room (cells are
+   touched to place a block) */
+@media (max-height: 700px) {
+  .world-frame {
+    --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 290px) / 8)), 80px);
+  }
+  @supports (height: 100dvh) {
+    .world-frame {
+      --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100dvh - 290px) / 8)), 80px);
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .world-frame {
+    --cell: clamp(24px, calc((100vh - 62px) / 7.8), 60px);
+  }
+}
+/* the smallest phones held sideways: the challenge's caption (for the adult) gives its room to
+   the palette, so « Tout ranger » stays on the screen */
+@media (orientation: landscape) and (max-height: 360px) {
+  .screen.build .model-cap {
+    display: none;
+  }
+}
+/* special blocks owned: the palette takes two rows on a phone held upright, the house its old size */
+@media (max-height: 700px) and (orientation: portrait) {
+  .screen.build:has(.palette > .slot:nth-child(7)) .world-frame {
+    --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 330px) / 8)), 80px);
+  }
+}
