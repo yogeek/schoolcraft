@@ -102,15 +102,15 @@ test('counting sounds: one tap per sound, and Pixel counts with the child after 
     for (let k = 0; k < n; k++) await drum.click();
   };
   const sounds = async () => picPhonemes(word((await page.locator('.stage .pic-card').getAttribute('aria-label'))!.split(' : ')[0])).length;
-  await lastSaid(page, 'Tape les sons du mot');
+  await lastSaid(page, 'Un jeton pour chaque son du mot');
   await tap(await sounds());
   await done(page, 0);
-  await lastSaid(page, 'Tape les sons du mot', 2);
+  await lastSaid(page, 'Un jeton pour chaque son du mot', 2);
   const n = await sounds();
   for (let k = 0; k < 3; k++) {
     await tap(n + 1);
     await expect.poll(async () => (await said(page)).filter((t) => t === "C'est trop !").length, { timeout: 8000 }).toBe(k + 1);
-    await lastSaid(page, 'À toi ! Tape les sons.', k + 1);
+    await lastSaid(page, 'À toi ! Un jeton par son.', k + 1);
   }
   const text = (await said(page)).join(' ');
   expect(text).toContain('On compte ensemble !');

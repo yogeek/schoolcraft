@@ -85,7 +85,10 @@ export function parentGate(onOk: () => void): void {
     return false;
   };
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') check();
+    if (e.key !== 'Enter') return;
+    // the Enter key must not go on to press the button that gets the focus on the next screen
+    e.preventDefault();
+    check();
   });
   const dlg = modal({
     title: 'Espace parents',

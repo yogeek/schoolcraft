@@ -6253,3 +6253,9 @@ body.spaced .word-card.sentence {
   /* a tilted star's box is up to 13 percent wider: keep that much room in each column */
   --size: min(calc(100cqw / var(--cols) * 0.85), calc(var(--h) / var(--rows) - 12px), 170px);
 }
+
+/* counting sounds (GS): a token tray, not the syllable drum, so the two games do not look alike */
+.drum.pho-token {
+  border-radius: 22px;
+  background: #f3e2c0;
+}

@@ -678,8 +678,8 @@
   "text": "Quelle image ça fait ?"
  },
  {
-  "key": "tape les sons.",
-  "text": "Tape les sons."
+  "key": "un jeton par son.",
+  "text": "Un jeton par son."
  },
  {
   "key": "tape les syllabes.",
@@ -1261,8 +1261,8 @@
   "text": "Assemble-les pour trouver le mot !"
  },
  {
-  "key": "écoute le mot, et tape sur le tambour une fois pour chaque son.",
-  "text": "Écoute le mot, et tape sur le tambour une fois pour chaque son."
+  "key": "écoute le mot, et pose un jeton pour chaque son que tu entends.",
+  "text": "Écoute le mot, et pose un jeton pour chaque son que tu entends."
  },
  {
   "key": "les lettres ont un son.",
@@ -15681,16 +15681,6 @@
   "say": "Ça finit par le son : /sː/ !"
  },
  {
-  "key": "quelle image finit par le son: que?",
-  "text": "Quelle image finit par le son : que ?",
-  "say": "Quelle image finit par le son : /kə/ ?"
- },
- {
-  "key": "ça finit par le son: que!",
-  "text": "Ça finit par le son : que !",
-  "say": "Ça finit par le son : /kə/ !"
- },
- {
   "key": "quelle image finit par le son: je?",
   "text": "Quelle image finit par le son : je ?",
   "say": "Quelle image finit par le son : /ʒː/ ?"
@@ -15699,16 +15689,6 @@
   "key": "ça finit par le son: je!",
   "text": "Ça finit par le son : je !",
   "say": "Ça finit par le son : /ʒː/ !"
- },
- {
-  "key": "quelle image finit par le son: te?",
-  "text": "Quelle image finit par le son : te ?",
-  "say": "Quelle image finit par le son : /tə/ ?"
- },
- {
-  "key": "ça finit par le son: te!",
-  "text": "Ça finit par le son : te !",
-  "say": "Ça finit par le son : /tə/ !"
  },
  {
   "key": "quelle image finit par le son: ze?",
@@ -15729,26 +15709,6 @@
   "key": "ça finit par le son: fe!",
   "text": "Ça finit par le son : fe !",
   "say": "Ça finit par le son : /fː/ !"
- },
- {
-  "key": "quelle image finit par le son: pe?",
-  "text": "Quelle image finit par le son : pe ?",
-  "say": "Quelle image finit par le son : /pə/ ?"
- },
- {
-  "key": "ça finit par le son: pe!",
-  "text": "Ça finit par le son : pe !",
-  "say": "Ça finit par le son : /pə/ !"
- },
- {
-  "key": "quelle image finit par le son: de?",
-  "text": "Quelle image finit par le son : de ?",
-  "say": "Quelle image finit par le son : /də/ ?"
- },
- {
-  "key": "ça finit par le son: de!",
-  "text": "Ça finit par le son : de !",
-  "say": "Ça finit par le son : /də/ !"
  },
  {
   "key": "tu entends le son: che?",
@@ -16148,264 +16108,84 @@
   "text": "Ça fait : nuage !"
  },
  {
-  "key": "tape les sons du mot: chat!",
-  "text": "Tape les sons du mot : chat !"
+  "key": "un jeton pour chaque son du mot: chat!",
+  "text": "Un jeton pour chaque son du mot : chat !"
  },
  {
   "key": "deux sons!",
   "text": "Deux sons !"
  },
  {
-  "key": "tape les sons du mot: rat!",
-  "text": "Tape les sons du mot : rat !"
+  "key": "un jeton pour chaque son du mot: rat!",
+  "text": "Un jeton pour chaque son du mot : rat !"
  },
  {
-  "key": "tape les sons du mot: loup!",
-  "text": "Tape les sons du mot : loup !"
+  "key": "un jeton pour chaque son du mot: loup!",
+  "text": "Un jeton pour chaque son du mot : loup !"
  },
  {
-  "key": "tape les sons du mot: lit!",
-  "text": "Tape les sons du mot : lit !"
+  "key": "un jeton pour chaque son du mot: lit!",
+  "text": "Un jeton pour chaque son du mot : lit !"
  },
  {
-  "key": "tape les sons du mot: riz!",
-  "text": "Tape les sons du mot : riz !"
+  "key": "un jeton pour chaque son du mot: riz!",
+  "text": "Un jeton pour chaque son du mot : riz !"
  },
  {
-  "key": "écoute: de… é.",
-  "text": "Écoute : de… é.",
-  "say": "Écoute : /də/. /e/.",
-  "marks": [
-   10,
-   16
-  ]
+  "key": "un jeton pour chaque son du mot: nez!",
+  "text": "Un jeton pour chaque son du mot : nez !"
  },
  {
-  "key": "tape les sons du mot: dé!",
-  "text": "Tape les sons du mot : dé !"
+  "key": "un jeton pour chaque son du mot: fée!",
+  "text": "Un jeton pour chaque son du mot : fée !"
  },
  {
-  "key": "le dé!",
-  "text": "Le dé !"
+  "key": "un jeton pour chaque son du mot: main!",
+  "text": "Un jeton pour chaque son du mot : main !"
  },
  {
-  "key": "tape les sons du mot: nez!",
-  "text": "Tape les sons du mot : nez !"
+  "key": "un jeton pour chaque son du mot: feu!",
+  "text": "Un jeton pour chaque son du mot : feu !"
  },
  {
-  "key": "tape les sons du mot: fée!",
-  "text": "Tape les sons du mot : fée !"
- },
- {
-  "key": "écoute: de… an.",
-  "text": "Écoute : de… an.",
-  "say": "Écoute : /də/. /ɑ̃/.",
-  "marks": [
-   10,
-   16
-  ]
- },
- {
-  "key": "tape les sons du mot: dent!",
-  "text": "Tape les sons du mot : dent !"
- },
- {
-  "key": "écoute: gue… an.",
-  "text": "Écoute : gue… an.",
-  "say": "Écoute : /gə/. /ɑ̃/.",
-  "marks": [
-   10,
-   16
-  ]
- },
- {
-  "key": "tape les sons du mot: gant!",
-  "text": "Tape les sons du mot : gant !"
- },
- {
-  "key": "tape les sons du mot: main!",
-  "text": "Tape les sons du mot : main !"
- },
- {
-  "key": "écoute: pe… in.",
-  "text": "Écoute : pe… in.",
-  "say": "Écoute : /pə/. /ɛ̃/.",
-  "marks": [
-   10,
-   16
-  ]
- },
- {
-  "key": "tape les sons du mot: pain!",
-  "text": "Tape les sons du mot : pain !"
- },
- {
-  "key": "tape les sons du mot: feu!",
-  "text": "Tape les sons du mot : feu !"
- },
- {
-  "key": "écoute: be… ou… che.",
-  "text": "Écoute : be… ou… che.",
-  "say": "Écoute : /bə/. /u/. /ʃː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "tape les sons du mot: bouche!",
-  "text": "Tape les sons du mot : bouche !"
+  "key": "un jeton pour chaque son du mot: lune!",
+  "text": "Un jeton pour chaque son du mot : lune !"
  },
  {
   "key": "trois sons!",
   "text": "Trois sons !"
  },
  {
-  "key": "écoute: de… ou… che.",
-  "text": "Écoute : de… ou… che.",
-  "say": "Écoute : /də/. /u/. /ʃː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
+  "key": "un jeton pour chaque son du mot: vache!",
+  "text": "Un jeton pour chaque son du mot : vache !"
  },
  {
-  "key": "tape les sons du mot: douche!",
-  "text": "Tape les sons du mot : douche !"
+  "key": "un jeton pour chaque son du mot: fil!",
+  "text": "Un jeton pour chaque son du mot : fil !"
  },
  {
-  "key": "écoute: pe… o… me.",
-  "text": "Écoute : pe… o… me.",
-  "say": "Écoute : /pə/. /o/. /mː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
+  "key": "un jeton pour chaque son du mot: mur!",
+  "text": "Un jeton pour chaque son du mot : mur !"
  },
  {
-  "key": "tape les sons du mot: pomme!",
-  "text": "Tape les sons du mot : pomme !"
+  "key": "un jeton pour chaque son du mot: sel!",
+  "text": "Un jeton pour chaque son du mot : sel !"
  },
  {
-  "key": "tape les sons du mot: lune!",
-  "text": "Tape les sons du mot : lune !"
+  "key": "un jeton pour chaque son du mot: os!",
+  "text": "Un jeton pour chaque son du mot : os !"
  },
  {
-  "key": "tape les sons du mot: vache!",
-  "text": "Tape les sons du mot : vache !"
+  "key": "un jeton pour chaque son du mot: mouche!",
+  "text": "Un jeton pour chaque son du mot : mouche !"
  },
  {
-  "key": "écoute: pe… ou… le.",
-  "text": "Écoute : pe… ou… le.",
-  "say": "Écoute : /pə/. /u/. /lː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
+  "key": "un jeton pour chaque son du mot: ours!",
+  "text": "Un jeton pour chaque son du mot : ours !"
  },
  {
-  "key": "tape les sons du mot: poule!",
-  "text": "Tape les sons du mot : poule !"
- },
- {
-  "key": "écoute: que… eu… re.",
-  "text": "Écoute : que… eu… re.",
-  "say": "Écoute : /kə/. /œ/. /ʁː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "tape les sons du mot: cœur!",
-  "text": "Tape les sons du mot : cœur !"
- },
- {
-  "key": "le cœur!",
-  "text": "Le cœur !"
- },
- {
-  "key": "écoute: be… o… le.",
-  "text": "Écoute : be… o… le.",
-  "say": "Écoute : /bə/. /o/. /lː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "tape les sons du mot: bol!",
-  "text": "Tape les sons du mot : bol !"
- },
- {
-  "key": "le bol!",
-  "text": "Le bol !"
- },
- {
-  "key": "tape les sons du mot: fil!",
-  "text": "Tape les sons du mot : fil !"
- },
- {
-  "key": "tape les sons du mot: mur!",
-  "text": "Tape les sons du mot : mur !"
- },
- {
-  "key": "tape les sons du mot: sel!",
-  "text": "Tape les sons du mot : sel !"
- },
- {
-  "key": "écoute: be… u… se.",
-  "text": "Écoute : be… u… se.",
-  "say": "Écoute : /bə/. /y/. /sː/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "tape les sons du mot: bus!",
-  "text": "Tape les sons du mot : bus !"
- },
- {
-  "key": "le bus!",
-  "text": "Le bus !"
- },
- {
-  "key": "tape les sons du mot: os!",
-  "text": "Tape les sons du mot : os !"
- },
- {
-  "key": "tape les sons du mot: mouche!",
-  "text": "Tape les sons du mot : mouche !"
- },
- {
-  "key": "écoute: se… a… que.",
-  "text": "Écoute : se… a… que.",
-  "say": "Écoute : /sː/. /a/. /kə/.",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "tape les sons du mot: sac!",
-  "text": "Tape les sons du mot : sac !"
- },
- {
-  "key": "le sac!",
-  "text": "Le sac !"
- },
- {
-  "key": "tape les sons du mot: nid!",
-  "text": "Tape les sons du mot : nid !"
+  "key": "un jeton pour chaque son du mot: nid!",
+  "text": "Un jeton pour chaque son du mot : nid !"
  },
  {
   "key": "tape les syllabes du mot: chat!",
@@ -16430,6 +16210,10 @@
  {
   "key": "tape les syllabes du mot: dé!",
   "text": "Tape les syllabes du mot : dé !"
+ },
+ {
+  "key": "le dé!",
+  "text": "Le dé !"
  },
  {
   "key": "tape les syllabes du mot: nez!",
@@ -16476,8 +16260,16 @@
   "text": "Tape les syllabes du mot : cœur !"
  },
  {
+  "key": "le cœur!",
+  "text": "Le cœur !"
+ },
+ {
   "key": "tape les syllabes du mot: bol!",
   "text": "Tape les syllabes du mot : bol !"
+ },
+ {
+  "key": "le bol!",
+  "text": "Le bol !"
  },
  {
   "key": "tape les syllabes du mot: fil!",
@@ -16496,12 +16288,20 @@
   "text": "Tape les syllabes du mot : bus !"
  },
  {
+  "key": "le bus!",
+  "text": "Le bus !"
+ },
+ {
   "key": "tape les syllabes du mot: os!",
   "text": "Tape les syllabes du mot : os !"
  },
  {
   "key": "tape les syllabes du mot: sac!",
   "text": "Tape les syllabes du mot : sac !"
+ },
+ {
+  "key": "le sac!",
+  "text": "Le sac !"
  },
  {
   "key": "tape les syllabes du mot: ours!",

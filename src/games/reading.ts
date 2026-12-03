@@ -837,13 +837,14 @@ function clapGame(words: PicWord[], mode: 'syl' | 'pho'): Game {
       let taps = 0;
       let tapSeq = 0;
       const n = units(target);
-      r.bubble(pho ? 'Tape les sons !' : 'Tape les syllabes !');
+      r.bubble(pho ? 'Un jeton par son !' : 'Tape les syllabes !');
       const card = h('button', { class: 'pic-card', 'aria-label': `${target.word} : réécouter` }, h('span', { 'aria-hidden': 'true' }, target.pic));
       card.onclick = () => void r.say(`Écoute : ${target.word}.`);
       const beats = h('div', { class: 'beats', 'aria-live': 'polite' });
       r.stage.classList.add('clap-stage');
       r.stage.append(card, beats);
-      const d = h('button', { class: 'drum waiting', 'aria-label': pho ? 'Tambour : taper un son' : 'Tambour : taper une syllabe', 'aria-disabled': 'true' }, h('span', { 'aria-hidden': 'true' }, '🥁'));
+      // sounds are counted with tokens, as in class (the drum is for syllables): the two games must not look alike
+      const d = h('button', { class: `drum waiting${pho ? ' pho-token' : ''}`, 'aria-label': pho ? 'Poser un jeton pour un son' : 'Tambour : taper une syllabe', 'aria-disabled': 'true' }, h('span', { 'aria-hidden': 'true' }, pho ? '🔴' : '🥁'));
       drum = d;
       r.choices.classList.add('kind-clap');
       r.choices.append(d);
@@ -900,16 +901,16 @@ function clapGame(words: PicWord[], mode: 'syl' | 'pho'): Game {
         if (r.misses >= 2) for (let i = 0; i < n; i++) beats.append(h('span', { class: 'beat' }));
         taps = 0;
         r.hold(false);
-        if (r.open()) await r.say(pho ? 'À toi ! Tape les sons.' : 'À toi ! Tape les syllabes.');
+        if (r.open()) await r.say(pho ? 'À toi ! Un jeton par son.' : 'À toi ! Tape les syllabes.');
       };
       return key(target);
     },
     async ask(r) {
       r.bubble('Écoute bien…');
       ready(false);
-      await r.say(pho ? `Tape les sons du mot : ${target.word} !` : `Tape les syllabes du mot : ${target.word} !`);
+      await r.say(pho ? `Un jeton pour chaque son du mot : ${target.word} !` : `Tape les syllabes du mot : ${target.word} !`);
       ready(true);
-      r.bubble(pho ? 'Tape les sons !' : 'Tape les syllabes !');
+      r.bubble(pho ? 'Un jeton par son !' : 'Tape les syllabes !');
     },
   };
 }

@@ -351,7 +351,8 @@ function keepFocus(): void {
     const buttons = [...app.querySelectorAll<HTMLElement>('button')].filter(ok);
     const area = (b: HTMLElement) => b.closest(AREAS)?.className.split(' ')[0] ?? '';
     const same = buttons.find((b) => (b.getAttribute('aria-label') ?? b.textContent ?? '') === lost.label && area(b) === lost.area);
-    const next = same ?? buttons.find((b) => b.closest('.choices')) ?? buttons.find((b) => b.closest('.stage')) ?? buttons.find((b) => b.closest('main'));
+    // never a top bar button (home, back): a key still held could press it
+    const next = same ?? buttons.find((b) => b.closest('.choices')) ?? buttons.find((b) => b.closest('.stage'));
     next?.focus({ preventScroll: true });
   }).observe(app, { childList: true, subtree: true });
 }

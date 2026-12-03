@@ -22,6 +22,18 @@ async function enterParents(page: Page) {
   await expect(page.locator('.parents-screen')).toBeVisible();
 }
 
+test('the Enter key opens the parents\' area and stays there (it must not press the next screen\'s home button)', async ({ page }) => {
+  const errors = await open(page, '', childSave({ version: 5 }));
+  await page.getByRole('button', { name: 'Parents' }).first().click();
+  const label = (await page.locator('.gate-input').getAttribute('aria-label'))!;
+  const [, a, b] = /(\d+) fois (\d+)/.exec(label)!;
+  await page.locator('.gate-input').fill(String(Number(a) * Number(b)));
+  await page.locator('.gate-input').press('Enter');
+  await page.waitForTimeout(800);
+  await expect(page.locator('.parents-screen')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('fluency minute: the parent marks errors, then the last word read; the child hears nothing', async ({ page }) => {
   await page.clock.install();
   const errors = await open(page, '', childSave({ settings: { grade: 'CP', limitMin: 0 }, levels: { sounds: { current: 18, unlocked: 18 } } }));

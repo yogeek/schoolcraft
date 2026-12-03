@@ -409,7 +409,7 @@ for (const level of READING_LEVELS) {
   if (level.kind === 'segment')
     for (const w of level.words) {
       sounds(w);
-      add(`Tape les sons du mot : ${w.word} !`);
+      add(`Un jeton pour chaque son du mot : ${w.word} !`);
       add(wordLine(w.word));
       add(soundCount(picPhonemes(w).length));
     }

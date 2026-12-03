@@ -798,7 +798,7 @@ export const soundsLine = (w: PicWord): string => `Écoute : ${picPhonemes(w).ma
 /** the last sound of a picture word (IPA) */
 export const finalSound = (w: PicWord): string => picPhonemes(w).slice(-1)[0];
 /** Le dernier son : des mots qui finissent par une consonne (on l'entend bien, et ce n'est pas la rime). */
-export const FINAL_WORDS = PIC_WORDS.filter((w) => !w.noClap && w.syl.length <= 3 && !isVowelSound(finalSound(w)) && finalSound(w) !== 'j' && picPhonemes(w).length > 2 && w.word !== 'ours');
+export const FINAL_WORDS = PIC_WORDS.filter((w) => !w.noClap && w.syl.length <= 3 && HELD.includes(finalSound(w)) && picPhonemes(w).length > 2 && w.word !== 'ours');
 
 /** short words made only of sounds that can be held, and vowels: to put sounds together, or count them */
 const easy = (w: PicWord, max: number) => {
@@ -808,7 +808,9 @@ const easy = (w: PicWord, max: number) => {
 /** Assembler des sons : la voix dit « fff… é », l'enfant touche la fée. */
 export const BLEND_WORDS = PIC_WORDS.filter((w) => easy(w, 4));
 /** Compter les sons d'un mot d'une syllabe (2 ou 3 sons) : un coup de tambour par son. */
-export const SEGMENT_WORDS = PIC_WORDS.filter((w) => w.syl.length === 1 && w.word !== 'ours' && picPhonemes(w).length >= 2 && picPhonemes(w).length <= 3 && !picPhonemes(w).some((p) => p === 'j' || p === 'w'));
+/** Compter les sons (GS) : des mots d'une syllabe faits de voyelles et de consonnes qu'on peut tenir
+ *  (Eduscol : pas d'occlusives à isoler en maternelle ; « bouche », « sac » sont pour plus tard). */
+export const SEGMENT_WORDS = PIC_WORDS.filter((w) => w.syl.length === 1 && easy(w, 3));
 
 /** « Tu entends le son… dans ce mot ? » : oui ou non. */
 export interface SoundCheck {
@@ -1000,7 +1002,7 @@ export const READING_LEVELS: ReadingLevel[] = [
   { chapter: 1, name: 'Le dernier son', intro: 'Écoute bien le dernier son des mots.', words: FINAL_WORDS, choices: 3, kind: 'final', learned: 'Tu sais entendre le dernier son !' },
   { chapter: 1, name: 'Chercher un son', intro: 'Écoute le mot. Est-ce que tu entends le son ? Oui, ou non ?', checks: SOUND_CHECKS, kind: 'presence', learned: 'Tu sais chercher un son dans les mots !' },
   { chapter: 1, name: 'Assembler les sons', intro: 'Pixel dit les sons un par un. Assemble-les pour trouver le mot !', words: BLEND_WORDS, choices: 3, kind: 'blend', learned: 'Tu sais assembler les sons !' },
-  { chapter: 1, name: 'Compter les sons', intro: 'Écoute le mot, et tape sur le tambour une fois pour chaque son.', words: SEGMENT_WORDS, choices: 0, kind: 'segment', learned: 'Tu sais compter les sons !' },
+  { chapter: 1, name: 'Compter les sons', intro: 'Écoute le mot, et pose un jeton pour chaque son que tu entends.', words: SEGMENT_WORDS, choices: 0, kind: 'segment', learned: 'Tu sais compter les sons !' },
   // 3. la forêt des lettres : les lettres et leur son (GS, CP)
   {
     chapter: 2, name: 'a, i, o', intro: 'Les lettres ont un son. Écoute, et touche le bon bloc.', items: FIRST_VOWELS, choices: 3, kind: 'sound', teaches: ['a', 'i', 'o'],
