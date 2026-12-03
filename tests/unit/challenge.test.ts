@@ -61,4 +61,16 @@ describe("Pixel's challenges", () => {
     expect(solved(ch as never, fresh)).toBe(false);
     expect(wrongPattern(ch as never, fresh)).toContain('grass,wood,grass,grass');
   });
+
+  it('tells new blocks stacked on the house apart from a tower of new blocks', async () => {
+    const { state } = await loadWith();
+    const { onOldBlocks } = await import('../../src/challenge');
+    state.world[6][0] = 'stone'; // the house
+    const fresh = new Set<string>();
+    place(state, fresh, 6, 3, 'grass');
+    place(state, fresh, 5, 3, 'grass');
+    expect(onOldBlocks(fresh)).toBe(false); // beside the house
+    place(state, fresh, 5, 0, 'grass');
+    expect(onOldBlocks(fresh)).toBe(true); // on the house
+  });
 });
