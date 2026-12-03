@@ -5311,3 +5311,17 @@ button span,
     --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 330px) / 8)), 80px);
   }
 }
+/* Kaze: a star tilts a little as it drifts (its box grows by about a tenth): more room between rows */
+.choices.kaze {
+  row-gap: 22px;
+}
+/* the smallest phones held sideways: the 44 px buttons fill the top bar, without its padding */
+@media (orientation: landscape) and (max-height: 360px) {
+  .topbar {
+    padding: 1px 0;
+  }
+}
+.choices.kaze .choice.shuriken {
+  /* a tilted star's box is up to 13 percent wider: keep that much room in each column */
+  --size: min(calc(100cqw / var(--cols) * 0.85), calc(var(--h) / var(--rows) - 12px), 170px);
+}
