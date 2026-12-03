@@ -34,6 +34,14 @@ export const VOWELS: Item[] = [
   item('é', 'é', 'comme école'),
 ];
 
+/** what the voice says for a vowel (or a vowel sound) on its own, spelled for the device voice */
+export const VOWEL_SPEAK: Record<string, string> = { a: 'a', i: 'i', o: 'o', u: 'u', é: 'é', ou: 'ou', e: 'euh', eu: 'eux', in: 'hein', oi: 'oua', on: 'on', an: 'an' };
+
+/** Les premières voyelles, en petites et en grandes lettres (une grande et une petite font le même son). */
+export const FIRST_VOWELS: Item[] = ['a', 'i', 'o'].flatMap((v) => [item(v, v, undefined, v), item(v.toUpperCase(), v, undefined, v)]);
+/** u, é et ou, avec a, i, o pour les reconnaître parmi les autres */
+export const MORE_VOWELS: Item[] = ['u', 'é', 'ou', 'a', 'i', 'o'].map((v) => item(v, VOWEL_SPEAK[v]));
+
 /** Sons à deux lettres les plus fréquents (CP, première période). « ch » est déjà vu avec les consonnes. */
 export const COMPLEX_SOUNDS: Item[] = [
   item('ou', 'ou', 'comme dans loup'),
@@ -46,9 +54,11 @@ export const COMPLEX_SOUNDS: Item[] = [
 ];
 
 const SYL_VOWELS = ['a', 'i', 'o', 'u', 'é'];
-export function syllables(consonants: string[]): Item[] {
-  return consonants.flatMap((c) => SYL_VOWELS.map((v) => item(c + v)));
+export function syllables(consonants: string[], vowels: string[] = SYL_VOWELS): Item[] {
+  return consonants.flatMap((c) => vowels.map((v) => item(c + v)));
 }
+/** the first vowels with ou: « chou », « mou » are among the first syllables read */
+const SYL_VOWELS_OU = ['a', 'i', 'o', 'u', 'é', 'ou'];
 
 /** Syllabes avec sons complexes ; certaines sont dites via un vrai mot pour que la voix les prononce bien. */
 export const COMPLEX_SYLLABLES: Item[] = [
@@ -72,21 +82,40 @@ export const COMPLEX_SYLLABLES: Item[] = [
   item('feu'),
   item('jeu'),
 ];
+const syl = (t: string) => COMPLEX_SYLLABLES.find((x) => x.text === t) ?? item(t);
 
-/** Le son k (c, k, qu) et le son g (g, gu), avec d'autres syllabes pour ne pas confondre. */
-export const HARD_CG: Item[] = [
+/** on et an : seuls, puis dans des syllabes avec les consonnes qui se prolongent */
+export const ON_AN: Item[] = [item('on', 'on', undefined, 'on'), item('an', 'an', undefined, 'an'), ...['son', 'mon', 'lon', 'ron', 'fon', 'chon', 'man', 'lan', 'ran', 'van', 'chan', 'san'].map(syl)];
+/** e, eu et in */
+export const E_EU_IN: Item[] = [item('e', 'euh'), item('eu', 'eux'), item('in', 'hein'), item('le'), item('je'), item('me'), syl('feu'), syl('jeu'), syl('lin'), syl('pin'), syl('vin'), item('fin')];
+/** b, et oi */
+export const B_OI: Item[] = [...syllables(['b'], SYL_VOWELS_OU), item('oi', 'oua'), syl('moi'), syl('toi'), syl('roi'), item('loi')];
+/** d, et z */
+export const D_Z: Item[] = syllables(['d', 'z'], SYL_VOWELS_OU);
+
+/** Le son k (c, k, qu), avec t, p et d pour ne pas confondre. */
+export const SOUND_K: Item[] = [
   item('ca', 'ca', undefined, 'ka'),
   item('ka', 'ka', undefined, 'ka'),
   item('co', 'co', undefined, 'ko'),
+  item('cou', 'cou', undefined, 'kou'),
   item('ki', 'qui', undefined, 'ki'),
   item('qui', 'qui', undefined, 'ki'),
-  item('ga'),
-  item('go'),
-  item('gui', 'gui', undefined, 'gi'),
-  item('gué'),
   item('ta'),
   item('to'),
+  item('pa'),
+];
+/** Le son g (g, gu), avec le son k pour bien l'entendre. */
+export const SOUND_G: Item[] = [
+  item('ga'),
+  item('go'),
+  item('gou'),
+  item('gui', 'gui', undefined, 'gi'),
+  item('gué'),
+  item('ca'),
+  item('co'),
   item('da'),
+  item('va'),
 ];
 
 /** Le c et le g qui changent de son devant e et i (et le ç). */
@@ -117,13 +146,23 @@ export const SAME_SOUNDS: Item[] = [
   item('oi', 'oua', 'comme dans roi'),
   item('u', 'u', 'comme dans tortue'),
 ];
+const same = (t: string) => SAME_SOUNDS.find((x) => x.text === t)!;
+/** è, ai, ei (with é, e, a and eu to tell them apart) */
+export const SOUND_E: Item[] = [same('è'), same('ai'), same('ei'), item('é'), item('e', 'euh'), item('a'), item('eu', 'eux')];
+/** au, eau (the sound o) and en (the sound an) */
+export const SOUND_O_EN: Item[] = [same('au'), same('eau'), item('o', 'o', undefined, 'o'), same('en'), item('an', 'an', undefined, 'an'), item('ou'), item('on')];
+/** ain, ein (the sound in), oin */
+export const SOUND_IN: Item[] = [same('ain'), item('ein', 'hein', 'comme dans peinture', 'in'), item('in', 'hein', undefined, 'in'), item('oin', 'ouin', 'comme dans coin'), item('oi', 'oua'), item('an'), item('on')];
+/** m before b and p: am, em, om, im */
+export const SOUND_M: Item[] = [same('am'), item('em', 'an', 'comme dans tempête', 'an'), same('om'), item('im', 'hein', 'comme imprimante', 'in'), item('an', 'an', undefined, 'an'), item('on', 'on', undefined, 'on'), item('in', 'hein', undefined, 'in')];
 
 /** Sons écrits avec plusieurs lettres, plus rares. */
 export const RARE_SOUNDS: Item[] = [
   item('gn', 'gne', 'comme dans montagne'),
   item('ill', 'ille', 'comme dans fille'),
   item('ph', 'feu', 'comme dans dauphin', 'f'),
-  item('oin', 'ouin', 'comme dans coin'),
+  item('f', 'fe', undefined, 'f'),
+  item('n', 'ne'),
   item('ch', 'che', 'comme dans chapeau'),
   item('j', 'je', 'comme dans judo'),
 ];
@@ -154,28 +193,38 @@ function word(spec: string, pic?: string): Item {
 // Chaque liste n'a que des mots déchiffrables avec les sons déjà appris à ce niveau
 // (vérifié par `npm run check`, voir `decode()` plus bas).
 
-/** Mots simples (consonne + voyelle), pour écouter et construire. */
+/**
+ * Premiers mots : seulement des voyelles et des consonnes qui se prolongent (f, ch, v, j, s, l, r, m, n),
+ * avec ou, on, an ; les consonnes qui claquent (p, t, b, d) viennent après.
+ */
 export const SIMPLE_WORDS: Item[] = [
-  'mo-to', 'la-ma', 'vé-lo', 'so-fa', 'ju-do', 'pa-pa', 'do-do', 'ra-di-o', 'do-mi-no', 'bé-bé',
-  'tu-tu', 'lo-to', 'vi-dé-o', 'sa-la-mi', 'jo-li', 'pu-ma', 'a-mi',
+  'la-ma', 'so-fa', 'vé-lo', 'sa-von', 'li-on', 'vi-o-lon', 'a-vi-on', 'four-mi', 'ma-man', 'sa-la-mi',
+  'a-mi', 'jo-li', 'sa-lon', 'mi-nou', 'a-ni-mal', 'ma-ri', 'ra-vi',
 ].map((w) => word(w));
 
-/** Mots simples avec image, pour lire seul. */
+/** Premiers mots avec image, pour lire seul. */
 export const SIMPLE_PICTURE_WORDS: Item[] = [
-  word('mo-to', '🏍️'),
   word('la-ma', '🦙'),
-  word('vé-lo', '🚲'),
   word('so-fa', '🛋️'),
-  word('ra-di-o', '📻'),
-  word('bé-bé', '👶'),
-  word('ju-do', '🥋'),
-  word('dé', '🎲'),
+  word('vé-lo', '🚲'),
+  word('sa-von', '🧼'),
+  word('li-on', '🦁'),
+  word('vi-o-lon', '🎻'),
+  word('a-vi-on', '✈️'),
+  word('four-mi', '🐜'),
   word('mur', '🧱'),
-  word('bol', '🥣'),
-  word('pi-a-no', '🎹'),
   word('fil', '🧵'),
-  word('bus', '🚌'),
 ];
+
+/** Lire des syllabes (écrit → oral) : f, ch, v avec les premières voyelles. */
+export const DECODE_SYLLABLES: Item[] = syllables(['f', 'ch', 'v'], SYL_VOWELS_OU);
+/** Lire des syllabes et des petits mots avec j, s, l, r, m, n, on, an. */
+export const DECODE_WORDS: Item[] = [
+  ...['ja', 'so', 'lu', 'ri', 'mé', 'nou', 'son', 'lan', 'ron', 'man'].map(syl),
+  ...['la-ma', 'sa-von', 'ma-man', 'sa-lon', 'mi-nou', 'vi-o-lon', 'jo-li', 'a-ni-mal'].map((w) => word(w)),
+];
+/** Lire des mots avec p, t, b, e, eu, in, oi. */
+export const DECODE_WORDS_2: Item[] = ['mo-to', 'pu-ma', 'tu-tu', 'bé-bé', 'pa-pa', 'lo-to', 'la-pin', 'sa-pin', 'ma-tin', 'mou-lin', 'bon-bon', 'ru-ban', 'mou-ton', 'pa-pi', 'pi-a-no'].map((w) => word(w));
 
 /** Mots avec des lettres muettes (en gris). */
 export const MUTE_WORDS: Item[] = [
@@ -539,7 +588,7 @@ export const ARTICLES: Record<string, string> = {
   gant: 'le', main: 'la', pain: 'le', feu: 'le', roi: 'le', bouche: 'la', douche: 'la', pomme: 'la', lune: 'la',
   vache: 'la', poule: 'la', cœur: 'le', mur: 'le', bol: 'le', fil: 'le', bus: 'le', lait: 'le', fleur: 'la',
   clé: 'la', bras: 'le', train: 'le', grue: 'la', mouche: 'la', loupe: 'la', quille: 'la', glace: 'la', plage: 'la',
-  crabe: 'le', prise: 'la', arbre: "l'", livre: 'le', fraise: 'la',
+  crabe: 'le', prise: 'la', arbre: "l'", livre: 'le', fraise: 'la', sel: 'le', os: "l'", sac: 'le', ours: "l'", nid: 'le',
 };
 /** un mot répété après une réussite, sans ses syllabes : avec son article, ou « Ça fait : panda ! » */
 export function wordLine(word: string): string {
@@ -567,15 +616,18 @@ export interface PicWord {
   onset?: string;
   /** nombre de syllabes discutable (« pi-a-no » ou « pia-no », « ce-rise » ou « crise ») : pas pour compter les syllabes */
   noClap?: boolean;
+  /** its sounds in IPA, when they cannot be read from `syl` (« bus » /bys/: its s is said) */
+  pho?: string;
 }
 
-const pw = (word: string, pic: string, syl: string, rime?: string, onset?: string, noClap = false): PicWord => ({
+const pw = (word: string, pic: string, syl: string, rime?: string, onset?: string, noClap = false, pho?: string): PicWord => ({
   word,
   pic,
   syl: syl.split('-'),
   rime,
   onset,
   noClap,
+  ...(pho ? { pho } : {}),
 });
 
 export const PIC_WORDS: PicWord[] = [
@@ -603,6 +655,17 @@ export const PIC_WORDS: PicWord[] = [
   pw('vache', '🐮', 'vache', 'ache', 'v'),
   pw('poule', '🐔', 'poule', 'oule', 'p'),
   pw('cœur', '❤️', 'cœur', 'eur', 'k'),
+  // for the sounds (phonemes): words with a sound at the end that can be held (l, r, s, ch…)
+  pw('bol', '🥣', 'bol', 'ol', 'b'),
+  pw('fil', '🧵', 'fil', 'il', 'f'),
+  pw('mur', '🧱', 'mur', 'ure', 'm'),
+  pw('sel', '🧂', 'sel', 'elle', 's'),
+  pw('bus', '🚌', 'bus', 'us', 'b', false, 'bys'),
+  pw('os', '🦴', 'os', 'os'),
+  pw('mouche', '🪰', 'mouche', 'ouche', 'm'),
+  pw('sac', '🎒', 'sac', 'ac', 's'),
+  pw('ours', '🐻', 'ours', 'ours', undefined, false, 'uʁs'),
+  pw('nid', '🪺', 'nid', 'i', 'n'),
   // deux syllabes
   pw('panda', '🐼', 'pan-da', 'a', 'p'),
   pw('lama', '🦙', 'la-ma', 'a', 'l'),
@@ -690,6 +753,82 @@ export const CLAP_WORDS = PIC_WORDS.filter((w) => !w.noClap && w.syl.length <= 4
 export const RHYME_WORDS = PIC_WORDS.filter((w) => w.rime && PIC_WORDS.some((o) => o !== w && o.rime === w.rime));
 /** Mots dont le premier son est partagé par au moins un autre mot. */
 export const ONSET_WORDS = PIC_WORDS.filter((w) => w.onset && PIC_WORDS.some((o) => o !== w && o.onset === w.onset));
+
+// ---------------------------------------------------------------- les sons des mots (phonèmes, GS)
+// Plus petits que la syllabe : on entend le dernier son, on cherche un son dans un mot, on assemble
+// des sons dits un à un, on compte les sons. Les sons qui se prolongent (« fff », « sss », « lll »)
+// sont les plus faciles à entendre seuls : on les choisit d'abord (Eduscol, GS).
+
+/** a picture word's oral syllables in IPA (« ca-nar », not the d of « canard ») */
+export const picIpa = (w: PicWord): string[] => w.syl.map((s, i) => ipa(s, [], i === w.syl.length - 1, i === w.syl.length - 1));
+
+/** the sounds of a picture word, one IPA phoneme each (« chat » → ʃ, a) */
+export function picPhonemes(w: PicWord): string[] {
+  const out: string[] = [];
+  for (const ch of w.pho ?? picIpa(w).join('')) {
+    // a combining mark (the tilde of « ɑ̃ ») or a length mark belongs to the sound before it
+    if (/[\u0300-\u036f\u02d0]/.test(ch) && out.length) out[out.length - 1] += ch;
+    else out.push(ch);
+  }
+  return out;
+}
+
+/** consonants that can be held (« fff… »): said alone, they do not need a vowel after them */
+export const HELD = ['f', 'v', 's', 'z', 'ʃ', 'ʒ', 'l', 'ʁ', 'm', 'n'];
+const IPA_VOWELS = ['a', 'i', 'o', 'u', 'y', 'e', 'ɛ', 'ø', 'œ', 'ə', 'ɑ̃', 'ɔ̃', 'ɛ̃'];
+export const isVowelSound = (p: string): boolean => IPA_VOWELS.includes(p);
+
+/** a sound said alone, in IPA for the recorded voice: held (« ʃː »), or with a light e (« pə ») */
+export function phonemeIpa(p: string): string {
+  if (HELD.includes(p)) return `${p}ː`;
+  return isVowelSound(p) ? p : `${p}ə`;
+}
+
+/** a sound said alone, spelled for the device voice (and the key of its recorded clip) */
+export const PHONEME_TEXT: Record<string, string> = {
+  a: 'a', i: 'i', o: 'o', u: 'ou', y: 'u', e: 'é', ɛ: 'è', ø: 'eu', œ: 'eu', ə: 'euh', 'ɑ̃': 'an', 'ɔ̃': 'on', 'ɛ̃': 'in',
+  f: 'fe', v: 've', s: 'se', z: 'ze', ʃ: 'che', ʒ: 'je', l: 'le', ʁ: 're', m: 'me', n: 'ne',
+  p: 'pe', t: 'te', k: 'que', b: 'be', d: 'de', g: 'gue', j: 'ye', w: 'ou', ɥ: 'u', ɲ: 'gne',
+};
+export const phonemeText = (p: string): string => PHONEME_TEXT[p] ?? p;
+
+/** the sounds of a word said one by one, for the voice: « Écoute : che… a. » */
+export const soundsLine = (w: PicWord): string => `Écoute : ${picPhonemes(w).map(phonemeText).join('… ')}.`;
+
+/** the last sound of a picture word (IPA) */
+export const finalSound = (w: PicWord): string => picPhonemes(w).slice(-1)[0];
+/** Le dernier son : des mots qui finissent par une consonne (on l'entend bien, et ce n'est pas la rime). */
+export const FINAL_WORDS = PIC_WORDS.filter((w) => !w.noClap && w.syl.length <= 3 && !isVowelSound(finalSound(w)) && finalSound(w) !== 'j' && picPhonemes(w).length > 2 && w.word !== 'ours');
+
+/** short words made only of sounds that can be held, and vowels: to put sounds together, or count them */
+const easy = (w: PicWord, max: number) => {
+  const ph = picPhonemes(w);
+  return w.syl.length <= 2 && ph.length >= 2 && ph.length <= max && ph.every((p) => isVowelSound(p) || HELD.includes(p)) && !ph.includes('ə');
+};
+/** Assembler des sons : la voix dit « fff… é », l'enfant touche la fée. */
+export const BLEND_WORDS = PIC_WORDS.filter((w) => easy(w, 4));
+/** Compter les sons d'un mot d'une syllabe (2 ou 3 sons) : un coup de tambour par son. */
+export const SEGMENT_WORDS = PIC_WORDS.filter((w) => w.syl.length === 1 && w.word !== 'ours' && picPhonemes(w).length >= 2 && picPhonemes(w).length <= 3 && !picPhonemes(w).some((p) => p === 'j' || p === 'w'));
+
+/** « Tu entends le son… dans ce mot ? » : oui ou non. */
+export interface SoundCheck {
+  w: PicWord;
+  /** the sound asked (IPA) */
+  p: string;
+  /** the word has this sound */
+  yes: boolean;
+}
+/** sounds too close to tell apart at this age (voiced and voiceless, m and n): never asked one for the other */
+const PAIRS: Record<string, string> = { f: 'v', v: 'f', s: 'z', z: 's', ʃ: 'ʒ', ʒ: 'ʃ', m: 'n', n: 'm' };
+export const SOUND_CHECKS: SoundCheck[] = PIC_WORDS.filter((w) => !w.noClap && easy(w, 5)).flatMap((w, k) => {
+  const ph = picPhonemes(w);
+  const held = ph.filter((p) => HELD.includes(p));
+  // yes: a held sound of the word, the last one (the first one alone would only be the first sound)
+  const yes = held[held.length - 1];
+  const absent = HELD.filter((p) => !ph.includes(p) && !ph.includes(PAIRS[p] ?? ''));
+  const no = absent[k % absent.length];
+  return [...(yes ? [{ w, p: yes, yes: true }] : []), ...(no ? [{ w, p: no, yes: false }] : [])];
+});
 
 // ---------------------------------------------------------------- encodage
 // « Écrire » avec des lettres : on entend, on compose. Les graphèmes à plusieurs lettres sont une
@@ -792,10 +931,33 @@ interface LevelBase {
   intro: string;
   /** chapitre de la carte */
   chapter: number;
+  /** ce que l'enfant sait faire quand il réussit ce niveau, dit sur l'écran de récompense */
+  learned?: string;
 }
 
-export type ItemKind = 'sound' | 'word' | 'build' | 'read' | 'spell';
-export type PicKind = 'clap' | 'rhyme' | 'initial';
+/**
+ * A new grapheme shown before a question (explicit teaching): the letters big, their sound held,
+ * a key word with its picture, and the sound put together with a vowel (« fff… a… fa ! »).
+ */
+export interface Present {
+  /** the letters (« ch ») */
+  g: string;
+  /** its sound, in IPA */
+  ipa: string;
+  /** its sound spelled for the device voice (« che ») */
+  speak: string;
+  /** a key word with this sound, and its picture */
+  word: string;
+  pic: string;
+  /** a vowel put after it (« a » → « fa »), for a consonant */
+  vowel?: string;
+  /** the item asked right after the presentation (the syllable « fa », or the letters themselves) */
+  target: string;
+}
+const present = (g: string, ipa: string, speak: string, word: string, pic: string, vowel?: string): Present => ({ g, ipa, speak, word, pic, vowel, target: vowel ? g + vowel : g });
+
+export type ItemKind = 'sound' | 'word' | 'build' | 'read' | 'spell' | 'decode';
+export type PicKind = 'clap' | 'rhyme' | 'initial' | 'final' | 'blend' | 'segment';
 
 export type ReadingLevel = (
   | (LevelBase & {
@@ -806,8 +968,11 @@ export type ReadingLevel = (
       similar?: boolean;
       /** quelques lettres en majuscules */
       mixedCase?: boolean;
+      /** the new graphemes, shown one before each of the first questions (sound levels) */
+      present?: Present[];
     })
   | (LevelBase & { kind: PicKind; words: PicWord[]; choices: number })
+  | (LevelBase & { kind: 'presence'; checks: SoundCheck[] })
   | (LevelBase & { kind: 'sentence'; sentences: Sentence[] })
   | (LevelBase & { kind: 'riddle'; riddles: Riddle[] })
 ) & {
@@ -818,51 +983,166 @@ export type ReadingLevel = (
 export type LevelKind = ReadingLevel['kind'];
 
 /** Chapitres de la carte « Lire ». */
-export const READING_CHAPTERS = ['La prairie des sons', 'La forêt des lettres', 'La mine des mots', 'La montagne des sons', 'La rivière des lettres', 'Le pont des sons accrochés', 'Le château des phrases'];
+export const READING_CHAPTERS = ['La prairie des syllabes', 'Le jardin des petits sons', 'La forêt des lettres', 'La mine des mots', 'La montagne des sons', 'La rivière des lettres', 'Le pont des sons accrochés', 'Le château des phrases'];
 
-// L'ordre suit celui des méthodes syllabiques de CP : les sons qui se prolongent et les plus fréquents
-// d'abord, puis les sons à deux lettres, les lettres qui changent de son, les autres écritures d'un
-// son, et enfin les consonnes accrochées (voir docs/ETUDE.md).
+// L'ordre suit les recommandations du Conseil scientifique de l'Éducation nationale (CSEN, note 14,
+// 2025) et des méthodes syllabiques de CP : d'abord entendre (syllabes, rimes, puis les sons, en GS),
+// puis les correspondances les plus fréquentes et les plus régulières : les voyelles (é et ou tôt), on
+// et an, les consonnes qui se prolongent (f, ch, v, j, s, l, r, m, n) avant celles qui claquent (p, t,
+// b, d) ; deux ou trois lettres nouvelles par niveau au plus, b et d jamais ensemble ni côte à côte.
+// Chaque lettre nouvelle est présentée (son, mot repère, assemblage), puis lue (écrit → oral).
 export const READING_LEVELS: ReadingLevel[] = [
-  // 1. la prairie des sons : conscience phonologique (MS, GS)
-  { chapter: 0, name: 'Taper les syllabes', intro: 'Écoute le mot, et tape sur le tambour une fois pour chaque syllabe.', words: CLAP_WORDS, choices: 0, kind: 'clap' },
-  { chapter: 0, name: 'Les rimes', intro: 'Écoute bien la fin des mots.', words: RHYME_WORDS, choices: 3, kind: 'rhyme' },
-  { chapter: 0, name: 'Le premier son', intro: 'Écoute bien le début des mots.', words: ONSET_WORDS, choices: 3, kind: 'initial' },
-  // 2. la forêt des lettres : lettres, sons et syllabes (GS)
-  { chapter: 1, name: 'Les voyelles', intro: 'Écoute le son, et touche le bon bloc.', items: VOWELS, choices: 3, kind: 'sound', teaches: ['a', 'i', 'o', 'u', 'e', 'é'] },
-  { chapter: 1, name: 'Grandes et petites lettres', intro: 'Les lettres peuvent être grandes ou petites.', items: VOWELS, choices: 5, mixedCase: true, kind: 'sound' },
-  { chapter: 1, name: 'Premières syllabes', intro: 'Écoute bien la syllabe.', items: syllables(['m', 'l', 'r', 's']), choices: 4, kind: 'sound', teaches: ['m', 'l', 'r', 's'] },
-  { chapter: 1, name: 'Nouvelles consonnes', intro: 'De nouvelles lettres arrivent !', items: syllables(['p', 't', 'n', 'v', 'f', 'ch', 'j']), choices: 4, similar: true, kind: 'sound', teaches: ['p', 't', 'n', 'v', 'f', 'ch', 'j'] },
-  { chapter: 1, name: 'Syllabes jumelles', intro: 'Attention, elles se ressemblent !', items: syllables(['b', 'd', 'p', 'm', 'n', 't']), choices: 5, similar: true, kind: 'sound', teaches: ['b', 'd'] },
-  // 3. la mine des mots : encodage et premiers mots (GS, CP)
-  { chapter: 2, name: 'Écrire des syllabes', intro: 'Écoute la syllabe, et écris-la avec les lettres.', items: syllables(['m', 'l', 'r', 's', 'p', 't']), choices: 0, kind: 'spell' },
-  { chapter: 2, name: 'Écouter des mots', intro: 'Écoute le mot, et trouve-le.', items: SIMPLE_WORDS, choices: 4, similar: true, kind: 'word' },
-  { chapter: 2, name: 'Construire des mots', intro: 'Mets les syllabes dans le bon ordre pour construire le mot.', items: SIMPLE_WORDS, choices: 0, kind: 'build' },
-  { chapter: 2, name: 'Lire sans aide', intro: "Maintenant, c'est toi qui lis ! Lis le mot, et touche la bonne image.", items: SIMPLE_PICTURE_WORDS, choices: 3, kind: 'read' },
-  { chapter: 2, name: 'Écrire des mots', intro: 'Écoute le mot, et écris-le avec les lettres.', items: SPELL_WORDS, choices: 0, kind: 'spell' },
-  { chapter: 2, name: 'Les lettres muettes', intro: 'Les lettres en gris ne se disent pas. Lis le mot, et touche la bonne image.', items: MUTE_WORDS, choices: 3, kind: 'read', teaches: ['muette'] },
-  // 4. la montagne des sons : sons à deux lettres (CP)
-  { chapter: 3, name: 'Sons à deux lettres', intro: 'Parfois, deux lettres font un seul son.', items: COMPLEX_SOUNDS, choices: 4, kind: 'sound', teaches: ['ou', 'on', 'an', 'in', 'oi', 'eu'] },
-  { chapter: 3, name: 'Syllabes à deux lettres', intro: 'Écoute bien la syllabe.', items: COMPLEX_SYLLABLES, choices: 4, similar: true, kind: 'sound' },
-  { chapter: 3, name: 'Écouter des mots avec ou, on, an', intro: 'Écoute le mot, et trouve-le.', items: SOUND_WORDS, choices: 4, similar: true, kind: 'word' },
-  { chapter: 3, name: 'Lire des mots avec ou, on, an', intro: 'Lis le mot en entier, et touche la bonne image.', items: SOUND_WORDS, choices: 4, similar: true, kind: 'read' },
-  // 5. la rivière des lettres : lettres qui changent de son, autres écritures d'un son (CP)
-  { chapter: 4, name: 'Les sons k et g', intro: 'Le c, le k et le q font le même son. Écoute bien !', items: HARD_CG, choices: 4, similar: true, kind: 'sound', teaches: ['c', 'k', 'qu', 'g', 'gu'] },
-  { chapter: 4, name: 'Le c et le g qui changent', intro: 'Devant le e et le i, le c et le g changent de son !', items: SOFT_CG, choices: 4, similar: true, kind: 'sound', teaches: ['c doux', 'g doux', 's entre voyelles', 'z'] },
-  { chapter: 4, name: 'Un son, plusieurs écritures', intro: 'Un même son peut s’écrire de plusieurs façons.', items: SAME_SOUNDS, choices: 4, kind: 'sound', teaches: ['è', 'ai', 'ei', 'au', 'eau', 'en', 'am', 'em', 'ain', 'ein', 'om', 'im'] },
-  { chapter: 4, name: 'Des sons plus rares', intro: 'Encore des sons écrits avec plusieurs lettres !', items: RARE_SOUNDS, choices: 4, kind: 'sound', teaches: ['gn', 'ill', 'ph', 'oin', 'double'] },
-  { chapter: 4, name: 'Écouter des mots difficiles', intro: 'Écoute le mot, et trouve-le.', items: COMPLEX_WORDS, choices: 4, similar: true, kind: 'word' },
-  { chapter: 4, name: 'Lire des mots difficiles', intro: 'Lis le mot en entier, et touche la bonne image.', items: COMPLEX_WORDS, choices: 4, similar: true, kind: 'read' },
-  { chapter: 4, name: 'Écrire des mots difficiles', intro: 'Écoute le mot, et écris-le avec les lettres.', items: SPELL_WORDS_2, choices: 0, kind: 'spell' },
-  // 6. le pont des sons accrochés : consonne + r ou l (CP)
-  { chapter: 5, name: 'Les sons accrochés', intro: 'Deux consonnes peuvent s’accrocher : écoute bien !', items: CLUSTER_SYLLABLES, choices: 4, similar: true, kind: 'sound', teaches: ['consonnes accrochées'] },
-  { chapter: 5, name: 'Construire des mots accrochés', intro: 'Mets les syllabes dans le bon ordre pour construire le mot.', items: CLUSTER_WORDS.filter((w) => w.parts!.length > 1), choices: 0, kind: 'build' },
-  { chapter: 5, name: 'Lire des mots accrochés', intro: 'Lis le mot en entier, et touche la bonne image.', items: CLUSTER_WORDS, choices: 4, similar: true, kind: 'read' },
-  // 7. le château des phrases : comprendre ce qu'on lit (CP)
-  { chapter: 6, name: 'Les petits mots', intro: 'Des petits mots qu’on lit partout. Écoute, et trouve-le !', items: TOOL_WORDS, choices: 4, kind: 'word' },
-  { chapter: 6, name: 'Vrai ou faux ?', intro: 'Le château des phrases ! Ici, c’est toi qui lis.', sentences: SENTENCES, kind: 'sentence' },
-  { chapter: 6, name: 'Devinettes', intro: 'Des devinettes ! C’est toi qui lis.', riddles: RIDDLES, kind: 'riddle' },
+  // 1. la prairie des syllabes : conscience phonologique (MS)
+  { chapter: 0, name: 'Taper les syllabes', intro: 'Écoute le mot, et tape sur le tambour une fois pour chaque syllabe.', words: CLAP_WORDS, choices: 0, kind: 'clap', learned: 'Tu sais compter les syllabes !' },
+  { chapter: 0, name: 'Les rimes', intro: 'Écoute bien la fin des mots.', words: RHYME_WORDS, choices: 3, kind: 'rhyme', learned: 'Tu sais trouver les rimes !' },
+  // 2. le jardin des petits sons : les sons des mots (GS)
+  { chapter: 1, name: 'Le premier son', intro: 'Écoute bien le début des mots.', words: ONSET_WORDS, choices: 3, kind: 'initial', learned: 'Tu sais entendre le premier son !' },
+  { chapter: 1, name: 'Le dernier son', intro: 'Écoute bien le dernier son des mots.', words: FINAL_WORDS, choices: 3, kind: 'final', learned: 'Tu sais entendre le dernier son !' },
+  { chapter: 1, name: 'Chercher un son', intro: 'Écoute le mot. Est-ce que tu entends le son ? Oui, ou non ?', checks: SOUND_CHECKS, kind: 'presence', learned: 'Tu sais chercher un son dans les mots !' },
+  { chapter: 1, name: 'Assembler les sons', intro: 'Pixel dit les sons un par un. Assemble-les pour trouver le mot !', words: BLEND_WORDS, choices: 3, kind: 'blend', learned: 'Tu sais assembler les sons !' },
+  { chapter: 1, name: 'Compter les sons', intro: 'Écoute le mot, et tape sur le tambour une fois pour chaque son.', words: SEGMENT_WORDS, choices: 0, kind: 'segment', learned: 'Tu sais compter les sons !' },
+  // 3. la forêt des lettres : les lettres et leur son (GS, CP)
+  {
+    chapter: 2, name: 'a, i, o', intro: 'Les lettres ont un son. Écoute, et touche le bon bloc.', items: FIRST_VOWELS, choices: 3, kind: 'sound', teaches: ['a', 'i', 'o'],
+    present: [present('a', 'a', 'a', 'ananas', '🍍'), present('i', 'i', 'i', 'lit', '🛏️'), present('o', 'o', 'o', 'moto', '🏍️')],
+    learned: 'Tu sais lire : a, i, et o !',
+  },
+  {
+    chapter: 2, name: 'u, é, ou', intro: 'De nouveaux sons ! Écoute, et touche le bon bloc.', items: MORE_VOWELS, choices: 3, kind: 'sound', teaches: ['u', 'é', 'ou'],
+    present: [present('u', 'y', 'u', 'tortue', '🐢'), present('é', 'e', 'é', 'école', '🏫'), present('ou', 'u', 'ou', 'loup', '🐺')],
+    learned: 'Tu sais lire : u, é, et ou !',
+  },
+  {
+    chapter: 2, name: 'f, ch, v', intro: 'Des lettres qui chantent longtemps ! Écoute bien la syllabe.', items: syllables(['f', 'ch', 'v'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['f', 'ch', 'v'],
+    present: [present('f', 'f', 'fe', 'fusée', '🚀', 'a'), present('ch', 'ʃ', 'che', 'chat', '🐱', 'ou'), present('v', 'v', 've', 'vélo', '🚲', 'i')],
+    learned: 'Tu sais lire : f, ch, et v !',
+  },
+  { chapter: 2, name: 'Lire des syllabes', intro: 'Lis la syllabe. Pixel dit trois choses : touche celle qui est écrite !', items: DECODE_SYLLABLES, choices: 3, similar: true, kind: 'decode', learned: 'Tu sais lire des syllabes !' },
+  {
+    chapter: 2, name: 'j, s, l', intro: 'De nouvelles lettres ! Écoute bien la syllabe.', items: syllables(['j', 's', 'l'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['j', 's', 'l'],
+    present: [present('j', 'ʒ', 'je', 'judo', '🥋', 'u'), present('s', 's', 'se', 'sapin', '🎄', 'o'), present('l', 'l', 'le', 'lune', '🌙', 'i')],
+    learned: 'Tu sais lire : j, s, et l !',
+  },
+  {
+    chapter: 2, name: 'r, m, n', intro: 'Encore des lettres qui chantent ! Écoute bien la syllabe.', items: syllables(['r', 'm', 'n'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['r', 'm', 'n'],
+    present: [present('r', 'ʁ', 're', 'robot', '🤖', 'a'), present('m', 'm', 'me', 'mouton', '🐑', 'ou'), present('n', 'n', 'ne', 'nez', '👃', 'é')],
+    learned: 'Tu sais lire : r, m, et n !',
+  },
+  {
+    chapter: 2, name: 'on, an', intro: 'Parfois, deux lettres font un seul son.', items: ON_AN, choices: 4, kind: 'sound', teaches: ['on', 'an'],
+    present: [present('on', 'ɔ̃', 'on', 'mouton', '🐑'), present('an', 'ɑ̃', 'an', 'panda', '🐼')],
+    learned: 'Tu sais lire : on, et an !',
+  },
+  { chapter: 2, name: 'Lire des petits mots', intro: 'Lis ce qui est écrit. Pixel dit trois choses : touche celle qui est écrite !', items: DECODE_WORDS, choices: 3, similar: true, kind: 'decode', learned: 'Tu sais lire des petits mots !' },
+  // 4. la mine des mots : encodage et premiers mots (CP)
+  { chapter: 3, name: 'Écrire des syllabes', intro: 'Écoute la syllabe, et écris-la avec les lettres.', items: syllables(['m', 'l', 'r', 's', 'f', 'v', 'ch', 'n']), choices: 0, kind: 'spell', learned: 'Tu sais écrire des syllabes !' },
+  { chapter: 3, name: 'Écouter des mots', intro: 'Écoute le mot, et trouve-le.', items: SIMPLE_WORDS, choices: 4, similar: true, kind: 'word', learned: 'Tu sais reconnaître des mots !' },
+  { chapter: 3, name: 'Construire des mots', intro: 'Mets les syllabes dans le bon ordre pour construire le mot.', items: SIMPLE_WORDS.filter((w) => w.parts!.length <= 4), choices: 0, kind: 'build', learned: 'Tu sais construire des mots !' },
+  { chapter: 3, name: 'Lire sans aide', intro: "Maintenant, c'est toi qui lis ! Lis le mot, et touche la bonne image.", items: SIMPLE_PICTURE_WORDS, choices: 3, kind: 'read', learned: 'Tu sais lire des mots sans aide !' },
+  // 5. la montagne des sons : les lettres qui claquent, et d'autres voyelles (CP)
+  {
+    chapter: 4, name: 'p, t', intro: 'Des lettres qui claquent ! Écoute bien la syllabe.', items: syllables(['p', 't'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['p', 't'],
+    present: [present('p', 'p', 'pe', 'pomme', '🍎', 'a'), present('t', 't', 'te', 'tomate', '🍅', 'i')],
+    learned: 'Tu sais lire : p, et t !',
+  },
+  {
+    chapter: 4, name: 'e, eu, in', intro: 'De nouveaux sons ! Écoute, et touche le bon bloc.', items: E_EU_IN, choices: 4, kind: 'sound', teaches: ['e', 'eu', 'in'],
+    present: [present('e', 'ə', 'euh', 'cheval', '🐴'), present('eu', 'ø', 'eux', 'feu', '🔥'), present('in', 'ɛ̃', 'hein', 'lapin', '🐰')],
+    learned: 'Tu sais lire : e, eu, et in !',
+  },
+  {
+    chapter: 4, name: 'b, oi', intro: 'Une nouvelle lettre, et deux lettres qui font un son !', items: B_OI, choices: 4, similar: true, kind: 'sound', teaches: ['b', 'oi'],
+    present: [present('b', 'b', 'be', 'bateau', '⛵', 'o'), present('oi', 'wa', 'oua', 'roi', '👑')],
+    learned: 'Tu sais lire : b, et oi !',
+  },
+  { chapter: 4, name: 'Lire des mots', intro: 'Lis le mot. Pixel dit trois mots : touche celui qui est écrit !', items: DECODE_WORDS_2, choices: 3, similar: true, kind: 'decode', learned: 'Tu sais lire des mots avec p, t, et b !' },
+  {
+    chapter: 4, name: 'd, z', intro: 'Deux nouvelles lettres ! Écoute bien la syllabe.', items: D_Z, choices: 4, similar: true, kind: 'sound', teaches: ['d', 'z'],
+    present: [present('d', 'd', 'de', 'dé', '🎲', 'u'), present('z', 'z', 'ze', 'zèbre', '🦓', 'o')],
+    learned: 'Tu sais lire : d, et z !',
+  },
+  { chapter: 4, name: 'Écrire des mots', intro: 'Écoute le mot, et écris-le avec les lettres.', items: SPELL_WORDS, choices: 0, kind: 'spell', learned: 'Tu sais écrire des mots !' },
+  { chapter: 4, name: 'Les lettres muettes', intro: 'Les lettres en gris ne se disent pas. Lis le mot, et touche la bonne image.', items: MUTE_WORDS, choices: 3, kind: 'read', teaches: ['muette'], learned: 'Tu sais lire les mots avec des lettres muettes !' },
+  { chapter: 4, name: 'Écouter des mots avec ou, on, an', intro: 'Écoute le mot, et trouve-le.', items: SOUND_WORDS, choices: 4, similar: true, kind: 'word', learned: 'Tu sais reconnaître des mots avec ou, on, et an !' },
+  { chapter: 4, name: 'Lire des mots avec ou, on, an', intro: 'Lis le mot en entier, et touche la bonne image.', items: SOUND_WORDS, choices: 4, similar: true, kind: 'read', learned: 'Tu sais lire des mots avec ou, on, et an !' },
+  { chapter: 4, name: 'Syllabes jumelles', intro: 'Attention, elles se ressemblent !', items: syllables(['b', 'd', 'p', 'm', 'n', 't']), choices: 5, similar: true, kind: 'sound', learned: 'Tu ne confonds plus : b, d, et p !' },
+  // 6. la rivière des lettres : lettres qui changent de son, autres écritures d'un son (CP)
+  {
+    chapter: 5, name: 'Le son k', intro: 'Le c, le k et le q font le même son. Écoute bien !', items: SOUND_K, choices: 4, similar: true, kind: 'sound', teaches: ['c', 'k', 'qu'],
+    present: [present('c', 'k', 'que', 'cadeau', '🎁', 'a'), present('k', 'k', 'que', 'koala', '🐨', 'a'), present('qu', 'k', 'que', 'quille', '🎳', 'i')],
+    learned: 'Tu sais lire : c, k, et q !',
+  },
+  {
+    chapter: 5, name: 'Le son g', intro: 'Le g, et le g avec un u. Écoute bien !', items: SOUND_G, choices: 4, similar: true, kind: 'sound', teaches: ['g', 'gu'],
+    present: [present('g', 'g', 'gue', 'gâteau', '🎂', 'o'), present('gu', 'g', 'gue', 'guitare', '🎸', 'i')],
+    learned: 'Tu sais lire : g, et gu !',
+  },
+  { chapter: 5, name: 'Le c et le g qui changent', intro: 'Devant le e et le i, le c et le g changent de son !', items: SOFT_CG, choices: 4, similar: true, kind: 'sound', teaches: ['c doux', 'g doux', 's entre voyelles'], learned: 'Tu sais quand le c et le g changent de son !' },
+  {
+    chapter: 5, name: 'è, ai, ei', intro: 'Un même son peut s’écrire de plusieurs façons.', items: SOUND_E, choices: 3, kind: 'sound', teaches: ['è', 'ai', 'ei'],
+    present: [present('è', 'ɛ', 'è', 'zèbre', '🦓'), present('ai', 'ɛ', 'è', 'lait', '🥛'), present('ei', 'ɛ', 'è', 'baleine', '🐋')],
+    learned: 'Tu sais lire : è, ai, et ei !',
+  },
+  {
+    chapter: 5, name: 'au, eau, en', intro: 'Encore des sons qui s’écrivent de plusieurs façons !', items: SOUND_O_EN, choices: 3, kind: 'sound', teaches: ['au', 'eau', 'en'],
+    present: [present('au', 'o', 'o', 'jaune', '🟡'), present('eau', 'o', 'o', 'bateau', '⛵'), present('en', 'ɑ̃', 'an', 'dent', '🦷')],
+    learned: 'Tu sais lire : au, eau, et en !',
+  },
+  {
+    chapter: 5, name: 'ain, ein, oin', intro: 'Des sons écrits avec trois lettres !', items: SOUND_IN, choices: 3, kind: 'sound', teaches: ['ain', 'ein', 'oin'],
+    present: [present('ain', 'ɛ̃', 'hein', 'pain', '🍞'), present('ein', 'ɛ̃', 'hein', 'peinture', '🎨'), present('oin', 'wɛ̃', 'ouin', 'pingouin', '🐧')],
+    learned: 'Tu sais lire : ain, ein, et oin !',
+  },
+  {
+    chapter: 5, name: 'am, em, om, im', intro: 'Devant le b et le p, le n devient un m !', items: SOUND_M, choices: 3, kind: 'sound', teaches: ['am', 'em', 'om', 'im'],
+    present: [present('am', 'ɑ̃', 'an', 'jambe', '🦵'), present('om', 'ɔ̃', 'on', 'pompier', '🧑‍🚒'), present('im', 'ɛ̃', 'hein', 'imprimante', '🖨️')],
+    learned: 'Tu sais lire : am, em, om, et im !',
+  },
+  {
+    chapter: 5, name: 'gn, ill, ph', intro: 'Encore des sons écrits avec plusieurs lettres !', items: RARE_SOUNDS, choices: 4, kind: 'sound', teaches: ['gn', 'ill', 'ph', 'double'],
+    present: [present('gn', 'ɲ', 'gne', 'montagne', '🏔️'), present('ill', 'j', 'ille', 'fille', '👧'), present('ph', 'f', 'fe', 'dauphin', '🐬')],
+    learned: 'Tu sais lire : gn, ill, et ph !',
+  },
+  { chapter: 5, name: 'Écouter des mots difficiles', intro: 'Écoute le mot, et trouve-le.', items: COMPLEX_WORDS, choices: 4, similar: true, kind: 'word', learned: 'Tu sais reconnaître des mots difficiles !' },
+  { chapter: 5, name: 'Lire des mots difficiles', intro: 'Lis le mot en entier, et touche la bonne image.', items: COMPLEX_WORDS, choices: 4, similar: true, kind: 'read', learned: 'Tu sais lire des mots difficiles !' },
+  { chapter: 5, name: 'Écrire des mots difficiles', intro: 'Écoute le mot, et écris-le avec les lettres.', items: SPELL_WORDS_2, choices: 0, kind: 'spell', learned: 'Tu sais écrire des mots difficiles !' },
+  // 7. le pont des sons accrochés : consonne + r ou l (CP)
+  { chapter: 6, name: 'Les sons accrochés', intro: 'Deux consonnes peuvent s’accrocher : écoute bien !', items: CLUSTER_SYLLABLES, choices: 4, similar: true, kind: 'sound', teaches: ['consonnes accrochées'], learned: 'Tu sais lire les sons accrochés !' },
+  { chapter: 6, name: 'Construire des mots accrochés', intro: 'Mets les syllabes dans le bon ordre pour construire le mot.', items: CLUSTER_WORDS.filter((w) => w.parts!.length > 1), choices: 0, kind: 'build', learned: 'Tu sais construire des mots accrochés !' },
+  { chapter: 6, name: 'Lire des mots accrochés', intro: 'Lis le mot en entier, et touche la bonne image.', items: CLUSTER_WORDS, choices: 4, similar: true, kind: 'read', learned: 'Tu sais lire des mots accrochés !' },
+  // 8. le château des phrases : comprendre ce qu'on lit (CP)
+  { chapter: 7, name: 'Les petits mots', intro: 'Des petits mots qu’on lit partout. Écoute, et trouve-le !', items: TOOL_WORDS, choices: 4, kind: 'word', learned: 'Tu sais lire les petits mots !' },
+  { chapter: 7, name: 'Vrai ou faux ?', intro: 'Le château des phrases ! Ici, c’est toi qui lis.', sentences: SENTENCES, kind: 'sentence', learned: 'Tu sais lire des phrases !' },
+  { chapter: 7, name: 'Devinettes', intro: 'Des devinettes ! C’est toi qui lis.', riddles: RIDDLES, kind: 'riddle', learned: 'Tu sais lire des devinettes !' },
 ];
+
+/**
+ * Version 6 of the save: where each level of the old order (31 levels) is now. Index = old level
+ * number (1–31), value = new level number (index 0 = 0). A child keeps roughly their place: the
+ * levels they had passed stay open, their stars go to the level that teaches the same thing.
+ */
+export const V6_READING_MAP: number[] = [0, 1, 2, 3, 8, 9, 10, 12, 15, 16, 17, 18, 19, 25, 26, 27, 27, 27, 28, 30, 32, 33, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
+
+// ---------------------------------------------------------------- what Pixel says in the new games
+// (shared with scripts/voice/lines.ts, which lists them for the recorded voice)
+
+/** a grapheme presented: « Voici le son : fe, comme : fusée ! » */
+export const presentLine = (p: Present): string => `Voici le son : ${p.speak}, comme : ${p.word} !`;
+/** the grapheme put together with a vowel: « fe… a… fa ! » (`said`: how the voice says the syllable) */
+export const blendLine = (p: Present, said: string): string => `${p.speak}… ${VOWEL_SPEAK[p.vowel!] ?? p.vowel}… ${said} !`;
+/** the three answers of a written → oral question, said in turn: « Un : fa. » */
+export const OPTION_NAMES = ['Un', 'Deux', 'Trois'];
+export const optionLine = (i: number, it: Item): string => `${OPTION_NAMES[i]} : ${it.speak}.`;
+/** the last sound: « Quelle image finit par le son : le ? » */
+export const finalQuestion = (p: string): string => `Quelle image finit par le son : ${phonemeText(p)} ?`;
+export const finalFound = (p: string): string => `Ça finit par le son : ${phonemeText(p)} !`;
+/** « Tu entends le son : che ? » */
+export const presenceQuestion = (p: string): string => `Tu entends le son : ${phonemeText(p)} ?`;
+/** how many sounds: « Trois sons ! » */
+export const soundCount = (n: number): string => `${['', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq'][n]} son${n > 1 ? 's' : ''} !`;
+
+/** Where a child of each class could start in Lire (GS: the sounds of words; CP: the letters). */
+export const READING_GRADE_START = { MS: 1, GS: 3, CP: 8 } as const;
 
 /** Syllabes « pièges » pour le niveau Construire des mots. */
 export const DECOY_SYLLABLES = syllables(['m', 'l', 'r', 's', 'p', 't', 'n', 'v', 'b', 'd']).map((i) => i.text);

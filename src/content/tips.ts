@@ -10,6 +10,11 @@ export const TIPS: Record<'sounds' | 'write' | 'count', string[][]> = {
       'Au supermarché : « Trouve quelque chose qui commence comme… pomme ! »',
     ],
     [
+      'Jouez au robot qui parle son par son : « ch… a… », l’enfant devine le mot (chat). Puis c’est à son tour !',
+      'Choisissez un son qui se prolonge (« sss », « fff », « mmm ») : qui l’entend dans le mot que vous dites ?',
+      'Comptez les sons d’un petit mot en levant un doigt par son : « s… o… l », trois sons !',
+    ],
+    [
       'Dites le son des lettres (« mmm », « sss ») plutôt que leur nom : c’est le son qui sert à lire.',
       'Cherchez les lettres de son prénom sur les affiches, les boîtes, les livres.',
       'Tracez une lettre dans son dos avec le doigt : à l’enfant de deviner laquelle.',

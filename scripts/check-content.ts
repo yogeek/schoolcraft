@@ -2,7 +2,7 @@
 // Lancer : npm run check   (Node 22.6+ : les types TypeScript sont simplement ignorés)
 import { COUNT_CHAPTERS, COUNT_LEVELS, DICE, NUMBER_WORDS, THINGS } from '../src/content/counting.ts';
 import { HEROES, regions } from '../src/content/heroes.ts';
-import { ARTICLES, decode, DECOY_SYLLABLES, graphemes, PIC_WORDS, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS } from '../src/content/reading.ts';
+import { ARTICLES, decode, DECOY_SYLLABLES, finalSound, graphemes, isVowelSound, PHONEME_TEXT, PIC_WORDS, picPhonemes, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS, V6_READING_MAP } from '../src/content/reading.ts';
 import { TIPS } from '../src/content/tips.ts';
 import { GLYPHS, LETTER_SPEECH, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -54,13 +54,25 @@ chapters('Écrire', WRITING_LEVELS, WRITING_CHAPTERS);
 READING_LEVELS.forEach((l, i) => {
   const where = `Lire, niveau ${i + 1} (${l.name})`;
   if (!l.intro.trim()) err(`${where} : consigne vide`);
-  if (l.kind === 'clap' || l.kind === 'rhyme' || l.kind === 'initial') {
-    if (l.words.length < 4) err(`${where} : trop peu d'images (${l.words.length})`);
+  if (l.learned !== undefined && (!l.learned.trim() || LIAISON.test(l.learned))) err(`${where} : « ${l.learned} » (ce qui est appris) est vide ou fait une liaison`);
+  if (l.kind === 'clap' || l.kind === 'rhyme' || l.kind === 'initial' || l.kind === 'final' || l.kind === 'blend' || l.kind === 'segment') {
+    // a game asks 6 questions: at least as many pictures, so none comes twice
+    if (l.words.length < 6) err(`${where} : trop peu d'images (${l.words.length})`);
     for (const w of l.words) {
+      const ph = picPhonemes(w);
       if (l.kind === 'clap' && (w.syl.length < 1 || w.syl.length > 4)) err(`${where} : « ${w.word} » doit avoir de 1 à 4 syllabes`);
       if (l.kind === 'rhyme' && !w.rime) err(`${where} : « ${w.word} » n'a pas de rime`);
       if (l.kind === 'initial' && !w.onset) err(`${where} : « ${w.word} » n'a pas de premier son`);
+      if (l.kind === 'final' && isVowelSound(finalSound(w))) err(`${where} : « ${w.word} » finit par une voyelle (c'est la rime, pas le dernier son)`);
+      if ((l.kind === 'blend' || l.kind === 'segment') && (ph.length < 2 || ph.length > 4)) err(`${where} : « ${w.word} » a ${ph.length} sons (de 2 à 4)`);
+      if (l.kind !== 'clap' && l.kind !== 'rhyme' && l.kind !== 'initial') for (const p of ph) if (!PHONEME_TEXT[p]) err(`${where} : « ${w.word} » : le son /${p}/ n'a pas de nom pour la voix`);
     }
+    if (l.kind === 'final' && new Set(l.words.map(finalSound)).size < l.choices) err(`${where} : pas assez de derniers sons différents`);
+    return;
+  }
+  if (l.kind === 'presence') {
+    if (l.checks.filter((x) => x.yes).length < 3 || l.checks.filter((x) => !x.yes).length < 3) err(`${where} : il faut au moins 3 mots avec le son et 3 sans`);
+    for (const x of l.checks) if (picPhonemes(x.w).includes(x.p) !== x.yes) err(`${where} : « ${x.w.word} » et le son /${x.p}/ : la réponse est fausse`);
     return;
   }
   if (l.kind === 'sentence') {
@@ -80,9 +92,16 @@ READING_LEVELS.forEach((l, i) => {
   const free = l.kind === 'build' || l.kind === 'spell';
   if (!free && l.items.length < l.choices) err(`${where} : ${l.items.length} éléments pour ${l.choices} choix`);
   if (!free && l.choices < 2) err(`${where} : il faut au moins 2 choix`);
+  if (l.items.length < 6) err(`${where} : ${l.items.length} éléments pour 6 questions (un élément reviendrait)`);
+  if (l.kind === 'decode' && l.choices !== 3) err(`${where} : Pixel dit trois réponses (Un, Deux, Trois) : 3 choix`);
+  for (const p of l.present ?? []) {
+    if (!l.items.some((it) => it.text === p.target)) err(`${where} : la présentation de « ${p.g} » demande « ${p.target} », qui n'est pas dans le niveau`);
+    if (!(l.teaches ?? []).includes(p.g)) err(`${where} : « ${p.g} » est présenté mais pas dans ce que le niveau apprend`);
+    if (LIAISON.test(`comme ${p.word}`)) err(`${where} : « ${p.word} »`);
+  }
   for (const it of l.items) {
     if (!it.speak.trim()) err(`${where} : « ${it.text} » n'a rien à dire pour la voix`);
-    if (l.kind !== 'sound' && l.kind !== 'spell' && (!it.parts || it.parts.join('') !== it.text)) err(`${where} : « ${it.text} » doit être découpé en syllabes (ex. mo-to)`);
+    if (l.kind !== 'sound' && l.kind !== 'spell' && !(l.kind === 'decode' && !it.parts) && (!it.parts || it.parts.join('') !== it.text)) err(`${where} : « ${it.text} » doit être découpé en syllabes (ex. mo-to)`);
     if (l.kind === 'build' && it.parts && it.parts.length > 4) err(`${where} : « ${it.text} » a plus de 4 syllabes (trop large pour l'écran)`);
     if (l.kind === 'spell' && graphemes(it.text, it.parts).length > 6) err(`${where} : « ${it.text} » a trop de lettres pour l'écran`);
     if (l.kind === 'read' && !it.pic) err(`${where} : « ${it.text} » n'a pas d'image`);
@@ -131,6 +150,23 @@ READING_LEVELS.forEach((l, i) => {
     if (l.kind === 'riddle') l.riddles.forEach((x) => sentence(x.text));
   });
 }
+// lettres qui se ressemblent en miroir : jamais apprises au même niveau, ni à deux niveaux qui se suivent
+for (const [a, b] of [['b', 'd'], ['p', 'qu'], ['b', 'p']]) {
+  const at = (c: string) => READING_LEVELS.findIndex((l) => l.teaches?.includes(c));
+  const [i, j] = [at(a), at(b)];
+  if (i >= 0 && j >= 0 && Math.abs(i - j) < 2) err(`Lire : « ${a} » (niveau ${i + 1}) et « ${b} » (niveau ${j + 1}) se confondent, il faut un niveau entre les deux`);
+}
+// au plus trois lettres ou sons nouveaux par niveau (de quoi les présenter un par un)
+READING_LEVELS.forEach((l, i) => {
+  if (l.kind === 'sound' && (l.teaches?.length ?? 0) > 4) err(`Lire, niveau ${i + 1} (${l.name}) : ${l.teaches!.length} sons nouveaux d'un coup`);
+});
+// la sauvegarde : chaque ancien niveau (31) a sa place dans le nouvel ordre
+if (V6_READING_MAP.length !== 32 || V6_READING_MAP[0] !== 0) err('Lire : V6_READING_MAP doit avoir 32 cases (0, puis les 31 anciens niveaux)');
+V6_READING_MAP.forEach((n, i) => {
+  if (i && (n < 1 || n > READING_LEVELS.length)) err(`Lire : l'ancien niveau ${i} va au niveau ${n}, qui n'existe pas`);
+  if (i > 1 && n < V6_READING_MAP[i - 1]) err(`Lire : V6_READING_MAP recule à l'ancien niveau ${i}`);
+});
+
 // même son : deux blocs d'un même groupe ne doivent pas pouvoir être la seule bonne réponse ensemble
 READING_LEVELS.forEach((l, i) => {
   if (!('items' in l) || l.kind !== 'sound') return;
