@@ -13,6 +13,8 @@ npm install
 npm run dev        # Vite dev server (--host, reachable from a phone on the LAN)
 npm run check      # validates src/content (heroes, words, levels, glyph strokes, tips); needs Node >= 22.6 (--experimental-strip-types)
 npm run build      # tsc --noEmit && vite build → dist/
+npm test           # unit tests (vitest, jsdom): save, migrations, levels, rewards, challenges, content helpers
+npm run e2e        # browser tests (Playwright, Chromium; first time: npx playwright install chromium): every level and friend's game opens with recorded clips only and fits the 9 window sizes, full games, help ladder
 npm run preview    # serve dist/ (the service worker is only registered in production builds)
 npx tsc --noEmit   # type-check only
 node --experimental-strip-types scripts/voice/lines.ts      # list every sentence the app can say → scripts/voice/lines.json
@@ -20,7 +22,7 @@ node scripts/voice/review.mjs <out.html> [audio prefix]      # a listening page 
 ELEVENLABS_API_KEY=… node scripts/voice/generate.mjs [--limit N]   # record the missing ones with ElevenLabs (needs ELEVENLABS_API_KEY, paid plan for the « Adina » voice)
 ```
 
-There is no unit-test runner or linter. CI (`.github/workflows/deploy.yml`) runs `npm ci`, `npm run check`, `npm run build` and deploys `dist/` to GitHub Pages on every push to `main` (Pages source must be "GitHub Actions"). `vite.config.ts` uses `base: './'` so the site works under the `/schoolcraft/` sub-path.
+There is no linter. Unit tests live in `tests/unit/` (they load `state.ts` on a fresh `localStorage` with `loadWith()`), browser tests in `tests/e2e/` (`open()` starts the app muted with a given save; `expectFits()` checks the window). `.github/workflows/test.yml` runs check, unit, type-check and browser tests on pull requests. CI (`.github/workflows/deploy.yml`) runs `npm ci`, `npm run check`, `npm test`, `npm run build` and deploys `dist/` to GitHub Pages on every push to `main` (Pages source must be "GitHub Actions"). `vite.config.ts` uses `base: './'` so the site works under the `/schoolcraft/` sub-path.
 
 **Testing in a browser (dev server only, stripped from production builds):**
 - `?mute` replaces the voice by a log in `window.__said` (no sound; `say()` resolves after 60 ms). `window.__missing` lists the sentences that have no recorded clip. `?quiet` plays the clips muted and logs in `window.__voice` whether each text came from a clip or the device voice (clips need a first real click in the frame, like on a device). Use it instead of stubbing `speechSynthesis` (headless Chromium has no voices, and a stub installed after load misses the first sentences).

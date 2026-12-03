@@ -14,8 +14,8 @@ Instructions for any coding agent working on SchoolCraft.
   spoken. Keep code comments and commit messages in English, as they are now.
 - **Commit and push only when the owner asks.** Every push to `main` deploys to GitHub Pages
   through CI.
-- **Before a commit,** run `npx tsc --noEmit`, `npm run check` and `npm run build`. There is no
-  unit-test runner.
+- **Before a commit,** run `npx tsc --noEmit`, `npm run check`, `npm test` and `npm run build`;
+  `npm run e2e` after a change to a screen, a game or the layout (it plays the levels in Chromium).
 - **Test in a browser** with the dev hooks:
   - `?mute` logs the speech in `window.__said`;
   - `#play=sounds:N`, `write:N` and `count:N` open a level directly;
