@@ -1,22 +1,18 @@
 // Jeux de l'activité « Compter » (contenu : src/content/counting.ts).
 import { sfx } from '../audio';
-import { DICE, NUMBER_WORDS as W, THINGS, type CountLevel, type Thing } from '../content/counting';
+import { DICE, NUMBER_WORDS as W, THINGS, numberWord, type CountLevel, type Thing } from '../content/counting';
 import { HEROES } from '../content/heroes';
 import type { Game, Round } from '../game';
 import { heroSVG } from '../heroArt';
 import { foxSVG } from '../pixel';
 import { COMMON_BLOCKS, pickWeighted, state, type BlockType } from '../state';
 import { blockImg, h, rand, reducedMotion, shuffle } from '../ui';
+import { byTenGame, doubleGame, giveGame, lengthGame, line100Game, measureGame, numeralGame, ordinalGame, shapeGame, storyGame, tens100Game } from './counting2';
+import { blockType, cap, countTogether, numberChoices, numberEl, one, range, shake, shine, type Dots } from './countingKit';
 import { plaque } from './reading';
 
 const FLASH_MS = 2000;
 const COUNTED = ['Bien compté !', 'Bravo !', 'Super !', 'Oui, bien joué !', 'Génial !'];
-
-const blockType = (): BlockType => rand(COMMON_BLOCKS.filter((t) => t !== 'glass'));
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-/** « un » / « une » */
-const one = (n: number, fem: boolean) => (n === 1 ? (fem ? 'une' : 'un') : W[n]);
 
 export function countingGame(level: CountLevel): Game {
   switch (level.mode) {
@@ -43,52 +39,33 @@ export function countingGame(level: CountLevel): Game {
       return stickGame(level);
     case 'break':
       return breakGame(level);
+    case 'give':
+      return giveGame(level);
+    case 'numeral':
+      return numeralGame(level);
+    case 'ordinal':
+      return ordinalGame(level);
+    case 'shape':
+      return shapeGame(level);
+    case 'length':
+      return lengthGame(level);
+    case 'measure':
+      return measureGame(level);
+    case 'double':
+      return doubleGame(level);
+    case 'story':
+      return storyGame(level);
+    case 'tens100':
+      return tens100Game(level);
+    case 'byten':
+      return byTenGame(level);
+    case 'line100':
+      return line100Game(level);
   }
 }
 
-/** Number answers around `target`, inside [lo, hi] (no "7" when counting up to 4). */
-function numberChoices(r: Round, target: number, n: number, lo: number, hi: number, onPick: (k: number, el: HTMLElement) => void): void {
-  const options = new Set<number>([target]);
-  const top = Math.min(hi, target + 3);
-  const bottom = Math.max(lo, Math.min(target - 3, top - n + 1));
-  for (let guard = 0; options.size < n && guard < 200; guard++) options.add(bottom + Math.floor(Math.random() * (top - bottom + 1)));
-  r.choices.classList.add('numbers');
-  r.choices.append(
-    ...shuffle([...options]).map((k) => {
-      const b = plaque(String(k));
-      b.onclick = () => onPick(k, b);
-      return b;
-    }),
-  );
-}
-
-/** after two mistakes, Pixel counts with the child: each thing lights up as its number is said */
-async function countTogether(r: Round, els: Element[]): Promise<void> {
-  if (!r.open() || !els.length) return;
-  r.hold(true);
-  await r.say('On compte ensemble !');
-  for (let i = 0; i < els.length; i++) {
-    els[i].classList.add('glow');
-    await r.say(W[i + 1], { rate: 1 });
-  }
-  r.hold(false);
-}
-
-/** the last help, after the child was counted with: the right answer shines (as in Lire) */
-async function shine(r: Round, el: Element | null | undefined): Promise<void> {
-  if (!el || !r.open()) return;
-  el.classList.add('hint');
-  await r.say('Regarde celui qui brille !');
-}
-
-/** the number button showing `n` */
-const numberEl = (r: Round, n: number) => [...r.choices.querySelectorAll('.choice')].find((e) => e.getAttribute('aria-label') === String(n));
-
-function shake(el: Element): void {
-  el.classList.remove('shake');
-  void (el as HTMLElement).offsetWidth;
-  el.classList.add('shake');
-}
+/** the dots under the digits of the first levels (the child cannot read digits yet) */
+const dotsOf = (level: CountLevel): Dots => (level.dots ? 'full' : undefined);
 
 // ---------------------------------------------------------------- count, dice, ten-frame
 function countGame(level: CountLevel): Game {
@@ -176,11 +153,12 @@ function countGame(level: CountLevel): Game {
           if (r.open()) await flash(r);
           return;
         }
-        // help: start the counting again, one by one
+        // help: start the counting again, one by one (and ask again: a child who answered during
+        // the level intro has not heard the question yet)
         pile.querySelectorAll('.counted').forEach((b) => b.classList.remove('counted'));
         counted = 0;
-        await r.say(`Ça, c'est le nombre ${W[k]}. Compte les blocs avec ton doigt !`);
-      });
+        await r.say(`Ça, c'est le nombre ${W[k]}. Compte les blocs avec ton doigt ! Combien y a-t-il de blocs ?`);
+      }, dotsOf(level));
       return key(target);
     },
     ask(r) {
@@ -194,8 +172,16 @@ function countGame(level: CountLevel): Game {
 // ---------------------------------------------------------------- the biggest pile / number
 function compareGame(level: CountLevel): Game {
   const digits = level.mode === 'digits';
+  /** two-digit numbers (up to 99): compared by their tens, then their units */
+  const large = level.max > 20;
   const pairs: [number, number][] = [];
-  for (let a = level.min; a <= level.max; a++) for (let b = level.min; b < a; b++) pairs.push([a, b]);
+  // up to 99, only the pairs worth comparing: the same tens (look at the units), swapped digits
+  // (« 34 » and « 43 »), or tens next to each other
+  const worth = (a: number, b: number) => {
+    const [ta, tb] = [Math.floor(a / 10), Math.floor(b / 10)];
+    return ta === tb || ta - tb === 1 || (a % 10) * 10 + ta === b;
+  };
+  for (let a = level.min; a <= level.max; a++) for (let b = level.min; b < a; b++) if (!large || worth(a, b)) pairs.push([a, b]);
   const key = (p: [number, number]) => `count:${level.mode}:${p[0]}>${p[1]}`;
   let pair: [number, number] = pairs[0];
   let prev: [number, number] | undefined;
@@ -230,13 +216,22 @@ function compareGame(level: CountLevel): Game {
             if (n === want) {
               return r.win(b, async () => {
                 r.bubble(more ? `${big} > ${small}` : `${small} < ${big}`);
+                if (large) {
+                  // « Quarante-deux ! C'est plus grand que… trente-sept ! » (played piece by piece)
+                  await r.say(more ? `${cap(numberWord(big))} ! C'est plus grand que… ${numberWord(small)} !` : `${cap(numberWord(small))} ! C'est plus petit que… ${numberWord(big)} !`);
+                  return;
+                }
                 await r.say(more ? `${W[big]}, c'est plus ${small === 1 ? "qu'un" : `que ${W[small]}`} !` : `${W[small]}, c'est moins que ${W[big]} !`);
               });
             }
             r.miss(b);
             // two answers only: the hint first, then the right one shines
             if (r.misses >= 2) return shine(r, [...r.choices.children].find((x) => x !== b));
-            await r.say(digits ? `Ça, c'est ${W[n]}. Cherche ${word()} !` : `Ce tas a ${n === 1 ? 'un bloc' : `${W[n]} blocs`}. Cherche le tas qui en a ${word()} !`);
+            // name what was touched, then the question again
+            if (!digits) return void (await r.say(`Ce tas a ${n === 1 ? 'un bloc' : `${W[n]} blocs`}. Touche le tas qui a ${word()} de blocs !`));
+            if (!large) return void (await r.say(`Ça, c'est ${W[n]}. Touche le nombre ${word()} !`));
+            // two-digit numbers: the tens first
+            await r.say(`Ça, c'est… ${numberWord(n)} ! Regarde d'abord les dizaines. Touche le nombre ${word()} !`);
           };
           return b;
         }),
@@ -374,6 +369,7 @@ function raceGame(level: CountLevel): Game {
           r.miss(sq);
           await r.say(`Tu es sur ${pos === 0 ? 'le départ' : `le ${W[pos]}`}. Tu avances de ${W[roll]}.`);
           if (r.misses >= 3) return shine(r, squares[target]);
+          if (r.misses === 1 && r.open()) await r.say('Touche la case où tu arrives.');
           if (r.misses >= 2 && r.open()) {
             // count the squares together, without moving
             r.hold(true);
@@ -604,7 +600,8 @@ function make10Game(level: CountLevel): Game {
         } else if (r.misses >= 2) {
           empty.forEach((c) => c.classList.remove('glow'));
           await countTogether(r, empty);
-        } else await r.say('Compte les cases vides !');
+          if (r.open()) await r.say('Combien en manque-t-il pour faire dix ?');
+        } else await r.say('Compte les cases vides ! Combien en manque-t-il pour faire dix ?');
       });
       return key(n);
     },
@@ -665,9 +662,10 @@ function addGame(level: CountLevel): Game {
           await r.say(`Ça, c'est le nombre ${W[k]}.`);
           if (r.misses >= 3) return shine(r, numberEl(r, target));
           await countTogether(r, [...pile.querySelectorAll('.pile-block')]);
+          if (r.open()) await r.say(`Combien font : ${W[a]}… plus… ${W[target - a]} ?`);
           return;
         }
-        await r.say(`Ça, c'est le nombre ${W[k]}. Compte tous les blocs avec ton doigt !`);
+        await r.say(`Ça, c'est le nombre ${W[k]}. Compte tous les blocs avec ton doigt ! Combien font : ${W[a]}… plus… ${W[target - a]} ?`);
       });
       return key(target);
     },
@@ -726,9 +724,11 @@ function problemGame(level: CountLevel): Game {
         if (r.misses >= 3) return shine(r, numberEl(r, result()));
         if (r.misses >= 2) {
           await countTogether(r, [...r.stage.querySelectorAll('.thing:not(.gone)')]);
+          if (r.open()) await r.say(story()[2]);
           return;
         }
         await r.say(sub ? `Compte les ${thing.many} qui restent !` : `Compte ${thing.fem ? 'toutes' : 'tous'} les ${thing.many} !`);
+        if (r.open()) await r.say(story()[2]);
       });
       return `count:problem:${sub ? 'moins' : 'plus'}:${result()}`;
     },
@@ -800,12 +800,13 @@ function tensGame(level: CountLevel): Game {
         r.miss(el);
         if (n === 20) {
           if (r.misses >= 2) return shine(r, numberEl(r, n));
-          await r.say('Deux tours de dix. Dix, et encore dix !');
+          await r.say('Deux tours de dix. Dix, et encore dix ! Combien de blocs en tout ?');
           return;
         }
         if (r.misses >= 3) return shine(r, numberEl(r, n));
+        if (r.misses === 1) return void (await r.say('Une tour, c’est dix. Compte à partir de dix ! Combien de blocs en tout ?'));
         await r.say('Une tour, c’est dix. Compte à partir de dix !');
-        if (r.misses >= 2 && r.open()) {
+        if (r.open()) {
           r.hold(true);
           await r.say('Dix…');
           for (let i = 0; i < singles.length; i++) {
@@ -813,6 +814,7 @@ function tensGame(level: CountLevel): Game {
             await r.say(W[11 + i], { rate: 1 });
           }
           r.hold(false);
+          if (r.open()) await r.say('Combien de blocs en tout ?');
         }
       });
       return key(n);
@@ -937,7 +939,7 @@ function stickGame(level: CountLevel): Game {
           return;
         }
         await r.say(n === 1 ? 'Il y a un bloc. Avec un de plus, ça fait combien ?' : `La tour a ${W[n]} blocs. Avec un de plus, ça fait combien ?`);
-      });
+      }, dotsOf(level));
       return key(n);
     },
     ask(r) {
@@ -1149,6 +1151,7 @@ function breakGame(level: CountLevel): Game {
         }
         busy = false;
         await r.say(k === 1 ? 'Il en faut un seul.' : `Il en faut ${W[k]}.`);
+        if (r.open()) await r.say(want());
       };
       return key(pair);
     },

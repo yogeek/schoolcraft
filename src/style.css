@@ -4811,3 +4811,647 @@ button span,
     font-size: 1.1rem;
   }
 }
+
+/* ===== V2 Compter ===== */
+/* the dots of a number under its digit (first levels: the child cannot read digits yet) */
+.choice.with-dots .glyph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding-bottom: 4%;
+}
+.choice.with-dots .digit {
+  font-size: calc(var(--size, 110px) * 0.42);
+  line-height: 1;
+}
+.dots-of {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  width: calc(var(--size, 110px) * 0.36);
+  height: calc(var(--size, 110px) * 0.36);
+}
+.dots-of.ten {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  width: calc(var(--size, 110px) * 0.5);
+  height: calc(var(--size, 110px) * 0.2);
+}
+.dots-of > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dots-of > .dot {
+  background: var(--ink);
+  border-radius: 50%;
+}
+.choice.dots-faint .dots-of {
+  opacity: 0.28;
+}
+.dots-of > .dot.glow {
+  background: var(--gold);
+  outline: 3px solid #fff;
+  animation: pop 0.9s ease-in-out infinite;
+}
+
+/* « Donne-moi » : a pile, an arrow, the basket, then ✔ */
+.stage.give-stage {
+  --g: clamp(44px, min(13vw, 9vh), 72px);
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.give-pile,
+.give-basket {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 6px;
+  max-width: min(100%, calc(var(--g) * 5 + 40px));
+  min-height: calc(var(--g) + 4px);
+}
+.give-basket {
+  box-sizing: border-box;
+  width: min(100%, calc(var(--g) * 5 + 40px));
+  min-height: calc(var(--g) + 20px);
+  padding: 6px;
+  background: #d9a066;
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 18px 18px;
+}
+.give-arrow {
+  font-size: clamp(1.1rem, 3.5vh, 1.8rem);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.give-item {
+  position: relative;
+  width: var(--g);
+  height: var(--g);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--g) * 0.72);
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  touch-action: none;
+}
+.give-item.glow {
+  outline: 4px solid #fff;
+  border-radius: 12px;
+  animation: pop 0.9s ease-in-out infinite;
+}
+.choices.kind-give .give-ok.hint {
+  outline: 6px solid #fff;
+  animation: pop 1s ease-in-out infinite;
+}
+.choices.kind-give .give-ok.shake {
+  animation: shake 0.45s;
+}
+.choices.kind-give .give-ok.good {
+  outline: 6px solid var(--gold);
+}
+
+/* the written digits: a card that shows the number's dots once the child needs them */
+.numeral-card {
+  --size: clamp(72px, min(26vw, 18vh), 140px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: var(--size);
+  height: var(--size);
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  font-weight: 700;
+  color: var(--ink);
+}
+.numeral-q {
+  font-size: calc(var(--size) * 0.6);
+  line-height: 1;
+  opacity: 0.4;
+}
+.numeral-digit {
+  font-size: calc(var(--size) * 0.42);
+  line-height: 1;
+}
+.numeral-card .dots-of {
+  width: calc(var(--size) * 0.6);
+  height: calc(var(--size) * 0.6);
+}
+.numeral-card .numeral-digit + .dots-of {
+  width: calc(var(--size) * 0.4);
+  height: calc(var(--size) * 0.4);
+}
+.numeral-card .numeral-digit + .dots-of.ten,
+.numeral-card .dots-of.ten {
+  width: calc(var(--size) * 0.75);
+  height: calc(var(--size) * 0.3);
+}
+
+/* premier, deuxième… : the animals queue up after the flag */
+.stage.queue-stage {
+  align-items: center;
+}
+.queue {
+  --q: clamp(44px, min(12vw, 13vh), 84px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 1vw, 10px);
+  padding: 8px 6px 10px;
+  border-bottom: 6px solid var(--dirt);
+}
+.queue-flag {
+  font-size: calc(var(--q) * 0.8);
+  line-height: 1;
+}
+.queue-animal {
+  position: relative;
+  width: var(--q);
+  height: var(--q);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--q) * 0.72);
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.55);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 0;
+  touch-action: none;
+}
+.queue-animal.good {
+  outline: 6px solid var(--gold);
+  animation: pop 0.4s;
+}
+.queue-animal.shake {
+  animation: shake 0.45s;
+}
+.queue-animal.glow {
+  outline: 5px solid #fff;
+  animation: pop 0.9s ease-in-out infinite;
+}
+.queue-animal.hint {
+  outline: 6px solid #fff;
+  background: var(--gold);
+  animation: pop 1s ease-in-out infinite;
+}
+
+/* shapes */
+.choice.shape-btn {
+  background: var(--paper);
+  padding: 6%;
+}
+.choice.shape-btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ribbons: long or short, measured with blocks */
+.choices.kind-length {
+  --u: clamp(26px, min(8.6vw, 7.5vh), 56px);
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: clamp(8px, 2vh, 16px);
+}
+.ribbon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px 4px 0;
+  background: none;
+  border: none;
+  border-left: 5px solid var(--ink);
+  touch-action: none;
+}
+.ribbon-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px -6px;
+}
+.ribbon {
+  display: block;
+  width: calc(var(--u) * var(--n));
+  height: clamp(20px, 5vh, 34px);
+  background: var(--c);
+  border: 3px solid var(--ink);
+  border-left: none;
+  box-sizing: border-box;
+}
+.seams .ribbon,
+.measure-ribbon {
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--u) - 2px), rgba(0, 0, 0, 0.45) calc(var(--u) - 2px) var(--u));
+  background-color: var(--c);
+}
+.ribbon-btn.good {
+  outline: 5px solid var(--gold);
+}
+.ribbon-btn.shake {
+  animation: shake 0.45s;
+}
+.ribbon-btn.out {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.ribbon-btn.hint {
+  outline: 6px solid #fff;
+  animation: pop 1s ease-in-out infinite;
+}
+.measure {
+  --u: clamp(36px, min(10.5vw, 11vh), 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 6px;
+  border-left: 5px solid var(--ink);
+}
+.measure-ribbon {
+  border-left: 3px solid var(--ink);
+}
+.measure-row {
+  display: flex;
+  gap: 0;
+}
+.pile-block.measure-block {
+  --pile: var(--u);
+  box-sizing: border-box;
+  width: var(--u);
+  height: var(--u);
+}
+
+/* doubles: two dice alike, or two ten-frames alike */
+.double {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(6px, 2vw, 18px);
+}
+.double .plus {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
+  line-height: 1;
+}
+.double-die {
+  --size: clamp(96px, min(30vw, 22vh), 170px);
+  padding: 8px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  border-radius: 14px;
+}
+.double-die .dots-of {
+  width: calc(var(--size) - 16px);
+  height: calc(var(--size) - 16px);
+  gap: 4px;
+}
+.double-die .dots-of > .dot {
+  border-radius: 0;
+  background: none;
+  border: 2px solid var(--ink);
+  box-sizing: border-box;
+}
+.double-frame {
+  --pile: clamp(20px, min(6vw, 5.4vh), 40px);
+  gap: 3px;
+  padding: 5px;
+  min-height: 0;
+  margin: 0;
+}
+
+/* Léo et Tom : bar models */
+.bars {
+  --u: clamp(24px, min(7.4vw, 6.5vh), 48px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1.2vh, 10px);
+  align-items: flex-start;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bar-who {
+  width: calc(var(--u) * 1.6);
+  font-size: calc(var(--u) * 0.72);
+  line-height: 1;
+  text-align: right;
+}
+.bar {
+  display: flex;
+  align-items: center;
+}
+.seg {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: calc(var(--u) * var(--n));
+  height: var(--u);
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+.seg + .seg {
+  border-left-width: 0;
+}
+.seg.whole {
+  justify-content: center;
+  align-items: center;
+  background: #f4e2b5;
+}
+.seg.whole .bar-num {
+  margin: 0;
+}
+.seg.gap {
+  border-color: transparent;
+  background: none;
+}
+.unit {
+  flex: 1 0 0;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid rgba(0, 0, 0, 0.25);
+}
+.unit:last-of-type {
+  border-right: none;
+}
+.unit-pic {
+  font-size: calc(var(--u) * 0.58);
+  line-height: 1;
+}
+.seg.unknown {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.45);
+}
+.seg.unknown .unit-pic {
+  visibility: hidden;
+}
+.seg.unknown.open .unit-pic {
+  visibility: visible;
+}
+.seg-q {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: calc(var(--u) * 0.7);
+  color: var(--ink);
+}
+.seg.open .seg-q {
+  display: none;
+}
+.unit.glow {
+  outline: 3px solid #fff;
+  background: var(--gold);
+  animation: pop 0.9s ease-in-out infinite;
+}
+.bar-num {
+  margin-left: 6px;
+  font-weight: 700;
+  font-size: calc(var(--u) * 0.7);
+  color: var(--ink);
+}
+.bar-num.more {
+  color: #1d7a2b;
+}
+.bar-num.less {
+  color: #b23a26;
+}
+
+/* up to a hundred: towers of ten and single blocks */
+.tens100 {
+  --c: clamp(8px, min(2.6vw, 2.5vh), 18px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 24px);
+  padding-top: 26px;
+}
+.rods {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 1vw, 8px);
+}
+.rod {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  border: 2px solid var(--ink);
+}
+.rod-cell {
+  display: block;
+  width: calc(var(--c) * 1.5);
+  height: var(--c);
+  border-top: 1px solid rgba(0, 0, 0, 0.35);
+}
+.rod-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rod.glow,
+.rod-cell.glow {
+  outline: 3px solid #fff;
+  animation: pop 0.9s ease-in-out infinite;
+}
+.rod.next {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.rod-label {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--ink);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.units {
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--c) * 1.5));
+  gap: 3px;
+}
+.unit-block {
+  display: block;
+  box-sizing: border-box;
+  width: calc(var(--c) * 1.5);
+  height: calc(var(--c) * 1.5);
+  border: 2px solid var(--ink);
+}
+.unit-block img {
+  width: 100%;
+  height: 100%;
+}
+.unit-block.glow {
+  outline: 3px solid #fff;
+  animation: pop 0.9s ease-in-out infinite;
+}
+.choices.two-digits .glyph {
+  font-size: calc(var(--size, 110px) * 0.44);
+}
+
+/* the number line to a hundred: all of it, and the ten that is zoomed in */
+.line100 {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+.line-all,
+.line-zoom {
+  position: relative;
+  height: 4px;
+  background: var(--ink);
+}
+.line-all {
+  margin: 8px 0 22px;
+}
+.lt {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.lt-label {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.line-window {
+  position: absolute;
+  top: -8px;
+  width: 10%;
+  height: 20px;
+  box-sizing: border-box;
+  background: rgba(247, 200, 67, 0.55);
+  border: 2px solid var(--ink);
+}
+.line-zoom {
+  margin: clamp(34px, 7vh, 48px) 0 clamp(30px, 5vh, 40px);
+  height: 5px;
+}
+.zline {
+  display: none;
+}
+.zt {
+  position: absolute;
+  top: -10px;
+  width: 3px;
+  height: 25px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.zt.ten {
+  top: -16px;
+  height: 37px;
+  width: 5px;
+  margin-left: -2px;
+}
+.zt-label {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: clamp(1rem, 3vh, 1.4rem);
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0 3px;
+}
+.zt-label:empty {
+  display: none;
+}
+.zt-arrow {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1.3rem, 4vh, 2rem);
+  line-height: 1;
+  color: #e74c3c;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+.zt.glow {
+  background: var(--gold);
+  outline: 3px solid #fff;
+}
+.zt.found .zt-label {
+  background: var(--gold);
+}
+
+/* a phone held sideways: the new games give their room to the answers */
+@media (orientation: landscape) and (max-height: 600px) {
+  .stage.give-stage {
+    --g: clamp(40px, 12vh, 60px);
+  }
+  .give-basket {
+    min-height: calc(var(--g) + 8px);
+    padding: 2px;
+  }
+  .give-arrow {
+    display: none;
+  }
+  .numeral-card {
+    --size: clamp(56px, 20vh, 100px);
+  }
+  .queue {
+    --q: clamp(40px, 13vh, 64px);
+    padding: 4px 6px 6px;
+  }
+  .choices.kind-length {
+    --u: clamp(20px, min(5.2vw, 8vh), 44px);
+    gap: 6px;
+  }
+  .ribbon {
+    height: clamp(16px, 5vh, 26px);
+  }
+  .measure {
+    --u: clamp(34px, 11vh, 52px);
+  }
+  .double-die {
+    --size: clamp(70px, 24vh, 120px);
+  }
+  .double-frame {
+    --pile: clamp(14px, 4.6vh, 28px);
+  }
+  .bars {
+    --u: clamp(18px, 6.4vh, 36px);
+  }
+  .tens100 {
+    --c: clamp(7px, 2.6vh, 14px);
+    padding-top: 22px;
+  }
+  .line-all {
+    margin: 4px 0 18px;
+  }
+  .line-zoom {
+    margin: 30px 0 28px;
+  }
+}

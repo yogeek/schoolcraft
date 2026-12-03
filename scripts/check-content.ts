@@ -1,6 +1,6 @@
 // Vérifie le contenu du jeu (héros dessinés, mots, niveaux) et explique les erreurs en français.
 // Lancer : npm run check   (Node 22.6+ : les types TypeScript sont simplement ignorés)
-import { COUNT_CHAPTERS, COUNT_LEVELS, DICE, NUMBER_WORDS, THINGS } from '../src/content/counting.ts';
+import { ANIMALS, COUNT_CHAPTERS, COUNT_LEVELS, DICE, GIVE_THINGS, LENGTH_SETS, NUMBER_WORDS, ORDINALS, SHAPES, STORY_KINDS, STORY_THINGS, THINGS, V6_COUNT_MAP, numberWord } from '../src/content/counting.ts';
 import { HEROES, regions } from '../src/content/heroes.ts';
 import { ARTICLES, decode, DECOY_SYLLABLES, graphemes, PIC_WORDS, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS } from '../src/content/reading.ts';
 import { TIPS } from '../src/content/tips.ts';
@@ -159,11 +159,53 @@ if (new Set(DECOY_SYLLABLES).size !== DECOY_SYLLABLES.length) err('Syllabes piè
 
 // ---------------------------------------------------------------- calcul
 if (NUMBER_WORDS.length < 21) err('Il manque des nombres en lettres (jusqu’à vingt)');
+const pairsOf = (l: { min: number; max: number }) => ((l.max - l.min + 1) * (l.max - l.min)) / 2;
+/** how many different questions a level can ask (each game asks 5; nothing should come twice) */
+function itemsOf(l: (typeof COUNT_LEVELS)[number]): number {
+  switch (l.mode) {
+    case 'hide':
+    case 'break':
+      return Array.from({ length: l.max - l.min + 1 }, (_, i) => l.min + i - 1).reduce((a, b) => a + b, 0);
+    case 'compare':
+    case 'digits':
+      return pairsOf(l);
+    case 'shape':
+      return SHAPES.length * 2;
+    case 'length':
+      return LENGTH_SETS.filter((s) => s.every((x) => x >= l.min && x <= l.max)).length * 2;
+    case 'story':
+      return STORY_KINDS.length * 4;
+    case 'byten':
+      return Math.floor(l.max / 10) - Math.ceil(l.min / 10) + 1;
+    case 'line100':
+      return Array.from({ length: l.max - l.min + 1 }, (_, i) => l.min + i).filter((n) => n % 10).length;
+    case 'race':
+    case 'problem':
+      return Infinity;
+    default:
+      return l.max - l.min + 1;
+  }
+}
+const UP_TO_100 = ['tens100', 'byten', 'line100', 'digits'];
 COUNT_LEVELS.forEach((l, i) => {
   const where = `Compter, niveau ${i + 1} (${l.name})`;
-  if (l.min < 1 || l.max > 20 || l.min >= l.max) err(`${where} : nombres de ${l.min} à ${l.max} (entre 1 et 20, min < max)`);
-  const asks = ['count', 'flash', 'frame', 'hide', 'make10', 'add', 'problem', 'tens', 'stick'].includes(l.mode);
+  const top = UP_TO_100.includes(l.mode) ? 100 : 20;
+  if (l.min < 1 || l.max > top || l.min >= l.max) err(`${where} : nombres de ${l.min} à ${l.max} (entre 1 et ${top}, min < max)`);
+  const asks = ['count', 'numeral', 'flash', 'frame', 'hide', 'make10', 'add', 'double', 'problem', 'story', 'tens', 'stick', 'measure', 'tens100', 'byten', 'line100', 'length', 'shape'].includes(l.mode);
   if (asks && (l.choices < 2 || l.choices > 6)) err(`${where} : ${l.choices} choix (de 2 à 6)`);
+  if (itemsOf(l) < 5) err(`${where} : ${itemsOf(l)} questions différentes, il en faut au moins 5 (une partie en pose 5)`);
+  if (!l.learned?.trim() || !/[.!]$/.test(l.learned)) err(`${where} : il manque la phrase « learned » (ce que l'enfant sait faire), finie par « ! » ou « . »`);
+  else if (LIAISON.test(l.learned)) err(`${where} : « ${l.learned} » fait une liaison avant une voyelle`);
+  if (l.dots && l.max > 7) err(`${where} : des points sous les chiffres jusqu'à 9 seulement`);
+  if (l.mode === 'give' && l.max > 7) err(`${where} : « Donne-moi » jusqu'à 7 (le tas en a deux de plus)`);
+  if (l.mode === 'ordinal' && (l.max >= ORDINALS.length || l.max > ANIMALS.length)) err(`${where} : pas de mot pour le rang ${l.max}`);
+  if (l.mode === 'double' && l.max > 10) err(`${where} : le double jusqu'à 10 (vingt)`);
+  if (l.mode === 'shape' && l.choices > SHAPES.length) err(`${where} : ${l.choices} formes, il n'y en a que ${SHAPES.length}`);
+  if (l.mode === 'length' && l.choices !== 3) err(`${where} : trois rubans`);
+  if (l.mode === 'story' && (l.min < 3 || l.max > 10)) err(`${where} : de 3 à 10 (les phrases de fin sont enregistrées jusqu'à dix)`);
+  if (l.mode === 'byten' && (l.min % 10 || l.max % 10 || l.min < 20)) err(`${where} : des dizaines, de 20 à 100`);
+  if ((l.mode === 'tens100' || l.mode === 'line100') && (l.min < 21 || l.max > 99)) err(`${where} : de 21 à 99`);
+  if (l.mode === 'measure' && l.max > 8) err(`${where} : un ruban de 8 blocs au plus (il tient dans un téléphone)`);
   if (l.mode === 'flash' && l.max > Math.max(...Object.keys(DICE).map(Number))) err(`${where} : pas de dé pour ${l.max}`);
   if ((l.mode === 'frame' || l.mode === 'make10') && l.max > 10) err(`${where} : le cadre de dix ne va pas au-delà de 10`);
   if (l.mode === 'make10' && l.max > 9) err(`${where} : il doit manquer au moins un bloc pour faire dix`);
@@ -179,6 +221,13 @@ for (const t of THINGS) {
   if (/^[aeiouyéèêh]/i.test(t.many)) err(`Problèmes : « ${t.many} » commence par une voyelle (liaison)`);
   if (!t.gone.includes('{n}')) err(`Problèmes : « ${t.gone} » doit contenir {n}`);
 }
+for (const p of [...GIVE_THINGS, ...STORY_THINGS]) if (!THINGS.some((t) => t.pic === p)) err(`Compter : l'objet ${p} n'est pas dans THINGS`);
+const words = Array.from({ length: 101 }, (_, n) => numberWord(n));
+if (words.some((w) => !w) || new Set(words).size !== 101) err('Compter : les nombres en lettres de 0 à 100 doivent tous être différents');
+if (V6_COUNT_MAP[0] !== 0 || V6_COUNT_MAP.length !== 19) err('Compter : V6_COUNT_MAP doit aller des 18 anciens niveaux aux nouveaux (index 0 = 0)');
+V6_COUNT_MAP.slice(1).forEach((n, i, a) => {
+  if (n < 1 || n > COUNT_LEVELS.length || (i > 0 && n <= a[i - 1])) err(`Compter : V6_COUNT_MAP[${i + 1}] = ${n} (croissant, de 1 à ${COUNT_LEVELS.length})`);
+});
 
 // ---------------------------------------------------------------- écriture
 const isPath = /^M[\d\s.,MLHVCSQTAZmlhvcsqtaz-]+$/;
