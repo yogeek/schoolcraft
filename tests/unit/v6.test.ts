@@ -25,13 +25,14 @@ describe('v5 → v6 save', () => {
     expect(state.levels.sounds.frontier).toBe(9);
     expect(currentLevel('sounds')).toBe(9);
     expect(state.levels.sounds.current).toBe(2);
-    expect(state.levels.count.frontier).toBe(7); // played higher than passed (the parents' choice)
+    expect(state.levels.count.frontier).toBe(10); // old 7 is now 10: played higher than passed (the parents' choice)
     expect(state.levels.write.frontier).toBe(3);
   });
 
   it('never puts the frontier above the levels reached', async () => {
     const { state } = await loadWith({ version: 5, levels: { count: { current: 2, unlocked: 3 } }, stars: { count: [3, 3, 3] } });
-    expect(state.levels.count.frontier).toBe(3);
+    // old 1–3 passed (now 1, 4, 5) would put it at 6, but old 3 unlocked is now 5
+    expect(state.levels.count.frontier).toBe(5);
   });
 
   it('keeps a stored v6 frontier, and repairs a bad one', async () => {

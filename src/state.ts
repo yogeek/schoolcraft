@@ -1,4 +1,5 @@
 // Game state, saved on the device only (localStorage). No account, no server.
+import { V6_COUNT_MAP } from './content/counting';
 import { V6_READING_MAP } from './content/reading';
 import { V6_WRITE_MAP } from './content/writing';
 
@@ -303,16 +304,15 @@ const V4_READING = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18
  */
 const V5_COUNT = [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18];
 
-// ===== v5 → v6 level renumbering: INTEGRATOR, plug the maps in here =====
+// ===== v5 → v6 level renumbering =====
 // The content files export V6_READING_MAP, V6_COUNT_MAP and V6_WRITE_MAP (index = v5 level number,
-// value = the same level in v6, index 0 = 0). Until they are plugged in, every map is the identity:
-//   import { V6_READING_MAP } from './content/reading'; (and the two others)
-//   const V6_MAPS: Partial<Record<ActivityId, number[]>> = { sounds: V6_READING_MAP, count: V6_COUNT_MAP, write: V6_WRITE_MAP };
+// value = the same level in v6, index 0 = 0);
+// they are imported at the top of this file (content files are import-free, so no import cycle).
 // Levels, unlocked levels and stars of v5 saves go through it (sanitize()); the v6 fields (frontier,
 // failStreak, stepBack, imagier, alerts) are new, so nothing else needs mapping.
-const V6_MAPS: Partial<Record<ActivityId, number[]>> = { sounds: V6_READING_MAP, write: V6_WRITE_MAP };
+const V6_MAPS: Partial<Record<ActivityId, number[]>> = { sounds: V6_READING_MAP, count: V6_COUNT_MAP, write: V6_WRITE_MAP };
 
-/** A v5 level number in v6 numbering (identity while V6_MAPS is empty). */
+/** A v5 level number in v6 numbering. */
 export function migrateV6Levels(a: ActivityId, n: number): number {
   const map = V6_MAPS[a];
   return map && map.length > 1 ? map[Math.min(n, map.length - 1)] : n;

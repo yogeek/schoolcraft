@@ -15,7 +15,7 @@ async function fitsEverywhere(page: Page) {
     await test.step(`${width}×${height}`, () => expectFits(page));
   }
 }
-const LEVELS = { sounds: 46, write: 15, count: 18 } as const;
+const LEVELS = { sounds: 46, write: 15, count: 33 } as const;
 const GAMES = ['kaze', 'flammeche', 'corail', 'bulle', 'tao', 'pousse', 'luna', 'orageon', 'robo', 'glacon', 'brume', 'astro'];
 
 for (const [activity, n] of Object.entries(LEVELS)) {

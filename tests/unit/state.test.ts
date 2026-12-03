@@ -41,26 +41,26 @@ describe('loading a save', () => {
   });
 
   it('clamps stored levels to the levels that exist', async () => {
-    const { currentLevel, unlockedLevel, MAX_LEVEL } = await loadWith({ version: 5, levels: { count: { current: 500, unlocked: 500 } } });
+    const { currentLevel, unlockedLevel, MAX_LEVEL } = await loadWith({ version: 6, levels: { count: { current: 500, unlocked: 500 } } });
     expect(unlockedLevel('count')).toBe(MAX_LEVEL.count);
     expect(currentLevel('count')).toBe(MAX_LEVEL.count);
   });
 
-  it('moves v4 counting levels and stars to their v5 numbers', async () => {
-    // v4 level 9 became level 11 in v5 (two levels were inserted, after 1 and after 8)
+  it('moves v4 counting levels and stars through the v5 and v6 numbers', async () => {
+    // v4 level 9 became level 11 in v5 (two levels inserted, after 1 and after 8), then 15 in v6
     const { state } = await loadWith({ version: 4, levels: { count: { current: 9, unlocked: 9 } }, stars: { count: [3, 2, 1, 0, 0, 0, 0, 0, 3] } });
-    expect(state.levels.count.current).toBe(11);
+    expect(state.levels.count.current).toBe(15);
     expect(state.stars.count[0]).toBe(3); // level 1 stays level 1
-    expect(state.stars.count[2]).toBe(2); // v4 level 2 → v5 level 3
-    expect(state.stars.count[10]).toBe(3); // v4 level 9 → v5 level 11
+    expect(state.stars.count[4]).toBe(2); // v4 level 2 → v5 level 3 → v6 level 5
+    expect(state.stars.count[14]).toBe(3); // v4 level 9 → v5 level 11 → v6 level 15
     expect(state.stars.count[1]).toBe(0); // the new level 2 has no stars
   });
 
   it('moves a v2 save through every renumbering', async () => {
     const { state } = await loadWith({ version: 2, levels: { sounds: { current: 3, unlocked: 5 }, count: { current: 2, unlocked: 2 } } });
-    // v2 reading 3 → v3 6 → v4 6 → v6 10; v2 counting 2 → v3 2 → v5 3
+    // v2 reading 3 → v3 6 → v4 6 → v6 10; v2 counting 2 → v3 2 → v5 3 → v6 5
     expect(state.levels.sounds.current).toBe(10);
-    expect(state.levels.count.current).toBe(3);
+    expect(state.levels.count.current).toBe(5);
   });
 
   it('drops the free grass floor of a v1 save and gives other floor blocks back', async () => {
