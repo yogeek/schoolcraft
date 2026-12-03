@@ -7,7 +7,7 @@
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COUNT_LEVELS, NUMBER_WORDS as W, THINGS } from '../../src/content/counting.ts';
+import { COUNT_LEVELS, GIVE_THINGS, NUMBER_WORDS as W, ORDINALS, SHAPES, STORY_THINGS, THINGS, numberWord } from '../../src/content/counting.ts';
 import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
 import { DECOY_SYLLABLES, PIC_WORDS, READING_LEVELS, foundLine, ipa, listenLine, soundIpa, spokenParts, spokenSyllables, wordLine, type Item, type PicWord } from '../../src/content/reading.ts';
 import { LETTER_SPEECH, WRITING_LEVELS } from '../../src/content/writing.ts';
@@ -427,6 +427,87 @@ for (const a of range(1, 10))
     if (a + b <= 10) add(`${W[a]} plus ${W[b]}, ça fait ${W[a + b]} !`);
     if (a - b >= 1) add(`${W[a]} moins ${W[b]}, ça fait ${W[a - b]} !`);
   }
+
+// ---------------------------------------------------------------- Compter V2 (games/counting2.ts)
+// what the child can do once a level is passed (reward screen)
+for (const l of COUNT_LEVELS) if (l.learned) add(l.learned);
+// numbers up to a hundred: alone (counting together), and found (« quarante-deux ! »); « Ça, c'est… »
+// and the comparisons are played piece by piece with these clips
+each(21, 100, (n) => numberWord(n));
+each(10, 100, (n) => `${numberWord(n)} !`);
+each(11, 20, (n) => `Ça, c'est le nombre ${W[n]}.`);
+for (const p of ["Ça, c'est…", "C'est plus grand que…", "C'est plus petit que…"]) add(p);
+add("Regarde d'abord les dizaines.");
+for (const t of range(2, 9)) add(`${cap(W[t])} dizaines…`);
+add('et une unité…');
+for (const u of range(2, 9)) add(`et ${W[u]} unités…`);
+add('Compte les tours de dix, puis les blocs seuls.');
+add('Touche la case où tu arrives.');
+// Donne-moi
+const oneOf = (n: number, fem: boolean) => (n === 1 ? (fem ? 'une' : 'un') : W[n]);
+for (const th of THINGS.filter((t) => GIVE_THINGS.includes(t.pic))) {
+  for (const n of range(1, 7)) add(`Donne-moi : ${n === 1 ? th.one : `${W[n]} ${th.many}`}.`);
+  add(`Touche les ${th.many} pour les mettre dans le panier !`);
+}
+for (const c of range(1, 9)) for (const fem of [false, true]) add(`Il y en a ${oneOf(c, fem)} dans le panier.`);
+add('Mets-les dans le panier, puis touche le bouton vert !');
+add('Il en faut une.');
+add('Il en faut un seul.');
+each(2, 10, (n) => `Il en faut ${W[n]}.`);
+// the written digits
+each(1, 10, (n) => `Trouve le nombre : ${W[n]} !`);
+// premier, deuxième… (the rank alone in IPA: written « premier » could be read as English)
+const ORD_IPA = ['', 'pʁəmje', 'døzjɛm', 'tʁwazjɛm', 'katʁijɛm', 'sɛ̃kjɛm', 'sizjɛm'];
+for (const i of range(1, ORDINALS.length - 1)) {
+  add(`Touche le ${ORDINALS[i]} !`);
+  add(`Celui-là, c'est le ${ORDINALS[i]}.`);
+  addSay(`${cap(ORDINALS[i])}…`, `/${ORD_IPA[i]}/…`);
+  addSay(`${cap(ORDINALS[i])} !`, `/${ORD_IPA[i]}/ !`);
+}
+// shapes
+for (const s of SHAPES) {
+  add(`Touche ${s.the} !`);
+  add(`Ça, c'est ${s.one}.`);
+  add(s.clue);
+  add(`${cap(s.one)} !`);
+}
+for (const [id, vs] of Object.entries({ carre: ['tourné', 'petit'], rond: ['petit'], triangle: ['tourné', 'étiré'], rectangle: ['tourné', 'étiré'] } as const))
+  for (const v of vs) add(`${cap(SHAPES.find((s) => s.id === id)!.one)}, même ${v === 'étiré' ? (id === 'triangle' ? 'tout plat' : 'tout fin') : v} !`);
+// lengths, measuring
+for (const d of ['long', 'court']) {
+  add(`Touche le ruban le plus ${d} !`);
+  add(`Le plus ${d} !`);
+  add(`Celui-là est plus ${d}.`);
+}
+add('Regarde où finit chaque ruban !');
+add('Combien de blocs pour mesurer le ruban ?');
+add('Touche les blocs pour les compter !');
+add('Compte les blocs sous le ruban !');
+each(2, 8, (n) => `Le ruban mesure ${W[n]} blocs !`);
+// doubles
+each(1, 10, (n) => `Le double de ${W[n]} : ${W[n]}, et encore ${W[n]}.`);
+each(1, 10, (n) => `${W[n]} et ${W[n]}, ça fait ${W[2 * n]}.`);
+each(6, 10, (n) => `${cap(W[n])}…`);
+add('Combien ça fait ?');
+// Léo et Tom
+for (const th of THINGS.filter((t) => STORY_THINGS.includes(t.pic))) {
+  for (const n of range(3, 10)) add(`Léo et Tom ont des ${th.many} : ${W[n]} en tout.`);
+  for (const n of range(1, 10)) {
+    add(`Léo a ${n === 1 ? th.one : `${W[n]} ${th.many}`}.`);
+    add(`Léo en a ${oneOf(n, th.fem)}.`);
+    add(`Tom en a ${oneOf(n, th.fem)}.`);
+  }
+  for (const d of range(1, 4)) {
+    add(`Tom en a ${oneOf(d, th.fem)} de plus.`);
+    add(`Tom en a ${oneOf(d, th.fem)} de moins.`);
+  }
+}
+add('Combien Tom en a-t-il ?');
+add('Combien Léo en a-t-il de plus que Tom ?');
+// the number line
+add('Quel nombre montre la flèche ?');
+for (const t of range(2, 9)) add(`Compte les traits à partir de ${numberWord(10 * t)}.`);
+add('Et après ?');
 
 const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');

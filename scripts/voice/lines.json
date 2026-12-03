@@ -68,6 +68,14 @@
   "text": "Compte les blocs avec ton doigt !"
  },
  {
+  "key": "combien y a-t-il de blocs?",
+  "text": "Combien y a-t-il de blocs ?"
+ },
+ {
+  "key": "regarde d'abord les dizaines.",
+  "text": "Regarde d'abord les dizaines."
+ },
+ {
   "key": "touche la case où tu arrives.",
   "text": "Touche la case où tu arrives."
  },
@@ -121,14 +129,6 @@
   "tag": "praise"
  },
  {
-  "key": "on compte ensemble!",
-  "text": "On compte ensemble !"
- },
- {
-  "key": "regarde celui qui brille!",
-  "text": "Regarde celui qui brille !"
- },
- {
   "key": "regarde bien!",
   "text": "Regarde bien !"
  },
@@ -139,10 +139,6 @@
  {
   "key": "une rangée pleine: cinq!",
   "text": "Une rangée pleine : cinq !"
- },
- {
-  "key": "combien y a-t-il de blocs?",
-  "text": "Combien y a-t-il de blocs ?"
  },
  {
   "key": "touche-les pour les compter!",
@@ -249,16 +245,16 @@
   "text": "Dix, et encore dix !"
  },
  {
+  "key": "combien de blocs en tout?",
+  "text": "Combien de blocs en tout ?"
+ },
+ {
   "key": "une tour, c'est dix.",
   "text": "Une tour, c’est dix."
  },
  {
   "key": "compte à partir de dix!",
   "text": "Compte à partir de dix !"
- },
- {
-  "key": "combien de blocs en tout?",
-  "text": "Combien de blocs en tout ?"
  },
  {
   "key": "une tour, c'est dix blocs.",
@@ -281,6 +277,10 @@
   "text": "Regarde : coupe ici !"
  },
  {
+  "key": "on compte ensemble!",
+  "text": "On compte ensemble !"
+ },
+ {
   "key": "coupe juste au-dessus!",
   "text": "Coupe juste au-dessus !"
  },
@@ -299,6 +299,60 @@
  {
   "key": "combien en a-t-il maintenant?",
   "text": "Combien en a-t-il maintenant ?"
+ },
+ {
+  "key": "le premier est tout près du drapeau!",
+  "text": "Le premier est tout près du drapeau !"
+ },
+ {
+  "key": "regarde où finit chaque ruban!",
+  "text": "Regarde où finit chaque ruban !"
+ },
+ {
+  "key": "compte les blocs sous le ruban!",
+  "text": "Compte les blocs sous le ruban !"
+ },
+ {
+  "key": "compte les tours de dix, puis les blocs seuls.",
+  "text": "Compte les tours de dix, puis les blocs seuls."
+ },
+ {
+  "key": "combien ça fait?",
+  "text": "Combien ça fait ?"
+ },
+ {
+  "key": "merci!",
+  "text": "Merci !",
+  "tag": "praise"
+ },
+ {
+  "key": "bravo, merci!",
+  "text": "Bravo, merci !",
+  "tag": "praise"
+ },
+ {
+  "key": "le plus long!",
+  "text": "Le plus long !"
+ },
+ {
+  "key": "le plus court!",
+  "text": "Le plus court !"
+ },
+ {
+  "key": "combien de blocs pour mesurer le ruban?",
+  "text": "Combien de blocs pour mesurer le ruban ?"
+ },
+ {
+  "key": "quel nombre montre la flèche?",
+  "text": "Quel nombre montre la flèche ?"
+ },
+ {
+  "key": "et après?",
+  "text": "Et après ?"
+ },
+ {
+  "key": "regarde celui qui brille!",
+  "text": "Regarde celui qui brille !"
  },
  {
   "key": "quand c'est prêt, touche le bouton vert!",
@@ -436,10 +490,6 @@
  {
   "key": "casse les planches qui brillent!",
   "text": "Casse les planches qui brillent !"
- },
- {
-  "key": "et après?",
-  "text": "Et après ?"
  },
  {
   "key": "quelle fleur vient après?",
@@ -1018,6 +1068,14 @@
   "text": "Niveau 31."
  },
  {
+  "key": "niveau 32.",
+  "text": "Niveau 32."
+ },
+ {
+  "key": "niveau 33.",
+  "text": "Niveau 33."
+ },
+ {
   "key": "écoute le mot, et tape sur le tambour une fois pour chaque syllabe.",
   "text": "Écoute le mot, et tape sur le tambour une fois pour chaque syllabe."
  },
@@ -1194,6 +1252,18 @@
   "text": "Touche chaque bloc pour le compter, puis choisis le bon nombre."
  },
  {
+  "key": "pixel a besoin d'aide!",
+  "text": "Pixel a besoin d'aide !"
+ },
+ {
+  "key": "mets dans le panier ce qu'il demande.",
+  "text": "Mets dans le panier ce qu'il demande."
+ },
+ {
+  "key": "écoute bien le nombre, et trouve comment il s'écrit!",
+  "text": "Écoute bien le nombre, et trouve comment il s'écrit !"
+ },
+ {
   "key": "on colle un bloc de plus sur la tour.",
   "text": "On colle un bloc de plus sur la tour."
  },
@@ -1222,12 +1292,20 @@
   "text": "Maintenant, on compte jusqu'à dix !"
  },
  {
+  "key": "écoute le nombre, et trouve-le parmi les chiffres!",
+  "text": "Écoute le nombre, et trouve-le parmi les chiffres !"
+ },
+ {
   "key": "on fait la course!",
   "text": "On fait la course !"
  },
  {
   "key": "lance le dé, et touche la case où tu arrives.",
   "text": "Lance le dé, et touche la case où tu arrives."
+ },
+ {
+  "key": "les animaux font la queue pour passer le drapeau.",
+  "text": "Les animaux font la queue pour passer le drapeau."
  },
  {
   "key": "une rangée, c'est cinq.",
@@ -1254,16 +1332,32 @@
   "text": "Encore plus de blocs dans la grotte !"
  },
  {
+  "key": "carré, rond, triangle, rectangle: regarde bien les formes!",
+  "text": "Carré, rond, triangle, rectangle : regarde bien les formes !"
+ },
+ {
+  "key": "regarde bien les rubans!",
+  "text": "Regarde bien les rubans !"
+ },
+ {
+  "key": "les formes ont bougé: elles sont tournées, grandes ou petites!",
+  "text": "Les formes ont bougé : elles sont tournées, grandes ou petites !"
+ },
+ {
+  "key": "on mesure les rubans avec des blocs!",
+  "text": "On mesure les rubans avec des blocs !"
+ },
+ {
   "key": "on met deux tas de blocs ensemble.",
   "text": "On met deux tas de blocs ensemble."
  },
  {
-  "key": "combien ça fait?",
-  "text": "Combien ça fait ?"
- },
- {
   "key": "il faut dix blocs pour remplir la boîte!",
   "text": "Il faut dix blocs pour remplir la boîte !"
+ },
+ {
+  "key": "le double, c'est deux fois le même nombre!",
+  "text": "Le double, c'est deux fois le même nombre !"
  },
  {
   "key": "des additions plus grandes, pour aller encore plus loin!",
@@ -1274,12 +1368,44 @@
   "text": "Écoute bien la petite histoire."
  },
  {
+  "key": "écoute bien l'histoire de léo et tom.",
+  "text": "Écoute bien l'histoire de Léo et Tom."
+ },
+ {
+  "key": "les barres t'aident à réfléchir.",
+  "text": "Les barres t'aident à réfléchir."
+ },
+ {
   "key": "les grands nombres, de onze à vingt!",
   "text": "Les grands nombres, de onze à vingt !"
  },
  {
+  "key": "des doubles plus grands, jusqu'à vingt!",
+  "text": "Des doubles plus grands, jusqu'à vingt !"
+ },
+ {
   "key": "la course jusqu'à vingt!",
   "text": "La course jusqu'à vingt !"
+ },
+ {
+  "key": "les tours de dix, ce sont des dizaines.",
+  "text": "Les tours de dix, ce sont des dizaines."
+ },
+ {
+  "key": "les blocs seuls, ce sont des unités.",
+  "text": "Les blocs seuls, ce sont des unités."
+ },
+ {
+  "key": "on compte de dix en dix: dix, vingt, trente…",
+  "text": "On compte de dix en dix : dix, vingt, trente…"
+ },
+ {
+  "key": "regarde la ligne des nombres: à chaque trait, on ajoute un.",
+  "text": "Regarde la ligne des nombres : à chaque trait, on ajoute un."
+ },
+ {
+  "key": "pour comparer, regarde d'abord les dizaines!",
+  "text": "Pour comparer, regarde d'abord les dizaines !"
  },
  {
   "key": "tu as gagné 0 bloc!",
@@ -1572,6 +1698,22 @@
  {
   "key": "on passe au niveau 31.",
   "text": "On passe au niveau 31."
+ },
+ {
+  "key": "et tu passes au niveau 32!",
+  "text": "Et tu passes au niveau 32 !"
+ },
+ {
+  "key": "on passe au niveau 32.",
+  "text": "On passe au niveau 32."
+ },
+ {
+  "key": "et tu passes au niveau 33!",
+  "text": "Et tu passes au niveau 33 !"
+ },
+ {
+  "key": "on passe au niveau 33.",
+  "text": "On passe au niveau 33."
  },
  {
   "key": "maintenant, on va lire!",
@@ -16335,5 +16477,1897 @@
  {
   "key": "dix moins quatre, ça fait six!",
   "text": "dix moins quatre, ça fait six !"
+ },
+ {
+  "key": "tu sais compter jusqu'à cinq!",
+  "text": "Tu sais compter jusqu'à cinq !"
+ },
+ {
+  "key": "tu sais donner le bon nombre!",
+  "text": "Tu sais donner le bon nombre !"
+ },
+ {
+  "key": "tu sais reconnaître les chiffres jusqu'à cinq!",
+  "text": "Tu sais reconnaître les chiffres jusqu'à cinq !"
+ },
+ {
+  "key": "tu sais trouver le nombre qui vient après!",
+  "text": "Tu sais trouver le nombre qui vient après !"
+ },
+ {
+  "key": "tu sais compter jusqu'à six!",
+  "text": "Tu sais compter jusqu'à six !"
+ },
+ {
+  "key": "tu sais trouver le tas le plus grand!",
+  "text": "Tu sais trouver le tas le plus grand !"
+ },
+ {
+  "key": "tu sais voir les petits nombres d'un coup d'œil!",
+  "text": "Tu sais voir les petits nombres d'un coup d'œil !"
+ },
+ {
+  "key": "tu sais compter jusqu'à dix!",
+  "text": "Tu sais compter jusqu'à dix !"
+ },
+ {
+  "key": "tu sais reconnaître les nombres jusqu'à dix!",
+  "text": "Tu sais reconnaître les nombres jusqu'à dix !"
+ },
+ {
+  "key": "tu sais avancer sur la ligne des nombres!",
+  "text": "Tu sais avancer sur la ligne des nombres !"
+ },
+ {
+  "key": "tu sais dire: premier, deuxième, troisième!",
+  "text": "Tu sais dire : premier, deuxième, troisième !"
+ },
+ {
+  "key": "tu sais voir jusqu'à dix d'un coup d'œil!",
+  "text": "Tu sais voir jusqu'à dix d'un coup d'œil !"
+ },
+ {
+  "key": "tu sais trouver les blocs cachés!",
+  "text": "Tu sais trouver les blocs cachés !"
+ },
+ {
+  "key": "tu sais couper un nombre en deux morceaux!",
+  "text": "Tu sais couper un nombre en deux morceaux !"
+ },
+ {
+  "key": "tu sais trouver le plus grand nombre!",
+  "text": "Tu sais trouver le plus grand nombre !"
+ },
+ {
+  "key": "tu sais trouver ce qui manque jusqu'à dix!",
+  "text": "Tu sais trouver ce qui manque jusqu'à dix !"
+ },
+ {
+  "key": "tu connais le carré, le rond, le triangle et le rectangle!",
+  "text": "Tu connais le carré, le rond, le triangle et le rectangle !"
+ },
+ {
+  "key": "tu sais trouver le plus long et le plus court!",
+  "text": "Tu sais trouver le plus long et le plus court !"
+ },
+ {
+  "key": "tu reconnais les formes, même tournées!",
+  "text": "Tu reconnais les formes, même tournées !"
+ },
+ {
+  "key": "tu sais mesurer avec des blocs!",
+  "text": "Tu sais mesurer avec des blocs !"
+ },
+ {
+  "key": "tu sais faire des petites additions!",
+  "text": "Tu sais faire des petites additions !"
+ },
+ {
+  "key": "tu sais faire dix!",
+  "text": "Tu sais faire dix !"
+ },
+ {
+  "key": "tu connais les petits doubles!",
+  "text": "Tu connais les petits doubles !"
+ },
+ {
+  "key": "tu sais faire des grandes additions!",
+  "text": "Tu sais faire des grandes additions !"
+ },
+ {
+  "key": "tu sais résoudre des petits problèmes!",
+  "text": "Tu sais résoudre des petits problèmes !"
+ },
+ {
+  "key": "tu sais résoudre les problèmes de léo et tom!",
+  "text": "Tu sais résoudre les problèmes de Léo et Tom !"
+ },
+ {
+  "key": "tu sais compter jusqu'à vingt!",
+  "text": "Tu sais compter jusqu'à vingt !"
+ },
+ {
+  "key": "tu connais les doubles jusqu'à vingt!",
+  "text": "Tu connais les doubles jusqu'à vingt !"
+ },
+ {
+  "key": "tu sais avancer jusqu'à vingt!",
+  "text": "Tu sais avancer jusqu'à vingt !"
+ },
+ {
+  "key": "tu sais compter avec les dizaines!",
+  "text": "Tu sais compter avec les dizaines !"
+ },
+ {
+  "key": "tu sais compter par dizaines: dix, vingt, trente!",
+  "text": "Tu sais compter par dizaines : dix, vingt, trente !"
+ },
+ {
+  "key": "tu sais lire la ligne des nombres jusqu'à cent!",
+  "text": "Tu sais lire la ligne des nombres jusqu'à cent !"
+ },
+ {
+  "key": "tu sais comparer les nombres jusqu'à cent!",
+  "text": "Tu sais comparer les nombres jusqu'à cent !"
+ },
+ {
+  "key": "vingt et un",
+  "text": "vingt et un"
+ },
+ {
+  "key": "vingt-deux",
+  "text": "vingt-deux"
+ },
+ {
+  "key": "vingt-trois",
+  "text": "vingt-trois"
+ },
+ {
+  "key": "vingt-quatre",
+  "text": "vingt-quatre"
+ },
+ {
+  "key": "vingt-cinq",
+  "text": "vingt-cinq"
+ },
+ {
+  "key": "vingt-six",
+  "text": "vingt-six"
+ },
+ {
+  "key": "vingt-sept",
+  "text": "vingt-sept"
+ },
+ {
+  "key": "vingt-huit",
+  "text": "vingt-huit"
+ },
+ {
+  "key": "vingt-neuf",
+  "text": "vingt-neuf"
+ },
+ {
+  "key": "trente",
+  "text": "trente"
+ },
+ {
+  "key": "trente et un",
+  "text": "trente et un"
+ },
+ {
+  "key": "trente-deux",
+  "text": "trente-deux"
+ },
+ {
+  "key": "trente-trois",
+  "text": "trente-trois"
+ },
+ {
+  "key": "trente-quatre",
+  "text": "trente-quatre"
+ },
+ {
+  "key": "trente-cinq",
+  "text": "trente-cinq"
+ },
+ {
+  "key": "trente-six",
+  "text": "trente-six"
+ },
+ {
+  "key": "trente-sept",
+  "text": "trente-sept"
+ },
+ {
+  "key": "trente-huit",
+  "text": "trente-huit"
+ },
+ {
+  "key": "trente-neuf",
+  "text": "trente-neuf"
+ },
+ {
+  "key": "quarante",
+  "text": "quarante"
+ },
+ {
+  "key": "quarante et un",
+  "text": "quarante et un"
+ },
+ {
+  "key": "quarante-deux",
+  "text": "quarante-deux"
+ },
+ {
+  "key": "quarante-trois",
+  "text": "quarante-trois"
+ },
+ {
+  "key": "quarante-quatre",
+  "text": "quarante-quatre"
+ },
+ {
+  "key": "quarante-cinq",
+  "text": "quarante-cinq"
+ },
+ {
+  "key": "quarante-six",
+  "text": "quarante-six"
+ },
+ {
+  "key": "quarante-sept",
+  "text": "quarante-sept"
+ },
+ {
+  "key": "quarante-huit",
+  "text": "quarante-huit"
+ },
+ {
+  "key": "quarante-neuf",
+  "text": "quarante-neuf"
+ },
+ {
+  "key": "cinquante",
+  "text": "cinquante"
+ },
+ {
+  "key": "cinquante et un",
+  "text": "cinquante et un"
+ },
+ {
+  "key": "cinquante-deux",
+  "text": "cinquante-deux"
+ },
+ {
+  "key": "cinquante-trois",
+  "text": "cinquante-trois"
+ },
+ {
+  "key": "cinquante-quatre",
+  "text": "cinquante-quatre"
+ },
+ {
+  "key": "cinquante-cinq",
+  "text": "cinquante-cinq"
+ },
+ {
+  "key": "cinquante-six",
+  "text": "cinquante-six"
+ },
+ {
+  "key": "cinquante-sept",
+  "text": "cinquante-sept"
+ },
+ {
+  "key": "cinquante-huit",
+  "text": "cinquante-huit"
+ },
+ {
+  "key": "cinquante-neuf",
+  "text": "cinquante-neuf"
+ },
+ {
+  "key": "soixante",
+  "text": "soixante"
+ },
+ {
+  "key": "soixante et un",
+  "text": "soixante et un"
+ },
+ {
+  "key": "soixante-deux",
+  "text": "soixante-deux"
+ },
+ {
+  "key": "soixante-trois",
+  "text": "soixante-trois"
+ },
+ {
+  "key": "soixante-quatre",
+  "text": "soixante-quatre"
+ },
+ {
+  "key": "soixante-cinq",
+  "text": "soixante-cinq"
+ },
+ {
+  "key": "soixante-six",
+  "text": "soixante-six"
+ },
+ {
+  "key": "soixante-sept",
+  "text": "soixante-sept"
+ },
+ {
+  "key": "soixante-huit",
+  "text": "soixante-huit"
+ },
+ {
+  "key": "soixante-neuf",
+  "text": "soixante-neuf"
+ },
+ {
+  "key": "soixante-dix",
+  "text": "soixante-dix"
+ },
+ {
+  "key": "soixante et onze",
+  "text": "soixante et onze"
+ },
+ {
+  "key": "soixante-douze",
+  "text": "soixante-douze"
+ },
+ {
+  "key": "soixante-treize",
+  "text": "soixante-treize"
+ },
+ {
+  "key": "soixante-quatorze",
+  "text": "soixante-quatorze"
+ },
+ {
+  "key": "soixante-quinze",
+  "text": "soixante-quinze"
+ },
+ {
+  "key": "soixante-seize",
+  "text": "soixante-seize"
+ },
+ {
+  "key": "soixante-dix-sept",
+  "text": "soixante-dix-sept"
+ },
+ {
+  "key": "soixante-dix-huit",
+  "text": "soixante-dix-huit"
+ },
+ {
+  "key": "soixante-dix-neuf",
+  "text": "soixante-dix-neuf"
+ },
+ {
+  "key": "quatre-vingts",
+  "text": "quatre-vingts"
+ },
+ {
+  "key": "quatre-vingt-un",
+  "text": "quatre-vingt-un"
+ },
+ {
+  "key": "quatre-vingt-deux",
+  "text": "quatre-vingt-deux"
+ },
+ {
+  "key": "quatre-vingt-trois",
+  "text": "quatre-vingt-trois"
+ },
+ {
+  "key": "quatre-vingt-quatre",
+  "text": "quatre-vingt-quatre"
+ },
+ {
+  "key": "quatre-vingt-cinq",
+  "text": "quatre-vingt-cinq"
+ },
+ {
+  "key": "quatre-vingt-six",
+  "text": "quatre-vingt-six"
+ },
+ {
+  "key": "quatre-vingt-sept",
+  "text": "quatre-vingt-sept"
+ },
+ {
+  "key": "quatre-vingt-huit",
+  "text": "quatre-vingt-huit"
+ },
+ {
+  "key": "quatre-vingt-neuf",
+  "text": "quatre-vingt-neuf"
+ },
+ {
+  "key": "quatre-vingt-dix",
+  "text": "quatre-vingt-dix"
+ },
+ {
+  "key": "quatre-vingt-onze",
+  "text": "quatre-vingt-onze"
+ },
+ {
+  "key": "quatre-vingt-douze",
+  "text": "quatre-vingt-douze"
+ },
+ {
+  "key": "quatre-vingt-treize",
+  "text": "quatre-vingt-treize"
+ },
+ {
+  "key": "quatre-vingt-quatorze",
+  "text": "quatre-vingt-quatorze"
+ },
+ {
+  "key": "quatre-vingt-quinze",
+  "text": "quatre-vingt-quinze"
+ },
+ {
+  "key": "quatre-vingt-seize",
+  "text": "quatre-vingt-seize"
+ },
+ {
+  "key": "quatre-vingt-dix-sept",
+  "text": "quatre-vingt-dix-sept"
+ },
+ {
+  "key": "quatre-vingt-dix-huit",
+  "text": "quatre-vingt-dix-huit"
+ },
+ {
+  "key": "quatre-vingt-dix-neuf",
+  "text": "quatre-vingt-dix-neuf"
+ },
+ {
+  "key": "cent",
+  "text": "cent"
+ },
+ {
+  "key": "dix!",
+  "text": "dix !"
+ },
+ {
+  "key": "onze!",
+  "text": "onze !"
+ },
+ {
+  "key": "douze!",
+  "text": "douze !"
+ },
+ {
+  "key": "treize!",
+  "text": "treize !"
+ },
+ {
+  "key": "quatorze!",
+  "text": "quatorze !"
+ },
+ {
+  "key": "quinze!",
+  "text": "quinze !"
+ },
+ {
+  "key": "seize!",
+  "text": "seize !"
+ },
+ {
+  "key": "dix-sept!",
+  "text": "dix-sept !"
+ },
+ {
+  "key": "dix-huit!",
+  "text": "dix-huit !"
+ },
+ {
+  "key": "dix-neuf!",
+  "text": "dix-neuf !"
+ },
+ {
+  "key": "vingt!",
+  "text": "vingt !"
+ },
+ {
+  "key": "vingt et un!",
+  "text": "vingt et un !"
+ },
+ {
+  "key": "vingt-deux!",
+  "text": "vingt-deux !"
+ },
+ {
+  "key": "vingt-trois!",
+  "text": "vingt-trois !"
+ },
+ {
+  "key": "vingt-quatre!",
+  "text": "vingt-quatre !"
+ },
+ {
+  "key": "vingt-cinq!",
+  "text": "vingt-cinq !"
+ },
+ {
+  "key": "vingt-six!",
+  "text": "vingt-six !"
+ },
+ {
+  "key": "vingt-sept!",
+  "text": "vingt-sept !"
+ },
+ {
+  "key": "vingt-huit!",
+  "text": "vingt-huit !"
+ },
+ {
+  "key": "vingt-neuf!",
+  "text": "vingt-neuf !"
+ },
+ {
+  "key": "trente!",
+  "text": "trente !"
+ },
+ {
+  "key": "trente et un!",
+  "text": "trente et un !"
+ },
+ {
+  "key": "trente-deux!",
+  "text": "trente-deux !"
+ },
+ {
+  "key": "trente-trois!",
+  "text": "trente-trois !"
+ },
+ {
+  "key": "trente-quatre!",
+  "text": "trente-quatre !"
+ },
+ {
+  "key": "trente-cinq!",
+  "text": "trente-cinq !"
+ },
+ {
+  "key": "trente-six!",
+  "text": "trente-six !"
+ },
+ {
+  "key": "trente-sept!",
+  "text": "trente-sept !"
+ },
+ {
+  "key": "trente-huit!",
+  "text": "trente-huit !"
+ },
+ {
+  "key": "trente-neuf!",
+  "text": "trente-neuf !"
+ },
+ {
+  "key": "quarante!",
+  "text": "quarante !"
+ },
+ {
+  "key": "quarante et un!",
+  "text": "quarante et un !"
+ },
+ {
+  "key": "quarante-deux!",
+  "text": "quarante-deux !"
+ },
+ {
+  "key": "quarante-trois!",
+  "text": "quarante-trois !"
+ },
+ {
+  "key": "quarante-quatre!",
+  "text": "quarante-quatre !"
+ },
+ {
+  "key": "quarante-cinq!",
+  "text": "quarante-cinq !"
+ },
+ {
+  "key": "quarante-six!",
+  "text": "quarante-six !"
+ },
+ {
+  "key": "quarante-sept!",
+  "text": "quarante-sept !"
+ },
+ {
+  "key": "quarante-huit!",
+  "text": "quarante-huit !"
+ },
+ {
+  "key": "quarante-neuf!",
+  "text": "quarante-neuf !"
+ },
+ {
+  "key": "cinquante!",
+  "text": "cinquante !"
+ },
+ {
+  "key": "cinquante et un!",
+  "text": "cinquante et un !"
+ },
+ {
+  "key": "cinquante-deux!",
+  "text": "cinquante-deux !"
+ },
+ {
+  "key": "cinquante-trois!",
+  "text": "cinquante-trois !"
+ },
+ {
+  "key": "cinquante-quatre!",
+  "text": "cinquante-quatre !"
+ },
+ {
+  "key": "cinquante-cinq!",
+  "text": "cinquante-cinq !"
+ },
+ {
+  "key": "cinquante-six!",
+  "text": "cinquante-six !"
+ },
+ {
+  "key": "cinquante-sept!",
+  "text": "cinquante-sept !"
+ },
+ {
+  "key": "cinquante-huit!",
+  "text": "cinquante-huit !"
+ },
+ {
+  "key": "cinquante-neuf!",
+  "text": "cinquante-neuf !"
+ },
+ {
+  "key": "soixante!",
+  "text": "soixante !"
+ },
+ {
+  "key": "soixante et un!",
+  "text": "soixante et un !"
+ },
+ {
+  "key": "soixante-deux!",
+  "text": "soixante-deux !"
+ },
+ {
+  "key": "soixante-trois!",
+  "text": "soixante-trois !"
+ },
+ {
+  "key": "soixante-quatre!",
+  "text": "soixante-quatre !"
+ },
+ {
+  "key": "soixante-cinq!",
+  "text": "soixante-cinq !"
+ },
+ {
+  "key": "soixante-six!",
+  "text": "soixante-six !"
+ },
+ {
+  "key": "soixante-sept!",
+  "text": "soixante-sept !"
+ },
+ {
+  "key": "soixante-huit!",
+  "text": "soixante-huit !"
+ },
+ {
+  "key": "soixante-neuf!",
+  "text": "soixante-neuf !"
+ },
+ {
+  "key": "soixante-dix!",
+  "text": "soixante-dix !"
+ },
+ {
+  "key": "soixante et onze!",
+  "text": "soixante et onze !"
+ },
+ {
+  "key": "soixante-douze!",
+  "text": "soixante-douze !"
+ },
+ {
+  "key": "soixante-treize!",
+  "text": "soixante-treize !"
+ },
+ {
+  "key": "soixante-quatorze!",
+  "text": "soixante-quatorze !"
+ },
+ {
+  "key": "soixante-quinze!",
+  "text": "soixante-quinze !"
+ },
+ {
+  "key": "soixante-seize!",
+  "text": "soixante-seize !"
+ },
+ {
+  "key": "soixante-dix-sept!",
+  "text": "soixante-dix-sept !"
+ },
+ {
+  "key": "soixante-dix-huit!",
+  "text": "soixante-dix-huit !"
+ },
+ {
+  "key": "soixante-dix-neuf!",
+  "text": "soixante-dix-neuf !"
+ },
+ {
+  "key": "quatre-vingts!",
+  "text": "quatre-vingts !"
+ },
+ {
+  "key": "quatre-vingt-un!",
+  "text": "quatre-vingt-un !"
+ },
+ {
+  "key": "quatre-vingt-deux!",
+  "text": "quatre-vingt-deux !"
+ },
+ {
+  "key": "quatre-vingt-trois!",
+  "text": "quatre-vingt-trois !"
+ },
+ {
+  "key": "quatre-vingt-quatre!",
+  "text": "quatre-vingt-quatre !"
+ },
+ {
+  "key": "quatre-vingt-cinq!",
+  "text": "quatre-vingt-cinq !"
+ },
+ {
+  "key": "quatre-vingt-six!",
+  "text": "quatre-vingt-six !"
+ },
+ {
+  "key": "quatre-vingt-sept!",
+  "text": "quatre-vingt-sept !"
+ },
+ {
+  "key": "quatre-vingt-huit!",
+  "text": "quatre-vingt-huit !"
+ },
+ {
+  "key": "quatre-vingt-neuf!",
+  "text": "quatre-vingt-neuf !"
+ },
+ {
+  "key": "quatre-vingt-dix!",
+  "text": "quatre-vingt-dix !"
+ },
+ {
+  "key": "quatre-vingt-onze!",
+  "text": "quatre-vingt-onze !"
+ },
+ {
+  "key": "quatre-vingt-douze!",
+  "text": "quatre-vingt-douze !"
+ },
+ {
+  "key": "quatre-vingt-treize!",
+  "text": "quatre-vingt-treize !"
+ },
+ {
+  "key": "quatre-vingt-quatorze!",
+  "text": "quatre-vingt-quatorze !"
+ },
+ {
+  "key": "quatre-vingt-quinze!",
+  "text": "quatre-vingt-quinze !"
+ },
+ {
+  "key": "quatre-vingt-seize!",
+  "text": "quatre-vingt-seize !"
+ },
+ {
+  "key": "quatre-vingt-dix-sept!",
+  "text": "quatre-vingt-dix-sept !"
+ },
+ {
+  "key": "quatre-vingt-dix-huit!",
+  "text": "quatre-vingt-dix-huit !"
+ },
+ {
+  "key": "quatre-vingt-dix-neuf!",
+  "text": "quatre-vingt-dix-neuf !"
+ },
+ {
+  "key": "cent!",
+  "text": "cent !"
+ },
+ {
+  "key": "ça, c'est le nombre onze.",
+  "text": "Ça, c'est le nombre onze."
+ },
+ {
+  "key": "ça, c'est le nombre douze.",
+  "text": "Ça, c'est le nombre douze."
+ },
+ {
+  "key": "ça, c'est le nombre treize.",
+  "text": "Ça, c'est le nombre treize."
+ },
+ {
+  "key": "ça, c'est le nombre quatorze.",
+  "text": "Ça, c'est le nombre quatorze."
+ },
+ {
+  "key": "ça, c'est le nombre quinze.",
+  "text": "Ça, c'est le nombre quinze."
+ },
+ {
+  "key": "ça, c'est le nombre seize.",
+  "text": "Ça, c'est le nombre seize."
+ },
+ {
+  "key": "ça, c'est le nombre dix-sept.",
+  "text": "Ça, c'est le nombre dix-sept."
+ },
+ {
+  "key": "ça, c'est le nombre dix-huit.",
+  "text": "Ça, c'est le nombre dix-huit."
+ },
+ {
+  "key": "ça, c'est le nombre dix-neuf.",
+  "text": "Ça, c'est le nombre dix-neuf."
+ },
+ {
+  "key": "ça, c'est le nombre vingt.",
+  "text": "Ça, c'est le nombre vingt."
+ },
+ {
+  "key": "ça, c'est…",
+  "text": "Ça, c'est…"
+ },
+ {
+  "key": "c'est plus grand que…",
+  "text": "C'est plus grand que…"
+ },
+ {
+  "key": "c'est plus petit que…",
+  "text": "C'est plus petit que…"
+ },
+ {
+  "key": "deux dizaines…",
+  "text": "Deux dizaines…"
+ },
+ {
+  "key": "trois dizaines…",
+  "text": "Trois dizaines…"
+ },
+ {
+  "key": "quatre dizaines…",
+  "text": "Quatre dizaines…"
+ },
+ {
+  "key": "cinq dizaines…",
+  "text": "Cinq dizaines…"
+ },
+ {
+  "key": "six dizaines…",
+  "text": "Six dizaines…"
+ },
+ {
+  "key": "sept dizaines…",
+  "text": "Sept dizaines…"
+ },
+ {
+  "key": "huit dizaines…",
+  "text": "Huit dizaines…"
+ },
+ {
+  "key": "neuf dizaines…",
+  "text": "Neuf dizaines…"
+ },
+ {
+  "key": "et une unité…",
+  "text": "et une unité…"
+ },
+ {
+  "key": "et deux unités…",
+  "text": "et deux unités…"
+ },
+ {
+  "key": "et trois unités…",
+  "text": "et trois unités…"
+ },
+ {
+  "key": "et quatre unités…",
+  "text": "et quatre unités…"
+ },
+ {
+  "key": "et cinq unités…",
+  "text": "et cinq unités…"
+ },
+ {
+  "key": "et six unités…",
+  "text": "et six unités…"
+ },
+ {
+  "key": "et sept unités…",
+  "text": "et sept unités…"
+ },
+ {
+  "key": "et huit unités…",
+  "text": "et huit unités…"
+ },
+ {
+  "key": "et neuf unités…",
+  "text": "et neuf unités…"
+ },
+ {
+  "key": "donne-moi: une pomme.",
+  "text": "Donne-moi : une pomme."
+ },
+ {
+  "key": "donne-moi: deux pommes.",
+  "text": "Donne-moi : deux pommes."
+ },
+ {
+  "key": "donne-moi: trois pommes.",
+  "text": "Donne-moi : trois pommes."
+ },
+ {
+  "key": "donne-moi: quatre pommes.",
+  "text": "Donne-moi : quatre pommes."
+ },
+ {
+  "key": "donne-moi: cinq pommes.",
+  "text": "Donne-moi : cinq pommes."
+ },
+ {
+  "key": "donne-moi: six pommes.",
+  "text": "Donne-moi : six pommes."
+ },
+ {
+  "key": "donne-moi: sept pommes.",
+  "text": "Donne-moi : sept pommes."
+ },
+ {
+  "key": "touche les pommes pour les mettre dans le panier!",
+  "text": "Touche les pommes pour les mettre dans le panier !"
+ },
+ {
+  "key": "donne-moi: une fraise.",
+  "text": "Donne-moi : une fraise."
+ },
+ {
+  "key": "donne-moi: deux fraises.",
+  "text": "Donne-moi : deux fraises."
+ },
+ {
+  "key": "donne-moi: trois fraises.",
+  "text": "Donne-moi : trois fraises."
+ },
+ {
+  "key": "donne-moi: quatre fraises.",
+  "text": "Donne-moi : quatre fraises."
+ },
+ {
+  "key": "donne-moi: cinq fraises.",
+  "text": "Donne-moi : cinq fraises."
+ },
+ {
+  "key": "donne-moi: six fraises.",
+  "text": "Donne-moi : six fraises."
+ },
+ {
+  "key": "donne-moi: sept fraises.",
+  "text": "Donne-moi : sept fraises."
+ },
+ {
+  "key": "touche les fraises pour les mettre dans le panier!",
+  "text": "Touche les fraises pour les mettre dans le panier !"
+ },
+ {
+  "key": "donne-moi: un ballon.",
+  "text": "Donne-moi : un ballon."
+ },
+ {
+  "key": "donne-moi: deux ballons.",
+  "text": "Donne-moi : deux ballons."
+ },
+ {
+  "key": "donne-moi: trois ballons.",
+  "text": "Donne-moi : trois ballons."
+ },
+ {
+  "key": "donne-moi: quatre ballons.",
+  "text": "Donne-moi : quatre ballons."
+ },
+ {
+  "key": "donne-moi: cinq ballons.",
+  "text": "Donne-moi : cinq ballons."
+ },
+ {
+  "key": "donne-moi: six ballons.",
+  "text": "Donne-moi : six ballons."
+ },
+ {
+  "key": "donne-moi: sept ballons.",
+  "text": "Donne-moi : sept ballons."
+ },
+ {
+  "key": "touche les ballons pour les mettre dans le panier!",
+  "text": "Touche les ballons pour les mettre dans le panier !"
+ },
+ {
+  "key": "donne-moi: une fleur.",
+  "text": "Donne-moi : une fleur."
+ },
+ {
+  "key": "donne-moi: deux fleurs.",
+  "text": "Donne-moi : deux fleurs."
+ },
+ {
+  "key": "donne-moi: trois fleurs.",
+  "text": "Donne-moi : trois fleurs."
+ },
+ {
+  "key": "donne-moi: quatre fleurs.",
+  "text": "Donne-moi : quatre fleurs."
+ },
+ {
+  "key": "donne-moi: cinq fleurs.",
+  "text": "Donne-moi : cinq fleurs."
+ },
+ {
+  "key": "donne-moi: six fleurs.",
+  "text": "Donne-moi : six fleurs."
+ },
+ {
+  "key": "donne-moi: sept fleurs.",
+  "text": "Donne-moi : sept fleurs."
+ },
+ {
+  "key": "touche les fleurs pour les mettre dans le panier!",
+  "text": "Touche les fleurs pour les mettre dans le panier !"
+ },
+ {
+  "key": "donne-moi: une carotte.",
+  "text": "Donne-moi : une carotte."
+ },
+ {
+  "key": "donne-moi: deux carottes.",
+  "text": "Donne-moi : deux carottes."
+ },
+ {
+  "key": "donne-moi: trois carottes.",
+  "text": "Donne-moi : trois carottes."
+ },
+ {
+  "key": "donne-moi: quatre carottes.",
+  "text": "Donne-moi : quatre carottes."
+ },
+ {
+  "key": "donne-moi: cinq carottes.",
+  "text": "Donne-moi : cinq carottes."
+ },
+ {
+  "key": "donne-moi: six carottes.",
+  "text": "Donne-moi : six carottes."
+ },
+ {
+  "key": "donne-moi: sept carottes.",
+  "text": "Donne-moi : sept carottes."
+ },
+ {
+  "key": "touche les carottes pour les mettre dans le panier!",
+  "text": "Touche les carottes pour les mettre dans le panier !"
+ },
+ {
+  "key": "il y en a un dans le panier.",
+  "text": "Il y en a un dans le panier."
+ },
+ {
+  "key": "il y en a une dans le panier.",
+  "text": "Il y en a une dans le panier."
+ },
+ {
+  "key": "il y en a deux dans le panier.",
+  "text": "Il y en a deux dans le panier."
+ },
+ {
+  "key": "il y en a trois dans le panier.",
+  "text": "Il y en a trois dans le panier."
+ },
+ {
+  "key": "il y en a quatre dans le panier.",
+  "text": "Il y en a quatre dans le panier."
+ },
+ {
+  "key": "il y en a cinq dans le panier.",
+  "text": "Il y en a cinq dans le panier."
+ },
+ {
+  "key": "il y en a six dans le panier.",
+  "text": "Il y en a six dans le panier."
+ },
+ {
+  "key": "il y en a sept dans le panier.",
+  "text": "Il y en a sept dans le panier."
+ },
+ {
+  "key": "il y en a huit dans le panier.",
+  "text": "Il y en a huit dans le panier."
+ },
+ {
+  "key": "il y en a neuf dans le panier.",
+  "text": "Il y en a neuf dans le panier."
+ },
+ {
+  "key": "mets-les dans le panier, puis touche le bouton vert!",
+  "text": "Mets-les dans le panier, puis touche le bouton vert !"
+ },
+ {
+  "key": "trouve le nombre: un!",
+  "text": "Trouve le nombre : un !"
+ },
+ {
+  "key": "trouve le nombre: deux!",
+  "text": "Trouve le nombre : deux !"
+ },
+ {
+  "key": "trouve le nombre: trois!",
+  "text": "Trouve le nombre : trois !"
+ },
+ {
+  "key": "trouve le nombre: quatre!",
+  "text": "Trouve le nombre : quatre !"
+ },
+ {
+  "key": "trouve le nombre: cinq!",
+  "text": "Trouve le nombre : cinq !"
+ },
+ {
+  "key": "trouve le nombre: six!",
+  "text": "Trouve le nombre : six !"
+ },
+ {
+  "key": "trouve le nombre: sept!",
+  "text": "Trouve le nombre : sept !"
+ },
+ {
+  "key": "trouve le nombre: huit!",
+  "text": "Trouve le nombre : huit !"
+ },
+ {
+  "key": "trouve le nombre: neuf!",
+  "text": "Trouve le nombre : neuf !"
+ },
+ {
+  "key": "trouve le nombre: dix!",
+  "text": "Trouve le nombre : dix !"
+ },
+ {
+  "key": "touche le premier!",
+  "text": "Touche le premier !"
+ },
+ {
+  "key": "celui-là, c'est le premier.",
+  "text": "Celui-là, c'est le premier."
+ },
+ {
+  "key": "premier…",
+  "text": "Premier…",
+  "say": "[calmly] /pʁəmje/…"
+ },
+ {
+  "key": "premier!",
+  "text": "Premier !",
+  "say": "[calmly] /pʁəmje/ !"
+ },
+ {
+  "key": "touche le deuxième!",
+  "text": "Touche le deuxième !"
+ },
+ {
+  "key": "celui-là, c'est le deuxième.",
+  "text": "Celui-là, c'est le deuxième."
+ },
+ {
+  "key": "deuxième…",
+  "text": "Deuxième…",
+  "say": "[calmly] /døzjɛm/…"
+ },
+ {
+  "key": "deuxième!",
+  "text": "Deuxième !",
+  "say": "[calmly] /døzjɛm/ !"
+ },
+ {
+  "key": "touche le troisième!",
+  "text": "Touche le troisième !"
+ },
+ {
+  "key": "celui-là, c'est le troisième.",
+  "text": "Celui-là, c'est le troisième."
+ },
+ {
+  "key": "troisième…",
+  "text": "Troisième…",
+  "say": "[calmly] /tʁwazjɛm/…"
+ },
+ {
+  "key": "troisième!",
+  "text": "Troisième !",
+  "say": "[calmly] /tʁwazjɛm/ !"
+ },
+ {
+  "key": "touche le quatrième!",
+  "text": "Touche le quatrième !"
+ },
+ {
+  "key": "celui-là, c'est le quatrième.",
+  "text": "Celui-là, c'est le quatrième."
+ },
+ {
+  "key": "quatrième…",
+  "text": "Quatrième…",
+  "say": "[calmly] /katʁijɛm/…"
+ },
+ {
+  "key": "quatrième!",
+  "text": "Quatrième !",
+  "say": "[calmly] /katʁijɛm/ !"
+ },
+ {
+  "key": "touche le cinquième!",
+  "text": "Touche le cinquième !"
+ },
+ {
+  "key": "celui-là, c'est le cinquième.",
+  "text": "Celui-là, c'est le cinquième."
+ },
+ {
+  "key": "cinquième…",
+  "text": "Cinquième…",
+  "say": "[calmly] /sɛ̃kjɛm/…"
+ },
+ {
+  "key": "cinquième!",
+  "text": "Cinquième !",
+  "say": "[calmly] /sɛ̃kjɛm/ !"
+ },
+ {
+  "key": "touche le sixième!",
+  "text": "Touche le sixième !"
+ },
+ {
+  "key": "celui-là, c'est le sixième.",
+  "text": "Celui-là, c'est le sixième."
+ },
+ {
+  "key": "sixième…",
+  "text": "Sixième…",
+  "say": "[calmly] /sizjɛm/…"
+ },
+ {
+  "key": "sixième!",
+  "text": "Sixième !",
+  "say": "[calmly] /sizjɛm/ !"
+ },
+ {
+  "key": "touche le carré!",
+  "text": "Touche le carré !"
+ },
+ {
+  "key": "ça, c'est un carré.",
+  "text": "Ça, c'est un carré."
+ },
+ {
+  "key": "un carré a quatre côtés pareils, et quatre coins.",
+  "text": "Un carré a quatre côtés pareils, et quatre coins."
+ },
+ {
+  "key": "un carré!",
+  "text": "Un carré !"
+ },
+ {
+  "key": "touche le rond!",
+  "text": "Touche le rond !"
+ },
+ {
+  "key": "ça, c'est un rond.",
+  "text": "Ça, c'est un rond."
+ },
+ {
+  "key": "un rond est tout rond: il n'a pas de coin.",
+  "text": "Un rond est tout rond : il n'a pas de coin."
+ },
+ {
+  "key": "un rond!",
+  "text": "Un rond !"
+ },
+ {
+  "key": "touche le triangle!",
+  "text": "Touche le triangle !"
+ },
+ {
+  "key": "ça, c'est un triangle.",
+  "text": "Ça, c'est un triangle."
+ },
+ {
+  "key": "un triangle a trois côtés, et trois coins.",
+  "text": "Un triangle a trois côtés, et trois coins."
+ },
+ {
+  "key": "un triangle!",
+  "text": "Un triangle !"
+ },
+ {
+  "key": "touche le rectangle!",
+  "text": "Touche le rectangle !"
+ },
+ {
+  "key": "ça, c'est un rectangle.",
+  "text": "Ça, c'est un rectangle."
+ },
+ {
+  "key": "un rectangle a deux côtés longs, et deux côtés courts.",
+  "text": "Un rectangle a deux côtés longs, et deux côtés courts."
+ },
+ {
+  "key": "un rectangle!",
+  "text": "Un rectangle !"
+ },
+ {
+  "key": "un carré, même tourné!",
+  "text": "Un carré, même tourné !"
+ },
+ {
+  "key": "un carré, même petit!",
+  "text": "Un carré, même petit !"
+ },
+ {
+  "key": "un rond, même petit!",
+  "text": "Un rond, même petit !"
+ },
+ {
+  "key": "un triangle, même tourné!",
+  "text": "Un triangle, même tourné !"
+ },
+ {
+  "key": "un triangle, même tout plat!",
+  "text": "Un triangle, même tout plat !"
+ },
+ {
+  "key": "un rectangle, même tourné!",
+  "text": "Un rectangle, même tourné !"
+ },
+ {
+  "key": "un rectangle, même tout fin!",
+  "text": "Un rectangle, même tout fin !"
+ },
+ {
+  "key": "touche le ruban le plus long!",
+  "text": "Touche le ruban le plus long !"
+ },
+ {
+  "key": "celui-là est plus long.",
+  "text": "Celui-là est plus long."
+ },
+ {
+  "key": "touche le ruban le plus court!",
+  "text": "Touche le ruban le plus court !"
+ },
+ {
+  "key": "celui-là est plus court.",
+  "text": "Celui-là est plus court."
+ },
+ {
+  "key": "touche les blocs pour les compter!",
+  "text": "Touche les blocs pour les compter !"
+ },
+ {
+  "key": "le ruban mesure deux blocs!",
+  "text": "Le ruban mesure deux blocs !"
+ },
+ {
+  "key": "le ruban mesure trois blocs!",
+  "text": "Le ruban mesure trois blocs !"
+ },
+ {
+  "key": "le ruban mesure quatre blocs!",
+  "text": "Le ruban mesure quatre blocs !"
+ },
+ {
+  "key": "le ruban mesure cinq blocs!",
+  "text": "Le ruban mesure cinq blocs !"
+ },
+ {
+  "key": "le ruban mesure six blocs!",
+  "text": "Le ruban mesure six blocs !"
+ },
+ {
+  "key": "le ruban mesure sept blocs!",
+  "text": "Le ruban mesure sept blocs !"
+ },
+ {
+  "key": "le ruban mesure huit blocs!",
+  "text": "Le ruban mesure huit blocs !"
+ },
+ {
+  "key": "le double de un: un, et encore un.",
+  "text": "Le double de un : un, et encore un."
+ },
+ {
+  "key": "le double de deux: deux, et encore deux.",
+  "text": "Le double de deux : deux, et encore deux."
+ },
+ {
+  "key": "le double de trois: trois, et encore trois.",
+  "text": "Le double de trois : trois, et encore trois."
+ },
+ {
+  "key": "le double de quatre: quatre, et encore quatre.",
+  "text": "Le double de quatre : quatre, et encore quatre."
+ },
+ {
+  "key": "le double de cinq: cinq, et encore cinq.",
+  "text": "Le double de cinq : cinq, et encore cinq."
+ },
+ {
+  "key": "le double de six: six, et encore six.",
+  "text": "Le double de six : six, et encore six."
+ },
+ {
+  "key": "le double de sept: sept, et encore sept.",
+  "text": "Le double de sept : sept, et encore sept."
+ },
+ {
+  "key": "le double de huit: huit, et encore huit.",
+  "text": "Le double de huit : huit, et encore huit."
+ },
+ {
+  "key": "le double de neuf: neuf, et encore neuf.",
+  "text": "Le double de neuf : neuf, et encore neuf."
+ },
+ {
+  "key": "le double de dix: dix, et encore dix.",
+  "text": "Le double de dix : dix, et encore dix."
+ },
+ {
+  "key": "un et un, ça fait deux.",
+  "text": "un et un, ça fait deux."
+ },
+ {
+  "key": "six et six, ça fait douze.",
+  "text": "six et six, ça fait douze."
+ },
+ {
+  "key": "sept et sept, ça fait quatorze.",
+  "text": "sept et sept, ça fait quatorze."
+ },
+ {
+  "key": "huit et huit, ça fait seize.",
+  "text": "huit et huit, ça fait seize."
+ },
+ {
+  "key": "neuf et neuf, ça fait dix-huit.",
+  "text": "neuf et neuf, ça fait dix-huit."
+ },
+ {
+  "key": "dix et dix, ça fait vingt.",
+  "text": "dix et dix, ça fait vingt."
+ },
+ {
+  "key": "six…",
+  "text": "Six…"
+ },
+ {
+  "key": "sept…",
+  "text": "Sept…"
+ },
+ {
+  "key": "huit…",
+  "text": "Huit…"
+ },
+ {
+  "key": "neuf…",
+  "text": "Neuf…"
+ },
+ {
+  "key": "léo et tom ont des bonbons: trois en tout.",
+  "text": "Léo et Tom ont des bonbons : trois en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: quatre en tout.",
+  "text": "Léo et Tom ont des bonbons : quatre en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: cinq en tout.",
+  "text": "Léo et Tom ont des bonbons : cinq en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: six en tout.",
+  "text": "Léo et Tom ont des bonbons : six en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: sept en tout.",
+  "text": "Léo et Tom ont des bonbons : sept en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: huit en tout.",
+  "text": "Léo et Tom ont des bonbons : huit en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: neuf en tout.",
+  "text": "Léo et Tom ont des bonbons : neuf en tout."
+ },
+ {
+  "key": "léo et tom ont des bonbons: dix en tout.",
+  "text": "Léo et Tom ont des bonbons : dix en tout."
+ },
+ {
+  "key": "léo a un bonbon.",
+  "text": "Léo a un bonbon."
+ },
+ {
+  "key": "léo en a un.",
+  "text": "Léo en a un."
+ },
+ {
+  "key": "tom en a un.",
+  "text": "Tom en a un."
+ },
+ {
+  "key": "léo a deux bonbons.",
+  "text": "Léo a deux bonbons."
+ },
+ {
+  "key": "léo en a deux.",
+  "text": "Léo en a deux."
+ },
+ {
+  "key": "tom en a deux.",
+  "text": "Tom en a deux."
+ },
+ {
+  "key": "léo a trois bonbons.",
+  "text": "Léo a trois bonbons."
+ },
+ {
+  "key": "léo en a trois.",
+  "text": "Léo en a trois."
+ },
+ {
+  "key": "tom en a trois.",
+  "text": "Tom en a trois."
+ },
+ {
+  "key": "léo a quatre bonbons.",
+  "text": "Léo a quatre bonbons."
+ },
+ {
+  "key": "léo en a quatre.",
+  "text": "Léo en a quatre."
+ },
+ {
+  "key": "tom en a quatre.",
+  "text": "Tom en a quatre."
+ },
+ {
+  "key": "léo a cinq bonbons.",
+  "text": "Léo a cinq bonbons."
+ },
+ {
+  "key": "léo en a cinq.",
+  "text": "Léo en a cinq."
+ },
+ {
+  "key": "tom en a cinq.",
+  "text": "Tom en a cinq."
+ },
+ {
+  "key": "léo a six bonbons.",
+  "text": "Léo a six bonbons."
+ },
+ {
+  "key": "léo en a six.",
+  "text": "Léo en a six."
+ },
+ {
+  "key": "tom en a six.",
+  "text": "Tom en a six."
+ },
+ {
+  "key": "léo a sept bonbons.",
+  "text": "Léo a sept bonbons."
+ },
+ {
+  "key": "léo en a sept.",
+  "text": "Léo en a sept."
+ },
+ {
+  "key": "tom en a sept.",
+  "text": "Tom en a sept."
+ },
+ {
+  "key": "léo a huit bonbons.",
+  "text": "Léo a huit bonbons."
+ },
+ {
+  "key": "léo en a huit.",
+  "text": "Léo en a huit."
+ },
+ {
+  "key": "tom en a huit.",
+  "text": "Tom en a huit."
+ },
+ {
+  "key": "léo a neuf bonbons.",
+  "text": "Léo a neuf bonbons."
+ },
+ {
+  "key": "léo en a neuf.",
+  "text": "Léo en a neuf."
+ },
+ {
+  "key": "tom en a neuf.",
+  "text": "Tom en a neuf."
+ },
+ {
+  "key": "léo a dix bonbons.",
+  "text": "Léo a dix bonbons."
+ },
+ {
+  "key": "léo en a dix.",
+  "text": "Léo en a dix."
+ },
+ {
+  "key": "tom en a dix.",
+  "text": "Tom en a dix."
+ },
+ {
+  "key": "tom en a un de plus.",
+  "text": "Tom en a un de plus."
+ },
+ {
+  "key": "tom en a un de moins.",
+  "text": "Tom en a un de moins."
+ },
+ {
+  "key": "tom en a deux de plus.",
+  "text": "Tom en a deux de plus."
+ },
+ {
+  "key": "tom en a deux de moins.",
+  "text": "Tom en a deux de moins."
+ },
+ {
+  "key": "tom en a trois de plus.",
+  "text": "Tom en a trois de plus."
+ },
+ {
+  "key": "tom en a trois de moins.",
+  "text": "Tom en a trois de moins."
+ },
+ {
+  "key": "tom en a quatre de plus.",
+  "text": "Tom en a quatre de plus."
+ },
+ {
+  "key": "tom en a quatre de moins.",
+  "text": "Tom en a quatre de moins."
+ },
+ {
+  "key": "léo et tom ont des ballons: trois en tout.",
+  "text": "Léo et Tom ont des ballons : trois en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: quatre en tout.",
+  "text": "Léo et Tom ont des ballons : quatre en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: cinq en tout.",
+  "text": "Léo et Tom ont des ballons : cinq en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: six en tout.",
+  "text": "Léo et Tom ont des ballons : six en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: sept en tout.",
+  "text": "Léo et Tom ont des ballons : sept en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: huit en tout.",
+  "text": "Léo et Tom ont des ballons : huit en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: neuf en tout.",
+  "text": "Léo et Tom ont des ballons : neuf en tout."
+ },
+ {
+  "key": "léo et tom ont des ballons: dix en tout.",
+  "text": "Léo et Tom ont des ballons : dix en tout."
+ },
+ {
+  "key": "léo a un ballon.",
+  "text": "Léo a un ballon."
+ },
+ {
+  "key": "léo a deux ballons.",
+  "text": "Léo a deux ballons."
+ },
+ {
+  "key": "léo a trois ballons.",
+  "text": "Léo a trois ballons."
+ },
+ {
+  "key": "léo a quatre ballons.",
+  "text": "Léo a quatre ballons."
+ },
+ {
+  "key": "léo a cinq ballons.",
+  "text": "Léo a cinq ballons."
+ },
+ {
+  "key": "léo a six ballons.",
+  "text": "Léo a six ballons."
+ },
+ {
+  "key": "léo a sept ballons.",
+  "text": "Léo a sept ballons."
+ },
+ {
+  "key": "léo a huit ballons.",
+  "text": "Léo a huit ballons."
+ },
+ {
+  "key": "léo a neuf ballons.",
+  "text": "Léo a neuf ballons."
+ },
+ {
+  "key": "léo a dix ballons.",
+  "text": "Léo a dix ballons."
+ },
+ {
+  "key": "léo et tom ont des fleurs: trois en tout.",
+  "text": "Léo et Tom ont des fleurs : trois en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: quatre en tout.",
+  "text": "Léo et Tom ont des fleurs : quatre en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: cinq en tout.",
+  "text": "Léo et Tom ont des fleurs : cinq en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: six en tout.",
+  "text": "Léo et Tom ont des fleurs : six en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: sept en tout.",
+  "text": "Léo et Tom ont des fleurs : sept en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: huit en tout.",
+  "text": "Léo et Tom ont des fleurs : huit en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: neuf en tout.",
+  "text": "Léo et Tom ont des fleurs : neuf en tout."
+ },
+ {
+  "key": "léo et tom ont des fleurs: dix en tout.",
+  "text": "Léo et Tom ont des fleurs : dix en tout."
+ },
+ {
+  "key": "léo a une fleur.",
+  "text": "Léo a une fleur."
+ },
+ {
+  "key": "léo en a une.",
+  "text": "Léo en a une."
+ },
+ {
+  "key": "tom en a une.",
+  "text": "Tom en a une."
+ },
+ {
+  "key": "léo a deux fleurs.",
+  "text": "Léo a deux fleurs."
+ },
+ {
+  "key": "léo a trois fleurs.",
+  "text": "Léo a trois fleurs."
+ },
+ {
+  "key": "léo a quatre fleurs.",
+  "text": "Léo a quatre fleurs."
+ },
+ {
+  "key": "léo a cinq fleurs.",
+  "text": "Léo a cinq fleurs."
+ },
+ {
+  "key": "léo a six fleurs.",
+  "text": "Léo a six fleurs."
+ },
+ {
+  "key": "léo a sept fleurs.",
+  "text": "Léo a sept fleurs."
+ },
+ {
+  "key": "léo a huit fleurs.",
+  "text": "Léo a huit fleurs."
+ },
+ {
+  "key": "léo a neuf fleurs.",
+  "text": "Léo a neuf fleurs."
+ },
+ {
+  "key": "léo a dix fleurs.",
+  "text": "Léo a dix fleurs."
+ },
+ {
+  "key": "tom en a une de plus.",
+  "text": "Tom en a une de plus."
+ },
+ {
+  "key": "tom en a une de moins.",
+  "text": "Tom en a une de moins."
+ },
+ {
+  "key": "combien tom en a-t-il?",
+  "text": "Combien Tom en a-t-il ?"
+ },
+ {
+  "key": "combien léo en a-t-il de plus que tom?",
+  "text": "Combien Léo en a-t-il de plus que Tom ?"
+ },
+ {
+  "key": "compte les traits à partir de vingt.",
+  "text": "Compte les traits à partir de vingt."
+ },
+ {
+  "key": "compte les traits à partir de trente.",
+  "text": "Compte les traits à partir de trente."
+ },
+ {
+  "key": "compte les traits à partir de quarante.",
+  "text": "Compte les traits à partir de quarante."
+ },
+ {
+  "key": "compte les traits à partir de cinquante.",
+  "text": "Compte les traits à partir de cinquante."
+ },
+ {
+  "key": "compte les traits à partir de soixante.",
+  "text": "Compte les traits à partir de soixante."
+ },
+ {
+  "key": "compte les traits à partir de soixante-dix.",
+  "text": "Compte les traits à partir de soixante-dix."
+ },
+ {
+  "key": "compte les traits à partir de quatre-vingts.",
+  "text": "Compte les traits à partir de quatre-vingts."
+ },
+ {
+  "key": "compte les traits à partir de quatre-vingt-dix.",
+  "text": "Compte les traits à partir de quatre-vingt-dix."
  }
 ]

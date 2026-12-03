@@ -1,4 +1,6 @@
 import { expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { pieces, voiceKey } from '../../src/voiceKey';
 
 /** Open the app (muted: the voice is logged in window.__said) and collect page errors. */
 export async function open(page: Page, hash = '', save?: Record<string, unknown>) {
@@ -18,8 +20,14 @@ export async function open(page: Page, hash = '', save?: Record<string, unknown>
 
 /** Everything Pixel said so far. */
 export const said = (page: Page) => page.evaluate(() => (window as unknown as { __said: string[] }).__said.slice());
-/** Sentences said without a recorded clip. */
-export const missing = (page: Page) => page.evaluate(() => [...((window as unknown as { __missing: Set<string> | string[] }).__missing ?? [])]);
+/** Sentences written but not recorded yet (tests/e2e/unrecorded.json, a flat JSON array of sentences):
+ *  the device voice says them until they are recorded. A sentence played piece by piece (« Ça, c'est…
+ *  quarante-deux ! ») is allowed when each of its pieces is listed. */
+const UNRECORDED = new Set<string>((JSON.parse(readFileSync(new URL('./unrecorded.json', import.meta.url), 'utf8')) as string[]).map(voiceKey));
+const allowed = (s: string) => UNRECORDED.has(voiceKey(s)) || pieces(s).every((p) => UNRECORDED.has(voiceKey(p)));
+/** Sentences said without a recorded clip (and not listed as waiting for a recording). */
+export const missing = async (page: Page) =>
+  (await page.evaluate(() => [...((window as unknown as { __missing: Set<string> | string[] }).__missing ?? [])])).filter((s) => !allowed(s));
 
 /** The page fits the window: no scroll bar, nothing wider than the screen. */
 export async function expectFits(page: Page, what = '') {
