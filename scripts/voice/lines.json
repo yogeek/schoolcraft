@@ -913,6 +913,22 @@
   "text": "Pixel va faire une sieste."
  },
  {
+  "key": "tu as gagné une médaille!",
+  "text": "Tu as gagné une médaille !"
+ },
+ {
+  "key": "la prochaine fois, ce sera un peu plus dur.",
+  "text": "La prochaine fois, ce sera un peu plus dur."
+ },
+ {
+  "key": "bravo, quelle belle partie!",
+  "text": "Bravo, quelle belle partie !"
+ },
+ {
+  "key": "encore un peu d'entraînement, et tu gagneras une médaille!",
+  "text": "Encore un peu d'entraînement, et tu gagneras une médaille !"
+ },
+ {
   "key": "celui-là dort encore.",
   "text": "Celui-là dort encore."
  },
@@ -963,22 +979,6 @@
  {
   "key": "on continue le coloriage!",
   "text": "On continue le coloriage !"
- },
- {
-  "key": "tu as gagné une médaille!",
-  "text": "Tu as gagné une médaille !"
- },
- {
-  "key": "la prochaine fois, ce sera un peu plus dur.",
-  "text": "La prochaine fois, ce sera un peu plus dur."
- },
- {
-  "key": "bravo, quelle belle partie!",
-  "text": "Bravo, quelle belle partie !"
- },
- {
-  "key": "encore un peu d'entraînement, et tu gagneras une médaille!",
-  "text": "Encore un peu d'entraînement, et tu gagneras une médaille !"
  },
  {
   "key": "voici la carte!",
@@ -10203,23 +10203,47 @@
   "say": "Écoute bien : /ʒoli/."
  },
  {
-  "key": "la lune!",
-  "text": "La lune !"
+  "key": "sou… ris… ça fait: souris!",
+  "text": "sou… ris… ça fait : souris !",
+  "say": "[calmly] /su/. /ʁi/. Ça fait : souris !",
+  "marks": [
+   10,
+   16,
+   31
+  ]
  },
  {
-  "key": "écoute: lune.",
-  "text": "Écoute : lune.",
-  "say": "Écoute : /lyn/."
+  "key": "écoute: sou… ris.",
+  "text": "Écoute : sou… ris.",
+  "say": "Écoute : /su/. /ʁi/.",
+  "marks": [
+   10,
+   16
+  ]
  },
  {
-  "key": "ça, c'est: lune.",
-  "text": "Ça, c'est : lune.",
-  "say": "Ça, c'est : /lyn/."
+  "key": "ça, c'est: souris.",
+  "text": "Ça, c'est : souris.",
+  "say": "Ça, c'est : /suʁi/."
  },
  {
-  "key": "to… mate… ça fait: tomate!",
-  "text": "to… mate… ça fait : tomate !",
-  "say": "[calmly] /to/. /mat/. Ça fait : tomate !",
+  "key": "le loup!",
+  "text": "Le loup !"
+ },
+ {
+  "key": "écoute: loup.",
+  "text": "Écoute : loup.",
+  "say": "Écoute : /lu/."
+ },
+ {
+  "key": "ça, c'est: loup.",
+  "text": "Ça, c'est : loup.",
+  "say": "Ça, c'est : /lu/."
+ },
+ {
+  "key": "re… nard… ça fait: renard!",
+  "text": "re… nard… ça fait : renard !",
+  "say": "[calmly] /ʁə/. /naʁ/. Ça fait : renard !",
   "marks": [
    10,
    16,
@@ -10227,90 +10251,32 @@
   ]
  },
  {
-  "key": "écoute: to… mate.",
-  "text": "Écoute : to… mate.",
-  "say": "Écoute : /to/. /mat/.",
+  "key": "écoute: re… nard.",
+  "text": "Écoute : re… nard.",
+  "say": "Écoute : /ʁə/. /naʁ/.",
   "marks": [
    10,
    16
   ]
  },
  {
-  "key": "ça, c'est: tomate.",
-  "text": "Ça, c'est : tomate.",
-  "say": "Ça, c'est : /tomat/."
+  "key": "ça, c'est: renard.",
+  "text": "Ça, c'est : renard.",
+  "say": "Ça, c'est : /ʁənaʁ/."
  },
  {
-  "key": "ba… nane… ça fait: banane!",
-  "text": "ba… nane… ça fait : banane !",
-  "say": "[calmly] /ba/. /nan/. Ça fait : banane !",
-  "marks": [
-   10,
-   16,
-   32
-  ]
+  "key": "le nez!",
+  "text": "Le nez !"
  },
  {
-  "key": "écoute: ba… nane.",
-  "text": "Écoute : ba… nane.",
-  "say": "Écoute : /ba/. /nan/.",
-  "marks": [
-   10,
-   16
-  ]
+  "key": "écoute: nez.",
+  "text": "Écoute : nez.",
+  "say": "Écoute : /ne/."
  },
  {
-  "key": "ça, c'est: banane.",
-  "text": "Ça, c'est : banane.",
-  "say": "Ça, c'est : /banan/."
- },
- {
-  "key": "tu… lipe… ça fait: tulipe!",
-  "text": "tu… lipe… ça fait : tulipe !",
-  "say": "[calmly] /ty/. /lip/. Ça fait : tulipe !",
-  "marks": [
-   10,
-   16,
-   32
-  ]
- },
- {
-  "key": "écoute: tu… lipe.",
-  "text": "Écoute : tu… lipe.",
-  "say": "Écoute : /ty/. /lip/.",
-  "marks": [
-   10,
-   16
-  ]
- },
- {
-  "key": "ça, c'est: tulipe.",
-  "text": "Ça, c'est : tulipe.",
-  "say": "Ça, c'est : /tylip/."
- },
- {
-  "key": "sa… lade… ça fait: salade!",
-  "text": "sa… lade… ça fait : salade !",
-  "say": "[calmly] /sa/. /lad/. Ça fait : salade !",
-  "marks": [
-   10,
-   16,
-   32
-  ]
- },
- {
-  "key": "écoute: sa… lade.",
-  "text": "Écoute : sa… lade.",
-  "say": "Écoute : /sa/. /lad/.",
-  "marks": [
-   10,
-   16
-  ]
- },
- {
-  "key": "ça, c'est: salade.",
-  "text": "Ça, c'est : salade.",
-  "say": "Ça, c'est : /salad/."
+  "key": "ça, c'est: nez.",
+  "text": "Ça, c'est : nez.",
+  "say": "Ça, c'est : /ne/."
  },
  {
   "key": "ro… bot… ça fait: robot!",
@@ -10393,42 +10359,32 @@
   "say": "Ça, c'est : /ʁa/."
  },
  {
-  "key": "la vache!",
-  "text": "La vache !"
+  "key": "le nid!",
+  "text": "Le nid !"
  },
  {
-  "key": "écoute: vache.",
-  "text": "Écoute : vache.",
-  "say": "Écoute : /vaʃ/."
+  "key": "écoute: nid.",
+  "text": "Écoute : nid.",
+  "say": "Écoute : /ni/."
  },
  {
-  "key": "ça, c'est: vache.",
-  "text": "Ça, c'est : vache.",
-  "say": "Ça, c'est : /vaʃ/."
+  "key": "ça, c'est: nid.",
+  "text": "Ça, c'est : nid.",
+  "say": "Ça, c'est : /ni/."
  },
  {
-  "key": "pi… rate… ça fait: pirate!",
-  "text": "pi… rate… ça fait : pirate !",
-  "say": "[calmly] /pi/. /ʁat/. Ça fait : pirate !",
-  "marks": [
-   10,
-   16,
-   32
-  ]
+  "key": "le jus!",
+  "text": "Le jus !"
  },
  {
-  "key": "écoute: pi… rate.",
-  "text": "Écoute : pi… rate.",
-  "say": "Écoute : /pi/. /ʁat/.",
-  "marks": [
-   10,
-   16
-  ]
+  "key": "écoute: jus.",
+  "text": "Écoute : jus.",
+  "say": "Écoute : /ʒy/."
  },
  {
-  "key": "ça, c'est: pirate.",
-  "text": "Ça, c'est : pirate.",
-  "say": "Ça, c'est : /piʁat/."
+  "key": "ça, c'est: jus.",
+  "text": "Ça, c'est : jus.",
+  "say": "Ça, c'est : /ʒy/."
  },
  {
   "key": "touche le mot: mouton!",
@@ -10459,15 +10415,6 @@
   "key": "cherche: lapin.",
   "text": "Cherche : lapin.",
   "say": "Cherche : /lapɛ̃/."
- },
- {
-  "key": "le loup!",
-  "text": "Le loup !"
- },
- {
-  "key": "écoute: loup.",
-  "text": "Écoute : loup.",
-  "say": "Écoute : /lu/."
  },
  {
   "key": "touche le mot: loup!",
@@ -10634,25 +10581,6 @@
   "key": "cherche: ruban.",
   "text": "Cherche : ruban.",
   "say": "Cherche : /ʁybɑ̃/."
- },
- {
-  "key": "sou… ris… ça fait: souris!",
-  "text": "sou… ris… ça fait : souris !",
-  "say": "[calmly] /su/. /ʁi/. Ça fait : souris !",
-  "marks": [
-   10,
-   16,
-   31
-  ]
- },
- {
-  "key": "écoute: sou… ris.",
-  "text": "Écoute : sou… ris.",
-  "say": "Écoute : /su/. /ʁi/.",
-  "marks": [
-   10,
-   16
-  ]
  },
  {
   "key": "touche le mot: souris!",
@@ -10848,11 +10776,6 @@
   "say": "Cherche : /lup/."
  },
  {
-  "key": "ça, c'est: loup.",
-  "text": "Ça, c'est : loup.",
-  "say": "Ça, c'est : /lu/."
- },
- {
   "key": "ça, c'est: poule.",
   "text": "Ça, c'est : poule.",
   "say": "Ça, c'est : /pul/."
@@ -10871,11 +10794,6 @@
   "key": "ça, c'est: panda.",
   "text": "Ça, c'est : panda.",
   "say": "Ça, c'est : /pɑ̃da/."
- },
- {
-  "key": "ça, c'est: souris.",
-  "text": "Ça, c'est : souris.",
-  "say": "Ça, c'est : /suʁi/."
  },
  {
   "key": "ça, c'est: nounours.",
@@ -12054,40 +11972,6 @@
   "say": "Cherche : /ʒiʁaf/."
  },
  {
-  "key": "ca… nard… ça fait: canard!",
-  "text": "ca… nard… ça fait : canard !",
-  "say": "[calmly] /ka/. /naʁ/. Ça fait : canard !",
-  "marks": [
-   10,
-   16,
-   32
-  ]
- },
- {
-  "key": "écoute: ca… nard.",
-  "text": "Écoute : ca… nard.",
-  "say": "Écoute : /ka/. /naʁ/.",
-  "marks": [
-   10,
-   16
-  ]
- },
- {
-  "key": "touche le mot: canard!",
-  "text": "Touche le mot : canard !",
-  "say": "Touche le mot : /kanaʁ/ !"
- },
- {
-  "key": "celui-là, c'est: canard.",
-  "text": "Celui-là, c'est : canard.",
-  "say": "Celui-là, c'est : /kanaʁ/."
- },
- {
-  "key": "cherche: canard.",
-  "text": "Cherche : canard.",
-  "say": "Cherche : /kanaʁ/."
- },
- {
   "key": "ce… rise… ça fait: cerise!",
   "text": "ce… rise… ça fait : cerise !",
   "say": "[calmly] /sə/. /ʁiz/. Ça fait : cerise !",
@@ -12844,11 +12728,6 @@
   "key": "ça, c'est: girafe.",
   "text": "Ça, c'est : girafe.",
   "say": "Ça, c'est : /ʒiʁaf/."
- },
- {
-  "key": "ça, c'est: canard.",
-  "text": "Ça, c'est : canard.",
-  "say": "Ça, c'est : /kanaʁ/."
  },
  {
   "key": "ça, c'est: cerise.",
@@ -14764,29 +14643,24 @@
   "say": "[calmly] /fil/."
  },
  {
-  "key": "lune",
-  "text": "lune",
-  "say": "[calmly] /lyn/."
+  "key": "souris",
+  "text": "souris",
+  "say": "[calmly] /suʁi/."
  },
  {
-  "key": "tomate",
-  "text": "tomate",
-  "say": "[calmly] /tomat/."
+  "key": "loup",
+  "text": "loup",
+  "say": "[calmly] /lu/."
  },
  {
-  "key": "banane",
-  "text": "banane",
-  "say": "[calmly] /banan/."
+  "key": "renard",
+  "text": "renard",
+  "say": "[calmly] /ʁənaʁ/."
  },
  {
-  "key": "tulipe",
-  "text": "tulipe",
-  "say": "[calmly] /tylip/."
- },
- {
-  "key": "salade",
-  "text": "salade",
-  "say": "[calmly] /salad/."
+  "key": "nez",
+  "text": "nez",
+  "say": "[calmly] /ne/."
  },
  {
   "key": "robot",
@@ -14814,14 +14688,14 @@
   "say": "[calmly] /ʁa/."
  },
  {
-  "key": "vache",
-  "text": "vache",
-  "say": "[calmly] /vaʃ/."
+  "key": "nid",
+  "text": "nid",
+  "say": "[calmly] /ni/."
  },
  {
-  "key": "pirate",
-  "text": "pirate",
-  "say": "[calmly] /piʁat/."
+  "key": "jus",
+  "text": "jus",
+  "say": "[calmly] /ʒy/."
  },
  {
   "key": "mouton",
@@ -14832,11 +14706,6 @@
   "key": "lapin",
   "text": "lapin",
   "say": "[calmly] /lapɛ̃/."
- },
- {
-  "key": "loup",
-  "text": "loup",
-  "say": "[calmly] /lu/."
  },
  {
   "key": "bonbon",
@@ -14872,11 +14741,6 @@
   "key": "ruban",
   "text": "ruban",
   "say": "[calmly] /ʁybɑ̃/."
- },
- {
-  "key": "souris",
-  "text": "souris",
-  "say": "[calmly] /suʁi/."
  },
  {
   "key": "nounours",
@@ -14982,11 +14846,6 @@
   "key": "girafe",
   "text": "girafe",
   "say": "[calmly] /ʒiʁaf/."
- },
- {
-  "key": "canard",
-  "text": "canard",
-  "say": "[calmly] /kanaʁ/."
  },
  {
   "key": "cerise",
@@ -15249,19 +15108,9 @@
   "say": "Écoute : /de/."
  },
  {
-  "key": "nez",
-  "text": "nez",
-  "say": "[calmly] /ne/."
- },
- {
   "key": "nez…",
   "text": "nez…",
   "say": "[calmly] /ne/."
- },
- {
-  "key": "écoute: nez.",
-  "text": "Écoute : nez.",
-  "say": "Écoute : /ne/."
  },
  {
   "key": "pied",
@@ -15349,14 +15198,34 @@
   "say": "[calmly] /pom/."
  },
  {
+  "key": "lune",
+  "text": "lune",
+  "say": "[calmly] /lyn/."
+ },
+ {
   "key": "lune…",
   "text": "lune…",
   "say": "[calmly] /lyn/."
  },
  {
+  "key": "écoute: lune.",
+  "text": "Écoute : lune.",
+  "say": "Écoute : /lyn/."
+ },
+ {
+  "key": "vache",
+  "text": "vache",
+  "say": "[calmly] /vaʃ/."
+ },
+ {
   "key": "vache…",
   "text": "vache…",
   "say": "[calmly] /vaʃ/."
+ },
+ {
+  "key": "écoute: vache.",
+  "text": "Écoute : vache.",
+  "say": "Écoute : /vaʃ/."
  },
  {
   "key": "poule…",
@@ -15484,19 +15353,9 @@
   "say": "Écoute : /uʁs/."
  },
  {
-  "key": "nid",
-  "text": "nid",
-  "say": "[calmly] /ni/."
- },
- {
   "key": "nid…",
   "text": "nid…",
   "say": "[calmly] /ni/."
- },
- {
-  "key": "écoute: nid.",
-  "text": "Écoute : nid.",
-  "say": "Écoute : /ni/."
  },
  {
   "key": "panda…",
@@ -15899,6 +15758,11 @@
   "say": "Écoute : /sɛʁpɑ̃/."
  },
  {
+  "key": "canard",
+  "text": "canard",
+  "say": "[calmly] /kanaʁ/."
+ },
+ {
   "key": "canard…",
   "text": "canard…",
   "say": "[calmly] /kanaʁ/."
@@ -15907,11 +15771,6 @@
   "key": "écoute: canard.",
   "text": "Écoute : canard.",
   "say": "Écoute : /kanaʁ/."
- },
- {
-  "key": "renard",
-  "text": "renard",
-  "say": "[calmly] /ʁənaʁ/."
  },
  {
   "key": "renard…",
@@ -16069,6 +15928,11 @@
   "say": "Écoute : /toʁty/."
  },
  {
+  "key": "tomate",
+  "text": "tomate",
+  "say": "[calmly] /tomat/."
+ },
+ {
   "key": "tomate…",
   "text": "tomate…",
   "say": "[calmly] /tomat/."
@@ -16077,6 +15941,11 @@
   "key": "écoute: tomate.",
   "text": "Écoute : tomate.",
   "say": "Écoute : /tomat/."
+ },
+ {
+  "key": "banane",
+  "text": "banane",
+  "say": "[calmly] /banan/."
  },
  {
   "key": "banane…",
@@ -16139,6 +16008,11 @@
   "say": "Écoute : /ʒiʁaf/."
  },
  {
+  "key": "tulipe",
+  "text": "tulipe",
+  "say": "[calmly] /tylip/."
+ },
+ {
   "key": "tulipe…",
   "text": "tulipe…",
   "say": "[calmly] /tylip/."
@@ -16147,6 +16021,11 @@
   "key": "écoute: tulipe.",
   "text": "Écoute : tulipe.",
   "say": "Écoute : /tylip/."
+ },
+ {
+  "key": "salade",
+  "text": "salade",
+  "say": "[calmly] /salad/."
  },
  {
   "key": "salade…",
@@ -16533,10 +16412,6 @@
   ]
  },
  {
-  "key": "le nez!",
-  "text": "Le nez !"
- },
- {
   "key": "écoute: fe… é.",
   "text": "Écoute : fe… é.",
   "say": "Écoute : /fː/. /e/.",
@@ -16582,6 +16457,10 @@
   ]
  },
  {
+  "key": "la lune!",
+  "text": "La lune !"
+ },
+ {
   "key": "écoute: ve… a… che.",
   "text": "Écoute : ve… a… che.",
   "say": "Écoute : /vː/. /a/. /ʃː/.",
@@ -16590,6 +16469,10 @@
    16,
    21
   ]
+ },
+ {
+  "key": "la vache!",
+  "text": "La vache !"
  },
  {
   "key": "écoute: fe… i… le.",
@@ -16670,10 +16553,6 @@
    10,
    16
   ]
- },
- {
-  "key": "le nid!",
-  "text": "Le nid !"
  },
  {
   "key": "écoute: le… a… me… a.",

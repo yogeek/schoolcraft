@@ -186,6 +186,10 @@ function word(spec: string, pic?: string): Item {
       text += ch;
     }
   }
+  // a last e after a consonant is not shown as a silent letter: it ends the written syllable
+  // (« va-che », « ba-na-ne »), as CP methods write it; phones() and segments() still say it silent
+  const last = text.length - 1;
+  if (mute.includes(last) && text[last] === 'e' && !'aeiouyéèêëàâîïôû'.includes(text[last - 1] ?? 'a')) mute.splice(mute.indexOf(last), 1);
   const parts = spec.replace(/[[\]]/g, '').split('-');
   return { text, speak: text, parts, pic, ...(mute.length ? { mute } : {}) };
 }
@@ -228,18 +232,17 @@ export const DECODE_WORDS_2: Item[] = ['mo-to', 'pu-ma', 'tu-tu', 'bé-bé', 'pa
 
 /** Mots avec des lettres muettes (en gris). */
 export const MUTE_WORDS: Item[] = [
-  word('lu-n[e]', '🌙'),
-  word('to-ma-t[e]', '🍅'),
-  word('ba-na-n[e]', '🍌'),
-  word('tu-li-p[e]', '🌷'),
-  word('sa-la-d[e]', '🥗'),
+  word('sou-ri[s]', '🐭'),
+  word('lou[p]', '🐺'),
+  word('re-nar[d]', '🦊'),
+  word('ne[z]', '👃'),
   word('ro-bo[t]', '🤖'),
   word('li[t]', '🛏️'),
   word('ri[z]', '🍚'),
   word('cha[t]', '🐱'),
   word('ra[t]', '🐀'),
-  word('va-ch[e]', '🐮'),
-  word('pi-ra-t[e]', '🏴‍☠️'),
+  word('ni[d]', '🪺'),
+  word('ju[s]', '🧃'),
 ];
 
 /** Mots avec ou, on, an, in, oi, eu. */
@@ -283,7 +286,6 @@ export const COMPLEX_WORDS: Item[] = [
   word('a-beil-l[e]', '🐝'),
   word('go-ril-l[e]', '🦍'),
   word('gi-ra-f[e]', '🦒'),
-  word('ca-nar[d]', '🦆'),
   word('ce-ri-s[e]', '🍒'),
   word('va-li-s[e]', '🧳'),
   word('fu-sé[e]', '🚀'),
@@ -588,7 +590,7 @@ export const ARTICLES: Record<string, string> = {
   gant: 'le', main: 'la', pain: 'le', feu: 'le', roi: 'le', bouche: 'la', douche: 'la', pomme: 'la', lune: 'la',
   vache: 'la', poule: 'la', cœur: 'le', mur: 'le', bol: 'le', fil: 'le', bus: 'le', lait: 'le', fleur: 'la',
   clé: 'la', bras: 'le', train: 'le', grue: 'la', mouche: 'la', loupe: 'la', quille: 'la', glace: 'la', plage: 'la',
-  crabe: 'le', prise: 'la', arbre: "l'", livre: 'le', fraise: 'la', sel: 'le', os: "l'", sac: 'le', ours: "l'", nid: 'le',
+  crabe: 'le', prise: 'la', arbre: "l'", livre: 'le', fraise: 'la', sel: 'le', os: "l'", sac: 'le', jus: 'le', ours: "l'", nid: 'le',
 };
 /** un mot répété après une réussite, sans ses syllabes : avec son article, ou « Ça fait : panda ! » */
 export function wordLine(word: string): string {
