@@ -23448,14 +23448,18 @@
   "score": 1
  },
  "écoute: che… val.": {
-  "file": "18ecd5b0-a9f60a.mp3",
+  "file": "18ecd5b0-e0c606.mp3",
   "text": "Écoute : che… val.",
-  "sent": "Écoute : che. val.",
-  "dur": 2.56,
-  "cost": 31,
-  "sttCost": 2,
-  "stt": "Écoute. Che, val",
-  "score": 1
+  "sent": "Écoute : /ʃə/. /val/.",
+  "dur": 2.2,
+  "cost": 24,
+  "sttCost": 1,
+  "stt": "Écoute : cheval",
+  "score": 0.8,
+  "marks": [
+   1.08,
+   1.56
+  ]
  },
  "écoute: rai… sin.": {
   "file": "4a98d689-174e7f.mp3",
@@ -28032,14 +28036,18 @@
   ]
  },
  "écoute: ce… rise.": {
-  "file": "a8bc36a4-927d4d.mp3",
+  "file": "a8bc36a4-76f8c3.mp3",
   "text": "Écoute : ce… rise.",
-  "sent": "Écoute : ce. rise.",
-  "dur": 2.8,
-  "cost": 31,
-  "sttCost": 4,
-  "stt": "Écoute, sir, rise",
-  "score": 0.77
+  "sent": "Écoute : /sə/. /ʁiz/.",
+  "dur": 2.36,
+  "cost": 24,
+  "sttCost": 3,
+  "stt": "Écoute : cerise",
+  "score": 0.8,
+  "marks": [
+   1.11,
+   1.64
+  ]
  },
  "écoute: va… lise.": {
   "file": "f1d87305-14827b.mp3",
@@ -41730,14 +41738,20 @@
   ]
  },
  "écoute: le… a… me… a.": {
-  "file": "af91eba6-86799c.mp3",
+  "file": "af91eba6-8f577e.mp3",
   "text": "Écoute : le… a… me… a.",
-  "sent": "Écoute : le. a. me. a.",
-  "dur": 3.44,
-  "cost": 45,
-  "sttCost": 4,
-  "stt": "Écoute : le A me a",
-  "score": 1
+  "sent": "Écoute : /lː/. /a/. /mː/. /a/.",
+  "dur": 3.8,
+  "cost": 36,
+  "sttCost": 3,
+  "stt": "Écoute : l, a, m, a",
+  "score": 0.8,
+  "marks": [
+   1.16,
+   1.78,
+   2.66,
+   3.42
+  ]
  },
  "écoute: se… ou… re… i.": {
   "file": "3c913da9-5ec2d8.mp3",

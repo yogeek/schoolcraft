@@ -201,7 +201,7 @@ function withPauses(pcm, marks, text) {
   const moved = [...marks];
   // from the last pair to the first, so the earlier positions stay right
   for (let k = gaps.length - 1; k >= 0; k--) {
-    if (gaps[k] >= PAUSE_MS) continue;
+    if (gaps[k] >= PAUSE_MS + 50) continue;
     const from = Math.round(syl[k] * 100) + 12;
     const to = Math.min(rms.length - 1, Math.round(syl[k + 1] * 100) + 3);
     let at = from;
@@ -305,7 +305,8 @@ async function record(line) {
     // three tries with the IPA, then once with the plain text if the voice kept saying the slashes
     // (a nasal sound in IPA: five tries, all with the IPA, as the plain text says it worse)
     if (attempt === 3 && !hasIpaNasal(sent)) {
-      if (!sent.includes('/') || best.score >= 0.8) break;
+      // (only for the slashes: syllables run together get their pauses put in below, with the IPA marks)
+      if (!sent.includes('/') || best.score >= 0.8 || !saidSlash(best.stt ?? '')) break;
       sent = prompt(line, true);
       chars = markChars(line, sent);
     }
@@ -332,7 +333,8 @@ async function record(line) {
       if (marks.some((m, k) => (k && m <= marks[k - 1]) || m > pcm.length / 48000)) marks = undefined;
     } else pcm = Buffer.from(await res.arrayBuffer());
     const gaps = marks ? syllableGaps(pcm, marks, line.text) : [];
-    const runTogether = gaps.some((g) => g < PAUSE_MS);
+    // a margin: the MP3 loses a little of the quiet (--redo-pauses measures the MP3)
+    const runTogether = gaps.some((g) => g < PAUSE_MS + 50);
     const mp3 = encode(pcm, !chars);
     const dur = pcm.length / 48000;
     // short clips (a syllable, a word) cannot be checked reliably by speech-to-text
