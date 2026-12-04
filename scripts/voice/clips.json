@@ -9893,26 +9893,6 @@
   "stt": "Ça, c'est vélo",
   "score": 1
  },
- "ça, c'est: tomate.": {
-  "file": "df28573c-4edf07.mp3",
-  "text": "Ça, c'est : tomate.",
-  "sent": "Ça, c'est : tomate.",
-  "dur": 2.08,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Ça, c'est tomate",
-  "score": 1
- },
- "ça, c'est: banane.": {
-  "file": "80df3567-539785.mp3",
-  "text": "Ça, c'est : banane.",
-  "sent": "Ça, c'est : banane.",
-  "dur": 2.16,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Ça, c'est banane",
-  "score": 1
- },
  "ça, c'est: café.": {
   "file": "845579da-ce2c78.mp3",
   "text": "Ça, c'est : café.",
@@ -9965,36 +9945,6 @@
   "cost": 7,
   "sttCost": 1,
   "stt": "Ça, c'est Bébé",
-  "score": 1
- },
- "ça, c'est: salade.": {
-  "file": "bca483fc-6937ae.mp3",
-  "text": "Ça, c'est : salade.",
-  "sent": "Ça, c'est : salade.",
-  "dur": 2.08,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Ça, c'est salade",
-  "score": 1
- },
- "ça, c'est: tulipe.": {
-  "file": "4fee6e11-d7ceed.mp3",
-  "text": "Ça, c'est : tulipe.",
-  "sent": "Ça, c'est : tulipe.",
-  "dur": 2,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Ça, c'est Tulipe",
-  "score": 1
- },
- "ça, c'est: lune.": {
-  "file": "94aa60de-c30d7a.mp3",
-  "text": "Ça, c'est : lune.",
-  "sent": "Ça, c'est : lune.",
-  "dur": 2,
-  "cost": 7,
-  "sttCost": 1,
-  "stt": "Ça, c'est l'une",
   "score": 1
  },
  "ça, c'est: fusée.": {
@@ -21216,26 +21166,6 @@
   "stt": "Ça, c'est rat",
   "score": 1
  },
- "ça, c'est: vache.": {
-  "file": "6c179c0f-98fad2.mp3",
-  "text": "Ça, c'est : vache.",
-  "sent": "Ça, c'est : vache.",
-  "dur": 2,
-  "cost": 7,
-  "sttCost": 1,
-  "stt": "Ça, c'est vache",
-  "score": 1
- },
- "ça, c'est: pirate.": {
-  "file": "5f654623-b7372d.mp3",
-  "text": "Ça, c'est : pirate.",
-  "sent": "Ça, c'est : pirate.",
-  "dur": 2.08,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Ça, c'est pirate",
-  "score": 1
- },
  "touche le bloc qui fait le son: eux!": {
   "file": "152b20bf-481316.mp3",
   "text": "Touche le bloc qui fait le son : eux !",
@@ -22659,36 +22589,6 @@
   "stt": "Cherche girafe",
   "score": 1
  },
- "touche le mot: canard!": {
-  "file": "91a602c2-f71148.mp3",
-  "text": "Touche le mot : canard !",
-  "sent": "Touche le mot : canard !",
-  "dur": 1.92,
-  "cost": 10,
-  "sttCost": 1,
-  "stt": "Touche le mot canard",
-  "score": 1
- },
- "celui-là, c'est: canard.": {
-  "file": "91917888-56b769.mp3",
-  "text": "Celui-là, c'est : canard.",
-  "sent": "Celui-là, c'est : canard.",
-  "dur": 2.24,
-  "cost": 10,
-  "sttCost": 1,
-  "stt": "Celui-là, c'est canard",
-  "score": 1
- },
- "cherche: canard.": {
-  "file": "062fd5ba-204094.mp3",
-  "text": "Cherche : canard.",
-  "sent": "Cherche : /kanaʁ/.",
-  "dur": 1.92,
-  "cost": 7,
-  "sttCost": 1,
-  "stt": "Cherche canard",
-  "score": 1
- },
  "touche le mot: cerise!": {
   "file": "9d6ef940-4b5435.mp3",
   "text": "Touche le mot : cerise !",
@@ -23198,30 +23098,6 @@
   "sttCost": 1,
   "stt": "Ça, c'est girafe",
   "score": 1
- },
- "ça, c'est: canard.": {
-  "file": "8f4862a9-1c93c5.mp3",
-  "text": "Ça, c'est : canard.",
-  "sent": "Ça, c'est : canard.",
-  "dur": 2.08,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Ça, c'est canard",
-  "score": 1
- },
- "écoute: ca… nard.": {
-  "file": "5549970e-95cc4e.mp3",
-  "text": "Écoute : ca… nard.",
-  "sent": "Écoute : /ka/. /naʁ/.",
-  "dur": 2.4,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute : ca-nard",
-  "score": 1,
-  "marks": [
-   1.12,
-   1.84
-  ]
  },
  "ça, c'est: cerise.": {
   "file": "6ab03fbb-be7297.mp3",
@@ -26936,21 +26812,6 @@
    2.79
   ]
  },
- "ca… nard… ça fait: canard!": {
-  "file": "7e7f2a9b-b13ba1.mp3",
-  "text": "ca… nard… ça fait : canard !",
-  "sent": "ca. nard. Ça fait : canard !",
-  "dur": 3.28,
-  "cost": 11,
-  "sttCost": 1,
-  "stt": "Canard. Ça fait canard",
-  "score": 1,
-  "marks": [
-   0,
-   0.52,
-   2.56
-  ]
- },
  "fu… sée… ça fait: fusée!": {
   "file": "b32028e3-189da4.mp3",
   "text": "fu… sée… ça fait : fusée !",
@@ -27600,147 +27461,6 @@
   "marks": [
    1.08,
    1.96
-  ]
- },
- "to… mate… ça fait: tomate!": {
-  "file": "1daea3ef-6852bf.mp3",
-  "text": "to… mate… ça fait : tomate !",
-  "sent": "[calmly] /to/. /mat/. Ça fait : tomate !",
-  "dur": 3.33,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "To-mate. Ça fait tomate",
-  "score": 1,
-  "marks": [
-   0.1,
-   0.93,
-   2.72
-  ]
- },
- "écoute: to… mate.": {
-  "file": "b6c81077-b2056a.mp3",
-  "text": "Écoute : to… mate.",
-  "sent": "Écoute : /to/. /mat/.",
-  "dur": 2.88,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute, tôt, mat",
-  "score": 1,
-  "marks": [
-   1.23,
-   2.18
-  ]
- },
- "ba… nane… ça fait: banane!": {
-  "file": "bbf6c2d3-6683d8.mp3",
-  "text": "ba… nane… ça fait : banane !",
-  "sent": "ba… nane… ça fait : banane !",
-  "dur": 3.73,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ba-nane, ça fait banane",
-  "score": 0.8,
-  "marks": [
-   0,
-   0.93,
-   3.01
-  ]
- },
- "écoute: ba… nane.": {
-  "file": "68054350-7f123c.mp3",
-  "text": "Écoute : ba… nane.",
-  "sent": "Écoute : ba… nane.",
-  "dur": 2.8,
-  "cost": 7,
-  "sttCost": 1,
-  "stt": "Écoute, bah, nan",
-  "score": 0.83
- },
- "tu… lipe… ça fait: tulipe!": {
-  "file": "84a0e737-951ddb.mp3",
-  "text": "tu… lipe… ça fait : tulipe !",
-  "sent": "[calmly] /ty/. /lip/. Ça fait : tulipe !",
-  "dur": 3.55,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "Tu lipe, ça fait tulipe",
-  "score": 1,
-  "marks": [
-   0.19,
-   1.03,
-   2.81
-  ]
- },
- "écoute: tu… lipe.": {
-  "file": "33b987a2-6372bb.mp3",
-  "text": "Écoute : tu… lipe.",
-  "sent": "Écoute : /ty/. /lip/.",
-  "dur": 2.48,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute, tu lis",
-  "score": 1,
-  "marks": [
-   1.12,
-   1.96
-  ]
- },
- "écoute: sa… lade.": {
-  "file": "4c9a6d9b-2242c1.mp3",
-  "text": "Écoute : sa… lade.",
-  "sent": "Écoute : /sa/. /lad/.",
-  "dur": 2.64,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute ça, Lad",
-  "score": 1,
-  "marks": [
-   1.18,
-   1.96
-  ]
- },
- "sa… lade… ça fait: salade!": {
-  "file": "78a84e73-454015.mp3",
-  "text": "sa… lade… ça fait : salade !",
-  "sent": "[calmly] /sa/. /lad/. Ça fait : salade !",
-  "dur": 3.58,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "Ça, lade, ça fait salade",
-  "score": 1,
-  "marks": [
-   0.26,
-   1.14,
-   2.94
-  ]
- },
- "écoute: pi… rate.": {
-  "file": "bfd5c26c-207402.mp3",
-  "text": "Écoute : pi… rate.",
-  "sent": "Écoute : /pi/. /ʁat/.",
-  "dur": 2.56,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute. Pi, rate",
-  "score": 1,
-  "marks": [
-   1.09,
-   2
-  ]
- },
- "pi… rate… ça fait: pirate!": {
-  "file": "d0828cd3-3b45c1.mp3",
-  "text": "pi… rate… ça fait : pirate !",
-  "sent": "[calmly] /pi/. /ʁat/. Ça fait : pirate !",
-  "dur": 3.44,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "Pi rate. Ça fait pirate",
-  "score": 1,
-  "marks": [
-   0.06,
-   1.04,
-   2.8
   ]
  },
  "écoute: é… toile.": {
@@ -40471,16 +40191,6 @@
   "stt": "File",
   "score": 1
  },
- "pirate": {
-  "file": "b462c8e0-493595.mp3",
-  "text": "pirate",
-  "sent": "[calmly] /piʁat/.",
-  "dur": 1.12,
-  "cost": 7,
-  "sttCost": 0,
-  "stt": "Pirate",
-  "score": 1
- },
  "étoile": {
   "file": "b5fbd080-bce482.mp3",
   "text": "étoile",
@@ -49582,6 +49292,104 @@
   "cost": 10,
   "sttCost": 0,
   "stt": "Tu avances de six cases",
+  "score": 1
+ },
+ "écoute: re… nard.": {
+  "file": "0f029845-822e5e.mp3",
+  "text": "Écoute : re… nard.",
+  "sent": "Écoute : /ʁə/. /naʁ/.",
+  "dur": 2.56,
+  "cost": 8,
+  "sttCost": 1,
+  "stt": "Écoute : re, nar",
+  "score": 1,
+  "marks": [
+   1.12,
+   2
+  ]
+ },
+ "ça, c'est: renard.": {
+  "file": "cd4a48b2-03ed8a.mp3",
+  "text": "Ça, c'est : renard.",
+  "sent": "Ça, c'est : /ʁənaʁ/.",
+  "dur": 2.08,
+  "cost": 8,
+  "sttCost": 1,
+  "stt": "Ça, c'est Renard",
+  "score": 1
+ },
+ "re… nard… ça fait: renard!": {
+  "file": "59442367-c7d0c6.mp3",
+  "text": "re… nard… ça fait : renard !",
+  "sent": "[calmly] /ʁə/. /naʁ/. Ça fait : renard !",
+  "dur": 3.78,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Re-nard. Ça fait renard",
+  "score": 1,
+  "marks": [
+   0.21,
+   1.22,
+   3.14
+  ]
+ },
+ "le jus!": {
+  "file": "30e147cb-cde00b.mp3",
+  "text": "Le jus !",
+  "sent": "Le jus !",
+  "dur": 0.96,
+  "cost": 3,
+  "sttCost": 0,
+  "score": 1
+ },
+ "ça, c'est: nid.": {
+  "file": "64953015-3e1308.mp3",
+  "text": "Ça, c'est : nid.",
+  "sent": "Ça, c'est : /ni/.",
+  "dur": 2.16,
+  "cost": 7,
+  "sttCost": 1,
+  "stt": "Ça, c'est ni",
+  "score": 1
+ },
+ "ça, c'est: nez.": {
+  "file": "c96696af-be454f.mp3",
+  "text": "Ça, c'est : nez.",
+  "sent": "Ça, c'est : /ne/.",
+  "dur": 2.08,
+  "cost": 7,
+  "sttCost": 1,
+  "stt": "Ça, c'est né",
+  "score": 1
+ },
+ "écoute: jus.": {
+  "file": "2ebf5c2b-667208.mp3",
+  "text": "Écoute : jus.",
+  "sent": "Écoute : /ʒy/.",
+  "dur": 1.76,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Écoute, Ju",
+  "score": 1
+ },
+ "ça, c'est: jus.": {
+  "file": "22c23eb6-e2b2f0.mp3",
+  "text": "Ça, c'est : jus.",
+  "sent": "Ça, c'est : /ʒy/.",
+  "dur": 2.08,
+  "cost": 7,
+  "sttCost": 1,
+  "stt": "Ça, c'est Ju",
+  "score": 1
+ },
+ "jus": {
+  "file": "d6bc1ff1-597b44.mp3",
+  "text": "jus",
+  "sent": "[calmly] /ʒy/.",
+  "dur": 1.04,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "J",
   "score": 1
  }
 }
