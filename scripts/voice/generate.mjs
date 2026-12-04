@@ -3,7 +3,7 @@
 // recorded sentences goes to src/voice.json, which the app reads (src/audio.ts).
 //
 //   ELEVENLABS_API_KEY=… node scripts/voice/generate.mjs [--limit N] [--max-credits N] [--budget N]
-//     [--redo key…] [--redo-match <regex>] [--redo-file <file: one sentence per line>] [--redo-nasals]
+//     [--redo key…] [--redo-match <regex>] [--redo-file <file: one sentence per line>] [--redo-nasals] [--redo-pauses]
 //
 // Clips already recorded are kept (scripts/voice/clips.json), so the script can be stopped and run
 // again. Only the fixed text of the game is sent, never anything about the child.
@@ -152,6 +152,78 @@ function leadingSilence(pcm) {
 }
 
 /**
+ * Syllables said one by one need a pause between them (« cha… meau », not « chameau »): the voice
+ * sometimes runs them together, dots or IPA alike. The longest quiet run (under -35 dB of the clip's
+ * loudest 10 ms) between each syllable mark and the next, in ms. `marks` are the syllables, then the
+ * word (« … ça fait : chameau ! »), or the syllables only (« Écoute : cha… meau. »).
+ */
+const PAUSE_MS = 200;
+const sylMarks = (text, marks) => (/^Écoute : /.test(text) ? marks : marks.slice(0, -1));
+function loudness(pcm) {
+  const n = Math.floor(pcm.length / 480);
+  const rms = new Float64Array(n);
+  for (let f = 0; f < n; f++) {
+    let s = 0;
+    for (let i = 0; i < 240; i++) {
+      const v = pcm.readInt16LE((f * 240 + i) * 2);
+      s += v * v;
+    }
+    rms[f] = Math.sqrt(s / 240);
+  }
+  return rms;
+}
+function syllableGaps(pcm, marks, text) {
+  const syl = sylMarks(text, marks);
+  const rms = loudness(pcm);
+  const quiet = Math.max(...rms) * 0.0178;
+  const gaps = [];
+  for (let k = 0; k + 1 < syl.length; k++) {
+    let best = 0;
+    let run = 0;
+    for (let f = Math.round(syl[k] * 100); f < Math.min(rms.length, Math.round(syl[k + 1] * 100) + 5); f++) {
+      run = rms[f] < quiet ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    gaps.push(best * 10);
+  }
+  return gaps;
+}
+
+/**
+ * The last resort when every try ran the syllables together: silence put in at the quietest point
+ * between them (short fades, no click), and the marks after it moved on. Returns { pcm, marks }.
+ */
+function withPauses(pcm, marks, text) {
+  const syl = sylMarks(text, marks);
+  const gaps = syllableGaps(pcm, marks, text);
+  const rms = loudness(pcm);
+  let out = pcm;
+  const moved = [...marks];
+  // from the last pair to the first, so the earlier positions stay right
+  for (let k = gaps.length - 1; k >= 0; k--) {
+    if (gaps[k] >= PAUSE_MS) continue;
+    const from = Math.round(syl[k] * 100) + 12;
+    const to = Math.min(rms.length - 1, Math.round(syl[k + 1] * 100) + 3);
+    let at = from;
+    for (let f = from; f <= to; f++) if (rms[f] < rms[at]) at = f;
+    const cut = at * 480 + 240; // the middle of the quietest 10 ms, in bytes
+    const add = Math.round(((PAUSE_MS + 80 - gaps[k]) / 1000) * 24000) * 2;
+    const before = Buffer.from(out.subarray(0, cut));
+    const after = Buffer.from(out.subarray(cut));
+    const fade = 240; // 10 ms
+    for (let i = 0; i < fade && i < before.length / 2; i++) {
+      const j = before.length / 2 - 1 - i;
+      before.writeInt16LE(Math.round(before.readInt16LE(j * 2) * (i / fade)), j * 2);
+    }
+    for (let i = 0; i < fade && i < after.length / 2; i++) after.writeInt16LE(Math.round(after.readInt16LE(i * 2) * (i / fade)), i * 2);
+    out = Buffer.concat([before, Buffer.alloc(add), after]);
+    const t = cut / 48000;
+    for (let m = 0; m < moved.length; m++) if (moved[m] > t) moved[m] = Math.round((moved[m] + add / 48000) * 100) / 100;
+  }
+  return { pcm: out, marks: moved };
+}
+
+/**
  * Where the screen lights each syllable, then the word, in the text sent (« sa. pin. Ça fait : sapin ! »):
  * the character positions, or null for a sentence without syllables.
  */
@@ -259,6 +331,8 @@ async function record(line) {
       // timings that go back or past the end are useless: the app then spreads the syllables itself
       if (marks.some((m, k) => (k && m <= marks[k - 1]) || m > pcm.length / 48000)) marks = undefined;
     } else pcm = Buffer.from(await res.arrayBuffer());
+    const gaps = marks ? syllableGaps(pcm, marks, line.text) : [];
+    const runTogether = gaps.some((g) => g < PAUSE_MS);
     const mp3 = encode(pcm, !chars);
     const dur = pcm.length / 48000;
     // short clips (a syllable, a word) cannot be checked reliably by speech-to-text
@@ -274,9 +348,24 @@ async function record(line) {
     const nasalMiss = !!check && ipa && hasIpaNasal(sent) && !sameNasals(sent, check.text);
     if (nasalMiss) score = Math.min(score, 0.6);
     if (dur > 1.2 + Math.max(line.text.length, sent.length - 10) * 0.12) score = Math.min(score, 0.5); // a voice that rambles or loops
+    // syllables run together (« chameau » for « cha… meau »): another try
+    if (runTogether) {
+      score = Math.min(score, 0.7);
+      console.log(`    « ${sent} » : pas de pause entre les syllabes (${gaps.join(', ')} ms)`);
+    }
     if (check) console.log(`    « ${sent} » → « ${check.text} » (${Math.round(score * 100) / 100})`);
-    if (!best || score > best.score) best = { mp3, dur, stt: check?.text, score, marks, sent };
+    const minGap = gaps.length ? Math.min(...gaps) : Infinity;
+    if (!best || score > best.score || (score === best.score && minGap > best.minGap)) best = { mp3, dur, stt: check?.text, score, marks, sent, pcm, minGap, runTogether };
     if (best.score >= 0.8) break;
+  }
+  // every try ran the syllables together: put the pauses in
+  if (best.runTogether && best.marks) {
+    const fixed = withPauses(best.pcm, best.marks, line.text);
+    best.mp3 = encode(fixed.pcm, false);
+    best.marks = fixed.marks;
+    best.dur = fixed.pcm.length / 48000;
+    best.score = Math.max(best.score, 0.8);
+    console.log(`    « ${line.text} » : pauses ajoutées (${syllableGaps(fixed.pcm, fixed.marks, line.text).join(', ')} ms)`);
   }
   best.cost = cost;
   best.sttCost = sttCost;
@@ -322,9 +411,22 @@ function nasalToRedo(l) {
 }
 const REDO_NASALS = args.includes('--redo-nasals');
 
+/** --redo-pauses: the syllable clips whose syllables run together (no pause of PAUSE_MS between two of them) */
+const REDO_PAUSES = args.includes('--redo-pauses');
+function decode(file) {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', OUT + file, '-ac', '1', '-ar', '24000', '-f', 's16le', 'pipe:1'], { maxBuffer: 64 << 20 });
+  return r.status === 0 ? r.stdout : null;
+}
+function pauseToRedo(l) {
+  const c = clips[l.key];
+  if (!c?.marks || c.marks.length < 2 || !existsSync(OUT + c.file)) return false;
+  const pcm = decode(c.file);
+  return !!pcm && syllableGaps(pcm, c.marks, l.text).some((g) => g < PAUSE_MS);
+}
+
 // --only: just the sentences asked for (--redo…), not the missing ones
 const ONLY = args.includes('--only');
-const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
+const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (REDO_PAUSES && pauseToRedo(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
 console.log(`${todo.length} phrases à enregistrer (déjà : ${Object.keys(clips).length}, crédits déjà dépensés : ${spentBefore})`);
 if (args.includes('--dry-run')) {
   for (const l of todo) console.log(`  ${l.text}  →  ${prompt(l)}${l.marks ? `  [${l.marks}]` : ''}`);
