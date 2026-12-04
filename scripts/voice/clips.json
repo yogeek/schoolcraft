@@ -11978,17 +11978,17 @@
   "score": 1
  },
  "écoute: la… pin.": {
-  "file": "7222eedf-35b7cc.mp3",
+  "file": "7222eedf-6d3e51.mp3",
   "text": "Écoute : la… pin.",
   "sent": "Écoute : /la/. /pɛ̃/.",
-  "dur": 1.92,
-  "cost": 8,
+  "dur": 2.13,
+  "cost": 40,
   "sttCost": 1,
-  "stt": "Écoute. Lapin",
-  "score": 1,
+  "stt": "Écoute : lapin",
+  "score": 0.8,
   "marks": [
-   1.16,
-   1.34
+   1.15,
+   1.55
   ]
  },
  "ça, c'est: poisson.": {
@@ -23448,18 +23448,14 @@
   "score": 1
  },
  "écoute: che… val.": {
-  "file": "18ecd5b0-da4232.mp3",
+  "file": "18ecd5b0-a9f60a.mp3",
   "text": "Écoute : che… val.",
-  "sent": "Écoute : /ʃə/. /val/.",
-  "dur": 1.92,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute : cheval",
-  "score": 1,
-  "marks": [
-   1.08,
-   1.28
-  ]
+  "sent": "Écoute : che. val.",
+  "dur": 2.56,
+  "cost": 31,
+  "sttCost": 2,
+  "stt": "Écoute. Che, val",
+  "score": 1
  },
  "écoute: rai… sin.": {
   "file": "4a98d689-174e7f.mp3",
@@ -26392,18 +26388,18 @@
   ]
  },
  "la… ma… ça fait: lama!": {
-  "file": "e9fbc513-86927c.mp3",
+  "file": "e9fbc513-83bf7f.mp3",
   "text": "la… ma… ça fait : lama !",
-  "sent": "la. ma. Ça fait : lama !",
-  "dur": 3.2,
-  "cost": 10,
+  "sent": "[calmly] /la/. /ma/. Ça fait : lama !",
+  "dur": 3.45,
+  "cost": 15,
   "sttCost": 1,
-  "stt": "La main, ça fait lama",
-  "score": 0.88,
+  "stt": "La, ma. Ça fait lama",
+  "score": 1,
   "marks": [
-   0,
-   0.3,
-   1.94
+   0.25,
+   1.05,
+   2.73
   ]
  },
  "vé… lo… ça fait: vélo!": {
@@ -26437,126 +26433,126 @@
   ]
  },
  "ju… do… ça fait: judo!": {
-  "file": "947e3b33-5d9a98.mp3",
+  "file": "947e3b33-ee5527.mp3",
   "text": "ju… do… ça fait : judo !",
-  "sent": "ju. do. Ça fait : judo !",
-  "dur": 3.04,
-  "cost": 10,
+  "sent": "[calmly] /ʒy/. /do/. Ça fait : judo !",
+  "dur": 3.36,
+  "cost": 15,
   "sttCost": 1,
   "stt": "Ju-do, ça fait judo",
   "score": 1,
   "marks": [
-   0,
-   0.64,
-   2.32
+   0.28,
+   1.01,
+   2.61
   ]
  },
  "pa… pa… ça fait: papa!": {
-  "file": "694289ef-f8c6ba.mp3",
+  "file": "694289ef-11e70f.mp3",
   "text": "pa… pa… ça fait : papa !",
-  "sent": "pa. pa. Ça fait : papa !",
-  "dur": 3.12,
-  "cost": 10,
+  "sent": "[calmly] /pa/. /pa/. Ça fait : papa !",
+  "dur": 3.39,
+  "cost": 15,
   "sttCost": 1,
-  "stt": "Pa, pa, ça fait papa",
+  "stt": "Pa, pa. Ça fait papa",
   "score": 1,
   "marks": [
-   0,
-   0.12,
-   1.86
+   0.07,
+   1.03,
+   2.87
   ]
  },
  "ra… di… o… ça fait: radio!": {
-  "file": "ed1602df-5a7956.mp3",
+  "file": "ed1602df-751c17.mp3",
   "text": "ra… di… o… ça fait : radio !",
-  "sent": "ra. di. o. Ça fait : radio !",
-  "dur": 3.44,
-  "cost": 11,
+  "sent": "[calmly] /ʁa/. /di/. /o/. Ça fait : radio !",
+  "dur": 3.67,
+  "cost": 17,
   "sttCost": 1,
   "stt": "Ra-di-o. Ça fait radio",
   "score": 1,
   "marks": [
-   0,
-   0.64,
-   1.12,
-   2.64
+   0.26,
+   0.91,
+   1.55,
+   3.27
   ]
  },
  "do… mi… no… ça fait: domino!": {
-  "file": "1c4ee2f7-e1e0ea.mp3",
+  "file": "1c4ee2f7-a0720a.mp3",
   "text": "do… mi… no… ça fait : domino !",
-  "sent": "do. mi. no. Ça fait : domino !",
-  "dur": 3.44,
-  "cost": 12,
+  "sent": "[calmly] /do/. /mi/. /no/. Ça fait : domino !",
+  "dur": 4.24,
+  "cost": 18,
   "sttCost": 1,
   "stt": "Do-mi-no. Ça fait domino",
   "score": 1,
   "marks": [
-   0,
-   0.72,
-   1.24,
-   2.72
+   0.29,
+   1.08,
+   1.97,
+   3.6
   ]
  },
  "do… do… ça fait: dodo!": {
-  "file": "4967a947-818bb4.mp3",
+  "file": "4967a947-c03c70.mp3",
   "text": "do… do… ça fait : dodo !",
-  "sent": "do. do. Ça fait : dodo !",
-  "dur": 3.36,
-  "cost": 30,
-  "sttCost": 3,
-  "stt": "Do, do, ça fait dodo",
+  "sent": "[calmly] /do/. /do/. Ça fait : dodo !",
+  "dur": 3.6,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Do, do. Ça fait dodo",
   "score": 1,
   "marks": [
-   0,
-   0.2,
-   2.64
+   0.27,
+   1.25,
+   2.93
   ]
  },
  "tu… tu… ça fait: tutu!": {
-  "file": "1dda0e07-30cc44.mp3",
+  "file": "1dda0e07-81ac35.mp3",
   "text": "tu… tu… ça fait : tutu !",
-  "sent": "tu. tu. Ça fait : tutu !",
-  "dur": 3.2,
-  "cost": 10,
+  "sent": "[calmly] /ty/. /ty/. Ça fait : tutu !",
+  "dur": 3.55,
+  "cost": 15,
   "sttCost": 1,
   "stt": "Tu, tu. Ça fait tutù",
   "score": 1,
   "marks": [
-   0,
-   0.16,
-   2.02
+   0.19,
+   1.31,
+   2.89
   ]
  },
  "bé… bé… ça fait: bébé!": {
-  "file": "8e400767-658093.mp3",
+  "file": "8e400767-f9ff64.mp3",
   "text": "bé… bé… ça fait : bébé !",
-  "sent": "bé. bé. Ça fait : bébé !",
-  "dur": 3.36,
-  "cost": 20,
-  "sttCost": 2,
-  "stt": "Bébé, ça fait bébé",
+  "sent": "[calmly] /be/. /be/. Ça fait : bébé !",
+  "dur": 4.1,
+  "cost": 15,
+  "sttCost": 1,
+  "stt": "Bébé, Bébé, ça fait bébé",
   "score": 1,
   "marks": [
-   0,
-   0.16,
-   2.64
+   1.06,
+   1.94,
+   3.48
   ]
  },
  "vi… dé… o… ça fait: vidéo!": {
-  "file": "c6705c67-376ef2.mp3",
+  "file": "c6705c67-a0ffbb.mp3",
   "text": "vi… dé… o… ça fait : vidéo !",
-  "sent": "vi. dé. o. Ça fait : vidéo !",
-  "dur": 3.2,
-  "cost": 11,
+  "sent": "[calmly] /vi/. /de/. /o/. Ça fait : vidéo !",
+  "dur": 3.94,
+  "cost": 17,
   "sttCost": 1,
   "stt": "Vi-dé-o. Ça fait vidéo",
   "score": 1,
   "marks": [
-   0,
-   0.68,
-   1.04,
-   2.48
+   0.22,
+   0.98,
+   1.66,
+   3.22
   ]
  },
  "lo… to… ça fait: loto!": {
@@ -26575,19 +26571,19 @@
   ]
  },
  "sa… la… mi… ça fait: salami!": {
-  "file": "f93fcb07-ba349c.mp3",
+  "file": "f93fcb07-f6d544.mp3",
   "text": "sa… la… mi… ça fait : salami !",
-  "sent": "sa. la. mi. Ça fait : salami !",
-  "dur": 3.52,
-  "cost": 12,
+  "sent": "[calmly] /sa/. /la/. /mi/. Ça fait : salami !",
+  "dur": 4.37,
+  "cost": 18,
   "sttCost": 1,
   "stt": "Sa-la-mi. Ça fait salami",
   "score": 1,
   "marks": [
-   0,
-   0.76,
-   1.24,
-   2.72
+   0.25,
+   1.09,
+   1.85,
+   3.57
   ]
  },
  "pu… ma… ça fait: puma!": {
@@ -26672,19 +26668,19 @@
   "score": 1
  },
  "pi… a… no… ça fait: piano!": {
-  "file": "9903efdf-c78ac6.mp3",
+  "file": "9903efdf-21da7c.mp3",
   "text": "pi… a… no… ça fait : piano !",
-  "sent": "pi. a. no. Ça fait : piano !",
-  "dur": 3.43,
-  "cost": 11,
+  "sent": "[calmly] /pi/. /a/. /no/. Ça fait : piano !",
+  "dur": 4.03,
+  "cost": 17,
   "sttCost": 1,
-  "stt": "Pi-a-no. Ça fait piano",
+  "stt": "Pi-a-no, ça fait piano",
   "score": 1,
   "marks": [
-   0,
-   0.47,
-   1.11,
-   2.68
+   0.09,
+   0.99,
+   1.77,
+   3.37
   ]
  },
  "su… mo… ça fait: sumo!": {
@@ -26748,18 +26744,18 @@
   ]
  },
  "bon… bon… ça fait: bonbon!": {
-  "file": "3dda2d2b-e334d2.mp3",
+  "file": "3dda2d2b-fa75e1.mp3",
   "text": "bon… bon… ça fait : bonbon !",
-  "sent": "bon. bon. Ça fait : bonbon !",
-  "dur": 3.2,
-  "cost": 11,
+  "sent": "[calmly] /bɔ̃/. /bɔ̃/. Ça fait : bonbon !",
+  "dur": 3.44,
+  "cost": 16,
   "sttCost": 1,
-  "stt": "Bon, bon, ça fait bonbon",
+  "stt": "Bon. Bon, ça fait bonbon",
   "score": 1,
   "marks": [
-   0,
-   0.16,
-   2.02
+   0.18,
+   1.16,
+   2.88
   ]
  },
  "four… mi… ça fait: fourmi!": {
@@ -26778,18 +26774,18 @@
   ]
  },
  "sa… pin… ça fait: sapin!": {
-  "file": "cd7ff653-96abf2.mp3",
+  "file": "cd7ff653-12556c.mp3",
   "text": "sa… pin… ça fait : sapin !",
-  "sent": "sa. pin. Ça fait : sapin !",
-  "dur": 2.56,
-  "cost": 10,
+  "sent": "[calmly] /sa/. /pɛ̃/. Ça fait : sapin !",
+  "dur": 3.45,
+  "cost": 16,
   "sttCost": 1,
   "stt": "Sapin. Ça fait sapin",
   "score": 1,
   "marks": [
-   0,
-   0.45,
-   2.05
+   0.21,
+   1.01,
+   2.95
   ]
  },
  "pan… da… ça fait: panda!": {
@@ -26869,18 +26865,18 @@
   ]
  },
  "nou… nours… ça fait: nounours!": {
-  "file": "be72853f-fa8054.mp3",
+  "file": "be72853f-e139bc.mp3",
   "text": "nou… nours… ça fait : nounours !",
-  "sent": "nou. nours. Ça fait : nounours !",
-  "dur": 3.6,
-  "cost": 13,
+  "sent": "[calmly] /nu/. /nuʁ/. Ça fait : nounours !",
+  "dur": 3.86,
+  "cost": 17,
   "sttCost": 1,
-  "stt": "Nous, nounours, ça fait nounours",
-  "score": 0.85,
+  "stt": "Nous, Nour. Ça fait nounours",
+  "score": 1,
   "marks": [
-   0,
-   0.08,
-   2.88
+   0.22,
+   1.22,
+   3.06
   ]
  },
  "hi… bou… ça fait: hibou!": {
@@ -26959,18 +26955,18 @@
   ]
  },
  "cha… meau… ça fait: chameau!": {
-  "file": "6515a7a9-8ae218.mp3",
+  "file": "6515a7a9-02d988.mp3",
   "text": "cha… meau… ça fait : chameau !",
-  "sent": "cha. meau. Ça fait : chameau !",
-  "dur": 2.56,
-  "cost": 12,
+  "sent": "[calmly] /ʃa/. /mo/. Ça fait : chameau !",
+  "dur": 3.67,
+  "cost": 16,
   "sttCost": 1,
-  "stt": "Chameau. Ça fait chameau",
+  "stt": "Cha meau. Ça fait chameau",
   "score": 1,
   "marks": [
-   0,
-   0.37,
-   1.92
+   0.26,
+   1.15,
+   2.84
   ]
  },
  "mai… son… ça fait: maison!": {
@@ -27154,18 +27150,18 @@
   ]
  },
  "pin… gouin… ça fait: pingouin!": {
-  "file": "b14a0587-1e2a92.mp3",
+  "file": "b14a0587-b07857.mp3",
   "text": "pin… gouin… ça fait : pingouin !",
-  "sent": "pin. gouin. Ça fait : pingouin !",
-  "dur": 3.17,
-  "cost": 13,
+  "sent": "[calmly] /pɛ̃/. /gwɛ̃/. Ça fait : pingouin !",
+  "dur": 3.36,
+  "cost": 18,
   "sttCost": 1,
-  "stt": "Pin, gouin. Ça fait pingouin",
+  "stt": "Pingouin. Ça fait pingouin",
   "score": 1,
   "marks": [
-   0,
-   0.24,
-   1.91
+   0.04,
+   1,
+   2.8
   ]
  },
  "rai… sin… ça fait: raisin!": {
@@ -27482,18 +27478,18 @@
   "score": 1
  },
  "dra… gon… ça fait: dragon!": {
-  "file": "a0f47b7f-8cdefb.mp3",
+  "file": "a0f47b7f-1ddf3e.mp3",
   "text": "dra… gon… ça fait : dragon !",
-  "sent": "dra. gon. Ça fait : dragon !",
-  "dur": 3.28,
-  "cost": 11,
+  "sent": "[calmly] /dʁa/. /gɔ̃/. Ça fait : dragon !",
+  "dur": 3.44,
+  "cost": 16,
   "sttCost": 1,
-  "stt": "Dragon, ça fait dragon",
+  "stt": "Dragon. Ça fait dragon",
   "score": 1,
   "marks": [
-   0,
-   0.48,
-   2.85
+   0.2,
+   1,
+   2.96
   ]
  },
  "la fleur!": {
@@ -27759,18 +27755,18 @@
   ]
  },
  "ba… nane… ça fait: banane!": {
-  "file": "bbf6c2d3-0b5cf1.mp3",
+  "file": "bbf6c2d3-6683d8.mp3",
   "text": "ba… nane… ça fait : banane !",
   "sent": "ba… nane… ça fait : banane !",
-  "dur": 3.44,
-  "cost": 11,
-  "sttCost": 1,
+  "dur": 3.73,
+  "cost": 33,
+  "sttCost": 3,
   "stt": "Ba-nane, ça fait banane",
-  "score": 1,
+  "score": 0.8,
   "marks": [
    0,
-   0.8,
-   2.8
+   0.93,
+   3.01
   ]
  },
  "écoute: ba… nane.": {
@@ -27881,7 +27877,7 @@
   "score": 1
  },
  "é… toile… ça fait: étoile!": {
-  "file": "d0a0b4bb-83daf0.mp3",
+  "file": "d0a0b4bb-81d946.mp3",
   "text": "é… toile… ça fait : étoile !",
   "sent": "é… toile… ça fait : étoile !",
   "dur": 3.44,
@@ -27891,8 +27887,8 @@
   "score": 1,
   "marks": [
    0,
-   0.72,
-   2.67
+   0.8,
+   2.75
   ]
  },
  "la mouche!": {
@@ -28021,33 +28017,29 @@
   ]
  },
  "ce… rise… ça fait: cerise!": {
-  "file": "fb0787b3-378bab.mp3",
+  "file": "fb0787b3-e6bb24.mp3",
   "text": "ce… rise… ça fait : cerise !",
   "sent": "[calmly] /sə/. /ʁiz/. Ça fait : cerise !",
-  "dur": 2.89,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "Cerise. Ça fait cerise",
+  "dur": 3.63,
+  "cost": 48,
+  "sttCost": 3,
+  "stt": "Ce-rise, ça fait cerise",
   "score": 1,
   "marks": [
-   0.15,
-   0.41,
-   2.25
+   0.23,
+   1.07,
+   2.99
   ]
  },
  "écoute: ce… rise.": {
-  "file": "a8bc36a4-c20a0c.mp3",
+  "file": "a8bc36a4-927d4d.mp3",
   "text": "Écoute : ce… rise.",
-  "sent": "Écoute : /sə/. /ʁiz/.",
-  "dur": 2,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute : cerise",
-  "score": 1,
-  "marks": [
-   1.14,
-   1.36
-  ]
+  "sent": "Écoute : ce. rise.",
+  "dur": 2.8,
+  "cost": 31,
+  "sttCost": 4,
+  "stt": "Écoute, sir, rise",
+  "score": 0.77
  },
  "écoute: va… lise.": {
   "file": "f1d87305-14827b.mp3",
@@ -36540,18 +36532,18 @@
   "score": 1
  },
  "se… o… so!": {
-  "file": "167196cb-5f567e.mp3",
+  "file": "167196cb-d4bef6.mp3",
   "text": "se… o… so !",
   "sent": "[calmly] /sː/. /o/. /so/ !",
-  "dur": 2.24,
+  "dur": 2.48,
   "cost": 10,
   "sttCost": 1,
-  "stt": "Oh, ça",
+  "stt": "Oh,そう。",
   "score": 1,
   "marks": [
-   0.36,
-   1.06,
-   1.68
+   0.24,
+   1.04,
+   1.92
   ]
  },
  "voici le son: le, comme: lune!": {
@@ -38454,18 +38446,18 @@
   "score": 1
  },
  "ma… ri… ça fait: mari!": {
-  "file": "391b14cb-209b61.mp3",
+  "file": "391b14cb-c3145f.mp3",
   "text": "ma… ri… ça fait : mari !",
   "sent": "[calmly] /ma/. /ʁi/. Ça fait : mari !",
-  "dur": 2.68,
+  "dur": 3.44,
   "cost": 15,
   "sttCost": 1,
   "stt": "Marie. Ça fait Marie",
   "score": 1,
   "marks": [
-   0.16,
-   0.32,
-   1.96
+   0.24,
+   1,
+   2.72
   ]
  },
  "celui-là, c'est: animal.": {
@@ -39501,32 +39493,32 @@
   "score": 1
  },
  "ma… tin… ça fait: matin!": {
-  "file": "2282650f-56299c.mp3",
+  "file": "2282650f-c7c6aa.mp3",
   "text": "ma… tin… ça fait : matin !",
   "sent": "[calmly] /ma/. /tɛ̃/. Ça fait : matin !",
-  "dur": 2.81,
+  "dur": 3.19,
   "cost": 16,
   "sttCost": 1,
-  "stt": "Matin. Ça fait matin",
+  "stt": "Ma-tin. Ça fait matin",
   "score": 1,
   "marks": [
-   0.14,
-   0.37,
-   2.17
+   0.15,
+   0.88,
+   2.71
   ]
  },
  "écoute: ma… tin.": {
-  "file": "c5f4443e-c310b1.mp3",
+  "file": "c5f4443e-9d2f29.mp3",
   "text": "Écoute : ma… tin.",
   "sent": "Écoute : /ma/. /tɛ̃/.",
-  "dur": 1.92,
-  "cost": 8,
-  "sttCost": 1,
+  "dur": 2.05,
+  "cost": 40,
+  "sttCost": 0,
   "stt": "Écoute. Matin",
-  "score": 1,
+  "score": 0.8,
   "marks": [
-   1.08,
-   1.32
+   1.15,
+   1.61
   ]
  },
  "un: moulin.": {
@@ -41738,20 +41730,14 @@
   ]
  },
  "écoute: le… a… me… a.": {
-  "file": "af91eba6-cecd8b.mp3",
+  "file": "af91eba6-86799c.mp3",
   "text": "Écoute : le… a… me… a.",
-  "sent": "Écoute : /lː/. /a/. /mː/. /a/.",
-  "dur": 3.6,
-  "cost": 12,
-  "sttCost": 1,
-  "stt": "Écoute : l, a, n, a",
-  "score": 1,
-  "marks": [
-   1.16,
-   1.6,
-   2.52,
-   3.08
-  ]
+  "sent": "Écoute : le. a. me. a.",
+  "dur": 3.44,
+  "cost": 45,
+  "sttCost": 4,
+  "stt": "Écoute : le A me a",
+  "score": 1
  },
  "écoute: se… ou… re… i.": {
   "file": "3c913da9-5ec2d8.mp3",
