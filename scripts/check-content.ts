@@ -2,6 +2,7 @@
 // Lancer : npm run check   (Node 22.6+ : les types TypeScript sont simplement ignorés)
 import { ANIMALS, COUNT_CHAPTERS, COUNT_LEVELS, DICE, GIVE_THINGS, LENGTH_SETS, NUMBER_WORDS, ORDINALS, SHAPES, STORY_KINDS, STORY_THINGS, THINGS, V6_COUNT_MAP, numberWord } from '../src/content/counting.ts';
 import { HEROES, regions } from '../src/content/heroes.ts';
+import { DRAWN_EMOJI } from '../src/emojiFallback.ts';
 import { ARTICLES, decode, DECOY_SYLLABLES, finalSound, graphemes, isVowelSound, PHONEME_TEXT, PIC_WORDS, picPhonemes, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS, V6_READING_MAP } from '../src/content/reading.ts';
 import { TIPS } from '../src/content/tips.ts';
 import { CURSIVE_WORDS, GLYPHS, LETTER_SPEECH, NO_JOIN_AFTER, V6_WRITE_MAP, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
@@ -190,6 +191,23 @@ READING_LEVELS.forEach((l, i) => {
   const dupP = pics.filter((p, k) => pics.indexOf(p) !== k);
   if (dupP.length) err(`Images : la même image pour deux mots : ${[...new Set(dupP)].join(' ')}`);
   for (const w of PIC_WORDS) if (!w.syl.every((x) => x.trim())) err(`Images : « ${w.word} » a une syllabe vide`);
+}
+
+// Pictures are emoji drawn by the device's font: one newer than Emoji 12 (2019) shows as an empty
+// box on Windows 10 and older tablets, unless src/emojiFallback.ts has a drawing for it.
+{
+  const EMOJI_12 = [[0x1fa70, 0x1fa73], [0x1fa78, 0x1fa7a], [0x1fa80, 0x1fa82], [0x1fa90, 0x1fa95]];
+  const NEWER = new Set([0x1f6d6, 0x1f6d7, 0x1f6fb, 0x1f6fc, 0x1f90c, 0x1f972, 0x1f977, 0x1f978, 0x1f9a3, 0x1f9a4, 0x1f9ab, 0x1f9ac, 0x1f9ad, 0x1f9cb]);
+  const tooNew = (c: number) => NEWER.has(c) || (c >= 0x1f6dd && c <= 0x1f6df) || (c >= 0x1fa70 && c <= 0x1faff && !EMOJI_12.some(([a, b]) => c >= a && c <= b));
+  const allPics = new Set<string>();
+  for (const w of PIC_WORDS) allPics.add(w.pic);
+  for (const level of READING_LEVELS) {
+    if ('items' in level) for (const it of level.items) if (it.pic) allPics.add(it.pic);
+    if ('present' in level) for (const p of level.present ?? []) allPics.add(p.pic);
+  }
+  for (const pic of allPics)
+    if (!DRAWN_EMOJI.includes(pic) && [...pic].some((ch) => tooNew(ch.codePointAt(0)!)))
+      err(`Images : ${pic} est un emoji trop récent (après Emoji 12), vide sur Windows 10 et les vieilles tablettes : prenez-en un autre, ou dessinez-le dans src/emojiFallback.ts`);
 }
 if (new Set(DECOY_SYLLABLES).size !== DECOY_SYLLABLES.length) err('Syllabes pièges : en double');
 

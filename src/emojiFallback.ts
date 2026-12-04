@@ -33,6 +33,8 @@ const NEST = svg(
 
 const FALLBACK: Record<string, string> = { '🪰': FLY, '🪺': NEST };
 const KEYS = Object.keys(FALLBACK);
+/** the emoji newer than Emoji 12 that have a drawing (npm run check refuses the others) */
+export const DRAWN_EMOJI: readonly string[] = KEYS;
 const drawn = new Map<string, boolean>();
 
 /** whether this device draws the emoji (a missing glyph is drawn like any unassigned character, or not at all) */
