@@ -162,6 +162,8 @@ export const BLOCK_NAMES: Record<BlockType, string> = {
   flower: 'fleurs',
   crystal: 'cristal',
 };
+/** the special blocks as the chest says them, with their article (« des briques et des feuilles ») */
+export const CHEST_NAMES: Partial<Record<BlockType, string>> = { brick: 'des briques', leaves: 'des feuilles', flower: 'des fleurs', crystal: 'du cristal' };
 
 // The daily adventure's chest. '.' = transparent.
 const CHEST = [

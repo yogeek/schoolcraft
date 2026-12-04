@@ -127,14 +127,14 @@ export function resetPlayClock(): void {
   save();
 }
 
-/** Minutes played in the current sitting. */
+/** Minutes played in the current sitting (rounded like the week in the parents area). */
 export function playedMinutes(): number {
-  return Math.floor(state.play.ms / 60_000);
+  return Math.round(state.play.ms / 60_000);
 }
 
 /** Minutes played today. */
 export function todayMinutes(): number {
-  return Math.floor(todayMs() / 60_000);
+  return Math.round(todayMs() / 60_000);
 }
 
 export function startPlayClock(onTick: () => void, resting: () => boolean = () => false): void {

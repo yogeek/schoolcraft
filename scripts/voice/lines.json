@@ -845,8 +845,8 @@
   "text": "Touche un bloc posé pour le reprendre."
  },
  {
-  "key": "choisis un bloc en bas, puis touche le ciel pour le poser!",
-  "text": "Choisis un bloc en bas, puis touche le ciel pour le poser !"
+  "key": "choisis un bloc, puis touche le ciel pour le poser!",
+  "text": "Choisis un bloc, puis touche le ciel pour le poser !"
  },
  {
   "key": "et après, qu'est-ce qui vient?",
@@ -2481,68 +2481,36 @@
   "text": "Encore un peu d'entraînement et tu réussiras ce niveau !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: brique!",
-  "text": "Des blocs spéciaux pour ta maison : brique !"
+  "key": "des blocs spéciaux pour ta maison: des briques!",
+  "text": "Des blocs spéciaux pour ta maison : des briques !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: brique, et feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : brique, et feuilles !"
+  "key": "des blocs spéciaux pour ta maison: des briques et des feuilles!",
+  "text": "Des blocs spéciaux pour ta maison : des briques et des feuilles !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: brique, et fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : brique, et fleurs !"
+  "key": "des blocs spéciaux pour ta maison: des feuilles!",
+  "text": "Des blocs spéciaux pour ta maison : des feuilles !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: brique, et cristal!",
-  "text": "Des blocs spéciaux pour ta maison : brique, et cristal !"
+  "key": "des blocs spéciaux pour ta maison: des feuilles et des fleurs!",
+  "text": "Des blocs spéciaux pour ta maison : des feuilles et des fleurs !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles !"
+  "key": "des blocs spéciaux pour ta maison: des fleurs!",
+  "text": "Des blocs spéciaux pour ta maison : des fleurs !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: feuilles, et brique!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles, et brique !"
+  "key": "des blocs spéciaux pour ta maison: des fleurs et du cristal!",
+  "text": "Des blocs spéciaux pour ta maison : des fleurs et du cristal !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: feuilles, et fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles, et fleurs !"
+  "key": "des blocs spéciaux pour ta maison: du cristal!",
+  "text": "Des blocs spéciaux pour ta maison : du cristal !"
  },
  {
-  "key": "des blocs spéciaux pour ta maison: feuilles, et cristal!",
-  "text": "Des blocs spéciaux pour ta maison : feuilles, et cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs, et brique!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs, et brique !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs, et feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs, et feuilles !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: fleurs, et cristal!",
-  "text": "Des blocs spéciaux pour ta maison : fleurs, et cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal!",
-  "text": "Des blocs spéciaux pour ta maison : cristal !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal, et brique!",
-  "text": "Des blocs spéciaux pour ta maison : cristal, et brique !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal, et feuilles!",
-  "text": "Des blocs spéciaux pour ta maison : cristal, et feuilles !"
- },
- {
-  "key": "des blocs spéciaux pour ta maison: cristal, et fleurs!",
-  "text": "Des blocs spéciaux pour ta maison : cristal, et fleurs !"
+  "key": "des blocs spéciaux pour ta maison: du cristal et des briques!",
+  "text": "Des blocs spéciaux pour ta maison : du cristal et des briques !"
  },
  {
   "key": "herbe",
@@ -2989,8 +2957,8 @@
   "text": "Colorie pour le découvrir !"
  },
  {
-  "key": "choisis une couleur en bas, puis touche les cases avec le même chiffre.",
-  "text": "Choisis une couleur en bas, puis touche les cases avec le même chiffre."
+  "key": "choisis une couleur, puis touche les cases avec le même chiffre.",
+  "text": "Choisis une couleur, puis touche les cases avec le même chiffre."
  },
  {
   "key": "chaque couleur a un calcul.",
@@ -4293,6 +4261,16 @@
   "say": "Le son : /fa/ !"
  },
  {
+  "key": "fe… a… fa!",
+  "text": "fe… a… fa !",
+  "say": "[calmly] /fː/. /a/. /fa/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: fi!",
   "text": "Touche le bloc qui fait le son : fi !",
   "say": "Touche le bloc qui fait le son : /fi/ !"
@@ -4311,6 +4289,16 @@
   "key": "fi!",
   "text": "fi !",
   "say": "Le son : /fi/ !"
+ },
+ {
+  "key": "fe… i… fi!",
+  "text": "fe… i… fi !",
+  "say": "[calmly] /fː/. /i/. /fi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: fo!",
@@ -4333,6 +4321,16 @@
   "say": "Le son : /fo/ !"
  },
  {
+  "key": "fe… o… fo!",
+  "text": "fe… o… fo !",
+  "say": "[calmly] /fː/. /o/. /fo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: fu!",
   "text": "Touche le bloc qui fait le son : fu !",
   "say": "Touche le bloc qui fait le son : /fy/ !"
@@ -4351,6 +4349,16 @@
   "key": "fu!",
   "text": "fu !",
   "say": "Le son : /fy/ !"
+ },
+ {
+  "key": "fe… u… fu!",
+  "text": "fe… u… fu !",
+  "say": "[calmly] /fː/. /y/. /fy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: fé!",
@@ -4373,6 +4381,16 @@
   "say": "Le son : /fe/ !"
  },
  {
+  "key": "fe… é… fé!",
+  "text": "fe… é… fé !",
+  "say": "[calmly] /fː/. /e/. /fe/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: fou!",
   "text": "Touche le bloc qui fait le son : fou !",
   "say": "Touche le bloc qui fait le son : /fu/ !"
@@ -4391,6 +4409,16 @@
   "key": "fou!",
   "text": "fou !",
   "say": "Le son : /fu/ !"
+ },
+ {
+  "key": "fe… ou… fou!",
+  "text": "fe… ou… fou !",
+  "say": "[calmly] /fː/. /u/. /fu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: cha!",
@@ -4413,6 +4441,16 @@
   "say": "Le son : /ʃa/ !"
  },
  {
+  "key": "che… a… cha!",
+  "text": "che… a… cha !",
+  "say": "[calmly] /ʃː/. /a/. /ʃa/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: chi!",
   "text": "Touche le bloc qui fait le son : chi !",
   "say": "Touche le bloc qui fait le son : /ʃi/ !"
@@ -4431,6 +4469,16 @@
   "key": "chi!",
   "text": "chi !",
   "say": "Le son : /ʃi/ !"
+ },
+ {
+  "key": "che… i… chi!",
+  "text": "che… i… chi !",
+  "say": "[calmly] /ʃː/. /i/. /ʃi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: cho!",
@@ -4453,6 +4501,16 @@
   "say": "Le son : /ʃo/ !"
  },
  {
+  "key": "che… o… cho!",
+  "text": "che… o… cho !",
+  "say": "[calmly] /ʃː/. /o/. /ʃo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: chu!",
   "text": "Touche le bloc qui fait le son : chu !",
   "say": "Touche le bloc qui fait le son : /ʃy/ !"
@@ -4471,6 +4529,16 @@
   "key": "chu!",
   "text": "chu !",
   "say": "Le son : /ʃy/ !"
+ },
+ {
+  "key": "che… u… chu!",
+  "text": "che… u… chu !",
+  "say": "[calmly] /ʃː/. /y/. /ʃy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: ché!",
@@ -4493,6 +4561,16 @@
   "say": "Le son : /ʃe/ !"
  },
  {
+  "key": "che… é… ché!",
+  "text": "che… é… ché !",
+  "say": "[calmly] /ʃː/. /e/. /ʃe/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: chou!",
   "text": "Touche le bloc qui fait le son : chou !",
   "say": "Touche le bloc qui fait le son : /ʃu/ !"
@@ -4511,6 +4589,16 @@
   "key": "chou!",
   "text": "chou !",
   "say": "Le son : /ʃu/ !"
+ },
+ {
+  "key": "che… ou… chou!",
+  "text": "che… ou… chou !",
+  "say": "[calmly] /ʃː/. /u/. /ʃu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: va!",
@@ -4533,6 +4621,16 @@
   "say": "Le son : /va/ !"
  },
  {
+  "key": "ve… a… va!",
+  "text": "ve… a… va !",
+  "say": "[calmly] /vː/. /a/. /va/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: vi!",
   "text": "Touche le bloc qui fait le son : vi !",
   "say": "Touche le bloc qui fait le son : /vi/ !"
@@ -4551,6 +4649,16 @@
   "key": "vi!",
   "text": "vi !",
   "say": "Le son : /vi/ !"
+ },
+ {
+  "key": "ve… i… vi!",
+  "text": "ve… i… vi !",
+  "say": "[calmly] /vː/. /i/. /vi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: vo!",
@@ -4573,6 +4681,16 @@
   "say": "Le son : /vo/ !"
  },
  {
+  "key": "ve… o… vo!",
+  "text": "ve… o… vo !",
+  "say": "[calmly] /vː/. /o/. /vo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: vu!",
   "text": "Touche le bloc qui fait le son : vu !",
   "say": "Touche le bloc qui fait le son : /vy/ !"
@@ -4591,6 +4709,16 @@
   "key": "vu!",
   "text": "vu !",
   "say": "Le son : /vy/ !"
+ },
+ {
+  "key": "ve… u… vu!",
+  "text": "ve… u… vu !",
+  "say": "[calmly] /vː/. /y/. /vy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: vé!",
@@ -4613,6 +4741,16 @@
   "say": "Le son : /ve/ !"
  },
  {
+  "key": "ve… é… vé!",
+  "text": "ve… é… vé !",
+  "say": "[calmly] /vː/. /e/. /ve/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: vou!",
   "text": "Touche le bloc qui fait le son : vou !",
   "say": "Touche le bloc qui fait le son : /vu/ !"
@@ -4633,19 +4771,19 @@
   "say": "Le son : /vu/ !"
  },
  {
-  "key": "voici le son: fe, comme: fusée!",
-  "text": "Voici le son : fe, comme : fusée !",
-  "say": "Voici le son : /fː/, comme : fusée !"
- },
- {
-  "key": "fe… a… fa!",
-  "text": "fe… a… fa !",
-  "say": "[calmly] /fː/. /a/. /fa/ !",
+  "key": "ve… ou… vou!",
+  "text": "ve… ou… vou !",
+  "say": "[calmly] /vː/. /u/. /vu/ !",
   "marks": [
    10,
    16,
    21
   ]
+ },
+ {
+  "key": "voici le son: fe, comme: fusée!",
+  "text": "Voici le son : fe, comme : fusée !",
+  "say": "Voici le son : /fː/, comme : fusée !"
  },
  {
   "key": "voici le son: che, comme: chat!",
@@ -4653,29 +4791,9 @@
   "say": "Voici le son : /ʃː/, comme : chat !"
  },
  {
-  "key": "che… ou… chou!",
-  "text": "che… ou… chou !",
-  "say": "[calmly] /ʃː/. /u/. /ʃu/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
   "key": "voici le son: ve, comme: vélo!",
   "text": "Voici le son : ve, comme : vélo !",
   "say": "Voici le son : /vː/, comme : vélo !"
- },
- {
-  "key": "ve… i… vi!",
-  "text": "ve… i… vi !",
-  "say": "[calmly] /vː/. /i/. /vi/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "un: fa.",
@@ -5058,6 +5176,16 @@
   "say": "Le son : /ʒa/ !"
  },
  {
+  "key": "je… a… ja!",
+  "text": "je… a… ja !",
+  "say": "[calmly] /ʒː/. /a/. /ʒa/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ji!",
   "text": "Touche le bloc qui fait le son : ji !",
   "say": "Touche le bloc qui fait le son : /ʒi/ !"
@@ -5076,6 +5204,16 @@
   "key": "ji!",
   "text": "ji !",
   "say": "Le son : /ʒi/ !"
+ },
+ {
+  "key": "je… i… ji!",
+  "text": "je… i… ji !",
+  "say": "[calmly] /ʒː/. /i/. /ʒi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: jo!",
@@ -5098,6 +5236,16 @@
   "say": "Le son : /ʒo/ !"
  },
  {
+  "key": "je… o… jo!",
+  "text": "je… o… jo !",
+  "say": "[calmly] /ʒː/. /o/. /ʒo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ju!",
   "text": "Touche le bloc qui fait le son : ju !",
   "say": "Touche le bloc qui fait le son : /ʒy/ !"
@@ -5116,6 +5264,16 @@
   "key": "ju!",
   "text": "ju !",
   "say": "Le son : /ʒy/ !"
+ },
+ {
+  "key": "je… u… ju!",
+  "text": "je… u… ju !",
+  "say": "[calmly] /ʒː/. /y/. /ʒy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: jé!",
@@ -5138,6 +5296,16 @@
   "say": "Le son : /ʒe/ !"
  },
  {
+  "key": "je… é… jé!",
+  "text": "je… é… jé !",
+  "say": "[calmly] /ʒː/. /e/. /ʒe/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: jou!",
   "text": "Touche le bloc qui fait le son : jou !",
   "say": "Touche le bloc qui fait le son : /ʒu/ !"
@@ -5156,6 +5324,16 @@
   "key": "jou!",
   "text": "jou !",
   "say": "Le son : /ʒu/ !"
+ },
+ {
+  "key": "je… ou… jou!",
+  "text": "je… ou… jou !",
+  "say": "[calmly] /ʒː/. /u/. /ʒu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: sa!",
@@ -5178,6 +5356,16 @@
   "say": "Le son : /sa/ !"
  },
  {
+  "key": "se… a… sa!",
+  "text": "se… a… sa !",
+  "say": "[calmly] /sː/. /a/. /sa/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: si!",
   "text": "Touche le bloc qui fait le son : si !",
   "say": "Touche le bloc qui fait le son : /si/ !"
@@ -5196,6 +5384,16 @@
   "key": "si!",
   "text": "si !",
   "say": "Le son : /si/ !"
+ },
+ {
+  "key": "se… i… si!",
+  "text": "se… i… si !",
+  "say": "[calmly] /sː/. /i/. /si/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: so!",
@@ -5218,6 +5416,16 @@
   "say": "Le son : /so/ !"
  },
  {
+  "key": "se… o… so!",
+  "text": "se… o… so !",
+  "say": "[calmly] /sː/. /o/. /so/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: su!",
   "text": "Touche le bloc qui fait le son : su !",
   "say": "Touche le bloc qui fait le son : /sy/ !"
@@ -5236,6 +5444,16 @@
   "key": "su!",
   "text": "su !",
   "say": "Le son : /sy/ !"
+ },
+ {
+  "key": "se… u… su!",
+  "text": "se… u… su !",
+  "say": "[calmly] /sː/. /y/. /sy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: sé!",
@@ -5258,6 +5476,16 @@
   "say": "Le son : /se/ !"
  },
  {
+  "key": "se… é… sé!",
+  "text": "se… é… sé !",
+  "say": "[calmly] /sː/. /e/. /se/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: sou!",
   "text": "Touche le bloc qui fait le son : sou !",
   "say": "Touche le bloc qui fait le son : /su/ !"
@@ -5276,6 +5504,16 @@
   "key": "sou!",
   "text": "sou !",
   "say": "Le son : /su/ !"
+ },
+ {
+  "key": "se… ou… sou!",
+  "text": "se… ou… sou !",
+  "say": "[calmly] /sː/. /u/. /su/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: la!",
@@ -5298,6 +5536,16 @@
   "say": "Le son : /la/ !"
  },
  {
+  "key": "le… a… la!",
+  "text": "le… a… la !",
+  "say": "[calmly] /lː/. /a/. /la/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: li!",
   "text": "Touche le bloc qui fait le son : li !",
   "say": "Touche le bloc qui fait le son : /li/ !"
@@ -5316,6 +5564,16 @@
   "key": "li!",
   "text": "li !",
   "say": "Le son : /li/ !"
+ },
+ {
+  "key": "le… i… li!",
+  "text": "le… i… li !",
+  "say": "[calmly] /lː/. /i/. /li/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: lo!",
@@ -5338,6 +5596,16 @@
   "say": "Le son : /lo/ !"
  },
  {
+  "key": "le… o… lo!",
+  "text": "le… o… lo !",
+  "say": "[calmly] /lː/. /o/. /lo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: lu!",
   "text": "Touche le bloc qui fait le son : lu !",
   "say": "Touche le bloc qui fait le son : /ly/ !"
@@ -5356,6 +5624,16 @@
   "key": "lu!",
   "text": "lu !",
   "say": "Le son : /ly/ !"
+ },
+ {
+  "key": "le… u… lu!",
+  "text": "le… u… lu !",
+  "say": "[calmly] /lː/. /y/. /ly/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: lé!",
@@ -5378,6 +5656,16 @@
   "say": "Le son : /le/ !"
  },
  {
+  "key": "le… é… lé!",
+  "text": "le… é… lé !",
+  "say": "[calmly] /lː/. /e/. /le/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: lou!",
   "text": "Touche le bloc qui fait le son : lou !",
   "say": "Touche le bloc qui fait le son : /lu/ !"
@@ -5398,19 +5686,19 @@
   "say": "Le son : /lu/ !"
  },
  {
-  "key": "voici le son: je, comme: judo!",
-  "text": "Voici le son : je, comme : judo !",
-  "say": "Voici le son : /ʒː/, comme : judo !"
- },
- {
-  "key": "je… u… ju!",
-  "text": "je… u… ju !",
-  "say": "[calmly] /ʒː/. /y/. /ʒy/ !",
+  "key": "le… ou… lou!",
+  "text": "le… ou… lou !",
+  "say": "[calmly] /lː/. /u/. /lu/ !",
   "marks": [
    10,
    16,
    21
   ]
+ },
+ {
+  "key": "voici le son: je, comme: judo!",
+  "text": "Voici le son : je, comme : judo !",
+  "say": "Voici le son : /ʒː/, comme : judo !"
  },
  {
   "key": "voici le son: se, comme: sapin!",
@@ -5418,29 +5706,9 @@
   "say": "Voici le son : /sː/, comme : sapin !"
  },
  {
-  "key": "se… o… so!",
-  "text": "se… o… so !",
-  "say": "[calmly] /sː/. /o/. /so/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
   "key": "voici le son: le, comme: lune!",
   "text": "Voici le son : le, comme : lune !",
   "say": "Voici le son : /lː/, comme : lune !"
- },
- {
-  "key": "le… i… li!",
-  "text": "le… i… li !",
-  "say": "[calmly] /lː/. /i/. /li/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "touche le bloc qui fait le son: ra!",
@@ -5463,6 +5731,16 @@
   "say": "Le son : /ʁa/ !"
  },
  {
+  "key": "re… a… ra!",
+  "text": "re… a… ra !",
+  "say": "[calmly] /ʁː/. /a/. /ʁa/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ri!",
   "text": "Touche le bloc qui fait le son : ri !",
   "say": "Touche le bloc qui fait le son : /ʁi/ !"
@@ -5481,6 +5759,16 @@
   "key": "ri!",
   "text": "ri !",
   "say": "Le son : /ʁi/ !"
+ },
+ {
+  "key": "re… i… ri!",
+  "text": "re… i… ri !",
+  "say": "[calmly] /ʁː/. /i/. /ʁi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: ro!",
@@ -5503,6 +5791,16 @@
   "say": "Le son : /ʁo/ !"
  },
  {
+  "key": "re… o… ro!",
+  "text": "re… o… ro !",
+  "say": "[calmly] /ʁː/. /o/. /ʁo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ru!",
   "text": "Touche le bloc qui fait le son : ru !",
   "say": "Touche le bloc qui fait le son : /ʁy/ !"
@@ -5521,6 +5819,16 @@
   "key": "ru!",
   "text": "ru !",
   "say": "Le son : /ʁy/ !"
+ },
+ {
+  "key": "re… u… ru!",
+  "text": "re… u… ru !",
+  "say": "[calmly] /ʁː/. /y/. /ʁy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: ré!",
@@ -5543,6 +5851,16 @@
   "say": "Le son : /ʁe/ !"
  },
  {
+  "key": "re… é… ré!",
+  "text": "re… é… ré !",
+  "say": "[calmly] /ʁː/. /e/. /ʁe/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: rou!",
   "text": "Touche le bloc qui fait le son : rou !",
   "say": "Touche le bloc qui fait le son : /ʁu/ !"
@@ -5561,6 +5879,16 @@
   "key": "rou!",
   "text": "rou !",
   "say": "Le son : /ʁu/ !"
+ },
+ {
+  "key": "re… ou… rou!",
+  "text": "re… ou… rou !",
+  "say": "[calmly] /ʁː/. /u/. /ʁu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: ma!",
@@ -5583,6 +5911,16 @@
   "say": "Le son : /ma/ !"
  },
  {
+  "key": "me… a… ma!",
+  "text": "me… a… ma !",
+  "say": "[calmly] /mː/. /a/. /ma/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: mi!",
   "text": "Touche le bloc qui fait le son : mi !",
   "say": "Touche le bloc qui fait le son : /mi/ !"
@@ -5601,6 +5939,16 @@
   "key": "mi!",
   "text": "mi !",
   "say": "Le son : /mi/ !"
+ },
+ {
+  "key": "me… i… mi!",
+  "text": "me… i… mi !",
+  "say": "[calmly] /mː/. /i/. /mi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: mo!",
@@ -5623,6 +5971,16 @@
   "say": "Le son : /mo/ !"
  },
  {
+  "key": "me… o… mo!",
+  "text": "me… o… mo !",
+  "say": "[calmly] /mː/. /o/. /mo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: mu!",
   "text": "Touche le bloc qui fait le son : mu !",
   "say": "Touche le bloc qui fait le son : /my/ !"
@@ -5641,6 +5999,16 @@
   "key": "mu!",
   "text": "mu !",
   "say": "Le son : /my/ !"
+ },
+ {
+  "key": "me… u… mu!",
+  "text": "me… u… mu !",
+  "say": "[calmly] /mː/. /y/. /my/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: mé!",
@@ -5663,6 +6031,16 @@
   "say": "Le son : /me/ !"
  },
  {
+  "key": "me… é… mé!",
+  "text": "me… é… mé !",
+  "say": "[calmly] /mː/. /e/. /me/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: mou!",
   "text": "Touche le bloc qui fait le son : mou !",
   "say": "Touche le bloc qui fait le son : /mu/ !"
@@ -5681,6 +6059,16 @@
   "key": "mou!",
   "text": "mou !",
   "say": "Le son : /mu/ !"
+ },
+ {
+  "key": "me… ou… mou!",
+  "text": "me… ou… mou !",
+  "say": "[calmly] /mː/. /u/. /mu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: na!",
@@ -5703,6 +6091,16 @@
   "say": "Le son : /na/ !"
  },
  {
+  "key": "ne… a… na!",
+  "text": "ne… a… na !",
+  "say": "[calmly] /nː/. /a/. /na/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ni!",
   "text": "Touche le bloc qui fait le son : ni !",
   "say": "Touche le bloc qui fait le son : /ni/ !"
@@ -5721,6 +6119,16 @@
   "key": "ni!",
   "text": "ni !",
   "say": "Le son : /ni/ !"
+ },
+ {
+  "key": "ne… i… ni!",
+  "text": "ne… i… ni !",
+  "say": "[calmly] /nː/. /i/. /ni/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: no!",
@@ -5743,6 +6151,16 @@
   "say": "Le son : /no/ !"
  },
  {
+  "key": "ne… o… no!",
+  "text": "ne… o… no !",
+  "say": "[calmly] /nː/. /o/. /no/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: nu!",
   "text": "Touche le bloc qui fait le son : nu !",
   "say": "Touche le bloc qui fait le son : /ny/ !"
@@ -5761,6 +6179,16 @@
   "key": "nu!",
   "text": "nu !",
   "say": "Le son : /ny/ !"
+ },
+ {
+  "key": "ne… u… nu!",
+  "text": "ne… u… nu !",
+  "say": "[calmly] /nː/. /y/. /ny/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: né!",
@@ -5783,6 +6211,16 @@
   "say": "Le son : /ne/ !"
  },
  {
+  "key": "ne… é… né!",
+  "text": "ne… é… né !",
+  "say": "[calmly] /nː/. /e/. /ne/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: nou!",
   "text": "Touche le bloc qui fait le son : nou !",
   "say": "Touche le bloc qui fait le son : /nu/ !"
@@ -5803,19 +6241,19 @@
   "say": "Le son : /nu/ !"
  },
  {
-  "key": "voici le son: re, comme: robot!",
-  "text": "Voici le son : re, comme : robot !",
-  "say": "Voici le son : /ʁː/, comme : robot !"
- },
- {
-  "key": "re… a… ra!",
-  "text": "re… a… ra !",
-  "say": "[calmly] /ʁː/. /a/. /ʁa/ !",
+  "key": "ne… ou… nou!",
+  "text": "ne… ou… nou !",
+  "say": "[calmly] /nː/. /u/. /nu/ !",
   "marks": [
    10,
    16,
    21
   ]
+ },
+ {
+  "key": "voici le son: re, comme: robot!",
+  "text": "Voici le son : re, comme : robot !",
+  "say": "Voici le son : /ʁː/, comme : robot !"
  },
  {
   "key": "voici le son: me, comme: mouton!",
@@ -5823,29 +6261,9 @@
   "say": "Voici le son : /mː/, comme : mouton !"
  },
  {
-  "key": "me… ou… mou!",
-  "text": "me… ou… mou !",
-  "say": "[calmly] /mː/. /u/. /mu/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
   "key": "voici le son: ne, comme: nez!",
   "text": "Voici le son : ne, comme : nez !",
   "say": "Voici le son : /nː/, comme : nez !"
- },
- {
-  "key": "ne… é… né!",
-  "text": "ne… é… né !",
-  "say": "[calmly] /nː/. /e/. /ne/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "touche le bloc qui fait le son: on!",
@@ -7755,6 +8173,16 @@
   "say": "Le son : /pa/ !"
  },
  {
+  "key": "pe… a… pa!",
+  "text": "pe… a… pa !",
+  "say": "[calmly] /pə/. /a/. /pa/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: pi!",
   "text": "Touche le bloc qui fait le son : pi !",
   "say": "Touche le bloc qui fait le son : /pi/ !"
@@ -7768,6 +8196,16 @@
   "key": "pi!",
   "text": "pi !",
   "say": "Le son : /pi/ !"
+ },
+ {
+  "key": "pe… i… pi!",
+  "text": "pe… i… pi !",
+  "say": "[calmly] /pə/. /i/. /pi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: po!",
@@ -7785,6 +8223,16 @@
   "say": "Le son : /po/ !"
  },
  {
+  "key": "pe… o… po!",
+  "text": "pe… o… po !",
+  "say": "[calmly] /pə/. /o/. /po/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: pu!",
   "text": "Touche le bloc qui fait le son : pu !",
   "say": "Touche le bloc qui fait le son : /py/ !"
@@ -7800,6 +8248,16 @@
   "say": "Le son : /py/ !"
  },
  {
+  "key": "pe… u… pu!",
+  "text": "pe… u… pu !",
+  "say": "[calmly] /pə/. /y/. /py/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: pé!",
   "text": "Touche le bloc qui fait le son : pé !",
   "say": "Touche le bloc qui fait le son : /pe/ !"
@@ -7813,6 +8271,16 @@
   "key": "pé!",
   "text": "pé !",
   "say": "Le son : /pe/ !"
+ },
+ {
+  "key": "pe… é… pé!",
+  "text": "pe… é… pé !",
+  "say": "[calmly] /pə/. /e/. /pe/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: pou!",
@@ -7835,6 +8303,16 @@
   "say": "Le son : /pu/ !"
  },
  {
+  "key": "pe… ou… pou!",
+  "text": "pe… ou… pou !",
+  "say": "[calmly] /pə/. /u/. /pu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ta!",
   "text": "Touche le bloc qui fait le son : ta !",
   "say": "Touche le bloc qui fait le son : /ta/ !"
@@ -7848,6 +8326,16 @@
   "key": "ta!",
   "text": "ta !",
   "say": "Le son : /ta/ !"
+ },
+ {
+  "key": "te… a… ta!",
+  "text": "te… a… ta !",
+  "say": "[calmly] /tə/. /a/. /ta/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: ti!",
@@ -7865,6 +8353,16 @@
   "say": "Le son : /ti/ !"
  },
  {
+  "key": "te… i… ti!",
+  "text": "te… i… ti !",
+  "say": "[calmly] /tə/. /i/. /ti/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: to!",
   "text": "Touche le bloc qui fait le son : to !",
   "say": "Touche le bloc qui fait le son : /to/ !"
@@ -7878,6 +8376,16 @@
   "key": "to!",
   "text": "to !",
   "say": "Le son : /to/ !"
+ },
+ {
+  "key": "te… o… to!",
+  "text": "te… o… to !",
+  "say": "[calmly] /tə/. /o/. /to/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: tu!",
@@ -7895,6 +8403,16 @@
   "say": "Le son : /ty/ !"
  },
  {
+  "key": "te… u… tu!",
+  "text": "te… u… tu !",
+  "say": "[calmly] /tə/. /y/. /ty/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: té!",
   "text": "Touche le bloc qui fait le son : té !",
   "say": "Touche le bloc qui fait le son : /te/ !"
@@ -7908,6 +8426,16 @@
   "key": "té!",
   "text": "té !",
   "say": "Le son : /te/ !"
+ },
+ {
+  "key": "te… é… té!",
+  "text": "te… é… té !",
+  "say": "[calmly] /tə/. /e/. /te/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: tou!",
@@ -7930,34 +8458,24 @@
   "say": "Le son : /tu/ !"
  },
  {
+  "key": "te… ou… tou!",
+  "text": "te… ou… tou !",
+  "say": "[calmly] /tə/. /u/. /tu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "voici le son: pe, comme: pomme!",
   "text": "Voici le son : pe, comme : pomme !",
   "say": "Voici le son : /pə/, comme : pomme !"
  },
  {
-  "key": "pe… a… pa!",
-  "text": "pe… a… pa !",
-  "say": "[calmly] /pə/. /a/. /pa/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
   "key": "voici le son: te, comme: tomate!",
   "text": "Voici le son : te, comme : tomate !",
   "say": "Voici le son : /tə/, comme : tomate !"
- },
- {
-  "key": "te… i… ti!",
-  "text": "te… i… ti !",
-  "say": "[calmly] /tə/. /i/. /ti/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "touche le bloc qui fait le son: euh!",
@@ -8230,6 +8748,16 @@
   "say": "Le son : /ba/ !"
  },
  {
+  "key": "be… a… ba!",
+  "text": "be… a… ba !",
+  "say": "[calmly] /bə/. /a/. /ba/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: bi!",
   "text": "Touche le bloc qui fait le son : bi !",
   "say": "Touche le bloc qui fait le son : /bi/ !"
@@ -8243,6 +8771,16 @@
   "key": "bi!",
   "text": "bi !",
   "say": "Le son : /bi/ !"
+ },
+ {
+  "key": "be… i… bi!",
+  "text": "be… i… bi !",
+  "say": "[calmly] /bə/. /i/. /bi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: bo!",
@@ -8260,6 +8798,16 @@
   "say": "Le son : /bo/ !"
  },
  {
+  "key": "be… o… bo!",
+  "text": "be… o… bo !",
+  "say": "[calmly] /bə/. /o/. /bo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: bu!",
   "text": "Touche le bloc qui fait le son : bu !",
   "say": "Touche le bloc qui fait le son : /by/ !"
@@ -8275,6 +8823,16 @@
   "say": "Le son : /by/ !"
  },
  {
+  "key": "be… u… bu!",
+  "text": "be… u… bu !",
+  "say": "[calmly] /bə/. /y/. /by/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: bé!",
   "text": "Touche le bloc qui fait le son : bé !",
   "say": "Touche le bloc qui fait le son : /be/ !"
@@ -8288,6 +8846,16 @@
   "key": "bé!",
   "text": "bé !",
   "say": "Le son : /be/ !"
+ },
+ {
+  "key": "be… é… bé!",
+  "text": "be… é… bé !",
+  "say": "[calmly] /bə/. /e/. /be/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: bou!",
@@ -8308,6 +8876,16 @@
   "key": "bou!",
   "text": "bou !",
   "say": "Le son : /bu/ !"
+ },
+ {
+  "key": "be… ou… bou!",
+  "text": "be… ou… bou !",
+  "say": "[calmly] /bə/. /u/. /bu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: oua!",
@@ -8413,16 +8991,6 @@
   "key": "voici le son: be, comme: bateau!",
   "text": "Voici le son : be, comme : bateau !",
   "say": "Voici le son : /bə/, comme : bateau !"
- },
- {
-  "key": "be… o… bo!",
-  "text": "be… o… bo !",
-  "say": "[calmly] /bə/. /o/. /bo/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "voici le son: oua, comme: roi!",
@@ -9032,6 +9600,16 @@
   "say": "Le son : /da/ !"
  },
  {
+  "key": "de… a… da!",
+  "text": "de… a… da !",
+  "say": "[calmly] /də/. /a/. /da/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: di!",
   "text": "Touche le bloc qui fait le son : di !",
   "say": "Touche le bloc qui fait le son : /di/ !"
@@ -9045,6 +9623,16 @@
   "key": "di!",
   "text": "di !",
   "say": "Le son : /di/ !"
+ },
+ {
+  "key": "de… i… di!",
+  "text": "de… i… di !",
+  "say": "[calmly] /də/. /i/. /di/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: do!",
@@ -9062,6 +9650,16 @@
   "say": "Le son : /do/ !"
  },
  {
+  "key": "de… o… do!",
+  "text": "de… o… do !",
+  "say": "[calmly] /də/. /o/. /do/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: du!",
   "text": "Touche le bloc qui fait le son : du !",
   "say": "Touche le bloc qui fait le son : /dy/ !"
@@ -9077,6 +9675,16 @@
   "say": "Le son : /dy/ !"
  },
  {
+  "key": "de… u… du!",
+  "text": "de… u… du !",
+  "say": "[calmly] /də/. /y/. /dy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: dé!",
   "text": "Touche le bloc qui fait le son : dé !",
   "say": "Touche le bloc qui fait le son : /de/ !"
@@ -9090,6 +9698,16 @@
   "key": "dé!",
   "text": "dé !",
   "say": "Le son : /de/ !"
+ },
+ {
+  "key": "de… é… dé!",
+  "text": "de… é… dé !",
+  "say": "[calmly] /də/. /e/. /de/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: dou!",
@@ -9112,6 +9730,16 @@
   "say": "Le son : /du/ !"
  },
  {
+  "key": "de… ou… dou!",
+  "text": "de… ou… dou !",
+  "say": "[calmly] /də/. /u/. /du/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: za!",
   "text": "Touche le bloc qui fait le son : za !",
   "say": "Touche le bloc qui fait le son : /za/ !"
@@ -9130,6 +9758,16 @@
   "key": "za!",
   "text": "za !",
   "say": "Le son : /za/ !"
+ },
+ {
+  "key": "ze… a… za!",
+  "text": "ze… a… za !",
+  "say": "[calmly] /zː/. /a/. /za/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: zi!",
@@ -9152,6 +9790,16 @@
   "say": "Le son : /zi/ !"
  },
  {
+  "key": "ze… i… zi!",
+  "text": "ze… i… zi !",
+  "say": "[calmly] /zː/. /i/. /zi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: zo!",
   "text": "Touche le bloc qui fait le son : zo !",
   "say": "Touche le bloc qui fait le son : /zo/ !"
@@ -9170,6 +9818,16 @@
   "key": "zo!",
   "text": "zo !",
   "say": "Le son : /zo/ !"
+ },
+ {
+  "key": "ze… o… zo!",
+  "text": "ze… o… zo !",
+  "say": "[calmly] /zː/. /o/. /zo/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: zu!",
@@ -9192,6 +9850,16 @@
   "say": "Le son : /zy/ !"
  },
  {
+  "key": "ze… u… zu!",
+  "text": "ze… u… zu !",
+  "say": "[calmly] /zː/. /y/. /zy/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: zé!",
   "text": "Touche le bloc qui fait le son : zé !",
   "say": "Touche le bloc qui fait le son : /ze/ !"
@@ -9210,6 +9878,16 @@
   "key": "zé!",
   "text": "zé !",
   "say": "Le son : /ze/ !"
+ },
+ {
+  "key": "ze… é… zé!",
+  "text": "ze… é… zé !",
+  "say": "[calmly] /zː/. /e/. /ze/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: zou!",
@@ -9232,34 +9910,24 @@
   "say": "Le son : /zu/ !"
  },
  {
+  "key": "ze… ou… zou!",
+  "text": "ze… ou… zou !",
+  "say": "[calmly] /zː/. /u/. /zu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "voici le son: de, comme: dé!",
   "text": "Voici le son : de, comme : dé !",
   "say": "Voici le son : /də/, comme : dé !"
  },
  {
-  "key": "de… u… du!",
-  "text": "de… u… du !",
-  "say": "[calmly] /də/. /y/. /dy/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
   "key": "voici le son: ze, comme: zèbre!",
   "text": "Voici le son : ze, comme : zèbre !",
   "say": "Voici le son : /zː/, comme : zèbre !"
- },
- {
-  "key": "ze… o… zo!",
-  "text": "ze… o… zo !",
-  "say": "[calmly] /zː/. /o/. /zo/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "écris le mot: moto!",
@@ -10265,6 +10933,16 @@
   "say": "Le son : /ka/ !"
  },
  {
+  "key": "que… a… ca!",
+  "text": "que… a… ca !",
+  "say": "[calmly] /kə/. /a/. /ka/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: ka!",
   "text": "Touche le bloc qui fait le son : ka !",
   "say": "Touche le bloc qui fait le son : /ka/ !"
@@ -10283,6 +10961,16 @@
   "key": "ka!",
   "text": "ka !",
   "say": "Le son : /ka/ !"
+ },
+ {
+  "key": "que… a… ka!",
+  "text": "que… a… ka !",
+  "say": "[calmly] /kə/. /a/. /ka/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: co!",
@@ -10305,6 +10993,16 @@
   "say": "Le son : /ko/ !"
  },
  {
+  "key": "que… o… co!",
+  "text": "que… o… co !",
+  "say": "[calmly] /kə/. /o/. /ko/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: cou!",
   "text": "Touche le bloc qui fait le son : cou !",
   "say": "Touche le bloc qui fait le son : /ku/ !"
@@ -10323,6 +11021,16 @@
   "key": "cou!",
   "text": "cou !",
   "say": "Le son : /ku/ !"
+ },
+ {
+  "key": "que… ou… cou!",
+  "text": "que… ou… cou !",
+  "say": "[calmly] /kə/. /u/. /ku/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: qui!",
@@ -10345,41 +11053,6 @@
   "say": "Le son : /ki/ !"
  },
  {
-  "key": "voici le son: que, comme: cadeau!",
-  "text": "Voici le son : que, comme : cadeau !",
-  "say": "Voici le son : /kə/, comme : cadeau !"
- },
- {
-  "key": "que… a… ca!",
-  "text": "que… a… ca !",
-  "say": "[calmly] /kə/. /a/. /ka/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "voici le son: que, comme: koala!",
-  "text": "Voici le son : que, comme : koala !",
-  "say": "Voici le son : /kə/, comme : koala !"
- },
- {
-  "key": "que… a… ka!",
-  "text": "que… a… ka !",
-  "say": "[calmly] /kə/. /a/. /ka/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
-  "key": "voici le son: que, comme: quille!",
-  "text": "Voici le son : que, comme : quille !",
-  "say": "Voici le son : /kə/, comme : quille !"
- },
- {
   "key": "que… i… qui!",
   "text": "que… i… qui !",
   "say": "[calmly] /kə/. /i/. /ki/ !",
@@ -10388,6 +11061,21 @@
    16,
    21
   ]
+ },
+ {
+  "key": "voici le son: que, comme: cadeau!",
+  "text": "Voici le son : que, comme : cadeau !",
+  "say": "Voici le son : /kə/, comme : cadeau !"
+ },
+ {
+  "key": "voici le son: que, comme: koala!",
+  "text": "Voici le son : que, comme : koala !",
+  "say": "Voici le son : /kə/, comme : koala !"
+ },
+ {
+  "key": "voici le son: que, comme: quille!",
+  "text": "Voici le son : que, comme : quille !",
+  "say": "Voici le son : /kə/, comme : quille !"
  },
  {
   "key": "touche le bloc qui fait le son: ga!",
@@ -10410,6 +11098,16 @@
   "say": "Le son : /ga/ !"
  },
  {
+  "key": "gue… a… ga!",
+  "text": "gue… a… ga !",
+  "say": "[calmly] /gə/. /a/. /ga/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: go!",
   "text": "Touche le bloc qui fait le son : go !",
   "say": "Touche le bloc qui fait le son : /go/ !"
@@ -10428,6 +11126,16 @@
   "key": "go!",
   "text": "go !",
   "say": "Le son : /go/ !"
+ },
+ {
+  "key": "gue… o… go!",
+  "text": "gue… o… go !",
+  "say": "[calmly] /gə/. /o/. /go/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: gou!",
@@ -10450,6 +11158,16 @@
   "say": "Le son : /gu/ !"
  },
  {
+  "key": "gue… ou… gou!",
+  "text": "gue… ou… gou !",
+  "say": "[calmly] /gə/. /u/. /gu/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "touche le bloc qui fait le son: gui!",
   "text": "Touche le bloc qui fait le son : gui !",
   "say": "Touche le bloc qui fait le son : /gi/ !"
@@ -10468,6 +11186,16 @@
   "key": "gui!",
   "text": "gui !",
   "say": "Le son : /gi/ !"
+ },
+ {
+  "key": "gue… i… gui!",
+  "text": "gue… i… gui !",
+  "say": "[calmly] /gə/. /i/. /gi/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
  },
  {
   "key": "touche le bloc qui fait le son: gué!",
@@ -10490,34 +11218,24 @@
   "say": "Le son : /ge/ !"
  },
  {
+  "key": "gue… é… gué!",
+  "text": "gue… é… gué !",
+  "say": "[calmly] /gə/. /e/. /ge/ !",
+  "marks": [
+   10,
+   16,
+   21
+  ]
+ },
+ {
   "key": "voici le son: gue, comme: gâteau!",
   "text": "Voici le son : gue, comme : gâteau !",
   "say": "Voici le son : /gə/, comme : gâteau !"
  },
  {
-  "key": "gue… o… go!",
-  "text": "gue… o… go !",
-  "say": "[calmly] /gə/. /o/. /go/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
- },
- {
   "key": "voici le son: gue, comme: guitare!",
   "text": "Voici le son : gue, comme : guitare !",
   "say": "Voici le son : /gə/, comme : guitare !"
- },
- {
-  "key": "gue… i… gui!",
-  "text": "gue… i… gui !",
-  "say": "[calmly] /gə/. /i/. /gi/ !",
-  "marks": [
-   10,
-   16,
-   21
-  ]
  },
  {
   "key": "touche le bloc qui fait le son: ce!",
@@ -10680,9 +11398,9 @@
   "say": "Cherche le son : /wɛ̃/."
  },
  {
-  "key": "ouin, comme dans coin.",
-  "text": "ouin, comme dans coin.",
-  "say": "[calmly] /wɛ̃/, comme dans coin."
+  "key": "ouin, comme dans poing.",
+  "text": "ouin, comme dans poing.",
+  "say": "[calmly] /wɛ̃/, comme dans poing."
  },
  {
   "key": "voici le son: hein, comme: pain!",
@@ -10695,9 +11413,9 @@
   "say": "Voici le son : /ɛ̃/, comme : peinture !"
  },
  {
-  "key": "voici le son: ouin, comme: pingouin!",
-  "text": "Voici le son : ouin, comme : pingouin !",
-  "say": "Voici le son : /wɛ̃/, comme : pingouin !"
+  "key": "voici le son: ouin, comme: poing!",
+  "text": "Voici le son : ouin, comme : poing !",
+  "say": "Voici le son : /wɛ̃/, comme : poing !"
  },
  {
   "key": "an, comme dans jambe.",
@@ -10775,11 +11493,6 @@
   "say": "[calmly] /ij/, comme dans fille."
  },
  {
-  "key": "feu, comme dans dauphin.",
-  "text": "feu, comme dans dauphin.",
-  "say": "[calmly] /fə/, comme dans dauphin."
- },
- {
   "key": "touche le bloc qui fait le son: fe!",
   "text": "Touche le bloc qui fait le son : fe !",
   "say": "Touche le bloc qui fait le son : /fə/ !"
@@ -10793,6 +11506,11 @@
   "key": "cherche: fe.",
   "text": "Cherche : fe.",
   "say": "Cherche le son : /fə/."
+ },
+ {
+  "key": "fe, comme dans dauphin.",
+  "text": "fe, comme dans dauphin.",
+  "say": "[calmly] /fə/, comme dans dauphin."
  },
  {
   "key": "fe!",
@@ -18729,28 +19447,28 @@
   "text": "Tu es sur le dix-neuf."
  },
  {
-  "key": "tu avances de un.",
-  "text": "Tu avances de un."
+  "key": "tu avances d'une case.",
+  "text": "Tu avances d'une case."
  },
  {
-  "key": "tu avances de deux.",
-  "text": "Tu avances de deux."
+  "key": "tu avances de deux cases.",
+  "text": "Tu avances de deux cases."
  },
  {
-  "key": "tu avances de trois.",
-  "text": "Tu avances de trois."
+  "key": "tu avances de trois cases.",
+  "text": "Tu avances de trois cases."
  },
  {
-  "key": "tu avances de quatre.",
-  "text": "Tu avances de quatre."
+  "key": "tu avances de quatre cases.",
+  "text": "Tu avances de quatre cases."
  },
  {
-  "key": "tu avances de cinq.",
-  "text": "Tu avances de cinq."
+  "key": "tu avances de cinq cases.",
+  "text": "Tu avances de cinq cases."
  },
  {
-  "key": "tu avances de six.",
-  "text": "Tu avances de six."
+  "key": "tu avances de six cases.",
+  "text": "Tu avances de six cases."
  },
  {
   "key": "le dé dit: un.",

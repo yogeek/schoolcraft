@@ -261,7 +261,7 @@ export function alertsCard(): HTMLElement | null {
       'div',
       { class: 'alert' },
       h('p', {}, h('b', {}, `${ACTIVITY_NAMES[a.activity]}, niveau ${a.level}${name ? ` « ${name} »` : ''}`), ` : plusieurs parties sans le réussir (depuis le ${DAY_FMT(a.day)}).`),
-      h('p', { class: 'muted' }, 'C’est normal : chaque enfant a son rythme. Le jeu propose déjà de revenir un peu en arrière. Vous pouvez aussi faire ensemble, sans écran :'),
+      h('p', { class: 'muted' }, `C’est normal : chaque enfant a son rythme. ${a.level > 1 ? 'Le jeu propose déjà de revenir un peu en arrière. Vous pouvez aussi faire' : 'C’est le tout premier niveau : le mieux est de s’entraîner'} ensemble, sans écran :`),
       h('ul', {}, ...tips.map((t) => h('li', {}, t))),
       seen,
     );

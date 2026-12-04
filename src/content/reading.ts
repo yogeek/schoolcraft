@@ -152,7 +152,7 @@ export const SOUND_E: Item[] = [same('è'), same('ai'), same('ei'), item('é'), 
 /** au, eau (the sound o) and en (the sound an) */
 export const SOUND_O_EN: Item[] = [same('au'), same('eau'), item('o', 'o', undefined, 'o'), same('en'), item('an', 'an', undefined, 'an'), item('ou'), item('on')];
 /** ain, ein (the sound in), oin */
-export const SOUND_IN: Item[] = [same('ain'), item('ein', 'hein', 'comme dans peinture', 'in'), item('in', 'hein', undefined, 'in'), item('oin', 'ouin', 'comme dans coin'), item('oi', 'oua'), item('an'), item('on')];
+export const SOUND_IN: Item[] = [same('ain'), item('ein', 'hein', 'comme dans peinture', 'in'), item('in', 'hein', undefined, 'in'), item('oin', 'ouin', 'comme dans poing'), item('oi', 'oua'), item('an'), item('on')];
 /** m before b and p: am, em, om, im */
 export const SOUND_M: Item[] = [same('am'), item('em', 'an', 'comme dans tempête', 'an'), same('om'), item('im', 'hein', 'comme imprimante', 'in'), item('an', 'an', undefined, 'an'), item('on', 'on', undefined, 'on'), item('in', 'hein', undefined, 'in')];
 
@@ -160,7 +160,7 @@ export const SOUND_M: Item[] = [same('am'), item('em', 'an', 'comme dans tempêt
 export const RARE_SOUNDS: Item[] = [
   item('gn', 'gne', 'comme dans montagne'),
   item('ill', 'ille', 'comme dans fille'),
-  item('ph', 'feu', 'comme dans dauphin', 'f'),
+  item('ph', 'fe', 'comme dans dauphin', 'f'),
   item('f', 'fe', undefined, 'f'),
   item('n', 'ne'),
   item('ch', 'che', 'comme dans chapeau'),
@@ -1092,7 +1092,7 @@ export const READING_LEVELS: ReadingLevel[] = [
   },
   {
     chapter: 5, name: 'ain, ein, oin', intro: 'Des sons écrits avec trois lettres !', items: SOUND_IN, choices: 3, kind: 'sound', teaches: ['ain', 'ein', 'oin'],
-    present: [present('ain', 'ɛ̃', 'hein', 'pain', '🍞'), present('ein', 'ɛ̃', 'hein', 'peinture', '🎨'), present('oin', 'wɛ̃', 'ouin', 'pingouin', '🐧')],
+    present: [present('ain', 'ɛ̃', 'hein', 'pain', '🍞'), present('ein', 'ɛ̃', 'hein', 'peinture', '🎨'), present('oin', 'wɛ̃', 'ouin', 'poing', '✊')],
     learned: 'Tu sais lire : ain, ein, et oin !',
   },
   {
@@ -1132,6 +1132,12 @@ export const V6_READING_MAP: number[] = [0, 1, 2, 3, 8, 9, 10, 12, 15, 16, 17, 1
 export const presentLine = (p: Present): string => `Voici le son : ${p.speak}, comme : ${p.word} !`;
 /** the grapheme put together with a vowel: « fe… a… fa ! » (`said`: how the voice says the syllable) */
 export const blendLine = (p: Present, said: string): string => `${p.speak}… ${VOWEL_SPEAK[p.vowel!] ?? p.vowel}… ${said} !`;
+/** the 2nd clue for a syllable without a key word: its consonant presented in the level, then its
+ * vowel (« fe… i… fi ! »); null when it is not a consonant + vowel of that level */
+export function blendClue(present: Present[] | undefined, it: Item): string | null {
+  const p = present?.find((x) => !VOWEL_SPEAK[x.g] && it.text.startsWith(x.g) && VOWEL_SPEAK[it.text.slice(x.g.length)]);
+  return p ? blendLine({ ...p, vowel: it.text.slice(p.g.length) }, it.speak) : null;
+}
 /** the three answers of a written → oral question, said in turn: « Un : fa. » */
 export const OPTION_NAMES = ['Un', 'Deux', 'Trois'];
 export const optionLine = (i: number, it: Item): string => `${OPTION_NAMES[i]} : ${it.speak}.`;

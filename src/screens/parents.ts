@@ -92,6 +92,7 @@ export function parentGate(onOk: () => void): void {
   });
   const dlg = modal({
     title: 'Espace parents',
+    cls: 'gate-panel',
     body: [h('p', { class: 'gate-q' }, `Combien font ${a}\u00a0×\u00a0${b}\u00a0?`), input, msg],
     actions: [
       { label: 'Annuler' },
@@ -206,6 +207,9 @@ function weekCard(): HTMLElement {
   );
 }
 
+/** The class just chosen, said once the parents area is drawn again. */
+let gradeNote = '';
+
 export function parentsScreen(ctx: Ctx): void {
   markParentsSeen();
   const section = (activity: ActivityId) => {
@@ -244,12 +248,13 @@ export function parentsScreen(ctx: Ctx): void {
   };
 
   // class of the child
-  const gradeInfo = h('span', { class: 'saved', role: 'status' }, '');
+  const gradeInfo = h('span', { class: 'saved', role: 'status' }, gradeNote);
+  gradeNote = '';
   const gradeButtons = (['MS', 'GS', 'CP'] as Grade[]).map((g) => {
     const b = h('button', { class: `btn small${state.settings.grade === g ? ' green' : ''}` }, GRADE_NAMES[g]);
     b.onclick = () => {
-      applyGrade(g);
-      gradeInfo.textContent = '✓ niveaux adaptés';
+      // shown once the area is drawn again
+      gradeNote = applyGrade(g) ? '✓ Niveaux avancés au début de cette classe.' : '✓ Classe enregistrée. Votre enfant est déjà plus loin : ses niveaux ne changent pas.';
       ctx.go('parents');
     };
     return b;

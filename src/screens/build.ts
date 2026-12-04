@@ -19,7 +19,7 @@ export function buildScreen(ctx: Ctx): void {
   const palette = h('div', { class: 'palette' });
   const bub = bubble('Construis ta maison !');
   const cellEls: HTMLElement[][] = [];
-  const instructions = 'Choisis un bloc en bas, puis touche le ciel pour le poser ! Touche un bloc posé pour le reprendre.';
+  const instructions = 'Choisis un bloc, puis touche le ciel pour le poser ! Touche un bloc posé pour le reprendre.';
 
   function renderCell(r: number, c: number): void {
     const cell = cellEls[r][c];

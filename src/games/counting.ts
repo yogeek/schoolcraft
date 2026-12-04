@@ -368,7 +368,7 @@ function raceGame(level: CountLevel): Game {
         }
         if (n !== target) {
           r.miss(sq);
-          await r.say(`Tu es sur ${pos === 0 ? 'le départ' : `le ${W[pos]}`}. Tu avances de ${W[roll]}.`);
+          await r.say(`Tu es sur ${pos === 0 ? 'le départ' : `le ${W[pos]}`}. ${roll === 1 ? "Tu avances d'une case." : `Tu avances de ${W[roll]} cases.`}`);
           if (r.misses >= 3) return shine(r, squares[target]);
           if (r.misses === 1 && r.open()) await r.say('Touche la case où tu arrives.');
           if (r.misses >= 2 && r.open()) {

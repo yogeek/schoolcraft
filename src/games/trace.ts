@@ -117,7 +117,8 @@ export function writingGame(level: WritingLevel): Game {
   let cur: { demo(): Promise<void>; intro: string; model: Model; hide(on: boolean): void; started(): boolean; go(): void } | null = null;
 
   return {
-    praise: level.chars[0].length > 1 ? ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Bien écrit !', 'Bravo !'] : ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Superbe lettre !', 'Bien écrit !', 'Bravo !'],
+    // « Superbe lettre ! » only after a letter (not a digit, nor a word)
+    praise: level.chars[0].length > 1 || level.script === 'dig' ? ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Bien écrit !', 'Bravo !'] : ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Superbe lettre !', 'Bien écrit !', 'Bravo !'],
 
     setup(r: Round): string {
       const char = pickWeighted(level.chars, (c) => `write:${level.script}:${c}`, prev);
@@ -314,20 +315,10 @@ export function writingGame(level: WritingLevel): Game {
       }
 
       // ---------- the child traces
-      view.addEventListener('pointerdown', (e) => {
-        if (!r.open() || demoing || waiting || stroke >= pts.length) return;
-        const p = toBox(e);
-        if (dist(p, pts[stroke][at]) > tol(scale()).start) {
-          nudge();
-          r.bubble(at === 0 && stroke === 0 ? 'Commence au point vert !' : 'Continue au point vert !');
-          // a child who cannot read does not know the green dot matters: say it (not at every touch)
-          if (performance.now() - hinted > 4000) {
-            hinted = performance.now();
-            void r.say(at === 0 && stroke === 0 ? 'Pose ton doigt sur le point vert.' : 'Continue au point vert, et suis le chemin.');
-          }
-          return;
-        }
+      /** the finger starts (or goes on with) the stroke from p */
+      const begin = (e: PointerEvent, p: Pt) => {
         stuck = 0;
+        slid = -1;
         pointer = e.pointerId;
         last = p;
         try {
@@ -338,6 +329,35 @@ export function writingGame(level: WritingLevel): Game {
         movePen(p);
         e.preventDefault();
         if (lens[stroke] < DOT) endStroke(); // the dot of i and j
+      };
+      /** a finger put down away from the dot: it is taken if it slides onto the dot */
+      let slid = -1;
+      view.addEventListener('pointerdown', (e) => {
+        if (!r.open() || demoing || waiting || stroke >= pts.length) return;
+        const p = toBox(e);
+        const near = tol(scale()).start;
+        if (dist(p, pts[stroke][at]) <= near) return begin(e, p);
+        // back at the start of the stroke after a slip: the stroke starts again (a child does that)
+        // (not late in a closed stroke, o or 0, whose start is near its end: that would lose the stroke)
+        if (at > 0 && at < pts[stroke].length * 0.6 && dist(p, pts[stroke][0]) <= near) {
+          at = 0;
+          showInk(stroke, 0);
+          placeMarker();
+          return begin(e, p);
+        }
+        slid = e.pointerId;
+        nudge();
+        r.bubble(at === 0 && stroke === 0 ? 'Commence au point vert !' : 'Continue au point vert !');
+        // a child who cannot read does not know the green dot matters: say it (not at every touch)
+        if (performance.now() - hinted > 4000) {
+          hinted = performance.now();
+          void r.say(at === 0 && stroke === 0 ? 'Pose ton doigt sur le point vert.' : 'Continue au point vert, et suis le chemin.');
+        }
+      });
+      view.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== slid || pointer !== -1 || !r.open() || demoing || waiting || stroke >= pts.length) return;
+        const p = toBox(e);
+        if (dist(p, pts[stroke][at]) <= tol(scale()).start) begin(e, p);
       });
 
       const endStroke = () => {
@@ -428,6 +448,7 @@ export function writingGame(level: WritingLevel): Game {
       });
 
       const lift = (e: PointerEvent) => {
+        if (e.pointerId === slid) slid = -1;
         if (e.pointerId !== pointer) return;
         pointer = -1;
         movePen(null);

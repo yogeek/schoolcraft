@@ -13,6 +13,7 @@ import {
   DECOY_SYLLABLES,
   PIC_WORDS,
   READING_LEVELS,
+  blendClue,
   blendLine,
   finalFound,
   finalQuestion,
@@ -37,7 +38,7 @@ import {
   type Present,
 } from '../../src/content/reading.ts';
 import { CURSIVE_WORDS, LETTER_SPEECH, letterSound, wordDone, wordIntro, WRITING_LEVELS } from '../../src/content/writing.ts';
-import { BLOCK_NAMES } from '../../src/pixel.ts';
+import { BLOCK_NAMES, CHEST_NAMES } from '../../src/pixel.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)); // a Windows path too (pathname gives /D:/…)
@@ -137,10 +138,11 @@ add("Encore un peu d'entraînement et tu réussiras ce niveau !");
 
 // ---------------------------------------------------------------- chest, build, heroes
 const specials = ['brick', 'leaves', 'flower', 'crystal'] as const;
-for (const a of specials) {
-  add(`Des blocs spéciaux pour ta maison : ${BLOCK_NAMES[a]} !`);
-  for (const b of specials) if (a !== b) add(`Des blocs spéciaux pour ta maison : ${BLOCK_NAMES[a]}, et ${BLOCK_NAMES[b]} !`);
-}
+// the chest gives one special type and the next one (screens/chest.ts)
+specials.forEach((a, i) => {
+  add(`Des blocs spéciaux pour ta maison : ${CHEST_NAMES[a]} !`);
+  add(`Des blocs spéciaux pour ta maison : ${CHEST_NAMES[a]} et ${CHEST_NAMES[specials[(i + 1) % specials.length]]} !`);
+});
 add("Et de l'or !");
 for (const name of Object.values(BLOCK_NAMES)) {
   add(cap(name));
@@ -155,7 +157,7 @@ for (const hero of HEROES) {
 }
 // the colouring instructions (a const the scan does not follow); season 2 heroes are coloured with
 // additions, whose sums reuse the Compter clips (screens/heroes.ts)
-add('Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur en bas, puis touche les cases avec le même chiffre.');
+add('Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur, puis touche les cases avec le même chiffre.');
 add('Qui est-ce ? Colorie pour le découvrir ! Chaque couleur a un calcul. Touche les cases avec la réponse !');
 // ---------------------------------------------------------------- the friends' little games
 // (heroGames.ts, games/heroGames.ts, screens/heroGame.ts: templates the scan does not expand)
@@ -322,6 +324,15 @@ for (const level of READING_LEVELS) {
           addSay(`Cherche : ${s}.`, `Cherche le son : ${sound(it)}.`);
           if (it.example) addSay(`${s}, ${it.example}.`, `${sound(it)}, ${it.example}.`);
           else addSay(`${s} !`, `Le son : ${sound(it)} !`);
+          {
+            // the 2nd clue of a syllable: « fe… i… fi ! », said like the presentation's blend
+            const p = level.present?.find((x) => blendClue([x], it));
+            if (p) {
+              const v = it.text.slice(p.g.length);
+              const { say, marks } = sylSay([presentIpa(p), soundIpa(v), soundIpa(it.text)], '', '');
+              addSay(blendClue([p], it)!, `${say.replace(/\.$/, '')} !`, marks);
+            }
+          }
           break;
         case 'decode':
           // three readings said in turn (« Un : fa. »), any item at any place
@@ -475,7 +486,7 @@ each(3, 10, (n) => `Il y avait ${W[n]} blocs.`);
 each(1, 9, (n) => `Il en reste ${W[n]} dehors.`);
 each(1, 9, (n) => (n === 1 ? 'Un caché !' : `${cap(W[n])} cachés !`));
 each(1, 19, (n) => `Tu es sur le ${W[n]}.`);
-each(1, 6, (n) => `Tu avances de ${W[n]}.`);
+each(1, 6, (n) => (n === 1 ? "Tu avances d'une case." : `Tu avances de ${W[n]} cases.`));
 each(1, 6, (n) => `Le dé dit : ${W[n]}.`);
 add('Tu es sur le départ.');
 add('Dix…');

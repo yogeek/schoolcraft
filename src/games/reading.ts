@@ -15,6 +15,7 @@
 // « decode », où elle dit trois lectures possibles : l'enfant choisit celle qui est écrite).
 import { sfx, stopSpeech } from '../audio';
 import {
+  blendClue,
   blendLine,
   decode,
   DECOY_SYLLABLES,
@@ -236,6 +237,8 @@ const statKey = (it: Item) => `snd:${it.text}`;
 /** « o », « au » and « eau » are one sound: a game asks another sound before coming back to it */
 const sameSound = (it: Item) => `snd:${it.group ?? it.text}`;
 
+const READ_ASK = 'Lis le mot, et touche la bonne image.';
+
 function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
   let target: Item = level.items[0];
   let prev: Item | undefined;
@@ -247,11 +250,15 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
   // and the pictures the wrong answers are taken from first, so the child knows every name
   let planned: Item[] = [];
   let pictured: Item[] = [];
+  let readAsked = 0;
 
   function distractors(n: number): Item[] {
     // never another way to write the same sound (o, au, eau): both would be right
     const sound = (i: Item) => i.group ?? i.text;
-    const ok = (i: Item) => i.text !== target.text && sound(i) !== sound(target);
+    const differs = (i: Item) => i.text !== target.text && sound(i) !== sound(target);
+    // nor a block that holds the sound asked (« toi » when the sound is « oi »), when there are enough others
+    const apart = (i: Item) => differs(i) && !(level.kind === 'sound' && i.text.length > target.text.length && i.text.includes(target.text));
+    const ok = level.items.filter(apart).length >= n ? apart : differs;
     const known = pictured.filter(ok);
     // the named pictures first; too few of them (short games): all of them, then others
     const others =
@@ -302,7 +309,11 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
       // the clue: the syllables of the word, or the sound with its word
       if (target.parts && target.parts.length > 1) await r.say(listenLine(target));
       else if (target.example) await r.say(`${target.speak}, ${target.example}.`);
-      else await r.say(seek());
+      else {
+        // a syllable: its consonant, then its vowel (« fe… i… fi ! »)
+        const blend = blendClue(level.present, target);
+        await r.say(blend ?? seek());
+      }
     } else {
       await r.say(`${named(it)} Essaie encore !`);
       if (r.open()) await r.say(seek());
@@ -372,7 +383,9 @@ function choiceGame(level: Extract<ReadingLevel, { items: Item[] }>): Game {
           return r.say(`Touche le mot : ${target.speak} !`);
         default:
           r.bubble('Lis le mot !');
-          return r.say('Lis le mot, et touche la bonne image.');
+          // the level intro has just said it (Lire 19, 26): not twice in a row
+          if (!readAsked++ && level.intro.endsWith(READ_ASK)) return Promise.resolve();
+          return r.say(READ_ASK);
       }
     },
   };

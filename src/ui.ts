@@ -324,10 +324,18 @@ export function installTapFix(): void {
 function keepFocus(): void {
   let last: { el: HTMLElement; label: string; area: string } | null = null;
   let keyboard = false;
+  // the focus ring only for a keyboard: some tablet browsers (Android WebView) draw it on the button
+  // under the finger of the next screen, which gave the answer away
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) keyboard = true;
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) {
+      keyboard = true;
+      document.documentElement.classList.add('kbd');
+    }
   }, true);
-  document.addEventListener('pointerdown', () => (keyboard = false), true);
+  document.addEventListener('pointerdown', () => {
+    keyboard = false;
+    document.documentElement.classList.remove('kbd');
+  }, true);
   const AREAS = '.choices, .stage, .actions, .tiles, .map, .topbar';
   document.addEventListener('focusin', (e) => {
     const el = e.target as HTMLElement | null;

@@ -6,7 +6,7 @@ import { sfx } from '../audio';
 import { burst, heroSVG } from '../heroArt';
 import { openNextGame } from '../heroGames';
 import { ACTIVITY_NAMES } from '../levels';
-import { BLOCK_NAMES, chestSVG, foxSVG } from '../pixel';
+import { CHEST_NAMES, chestSVG, foxSVG } from '../pixel';
 import { ACTIVITIES, mission, save, SPECIAL_BLOCKS, state, type ActivityId, type BlockType } from '../state';
 import { blockImg, bubble, bumpCounter, h, HOUSE_SVG, mascot, reducedMotion, topBar } from '../ui';
 import type { Ctx } from './types';
@@ -68,8 +68,8 @@ export function openChest(ctx: Ctx, then: () => void): void {
       items.append(key, h('span', { class: 'key-friend', html: heroSVG(friend, 'all', 56, 'idle') }));
     }
     done.hidden = false;
-    const names = [...new Set(specials)].map((t) => BLOCK_NAMES[t]);
-    await ctx.say(`Des blocs spéciaux pour ta maison : ${names.join(', et ')} ! Et de l'or !`);
+    const names = [...new Set(specials)].map((t) => CHEST_NAMES[t]);
+    await ctx.say(`Des blocs spéciaux pour ta maison : ${names.join(' et ')} ! Et de l'or !`);
     if (friend && overlay.isConnected && ctx.alive()) await ctx.say(`Et une clé ! ${friend.name} t'a préparé un jeu. Va voir tes amis pour jouer !`);
   };
   art.onclick = () => void open();

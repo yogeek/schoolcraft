@@ -238,7 +238,7 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
     play();
     if ((await ctx.wait(1300)) && open() && !reducedMotion()) burst(art, hero.effect, 12);
     // a friend who just woke up has a little story to tell (listening comprehension)
-    if (isNew && STORIES[hero.id] && open()) tellStory(hero, ctx);
+    if (isNew && STORIES[hero.id] && open()) tellStory(hero, ctx, overlay);
   })();
 }
 
@@ -253,7 +253,7 @@ const ofName = (name: string) => (/^[aeiouyéèh]/i.test(name) ? `d'${name}` : `
  * comprehension). Help grows as in the games: the sentence that holds the answer is told again, then
  * the answer shines. Free: no blocks, no stars; the parents see whether it was understood.
  */
-export function tellStory(hero: Hero, ctx: Ctx): void {
+export function tellStory(hero: Hero, ctx: Ctx, under?: HTMLElement): void {
   const story = STORIES[hero.id];
   if (!story) return;
   const picOf = (w: string) => PIC_WORDS.find((p) => p.word === w)?.pic ?? '?';
@@ -282,12 +282,15 @@ export function tellStory(hero: Hero, ctx: Ctx): void {
     h('div', { class: 'actions' }, close),
   );
   const overlay = h('div', { class: 'overlay hero-overlay story-overlay' }, panel);
+  // told right after « Nouveau héros ! »: that window waits, hidden, and comes back on « Fermer »
+  if (under) under.hidden = true;
   document.body.append(overlay);
   const open = () => overlay.isConnected && ctx.alive();
   close.onclick = () => {
     talk++;
     stopSpeech();
     overlay.remove();
+    if (under) under.hidden = false;
   };
 
   async function tell(): Promise<void> {
@@ -394,7 +397,7 @@ export function colorScreen(ctx: Ctx): void {
   const bub = bubble('Qui est-ce ?');
   const instructions = sums
     ? 'Qui est-ce ? Colorie pour le découvrir ! Chaque couleur a un calcul. Touche les cases avec la réponse !'
-    : 'Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur en bas, puis touche les cases avec le même chiffre.';
+    : 'Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur, puis touche les cases avec le même chiffre.';
 
   function paintCell(c: (typeof cells)[number]): void {
     c.el.style.background = hero!.palette[c.zone].color;

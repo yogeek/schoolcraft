@@ -512,13 +512,13 @@ img.block.mini {
   place-items: center;
 }
 .world-frame {
-  --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 330px) / 8)), 80px);
+  --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 340px) / 8)), 80px);
   border: 4px solid var(--ink);
   box-shadow: 0 6px 0 var(--shadow);
 }
 @supports (height: 100dvh) {
   .world-frame {
-    --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100dvh - 330px) / 8)), 80px);
+    --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100dvh - 340px) / 8)), 80px);
   }
 }
 .world {
@@ -1368,6 +1368,12 @@ button span,
   user-select: text;
   -webkit-user-select: text;
 }
+/* the parents' question sits at the top: the on-screen keyboard covers the bottom half (some
+   tablet browsers do not shrink the page for it), and the « Entrer » button must stay above it */
+.overlay:has(> .gate-panel) {
+  align-items: start;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
 .gate-msg {
   min-height: 1.5em;
   margin: 0;
@@ -1425,8 +1431,11 @@ button span,
   margin: 0 0 16px;
 }
 
-/* ---------- keyboard focus (parents on a computer) ---------- */
+/* ---------- keyboard focus (parents on a computer): only after a key, never after a touch ---------- */
 :focus-visible {
+  outline: none;
+}
+.kbd :focus-visible {
   outline: 4px solid #fff;
   outline-offset: 2px;
   box-shadow: 0 0 0 7px var(--ink);
@@ -3242,6 +3251,11 @@ button span,
   }
   .home .logo {
     font-size: 1.45rem;
+  }
+  /* several children: the avatar sits next to « Parents », so the logo makes room for the counter */
+  .home .topbar:has(.who-btn) .logo {
+    font-size: 1.2rem;
+    letter-spacing: 0;
   }
 }
 
@@ -5884,6 +5898,19 @@ body.spaced .word-card.sentence {
   justify-content: center;
   gap: 10px 12px;
   padding: 4px;
+  /* only the words scroll: the clock, the help and « Partez ! » / « Tout lu ! » stay in view */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.flu-panel {
+  overflow: hidden;
+}
+.flu-head,
+.flu-help,
+.flu-result,
+.flu-panel > .flu-actions {
+  flex: none;
 }
 .flu-word {
   font: inherit;
@@ -6213,11 +6240,11 @@ body.spaced .word-card.sentence {
    touched to place a block) */
 @media (max-height: 700px) {
   .world-frame {
-    --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 290px) / 8)), 80px);
+    --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100vh - 300px) / 8)), 80px);
   }
   @supports (height: 100dvh) {
     .world-frame {
-      --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100dvh - 290px) / 8)), 80px);
+      --cell: clamp(30px, min(calc((100vw - 40px) / var(--cols, 8)), calc((100dvh - 300px) / 8)), 80px);
     }
   }
 }
@@ -6258,4 +6285,30 @@ body.spaced .word-card.sentence {
 .drum.pho-token {
   border-radius: 22px;
   background: #f3e2c0;
+}
+/* the friend's card with three or four buttons (parent mode adds « Colorier »): on a phone or a short
+   window the picture shrinks and the buttons stay on one or two rows, « Fermer » on the screen */
+.hero-panel:has(.actions > :nth-child(3)) .hero-stage svg {
+  width: min(220px, 50vw, 24vh);
+}
+@media (max-width: 420px) {
+  .hero-panel .actions .btn {
+    padding: 8px 12px;
+    font-size: 1.1rem;
+  }
+}
+@media (max-height: 420px) {
+  .hero-panel:has(.actions > :nth-child(3)) {
+    width: min(640px, 100%);
+  }
+  .hero-panel .actions {
+    flex-wrap: nowrap;
+  }
+  .hero-panel .actions .btn {
+    padding: 6px 10px;
+    font-size: 1rem;
+  }
+  .hero-panel:has(.actions > :nth-child(3)) .hero-stage svg {
+    width: min(220px, 18vh);
+  }
 }

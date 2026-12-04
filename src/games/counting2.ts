@@ -759,7 +759,10 @@ export function byTenGame(level: CountLevel): Game {
           // the new tower counted on by ones: « quarante et un, quarante-deux… cinquante »
           r.hold(true);
           await r.say('On compte ensemble !');
-          await r.say(`${cap(nw(target - 10))}…`);
+          // the towers before, by tens (recorded clips: « quarante », not « Quarante… »)
+          rods.slice(0, k - 1).forEach((x) => x.classList.add('glow'));
+          if (k > 1) await r.say(nw(target - 10), { rate: 1 });
+          rods.forEach((x) => x.classList.remove('glow'));
           await countFrom(r, [...rods[k - 1].querySelectorAll('.rod-cell')], target - 9);
           r.hold(false);
           if (r.open()) await r.say('Et après ?');

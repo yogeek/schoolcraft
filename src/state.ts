@@ -212,6 +212,8 @@ export function switchProfile(id: string): void {
   saveProfiles(id);
   try {
     localStorage.removeItem(EXPLORE_KEY); // picking a child leaves the parent mode
+    // the child was just picked (« Qui joue ? », the parents' « Jouer »): home does not ask again
+    sessionStorage.setItem('schoolcraft:who', '1');
   } catch {
     /* ignore */
   }

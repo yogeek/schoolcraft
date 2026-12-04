@@ -144,9 +144,10 @@ export const GRADE_START: Record<Grade, Record<ActivityId, number>> = {
 
 export const GRADE_NAMES: Record<Grade, string> = { MS: 'Moyenne section', GS: 'Grande section', CP: 'CP' };
 
-/** Parents chose the class: move each activity forward to its starting level (never backwards). */
-export function applyGrade(g: Grade): void {
+/** Parents chose the class: move each activity forward to its starting level (never backwards); true when a level moved. */
+export function applyGrade(g: Grade): boolean {
   state.settings.grade = g;
+  let moved = false;
   for (const a of Object.keys(GRADE_START[g]) as ActivityId[]) {
     const l = clamped(a);
     const start = Math.min(GRADE_START[g][a], MAX_LEVEL[a]);
@@ -154,9 +155,12 @@ export function applyGrade(g: Grade): void {
       l.unlocked = start;
       l.current = start;
     }
-    l.frontier = Math.max(l.frontier, Math.min(start, l.unlocked));
+    const frontier = Math.max(l.frontier, Math.min(start, l.unlocked));
+    if (frontier !== l.frontier) moved = true;
+    l.frontier = frontier;
   }
   save();
+  return moved;
 }
 
 /** An earlier level to slip one review question from (one of the last four levels before). */
