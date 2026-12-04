@@ -3,6 +3,7 @@
 // picture shows what the voice says. A box to tick « à revoir », and the list to copy back.
 import { THINGS } from '../content/counting';
 import { foundLine, PIC_WORDS, READING_LEVELS, RIDDLES, type Item, type PicWord } from '../content/reading';
+import { picHTML } from '../emojiFallback';
 import voice from '../voice.json';
 import { voiceKey } from '../voiceKey';
 
@@ -66,7 +67,7 @@ function card(p: Pic): string {
   const others = said(p.word.replace(/…$/, '')).filter((k) => !core.some((c) => voiceKey(c) === k));
   const id = `${p.pic} ${p.word}`;
   return `<article class="card" data-t="${esc(`${p.word} ${[...p.uses].join(' ')}`.toLowerCase())}">
-  <div class="head"><span class="pic">${p.pic}</span><div><h3>${esc(p.word)}</h3><p class="uses">${esc([...p.uses].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · '))}</p></div>
+  <div class="head"><span class="pic">${picHTML(p.pic)}</span><div><h3>${esc(p.word)}</h3><p class="uses">${esc([...p.uses].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · '))}</p></div>
   <label class="flag"><input type="checkbox" data-k="${esc(id)}"> à revoir</label></div>
   ${core.map(clipRow).join('')}
   ${others.length ? `<details><summary>Autres phrases qui le disent (${others.length})</summary>${others.slice(0, 30).map((k) => clipRow(k)).join('')}</details>` : ''}
@@ -80,12 +81,12 @@ function levels(): string {
     if ('words' in level) for (const w of level.words as PicWord[]) list.push({ pic: w.pic, word: w.word });
     if (!list.length) return '';
     return `<div class="level"><h3>Lire ${i + 1} : ${esc(level.name)} <small>(${level.kind}, ${list.length} images)</small></h3>
-    <div class="chips">${list.map((x) => `<button class="chip" data-say="${esc(x.word)}" title="${esc(x.word)}"><span>${x.pic}</span>${esc(x.word)}</button>`).join('')}</div></div>`;
+    <div class="chips">${list.map((x) => `<button class="chip" data-say="${esc(x.word)}" title="${esc(x.word)}"><span>${picHTML(x.pic)}</span>${esc(x.word)}</button>`).join('')}</div></div>`;
   }).join('');
 }
 
 function riddles(): string {
-  return RIDDLES.map((r) => `<div class="riddle"><span class="pic">${r.pic}</span>${clipRow(r.text)}<span class="wrong">fausses : ${r.wrong.join(' ')}</span></div>`).join('');
+  return RIDDLES.map((r) => `<div class="riddle"><span class="pic">${picHTML(r.pic)}</span>${clipRow(r.text)}<span class="wrong">fausses : ${picHTML(r.wrong.join(' '))}</span></div>`).join('');
 }
 
 const all = [...pics.values()].sort((a, b) => a.word.localeCompare(b.word, 'fr'));
@@ -107,7 +108,7 @@ input[type=search]{width:100%;font-size:1rem;padding:10px;box-sizing:border-box;
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .card.bad{outline:3px solid var(--bad)}
 .head{display:flex;align-items:center;gap:10px}.head h3{margin:0}.head>div{flex:1}
-.pic{font-size:56px;line-height:1}.uses{margin:2px 0;color:var(--muted);font-size:.85rem}
+.pic{font-size:56px;line-height:1}.emoji-img{display:inline-block;width:1em;height:1em;vertical-align:-.12em}.uses{margin:2px 0;color:var(--muted);font-size:.85rem}
 .flag{font-size:.85rem;display:flex;align-items:center;gap:4px;min-height:44px}
 .clip{display:flex;align-items:center;gap:8px;padding:2px 0}.clip button{min-width:44px;min-height:40px;font-size:1.1rem}
 .clip.none{color:var(--bad)}details summary{cursor:pointer;color:var(--muted);margin:4px 0;min-height:32px}
@@ -123,7 +124,7 @@ textarea{width:100%;height:70px;box-sizing:border-box}
 document.body.innerHTML = `<h1>Images et voix</h1>
 <p>Chaque image de l'appli, son mot, les niveaux où elle sert, et les clips qui la nomment. Touche ▶ pour écouter. Coche « à revoir » quand l'image ne montre pas ce que dit la voix (ou que la voix dit mal le mot), puis copie la liste en bas.</p>
 <p class="note">${all.length} images. ${missing.length ? `${missing.length} sans clip pour le mot seul : ${missing.map((p) => esc(p.word)).join(', ')}.` : 'Chaque mot a son clip.'}
-${shared.length ? `<br>Même image pour deux mots : ${shared.map(([p, ws]) => `${p} ${esc([...new Set(ws)].join(' / '))}`).join(' ; ')}.` : ''}</p>
+${shared.length ? `<br>Même image pour deux mots : ${shared.map(([p, ws]) => `${picHTML(p)} ${esc([...new Set(ws)].join(' / '))}`).join(' ; ')}.` : ''}</p>
 <input type="search" id="q" placeholder="Chercher un mot ou un niveau (ex. : Lire 12)…">
 <h2>Toutes les images</h2><div class="grid" id="grid">${all.map(card).join('')}</div>
 <h2>Par niveau de Lire</h2><p>Les images de chaque niveau (touche une image pour entendre son nom). L'imagier du début d'un niveau montre celles de la partie qui suit.</p>${levels()}

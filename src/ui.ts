@@ -1,5 +1,6 @@
 // Small DOM helpers shared by every screen.
 import { sfx } from './audio';
+import { withPictures } from './emojiFallback';
 import { blockTexture, BLOCK_NAMES, foxSVG } from './pixel';
 import { COMMON_BLOCKS, save, state, totalBlocks, type BlockType } from './state';
 
@@ -14,7 +15,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(
     else if (k === 'html') el.innerHTML = v;
     else el.setAttribute(k, v);
   }
-  el.append(...children);
+  // an emoji this device cannot draw (🪰, 🪺 on Windows 10, older tablets) becomes a drawing
+  el.append(...children.flatMap((c) => (typeof c === 'string' ? withPictures(c) : [c])));
   return el;
 }
 

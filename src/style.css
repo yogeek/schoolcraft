@@ -6312,3 +6312,11 @@ body.spaced .word-card.sentence {
     width: min(220px, 18vh);
   }
 }
+
+/* a drawing in place of an emoji the device cannot draw (emojiFallback.ts) */
+img.emoji-img {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
