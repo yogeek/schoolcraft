@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { polish, toMp3 } from './polish.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)); // a Windows path too (pathname gives /D:/…)
 const VOICE = 'FvmvwvObRqIHojkEGh5N'; // « Adina », from the ElevenLabs voice library (needs a paid plan)
@@ -136,13 +137,14 @@ async function api(path, init, tries = 5) {
   }
 }
 
-/** PCM 24 kHz → trimmed mono MP3 (silence cut at both ends, a few ms kept; `start: false` keeps the start) */
+/** PCM 24 kHz → trimmed, polished mono MP3 (silence cut at both ends, a few ms kept; `start: false` keeps the start) */
 function encode(pcm, start = true) {
   const trim = 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.04';
   const af = start ? `${trim},areverse,${trim},areverse` : `areverse,${trim},areverse`;
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', 'pipe:0', '-af', af, '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '40k', '-f', 'mp3', 'pipe:1'], { input: pcm, maxBuffer: 64 << 20 });
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', 'pipe:0', '-af', af, '-ac', '1', '-ar', '24000', '-f', 's16le', 'pipe:1'], { input: pcm, maxBuffer: 64 << 20 });
   if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
-  return r.stdout;
+  // a click left at the end cut, a level far from the others brought back, a 15 ms fade (polish.mjs)
+  return toMp3(polish(r.stdout).pcm);
 }
 
 /** the silence before the voice starts, in seconds (same threshold as ffmpeg's -48 dB, 40 ms kept) */
@@ -375,7 +377,7 @@ async function record(line) {
   const old = clips[line.key]?.file;
   if (old && old !== file && existsSync(OUT + old)) unlinkSync(OUT + old);
   writeFileSync(OUT + file, best.mp3);
-  clips[line.key] = { file, text: line.text, sent: best.sent, dur: Math.round(best.dur * 100) / 100, cost: best.cost, sttCost: best.sttCost, stt: best.stt, score: Math.round(best.score * 100) / 100, ...(best.marks ? { marks: best.marks } : {}) };
+  clips[line.key] = { file, text: line.text, sent: best.sent, dur: Math.round(best.dur * 100) / 100, cost: best.cost, sttCost: best.sttCost, stt: best.stt, score: Math.round(best.score * 100) / 100, ...(best.marks ? { marks: best.marks } : {}), polished: true };
   return clips[line.key];
 }
 

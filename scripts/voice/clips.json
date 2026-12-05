@@ -56,13 +56,16 @@
   "score": 1
  },
  "oui!": {
-  "file": "ac72e14b-0d7bd9.mp3",
+  "file": "ac72e14b-2750ff.mp3",
   "text": "Oui !",
   "sent": "[happily] Oui !",
-  "dur": 0.88,
+  "dur": 0.7,
   "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "tu as réessayé, et tu as trouvé!": {
   "file": "965bde9e-dedceb.mp3",
@@ -234,13 +237,16 @@
   "score": 1
  },
  "à toi!": {
-  "file": "458230e1-9b3c2e.mp3",
+  "file": "458230e1-0327fe.mp3",
   "text": "À toi !",
   "sent": "À toi !",
-  "dur": 0.72,
+  "dur": 0.73,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le dé pour le lancer!": {
   "file": "10518901-814a78.mp3",
@@ -262,14 +268,17 @@
   "score": 1
  },
  "compte les places dans la grotte!": {
-  "file": "9cbbdca4-a07536.mp3",
+  "file": "9cbbdca4-a178d3.mp3",
   "text": "Compte les places dans la grotte !",
   "sent": "Compte les places dans la grotte !",
-  "dur": 1.68,
+  "dur": 1.65,
   "cost": 14,
   "sttCost": 1,
   "stt": "Compte les places dans la grotte",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "combien sont cachés?": {
   "file": "19644555-03ac0c.mp3",
@@ -352,13 +361,16 @@
   "score": 1
  },
  "bien lu!": {
-  "file": "7509e001-29a5a4.mp3",
+  "file": "7509e001-3e3354.mp3",
   "text": "Bien lu !",
   "sent": "[happily] Bien lu !",
-  "dur": 1.2,
+  "dur": 0.94,
   "cost": 8,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.7 LUFS → -19.0"
+  ]
  },
  "une tour, c'est dix blocs.": {
   "file": "38c46d65-7dd011.mp3",
@@ -489,14 +501,17 @@
   "score": 1
  },
  "il en manque!": {
-  "file": "720ad6af-eab82d.mp3",
+  "file": "720ad6af-293256.mp3",
   "text": "Il en manque !",
   "sent": "Il en manque !",
-  "dur": 1.2,
+  "dur": 0.96,
   "cost": 6,
   "sttCost": 0,
   "stt": "Il en manque",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.4 LUFS → -19.0"
+  ]
  },
  "c'est trop!": {
   "file": "633a3629-59527d.mp3",
@@ -734,14 +749,17 @@
   "score": 1
  },
  "pose ton doigt sur le point vert, et suis le chemin.": {
-  "file": "b88663ca-8f4e5c.mp3",
+  "file": "b88663ca-b6c33a.mp3",
   "text": "Pose ton doigt sur le point vert, et suis le chemin.",
   "sent": "Pose ton doigt sur le point vert, et suis le chemin.",
-  "dur": 2.96,
+  "dur": 2.97,
   "cost": 21,
   "sttCost": 1,
   "stt": "Pose ton doigt sur le point vert et suis le chemin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "continue au point vert, et suis le chemin.": {
   "file": "071b47cd-ab46b2.mp3",
@@ -804,14 +822,17 @@
   "score": 1
  },
  "tu veux ranger tous les blocs?": {
-  "file": "7e57de0e-e3df82.mp3",
+  "file": "7e57de0e-ee332a.mp3",
   "text": "Tu veux ranger tous les blocs ?",
   "sent": "Tu veux ranger tous les blocs ?",
-  "dur": 1.52,
+  "dur": 1.5,
   "cost": 12,
   "sttCost": 0,
   "stt": "Tu veux ranger tous les blocs ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ta maison va disparaître.": {
   "file": "ffc068cc-aa2c7d.mp3",
@@ -1411,14 +1432,17 @@
   "score": 0.93
  },
  "encore plus de blocs!": {
-  "file": "ea6b0f72-f41a1f.mp3",
+  "file": "ea6b0f72-9c56f3.mp3",
   "text": "Encore plus de blocs !",
   "sent": "Encore plus de blocs !",
-  "dur": 1.92,
+  "dur": 1.7,
   "cost": 9,
   "sttCost": 1,
   "stt": "Encore plus de blocs",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.7 LUFS → -19.0"
+  ]
  },
  "regarde bien les deux tas de blocs.": {
   "file": "2dd3875d-a33bcc.mp3",
@@ -1591,14 +1615,17 @@
   "score": 1
  },
  "tu as gagné 0 bloc!": {
-  "file": "637686c4-f1b255.mp3",
+  "file": "637686c4-cef17c.mp3",
   "text": "Tu as gagné 0 bloc !",
   "sent": "Tu as gagné 0 bloc !",
-  "dur": 1.92,
+  "dur": 1.95,
   "cost": 8,
   "sttCost": 1,
   "stt": "Tu as gagné zéro bloc",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu as gagné 2 blocs!": {
   "file": "dd133fc3-7b1adf.mp3",
@@ -1741,14 +1768,17 @@
   "score": 1
  },
  "et tu passes au niveau 3!": {
-  "file": "82a29484-e48d5e.mp3",
+  "file": "82a29484-58a814.mp3",
   "text": "Et tu passes au niveau 3 !",
   "sent": "Et tu passes au niveau 3 !",
   "dur": 1.6,
   "cost": 10,
   "sttCost": 1,
   "stt": "Et tu passes au niveau trois",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "on passe au niveau 3.": {
   "file": "9579b309-fbf922.mp3",
@@ -1831,14 +1861,17 @@
   "score": 1
  },
  "on passe au niveau 7.": {
-  "file": "156fef2d-dc91d4.mp3",
+  "file": "156fef2d-8d005c.mp3",
   "text": "On passe au niveau 7.",
   "sent": "On passe au niveau 7.",
-  "dur": 1.6,
+  "dur": 1.62,
   "cost": 8,
   "sttCost": 1,
   "stt": "On passe au niveau sept",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "et tu passes au niveau 8!": {
   "file": "a286f067-370908.mp3",
@@ -2111,13 +2144,16 @@
   "score": 1
  },
  "et de l'or!": {
-  "file": "b8d62eb0-b0f5a2.mp3",
+  "file": "b8d62eb0-8f5637.mp3",
   "text": "Et de l'or !",
   "sent": "Et de l'or !",
-  "dur": 1.04,
+  "dur": 0.96,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.8 LUFS → -19.0"
+  ]
  },
  "herbe": {
   "file": "fe8ddcdd-b54063.mp3",
@@ -2148,13 +2184,16 @@
   "score": 0.96
  },
  "bois": {
-  "file": "d1a21af2-b4d9db.mp3",
+  "file": "d1a21af2-71bd6c.mp3",
   "text": "Bois",
   "sent": "Bois.",
-  "dur": 0.8,
+  "dur": 0.82,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu n'as pas encore de blocs de terre.": {
   "file": "1784ffea-a983eb.mp3",
@@ -2290,14 +2329,17 @@
   "score": 1
  },
  "tu n'as pas encore de blocs de fleurs.": {
-  "file": "511fcde1-74b390.mp3",
+  "file": "511fcde1-d808dd.mp3",
   "text": "Tu n'as pas encore de blocs de fleurs.",
   "sent": "Tu n'as pas encore de blocs de fleurs.",
-  "dur": 1.92,
+  "dur": 1.89,
   "cost": 15,
   "sttCost": 1,
   "stt": "Tu n'as pas encore de bloc de fleurs",
-  "score": 0.97
+  "score": 0.97,
+  "polished": [
+   "clic"
+  ]
  },
  "tu n'as pas encore de blocs de cristal.": {
   "file": "322d4276-01f43b.mp3",
@@ -2349,13 +2391,16 @@
   "score": 1
  },
  "le gris.": {
-  "file": "32bedc93-8dbb0d.mp3",
+  "file": "32bedc93-7d3bca.mp3",
   "text": "Le gris.",
   "sent": "Le gris.",
-  "dur": 0.96,
+  "dur": 0.94,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "le beige.": {
   "file": "d191fb5c-520f71.mp3",
@@ -2367,13 +2412,16 @@
   "score": 1
  },
  "le rouge.": {
-  "file": "37c2d7f6-abcf84.mp3",
+  "file": "37c2d7f6-d5d69b.mp3",
   "text": "Le rouge.",
   "sent": "Le rouge.",
-  "dur": 0.96,
+  "dur": 0.95,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu as réveillé flammèche, la petite flamme!": {
   "file": "014f515d-d2c34c.mp3",
@@ -2454,13 +2502,16 @@
   "score": 1
  },
  "le marron.": {
-  "file": "91469159-84e8f4.mp3",
+  "file": "91469159-bde9fd.mp3",
   "text": "Le marron.",
   "sent": "Le marron.",
-  "dur": 0.96,
+  "dur": 0.79,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.9 LUFS → -19.0"
+  ]
  },
  "le rose.": {
   "file": "fe0ab595-45e62d.mp3",
@@ -2668,13 +2719,16 @@
   "score": 1
  },
  "bip bip!": {
-  "file": "ae5f4ab6-e8d5d0.mp3",
+  "file": "ae5f4ab6-cd1d34.mp3",
   "text": "Bip bip !",
   "sent": "Bip bip !",
-  "dur": 0.88,
+  "dur": 0.77,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.1 LUFS → -19.0"
+  ]
  },
  "tu as réveillé robo, le robot!": {
   "file": "ccc50976-e26979.mp3",
@@ -3203,13 +3257,16 @@
   "score": 1
  },
  "loup": {
-  "file": "e22568b1-a08518.mp3",
+  "file": "e22568b1-6784fb.mp3",
   "text": "loup",
   "sent": "loup.",
-  "dur": 0.72,
+  "dur": 0.73,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tape les syllabes du mot: loup!": {
   "file": "ad49fbdc-eb6508.mp3",
@@ -3326,13 +3383,16 @@
   "score": 1
  },
  "fée": {
-  "file": "ba522a20-48678f.mp3",
+  "file": "ba522a20-ca6a53.mp3",
   "text": "fée",
   "sent": "fée.",
-  "dur": 0.72,
+  "dur": 0.48,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.5 LUFS → -25.0"
+  ]
  },
  "tape les syllabes du mot: fée!": {
   "file": "0541e3f7-e55eb1.mp3",
@@ -3402,13 +3462,16 @@
   "score": 1
  },
  "pain": {
-  "file": "88446d95-f693eb.mp3",
+  "file": "88446d95-cf26dc.mp3",
   "text": "pain",
   "sent": "pain.",
-  "dur": 0.88,
+  "dur": 0.94,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.8 LUFS → -25.0"
+  ]
  },
  "tape les syllabes du mot: pain!": {
   "file": "2f94e658-a7b9e2.mp3",
@@ -3430,13 +3493,16 @@
   "score": 1
  },
  "feu": {
-  "file": "b00292d3-155f1f.mp3",
+  "file": "b00292d3-b313fa.mp3",
   "text": "feu",
   "sent": "feu.",
   "dur": 0.72,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tape les syllabes du mot: feu!": {
   "file": "31c7e86a-3ddc7f.mp3",
@@ -3458,13 +3524,16 @@
   "score": 1
  },
  "roi!": {
-  "file": "d00b994c-f90d1b.mp3",
+  "file": "d00b994c-d1213c.mp3",
   "text": "roi !",
   "sent": "roi !",
-  "dur": 0.8,
+  "dur": 0.62,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-15.8 LUFS → -19.0"
+  ]
  },
  "tape les syllabes du mot: roi!": {
   "file": "64748e20-68b2c0.mp3",
@@ -3504,13 +3573,16 @@
   "score": 1
  },
  "lune": {
-  "file": "0103373b-ced1d8.mp3",
+  "file": "0103373b-5084d5.mp3",
   "text": "lune",
   "sent": "lune.",
-  "dur": 0.8,
+  "dur": 0.83,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "vache": {
   "file": "3ecc0dea-4b0933.mp3",
@@ -4030,14 +4102,17 @@
   "score": 1
  },
  "quelle image finit comme: chat?": {
-  "file": "824edd58-0d765a.mp3",
+  "file": "824edd58-9cc036.mp3",
   "text": "Quelle image finit comme : chat ?",
   "sent": "Quelle image finit comme : chat ?",
-  "dur": 2.48,
+  "dur": 2.44,
   "cost": 13,
   "sttCost": 1,
   "stt": "Quelle image finit comme chat ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quelle image finit comme: rat?": {
   "file": "bb097ff9-e7f974.mp3",
@@ -4079,13 +4154,16 @@
   "score": 1
  },
  "écoute: riz.": {
-  "file": "e2e5b00a-9a8d8d.mp3",
+  "file": "e2e5b00a-59c361.mp3",
   "text": "Écoute : riz.",
   "sent": "Écoute : riz.",
-  "dur": 1.52,
+  "dur": 1.42,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.4 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: lit?": {
   "file": "47ff7087-3c131d.mp3",
@@ -4098,13 +4176,16 @@
   "score": 1
  },
  "écoute: dé.": {
-  "file": "1433a829-198c3f.mp3",
+  "file": "1433a829-1a672b.mp3",
   "text": "Écoute : dé.",
   "sent": "Écoute : dé.",
-  "dur": 1.68,
+  "dur": 1.39,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.8 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: riz?": {
   "file": "a1d74a5b-56cf0e.mp3",
@@ -4146,14 +4227,17 @@
   "score": 1
  },
  "écoute: pied.": {
-  "file": "8ca99339-d02355.mp3",
+  "file": "8ca99339-b14e02.mp3",
   "text": "Écoute : pied.",
   "sent": "Écoute : pied.",
-  "dur": 1.76,
+  "dur": 1.51,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute : pied",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.6 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: pied?": {
   "file": "68525358-c8fab4.mp3",
@@ -4166,13 +4250,16 @@
   "score": 1
  },
  "écoute: fée.": {
-  "file": "ae7a2744-88e461.mp3",
+  "file": "ae7a2744-ed1668.mp3",
   "text": "Écoute : fée.",
   "sent": "Écoute : fée.",
-  "dur": 1.6,
+  "dur": 1.44,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-28.8 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: fée?": {
   "file": "c72675c1-65c7c3.mp3",
@@ -4235,14 +4322,17 @@
   "score": 1
  },
  "écoute: pain.": {
-  "file": "25dde1bf-2866f8.mp3",
+  "file": "25dde1bf-957a10.mp3",
   "text": "Écoute : pain.",
   "sent": "Écoute : pain.",
-  "dur": 1.76,
+  "dur": 1.54,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, pain",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.6 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: pain?": {
   "file": "b46297ea-1497bf.mp3",
@@ -4265,24 +4355,30 @@
   "score": 1
  },
  "écoute: bouche.": {
-  "file": "aeaf3aef-484cab.mp3",
+  "file": "aeaf3aef-9b7810.mp3",
   "text": "Écoute : bouche.",
   "sent": "Écoute : bouche.",
-  "dur": 1.84,
+  "dur": 1.68,
   "cost": 6,
   "sttCost": 1,
   "stt": "Écoute, bouche",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.5 LUFS → -25.0"
+  ]
  },
  "écoute: douche.": {
-  "file": "bfecc195-7ee79d.mp3",
+  "file": "bfecc195-703eaf.mp3",
   "text": "Écoute : douche.",
   "sent": "Écoute : douche.",
-  "dur": 1.76,
+  "dur": 1.61,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, douche",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.7 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: bouche?": {
   "file": "80d9c702-5a1db1.mp3",
@@ -4404,14 +4500,17 @@
   "score": 1
  },
  "écoute: bisou.": {
-  "file": "1a63997f-c7beea.mp3",
+  "file": "1a63997f-3406b7.mp3",
   "text": "Écoute : bisou.",
   "sent": "Écoute : bisou.",
-  "dur": 1.68,
+  "dur": 1.51,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute. Bisous",
-  "score": 0.92
+  "score": 0.92,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: bisou?": {
   "file": "74425cb6-5842ab.mp3",
@@ -4604,14 +4703,17 @@
   "score": 1
  },
  "écoute: chapeau.": {
-  "file": "2d747b4c-99ea17.mp3",
+  "file": "2d747b4c-d9e21c.mp3",
   "text": "Écoute : chapeau.",
   "sent": "Écoute : chapeau.",
-  "dur": 1.84,
+  "dur": 1.85,
   "cost": 7,
   "sttCost": 1,
   "stt": "Écoute, chapeau",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quelle image finit comme: chapeau?": {
   "file": "6dbe1249-b65dc5.mp3",
@@ -4784,14 +4886,18 @@
   "score": 1
  },
  "écoute: citron.": {
-  "file": "01337a46-89087c.mp3",
+  "file": "01337a46-199a55.mp3",
   "text": "Écoute : citron.",
   "sent": "Écoute : citron.",
-  "dur": 1.76,
+  "dur": 1.77,
   "cost": 6,
   "sttCost": 1,
   "stt": "Écoute, citron",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic",
+   "-27.4 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: citron?": {
   "file": "a1191123-5c17a8.mp3",
@@ -4974,14 +5080,17 @@
   "score": 1
  },
  "écoute: fusée.": {
-  "file": "f30c8444-07d0a0.mp3",
+  "file": "f30c8444-c7b117.mp3",
   "text": "Écoute : fusée.",
   "sent": "Écoute : fusée.",
-  "dur": 1.68,
+  "dur": 1.69,
   "cost": 6,
   "sttCost": 1,
   "stt": "Écoute : fusée",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quelle image finit comme: raisin?": {
   "file": "ac06f708-6875a8.mp3",
@@ -5004,24 +5113,30 @@
   "score": 1
  },
  "écoute: café.": {
-  "file": "279b27f7-96da9d.mp3",
+  "file": "279b27f7-820119.mp3",
   "text": "Écoute : café.",
   "sent": "Écoute : café.",
-  "dur": 1.6,
+  "dur": 1.54,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, café",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "écoute: bébé.": {
-  "file": "6ca662e3-de0d34.mp3",
+  "file": "6ca662e3-448c31.mp3",
   "text": "Écoute : bébé.",
   "sent": "Écoute : bébé.",
-  "dur": 1.84,
+  "dur": 1.58,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, bébé",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.1 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: bébé?": {
   "file": "341f7e62-b65ba3.mp3",
@@ -5034,14 +5149,17 @@
   "score": 1
  },
  "écoute: serpent.": {
-  "file": "65e4c340-a915ac.mp3",
+  "file": "65e4c340-810549.mp3",
   "text": "Écoute : serpent.",
   "sent": "Écoute : serpent.",
-  "dur": 1.76,
+  "dur": 1.82,
   "cost": 7,
   "sttCost": 1,
   "stt": "Écoute, serpent",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.4 LUFS → -25.0"
+  ]
  },
  "quelle image finit comme: café?": {
   "file": "bf79e2b6-df65d1.mp3",
@@ -5224,14 +5342,17 @@
   "score": 1
  },
  "écoute: cerise.": {
-  "file": "b80e7b68-28a677.mp3",
+  "file": "b80e7b68-0fd83b.mp3",
   "text": "Écoute : cerise.",
   "sent": "Écoute : cerise.",
-  "dur": 1.84,
+  "dur": 1.86,
   "cost": 6,
   "sttCost": 1,
   "stt": "Écoute, Cerise",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quelle image finit comme: cerise?": {
   "file": "6a7ba081-e683e7.mp3",
@@ -6212,14 +6333,17 @@
   "score": 1
  },
  "écoute: tortue.": {
-  "file": "4bededd4-f59adf.mp3",
+  "file": "4bededd4-e90209.mp3",
   "text": "Écoute : tortue.",
   "sent": "Écoute : tortue.",
-  "dur": 1.84,
+  "dur": 1.75,
   "cost": 6,
   "sttCost": 1,
   "stt": "Écoute, tortue",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "quelle image commence comme: tortue?": {
   "file": "774a1024-ffe6e3.mp3",
@@ -6491,14 +6615,17 @@
   "score": 1
  },
  "celui-là, c'est: a.": {
-  "file": "93a3799a-7d050b.mp3",
+  "file": "93a3799a-284fb0.mp3",
   "text": "Celui-là, c'est : a.",
   "sent": "Celui-là, c'est : a.",
-  "dur": 2.08,
+  "dur": 2.1,
   "cost": 8,
   "sttCost": 1,
   "stt": "Celui-là, c'est A",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le bloc qui fait le son: i!": {
   "file": "14e55b84-9ed4d6.mp3",
@@ -6637,13 +6764,16 @@
   "score": 1
  },
  "ma!": {
-  "file": "2ea36c0e-6aba56.mp3",
+  "file": "2ea36c0e-378a36.mp3",
   "text": "ma !",
   "sent": "ma !",
-  "dur": 0.8,
+  "dur": 0.65,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.0 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: é.": {
   "file": "4b265379-576e78.mp3",
@@ -6723,13 +6853,16 @@
   "score": 1
  },
  "mo!": {
-  "file": "a29e127c-4ec8f0.mp3",
+  "file": "a29e127c-0da804.mp3",
   "text": "mo !",
   "sent": "mo !",
-  "dur": 0.8,
+  "dur": 0.6,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.5 LUFS → -19.0"
+  ]
  },
  "cherche: mo.": {
   "file": "5b4e5a77-5805ac.mp3",
@@ -6761,13 +6894,16 @@
   "score": 0.96
  },
  "mu!": {
-  "file": "26854a62-289a19.mp3",
+  "file": "26854a62-d6f6e6.mp3",
   "text": "mu !",
   "sent": "mu !",
-  "dur": 0.96,
+  "dur": 0.58,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.1 LUFS → -19.0"
+  ]
  },
  "cherche: mu.": {
   "file": "7b3f824d-97139e.mp3",
@@ -6789,13 +6925,16 @@
   "score": 1
  },
  "mé!": {
-  "file": "18f330fb-a28813.mp3",
+  "file": "18f330fb-5da800.mp3",
   "text": "mé !",
   "sent": "mé !",
-  "dur": 0.72,
+  "dur": 0.75,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le bloc qui fait le son: mu!": {
   "file": "0744a207-718450.mp3",
@@ -6837,13 +6976,16 @@
   "score": 1
  },
  "la!": {
-  "file": "a560fc6d-28f32e.mp3",
+  "file": "a560fc6d-9f5263.mp3",
   "text": "la !",
   "sent": "la !",
-  "dur": 0.72,
+  "dur": 0.6,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.6 LUFS → -19.0"
+  ]
  },
  "cherche: la.": {
   "file": "e5b436ba-3363c5.mp3",
@@ -6893,13 +7035,16 @@
   "score": 1
  },
  "lo!": {
-  "file": "8151b937-547d9e.mp3",
+  "file": "8151b937-a3d4e4.mp3",
   "text": "lo !",
   "sent": "lo !",
-  "dur": 0.88,
+  "dur": 0.58,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.7 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: li!": {
   "file": "6841ae2c-935fba.mp3",
@@ -6931,13 +7076,16 @@
   "score": 1
  },
  "lu!": {
-  "file": "9d928ca1-7b7678.mp3",
+  "file": "9d928ca1-aada4c.mp3",
   "text": "lu !",
   "sent": "lu !",
-  "dur": 0.8,
+  "dur": 0.53,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.4 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: lo!": {
   "file": "8432cfb6-4f5d98.mp3",
@@ -7017,13 +7165,16 @@
   "score": 1
  },
  "ra!": {
-  "file": "15feca87-37e6e5.mp3",
+  "file": "15feca87-b58305.mp3",
   "text": "ra !",
   "sent": "ra !",
-  "dur": 0.8,
+  "dur": 0.86,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.2 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: lé.": {
   "file": "1d193443-c9ec3a.mp3",
@@ -7411,13 +7562,16 @@
   "score": 0.85
  },
  "pa!": {
-  "file": "16559531-2da584.mp3",
+  "file": "16559531-16864b.mp3",
   "text": "pa !",
   "sent": "pa !",
-  "dur": 0.8,
+  "dur": 0.82,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.7 LUFS → -19.0"
+  ]
  },
  "cherche: pa.": {
   "file": "81237776-6dea00.mp3",
@@ -7449,13 +7603,16 @@
   "score": 0.93
  },
  "pi!": {
-  "file": "a6415d29-1555a4.mp3",
+  "file": "a6415d29-caee12.mp3",
   "text": "pi !",
   "sent": "pi !",
-  "dur": 0.8,
+  "dur": 0.53,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "cherche: pi.": {
   "file": "8136ff2e-17f851.mp3",
@@ -7564,13 +7721,16 @@
   "score": 1
  },
  "pé!": {
-  "file": "95ba7202-8ab794.mp3",
+  "file": "95ba7202-3507ed.mp3",
   "text": "pé !",
   "sent": "pé !",
-  "dur": 0.72,
+  "dur": 0.5,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-15.9 LUFS → -19.0"
+  ]
  },
  "cherche: pé.": {
   "file": "6cc5f5ed-a40c1d.mp3",
@@ -7582,14 +7742,17 @@
   "score": 1
  },
  "celui-là, c'est: pé.": {
-  "file": "33c3a70f-db15e8.mp3",
+  "file": "33c3a70f-c5d80f.mp3",
   "text": "Celui-là, c'est : pé.",
   "sent": "Celui-là, c'est : pé.",
-  "dur": 2.08,
+  "dur": 2.1,
   "cost": 8,
   "sttCost": 1,
   "stt": "Celui-là, c'est P",
-  "score": 0.92
+  "score": 0.92,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le bloc qui fait le son: pé!": {
   "file": "60c0584d-cd9a2b.mp3",
@@ -7602,13 +7765,16 @@
   "score": 0.96
  },
  "ta!": {
-  "file": "dbf797c5-2b2962.mp3",
+  "file": "dbf797c5-32e6a8.mp3",
   "text": "ta !",
   "sent": "ta !",
-  "dur": 0.72,
+  "dur": 0.5,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.7 LUFS → -19.0"
+  ]
  },
  "cherche: ta.": {
   "file": "4ec586a2-7fe65f.mp3",
@@ -7765,13 +7931,16 @@
   "score": 1
  },
  "cherche: té.": {
-  "file": "f9c0f041-bcfa4f.mp3",
+  "file": "f9c0f041-c4e8d8.mp3",
   "text": "Cherche : té.",
   "sent": "Cherche : té.",
-  "dur": 1.52,
+  "dur": 1.54,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "celui-là, c'est: té.": {
   "file": "887c702b-1c2fee.mp3",
@@ -7784,13 +7953,16 @@
   "score": 0.92
  },
  "na!": {
-  "file": "628f6403-1dcee1.mp3",
+  "file": "628f6403-82365a.mp3",
   "text": "na !",
   "sent": "na !",
-  "dur": 0.8,
+  "dur": 0.62,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.9 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: té!": {
   "file": "35bbc3f9-afd6ae.mp3",
@@ -7966,13 +8138,16 @@
   "score": 1
  },
  "va!": {
-  "file": "d926641b-28f11e.mp3",
+  "file": "d926641b-ddae49.mp3",
   "text": "va !",
   "sent": "va !",
-  "dur": 0.72,
+  "dur": 0.58,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.4 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: né.": {
   "file": "446df835-174a9e.mp3",
@@ -8062,13 +8237,16 @@
   "score": 0.96
  },
  "vo!": {
-  "file": "cd21d409-34c185.mp3",
+  "file": "cd21d409-bf27d9.mp3",
   "text": "vo !",
   "sent": "vo !",
-  "dur": 0.8,
+  "dur": 0.65,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.0 LUFS → -19.0"
+  ]
  },
  "cherche: vo.": {
   "file": "d33525fe-1d91cc.mp3",
@@ -8109,13 +8287,16 @@
   "score": 1
  },
  "cherche: vu.": {
-  "file": "534df464-bfe35e.mp3",
+  "file": "534df464-d25ebb.mp3",
   "text": "Cherche : vu.",
   "sent": "Cherche : vu.",
-  "dur": 1.68,
+  "dur": 1.71,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "celui-là, c'est: vu.": {
   "file": "48f75fba-f96277.mp3",
@@ -8410,13 +8591,16 @@
   "score": 1
  },
  "chi!": {
-  "file": "c538a90c-e65259.mp3",
+  "file": "c538a90c-60e6e9.mp3",
   "text": "chi !",
   "sent": "chi !",
-  "dur": 0.8,
+  "dur": 0.6,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.0 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: chi.": {
   "file": "ff2518c5-094ca2.mp3",
@@ -8764,13 +8948,16 @@
   "score": 0.85
  },
  "ba!": {
-  "file": "a5b7c717-51e564.mp3",
+  "file": "a5b7c717-6c6349.mp3",
   "text": "ba !",
   "sent": "ba !",
-  "dur": 0.8,
+  "dur": 0.62,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.5 LUFS → -19.0"
+  ]
  },
  "cherche: ba.": {
   "file": "584be37c-9205be.mp3",
@@ -9438,14 +9625,17 @@
   "score": 1
  },
  "écoute bien: sa.": {
-  "file": "9dfdcb97-b2d508.mp3",
+  "file": "9dfdcb97-7669b9.mp3",
   "text": "Écoute bien : sa.",
   "sent": "Écoute bien : sa.",
-  "dur": 1.84,
+  "dur": 1.58,
   "cost": 7,
   "sttCost": 0,
   "stt": "Écoute bien. Ça",
-  "score": 0.92
+  "score": 0.92,
+  "polished": [
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "écris la syllabe: sa!": {
   "file": "97b6767a-023fc6.mp3",
@@ -9468,14 +9658,17 @@
   "score": 1
  },
  "écoute bien: si.": {
-  "file": "be1185af-c02545.mp3",
+  "file": "be1185af-d4b4b8.mp3",
   "text": "Écoute bien : si.",
   "sent": "Écoute bien : si.",
-  "dur": 1.84,
+  "dur": 1.63,
   "cost": 7,
   "sttCost": 0,
   "stt": "Écoute bien. Si",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.6 LUFS → -25.0"
+  ]
  },
  "écris la syllabe: so!": {
   "file": "7bc554f0-db3c54.mp3",
@@ -9508,24 +9701,30 @@
   "score": 1
  },
  "écoute bien: su.": {
-  "file": "bddfe8e3-425789.mp3",
+  "file": "bddfe8e3-7b081d.mp3",
   "text": "Écoute bien : su.",
   "sent": "Écoute bien : su.",
-  "dur": 1.76,
+  "dur": 1.61,
   "cost": 7,
   "sttCost": 0,
   "stt": "Écoute bien : su",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.9 LUFS → -25.0"
+  ]
  },
  "écoute bien: sé.": {
-  "file": "51dfab8a-382398.mp3",
+  "file": "51dfab8a-d65983.mp3",
   "text": "Écoute bien : sé.",
   "sent": "Écoute bien : sé.",
-  "dur": 1.68,
+  "dur": 1.56,
   "cost": 7,
   "sttCost": 0,
   "stt": "Écoute bien. C",
-  "score": 0.83
+  "score": 0.83,
+  "polished": [
+   "-26.9 LUFS → -25.0"
+  ]
  },
  "écris la syllabe: sé!": {
   "file": "357cfabf-dd84e1.mp3",
@@ -9618,14 +9817,17 @@
   "score": 1
  },
  "cherche: sofa.": {
-  "file": "7a930a0e-94684c.mp3",
+  "file": "7a930a0e-faeed2.mp3",
   "text": "Cherche : sofa.",
   "sent": "Cherche : sofa.",
-  "dur": 1.68,
+  "dur": 1.71,
   "cost": 6,
   "sttCost": 1,
   "stt": "Cherche sofa",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le mot: café!": {
   "file": "cd99d05d-af8f07.mp3",
@@ -9850,10 +10052,10 @@
   ]
  },
  "écoute: bé… bé.": {
-  "file": "893347c7-3e2a9d.mp3",
+  "file": "893347c7-aa2909.mp3",
   "text": "Écoute : bé… bé.",
   "sent": "Écoute : /be/. /be/.",
-  "dur": 2.88,
+  "dur": 2.69,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. B. B",
@@ -9861,6 +10063,9 @@
   "marks": [
    1.25,
    2.4
+  ],
+  "polished": [
+   "-26.4 LUFS → -25.0"
   ]
  },
  "ça, c'est: moto.": {
@@ -9998,10 +10203,10 @@
   "score": 1
  },
  "écoute: fu… sée.": {
-  "file": "6a316810-39d5e8.mp3",
+  "file": "6a316810-8df580.mp3",
   "text": "Écoute : fu… sée.",
   "sent": "Écoute : /fy/. /ze/.",
-  "dur": 2.8,
+  "dur": 2.57,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Fu, zé",
@@ -10009,6 +10214,9 @@
   "marks": [
    1.08,
    2.24
+  ],
+  "polished": [
+   "-27.0 LUFS → -25.0"
   ]
  },
  "écris le mot: vélo!": {
@@ -10451,13 +10659,16 @@
   "score": 0.91
  },
  "mou!": {
-  "file": "24445733-84d973.mp3",
+  "file": "24445733-0c4adb.mp3",
   "text": "mou !",
   "sent": "mou !",
-  "dur": 1.04,
+  "dur": 0.72,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.7 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: mou.": {
   "file": "04bbcc36-a3109f.mp3",
@@ -10666,13 +10877,16 @@
   "score": 1
  },
  "ment!": {
-  "file": "c24aed84-6efdad.mp3",
+  "file": "c24aed84-322aa1.mp3",
   "text": "ment !",
   "sent": "ment !",
-  "dur": 0.88,
+  "dur": 0.58,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.6 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: ment!": {
   "file": "7dd1be15-31baa1.mp3",
@@ -10695,13 +10909,16 @@
   "score": 1
  },
  "lent!": {
-  "file": "a65b036b-6771c5.mp3",
+  "file": "a65b036b-9b8c91.mp3",
   "text": "lent !",
   "sent": "lent !",
-  "dur": 1.12,
+  "dur": 0.79,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.4 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: ment.": {
   "file": "ffbadc15-b86aa9.mp3",
@@ -10744,13 +10961,16 @@
   "score": 1
  },
  "rang!": {
-  "file": "36dc6b46-b32492.mp3",
+  "file": "36dc6b46-ef8f68.mp3",
   "text": "rang !",
   "sent": "rang !",
-  "dur": 0.72,
+  "dur": 0.55,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.5 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: rang.": {
   "file": "0c09bcf3-fd0892.mp3",
@@ -10862,14 +11082,17 @@
   "score": 1
  },
  "cherche: lin.": {
-  "file": "15c05cb4-50f855.mp3",
+  "file": "15c05cb4-b833ae.mp3",
   "text": "Cherche : lin.",
   "sent": "Cherche : lin.",
-  "dur": 1.6,
+  "dur": 1.62,
   "cost": 6,
   "sttCost": 1,
   "stt": "Cherche lin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le bloc qui fait le son: vin!": {
   "file": "e2ad423a-0b9e53.mp3",
@@ -10902,13 +11125,16 @@
   "score": 1
  },
  "moi!": {
-  "file": "4c89baaf-d7aa55.mp3",
+  "file": "4c89baaf-a0e49e.mp3",
   "text": "moi !",
   "sent": "moi !",
-  "dur": 0.8,
+  "dur": 0.58,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-15.2 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: moi!": {
   "file": "ad8ed608-a64e7b.mp3",
@@ -10941,13 +11167,16 @@
   "score": 1
  },
  "toi!": {
-  "file": "107925a2-79ed9c.mp3",
+  "file": "107925a2-7ddcf0.mp3",
   "text": "toi !",
   "sent": "toi !",
-  "dur": 0.8,
+  "dur": 0.53,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.8 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: toi.": {
   "file": "e253ce2f-a9fcd1.mp3",
@@ -11729,14 +11958,17 @@
   "score": 1
  },
  "cherche: dauphin.": {
-  "file": "703b30e6-e1dd9b.mp3",
+  "file": "703b30e6-5ae216.mp3",
   "text": "Cherche : dauphin.",
   "sent": "Cherche : dauphin.",
-  "dur": 1.76,
+  "dur": 1.79,
   "cost": 7,
   "sttCost": 1,
   "stt": "Cherche dauphin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le mot: soleil!": {
   "file": "979ea14b-144d3f.mp3",
@@ -12025,10 +12257,10 @@
   "score": 1
  },
  "écoute: ci… tron.": {
-  "file": "e049117a-d8adfc.mp3",
+  "file": "e049117a-76b8cc.mp3",
   "text": "Écoute : ci… tron.",
   "sent": "Écoute : /si/. /tʁɔ̃/.",
-  "dur": 2.48,
+  "dur": 2.33,
   "cost": 9,
   "sttCost": 1,
   "stt": "Écoute, si tronc",
@@ -12036,6 +12268,9 @@
   "marks": [
    1.16,
    1.96
+  ],
+  "polished": [
+   "-27.7 LUFS → -25.0"
   ]
  },
  "ça, c'est: camion.": {
@@ -12246,14 +12481,17 @@
   "score": 1
  },
  "ça, c'est: dauphin.": {
-  "file": "35a9c027-1c02fe.mp3",
+  "file": "35a9c027-a8b822.mp3",
   "text": "Ça, c'est : dauphin.",
   "sent": "Ça, c'est : dauphin.",
-  "dur": 2,
+  "dur": 2.02,
   "cost": 8,
   "sttCost": 1,
   "stt": "Ça, c'est dauphin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "écoute: pous… sin.": {
   "file": "37cea912-316f7f.mp3",
@@ -12648,14 +12886,17 @@
   "score": 1
  },
  "on dort dedans.": {
-  "file": "0f8601cc-0112d2.mp3",
+  "file": "0f8601cc-679744.mp3",
   "text": "On dort dedans.",
   "sent": "On dort dedans.",
-  "dur": 1.2,
+  "dur": 1.17,
   "cost": 6,
   "sttCost": 0,
   "stt": "On dort dedans",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "elle fait meuh et elle donne du lait.": {
   "file": "7eea6578-8ec88a.mp3",
@@ -12678,14 +12919,17 @@
   "score": 1
  },
  "une syllabe!": {
-  "file": "7be9ad92-7e69ef.mp3",
+  "file": "7be9ad92-4e1cbe.mp3",
   "text": "Une syllabe !",
   "sent": "Une syllabe !",
-  "dur": 1.28,
+  "dur": 1.03,
   "cost": 5,
   "sttCost": 0,
   "stt": "Une syllabe",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "deux syllabes!": {
   "file": "e251e07d-3e1239.mp3",
@@ -12698,14 +12942,18 @@
   "score": 1
  },
  "chat…": {
-  "file": "b5e97f75-e13106.mp3",
+  "file": "b5e97f75-ded422.mp3",
   "text": "chat…",
   "sent": "[calmly] /ʃa/.",
-  "dur": 1.04,
+  "dur": 0.9,
   "cost": 6,
   "sttCost": 0,
   "stt": "Cha.",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic",
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "trois syllabes!": {
   "file": "a4283c32-f62e12.mp3",
@@ -12773,13 +13021,16 @@
   "score": 1
  },
  "nez…": {
-  "file": "22f4edc2-9668e7.mp3",
+  "file": "22f4edc2-14adf9.mp3",
   "text": "nez…",
   "sent": "nez…",
-  "dur": 0.88,
+  "dur": 0.89,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "fée…": {
   "file": "1382605c-f813d2.mp3",
@@ -13052,13 +13303,16 @@
   "score": 1
  },
  "taxi…": {
-  "file": "3db6977f-dd9070.mp3",
+  "file": "3db6977f-bca7c9.mp3",
   "text": "taxi…",
   "sent": "taxi…",
-  "dur": 0.96,
+  "dur": 0.77,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.6 LUFS → -25.0"
+  ]
  },
  "fourmi": {
   "file": "6626e1a3-540bae.mp3",
@@ -13277,13 +13531,16 @@
   "score": 1
  },
  "ballon": {
-  "file": "73d7f12d-d8f504.mp3",
+  "file": "73d7f12d-4f144d.mp3",
   "text": "ballon",
   "sent": "ballon.",
-  "dur": 0.88,
+  "dur": 0.9,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ballon…": {
   "file": "a914edd3-230f98.mp3",
@@ -13477,13 +13734,16 @@
   "score": 1
  },
  "sapin": {
-  "file": "509d4d78-68f2dc.mp3",
+  "file": "509d4d78-44b19c.mp3",
   "text": "sapin",
   "sent": "sapin.",
-  "dur": 0.88,
+  "dur": 0.89,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "sapin…": {
   "file": "02f0a5e4-562e95.mp3",
@@ -13567,22 +13827,28 @@
   "score": 1
  },
  "serpent": {
-  "file": "449aeafc-ec0dfa.mp3",
+  "file": "449aeafc-b6c0d4.mp3",
   "text": "serpent",
   "sent": "serpent.",
-  "dur": 0.96,
+  "dur": 1.01,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "serpent…": {
-  "file": "a14624b8-b0785d.mp3",
+  "file": "a14624b8-86fc53.mp3",
   "text": "serpent…",
   "sent": "serpent…",
-  "dur": 1.12,
+  "dur": 0.86,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.8 LUFS → -25.0"
+  ]
  },
  "canard": {
   "file": "37606bda-8ca73e.mp3",
@@ -13740,13 +14006,16 @@
   "score": 1
  },
  "cerise…": {
-  "file": "d8a80ecc-3b8b0d.mp3",
+  "file": "d8a80ecc-e8ab8d.mp3",
   "text": "cerise…",
   "sent": "cerise…",
   "dur": 1.12,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "valise": {
   "file": "51cf5e83-05c106.mp3",
@@ -13812,13 +14081,16 @@
   "score": 1
  },
  "tortue…": {
-  "file": "a0e1784c-b86456.mp3",
+  "file": "a0e1784c-3cadfa.mp3",
   "text": "tortue…",
   "sent": "tortue…",
-  "dur": 1.04,
+  "dur": 0.84,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.5 LUFS → -25.0"
+  ]
  },
  "tomate": {
   "file": "3fa2f581-43c635.mp3",
@@ -13956,13 +14228,16 @@
   "score": 1
  },
  "tulipe…": {
-  "file": "ac299bea-09a908.mp3",
+  "file": "ac299bea-5b00f3.mp3",
   "text": "tulipe…",
   "sent": "tulipe…",
   "dur": 0.96,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "salade": {
   "file": "5e256e5d-2b4319.mp3",
@@ -14047,14 +14322,17 @@
   "score": 1
  },
  "champignon": {
-  "file": "2a7e7f37-2aa284.mp3",
+  "file": "2a7e7f37-860024.mp3",
   "text": "champignon",
   "sent": "champignon.",
-  "dur": 0.88,
+  "dur": 0.89,
   "cost": 4,
   "sttCost": 0,
   "stt": "Champignon",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "champignon…": {
   "file": "f50bfca1-1522b0.mp3",
@@ -14674,14 +14952,17 @@
   "score": 1
  },
  "sept": {
-  "file": "7679d3e1-a76b3c.mp3",
+  "file": "7679d3e1-63d22f.mp3",
   "text": "sept",
   "sent": "[calmly] /sɛt/.",
-  "dur": 1.12,
+  "dur": 0.74,
   "cost": 6,
   "sttCost": 0,
   "stt": "Sept",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.8 LUFS → -25.0"
+  ]
  },
  "huit": {
   "file": "64b134eb-9452cb.mp3",
@@ -14765,13 +15046,16 @@
   "score": 1
  },
  "dix-sept": {
-  "file": "6d6bc519-395ba5.mp3",
+  "file": "6d6bc519-95e003.mp3",
   "text": "dix-sept",
   "sent": "dix-sept.",
-  "dur": 0.88,
+  "dur": 0.94,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.5 LUFS → -25.0"
+  ]
  },
  "dix-huit": {
   "file": "0ebecca3-c8299b.mp3",
@@ -14810,13 +15094,16 @@
   "score": 1
  },
  "un!": {
-  "file": "97d50fa1-7e13f3.mp3",
+  "file": "97d50fa1-3b6e77.mp3",
   "text": "un !",
   "sent": "un !",
-  "dur": 0.8,
+  "dur": 0.5,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-15.3 LUFS → -19.0"
+  ]
  },
  "deux!": {
   "file": "7638ff62-c0d186.mp3",
@@ -14921,14 +15208,17 @@
   "score": 1
  },
  "ça, c'est le nombre quatre.": {
-  "file": "75654ebc-9f1c6c.mp3",
+  "file": "75654ebc-f9ae8a.mp3",
   "text": "Ça, c'est le nombre quatre.",
   "sent": "Ça, c'est le nombre quatre.",
-  "dur": 2,
+  "dur": 2.03,
   "cost": 11,
   "sttCost": 1,
   "stt": "Ça, c'est le nombre quatre",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est le nombre cinq.": {
   "file": "a92d7889-445b40.mp3",
@@ -15128,24 +15418,30 @@
   "score": 1
  },
  "ce tas a six blocs.": {
-  "file": "bc4f88b7-6d21c3.mp3",
+  "file": "bc4f88b7-2f518a.mp3",
   "text": "Ce tas a six blocs.",
   "sent": "Ce tas a six blocs.",
-  "dur": 1.68,
+  "dur": 1.71,
   "cost": 8,
   "sttCost": 1,
   "stt": "Se tas à six blocs",
-  "score": 0.93
+  "score": 0.93,
+  "polished": [
+   "clic"
+  ]
  },
  "il y a un bloc!": {
-  "file": "8b291fc8-f88380.mp3",
+  "file": "8b291fc8-9cc516.mp3",
   "text": "Il y a un bloc !",
   "sent": "Il y a un bloc !",
-  "dur": 1.36,
+  "dur": 1.03,
   "cost": 6,
   "sttCost": 0,
   "stt": "Il y a un bloc",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-15.6 LUFS → -19.0"
+  ]
  },
  "il y a deux blocs!": {
   "file": "7d60fda2-0e1dc9.mp3",
@@ -15596,14 +15892,17 @@
   "score": 1
  },
  "tu es sur le trois.": {
-  "file": "a39ed8ca-4c75eb.mp3",
+  "file": "a39ed8ca-aa54c3.mp3",
   "text": "Tu es sur le trois.",
   "sent": "Tu es sur le trois.",
-  "dur": 1.36,
+  "dur": 1.38,
   "cost": 8,
   "sttCost": 0,
   "stt": "Tu es sur le trois",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu es sur le quatre.": {
   "file": "385ff26b-d06403.mp3",
@@ -16224,14 +16523,17 @@
   "score": 1
  },
  "sept, c'est plus que quatre!": {
-  "file": "6ec4e253-32ec64.mp3",
+  "file": "6ec4e253-affeed.mp3",
   "text": "sept, c'est plus que quatre !",
   "sent": "sept, c'est plus que quatre !",
-  "dur": 2.24,
+  "dur": 2.27,
   "cost": 12,
   "sttCost": 1,
   "stt": "Sept, c'est plus que quatre",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quatre, c'est moins que sept!": {
   "file": "33391e05-b2b61b.mp3",
@@ -17844,14 +18146,17 @@
   "score": 1
  },
  "combien font: six… plus… deux?": {
-  "file": "fcdfef18-de117e.mp3",
+  "file": "fcdfef18-9da74b.mp3",
   "text": "Combien font : six… plus… deux ?",
   "sent": "Combien font : six… plus… deux ?",
-  "dur": 3.68,
+  "dur": 3.55,
   "cost": 13,
   "sttCost": 1,
   "stt": "Combien font six plus deux ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.5 LUFS → -25.0"
+  ]
  },
  "sept… plus… un… ça fait: huit!": {
   "file": "2a8cdc9c-068b9f.mp3",
@@ -17864,14 +18169,17 @@
   "score": 1
  },
  "combien font: sept… plus… un?": {
-  "file": "78155ca9-ff1eeb.mp3",
+  "file": "78155ca9-860531.mp3",
   "text": "Combien font : sept… plus… un ?",
   "sent": "Combien font : sept… plus… un ?",
-  "dur": 3.44,
+  "dur": 3.34,
   "cost": 12,
   "sttCost": 1,
   "stt": "Combien font sept plus un ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "un… plus… huit… ça fait: neuf!": {
   "file": "6cc5798e-213655.mp3",
@@ -17964,14 +18272,17 @@
   "score": 1
  },
  "combien font: cinq… plus… quatre?": {
-  "file": "0b854701-59e97e.mp3",
+  "file": "0b854701-e1e643.mp3",
   "text": "Combien font : cinq… plus… quatre ?",
   "sent": "Combien font : cinq… plus… quatre ?",
-  "dur": 3.68,
+  "dur": 3.55,
   "cost": 14,
   "sttCost": 1,
   "stt": "Combien font cinq plus quatre ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "six… plus… trois… ça fait: neuf!": {
   "file": "e4d86718-104728.mp3",
@@ -17984,24 +18295,30 @@
   "score": 1
  },
  "combien font: six… plus… trois?": {
-  "file": "b308e9e9-51c989.mp3",
+  "file": "b308e9e9-0445cf.mp3",
   "text": "Combien font : six… plus… trois ?",
   "sent": "Combien font : six… plus… trois ?",
-  "dur": 3.68,
+  "dur": 3.71,
   "cost": 13,
   "sttCost": 1,
   "stt": "Combien font six plus trois ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "combien font: sept… plus… deux?": {
-  "file": "977ee506-b393e5.mp3",
+  "file": "977ee506-b7bc50.mp3",
   "text": "Combien font : sept… plus… deux ?",
   "sent": "Combien font : sept… plus… deux ?",
-  "dur": 3.52,
+  "dur": 3.31,
   "cost": 13,
   "sttCost": 1,
   "stt": "Combien font sept plus deux",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.5 LUFS → -25.0"
+  ]
  },
  "sept… plus… deux… ça fait: neuf!": {
   "file": "327e052b-fe6cb3.mp3",
@@ -18114,14 +18431,17 @@
   "score": 1
  },
  "combien font: cinq… plus… cinq?": {
-  "file": "55971254-b35f97.mp3",
+  "file": "55971254-cb81a1.mp3",
   "text": "Combien font : cinq… plus… cinq ?",
   "sent": "Combien font : cinq… plus… cinq ?",
-  "dur": 3.84,
+  "dur": 3.67,
   "cost": 13,
   "sttCost": 1,
   "stt": "Combien font cinq plus cinq ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "six… plus… quatre… ça fait: dix!": {
   "file": "10154850-849b2f.mp3",
@@ -18144,14 +18464,17 @@
   "score": 1
  },
  "combien font: six… plus… quatre?": {
-  "file": "f0ce9824-f777e8.mp3",
+  "file": "f0ce9824-0856b2.mp3",
   "text": "Combien font : six… plus… quatre ?",
   "sent": "Combien font : six… plus… quatre ?",
-  "dur": 3.76,
+  "dur": 3.62,
   "cost": 14,
   "sttCost": 1,
   "stt": "Combien font six plus quatre ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.1 LUFS → -25.0"
+  ]
  },
  "sept… plus… trois… ça fait: dix!": {
   "file": "b320492d-e49d46.mp3",
@@ -18684,14 +19007,17 @@
   "score": 1
  },
  "pixel a huit bonbons.": {
-  "file": "932459e1-11a97a.mp3",
+  "file": "932459e1-a70254.mp3",
   "text": "Pixel a huit bonbons.",
   "sent": "Pixel a huit bonbons.",
-  "dur": 1.68,
+  "dur": 1.66,
   "cost": 8,
   "sttCost": 1,
   "stt": "Pixel a huit bonbons",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "pixel a neuf bonbons.": {
   "file": "87fe7af1-e40d2b.mp3",
@@ -18834,14 +19160,17 @@
   "score": 1
  },
  "pixel a six ballons.": {
-  "file": "00e82d19-2cc188.mp3",
+  "file": "00e82d19-f51c4d.mp3",
   "text": "Pixel a six ballons.",
   "sent": "Pixel a six ballons.",
   "dur": 1.6,
   "cost": 8,
   "sttCost": 0,
   "stt": "Pixel a six ballons",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "pixel a sept ballons.": {
   "file": "8356e411-6d4c1f.mp3",
@@ -19284,14 +19613,17 @@
   "score": 1
  },
  "pixel a huit carottes.": {
-  "file": "c397f749-86c1a0.mp3",
+  "file": "c397f749-96b5bf.mp3",
   "text": "Pixel a huit carottes.",
   "sent": "Pixel a huit carottes.",
-  "dur": 1.76,
+  "dur": 1.73,
   "cost": 9,
   "sttCost": 1,
   "stt": "Pixel a huit carottes",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "pixel a neuf carottes.": {
   "file": "e79e39d9-b3f43d.mp3",
@@ -19934,14 +20266,17 @@
   "score": 1
  },
  "regarde encore!": {
-  "file": "c4755962-a978d9.mp3",
+  "file": "c4755962-c82e3b.mp3",
   "text": "Regarde encore !",
   "sent": "Regarde encore !",
-  "dur": 1.28,
+  "dur": 1.06,
   "cost": 6,
   "sttCost": 0,
   "stt": "Regarde encore",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "touche la case où tu arrives.": {
   "file": "77ca9688-4f955c.mp3",
@@ -20023,14 +20358,17 @@
   "score": 1
  },
  "lis encore le mot!": {
-  "file": "d1c816f3-209db1.mp3",
+  "file": "d1c816f3-e72998.mp3",
   "text": "Lis encore le mot !",
   "sent": "Lis encore le mot !",
-  "dur": 1.36,
+  "dur": 1.1,
   "cost": 8,
   "sttCost": 0,
   "stt": "Lis encore le mot",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.8 LUFS → -19.0"
+  ]
  },
  "tu as fini l'aventure du jour!": {
   "file": "9240f263-4c29dc.mp3",
@@ -20899,14 +21237,17 @@
   ]
  },
  "construis le mot: salami!": {
-  "file": "6f644f16-a31862.mp3",
+  "file": "6f644f16-b857ba.mp3",
   "text": "Construis le mot : salami !",
   "sent": "Construis le mot : salami !",
-  "dur": 2.24,
+  "dur": 2.22,
   "cost": 11,
   "sttCost": 1,
   "stt": "Construit le mot salami",
-  "score": 0.95
+  "score": 0.95,
+  "polished": [
+   "clic"
+  ]
  },
  "écoute: lo… to.": {
   "file": "e0a27ccf-ca6c35.mp3",
@@ -21052,31 +21393,40 @@
   ]
  },
  "ça, c'est: fil.": {
-  "file": "98eaebd5-029c2b.mp3",
+  "file": "98eaebd5-801317.mp3",
   "text": "Ça, c'est : fil.",
   "sent": "Ça, c'est : fil.",
-  "dur": 1.92,
+  "dur": 1.96,
   "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "écoute: fil.": {
-  "file": "0884d3e0-190a78.mp3",
+  "file": "0884d3e0-809960.mp3",
   "text": "Écoute : fil.",
   "sent": "Écoute : fil.",
-  "dur": 1.68,
+  "dur": 1.58,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.0 LUFS → -25.0"
+  ]
  },
  "écoute: bus.": {
-  "file": "4cd8cb63-37876c.mp3",
+  "file": "4cd8cb63-6b6d60.mp3",
   "text": "Écoute : bus.",
   "sent": "Écoute : bus.",
-  "dur": 1.76,
+  "dur": 1.63,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-28.2 LUFS → -25.0"
+  ]
  },
  "écris le mot: puma!": {
   "file": "a6a65eb7-10ad30.mp3",
@@ -21587,10 +21937,10 @@
   "score": 1
  },
  "écoute: sa… pin.": {
-  "file": "948d21f4-cb7172.mp3",
+  "file": "948d21f4-3a8e9e.mp3",
   "text": "Écoute : sa… pin.",
   "sent": "Écoute : /sa/. /pɛ̃/.",
-  "dur": 2.32,
+  "dur": 2.18,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Ça, pain",
@@ -21598,6 +21948,9 @@
   "marks": [
    1.16,
    1.88
+  ],
+  "polished": [
+   "-26.2 LUFS → -25.0"
   ]
  },
  "écoute: pan… da.": {
@@ -21809,13 +22162,16 @@
   "score": 1
  },
  "ca!": {
-  "file": "31749fb8-94be38.mp3",
+  "file": "31749fb8-25d433.mp3",
   "text": "ca !",
   "sent": "ca !",
-  "dur": 0.64,
+  "dur": 0.53,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.7 LUFS → -19.0"
+  ]
  },
  "cherche: ca.": {
   "file": "6d6a319b-d2db12.mp3",
@@ -21828,13 +22184,16 @@
   "score": 1
  },
  "ka!": {
-  "file": "a80b9fd0-54c146.mp3",
+  "file": "a80b9fd0-7d85d3.mp3",
   "text": "ka !",
   "sent": "ka !",
-  "dur": 0.8,
+  "dur": 0.53,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.6 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: ca!": {
   "file": "55aa7951-907fb9.mp3",
@@ -21954,13 +22313,16 @@
   "score": 1
  },
  "ga!": {
-  "file": "f716a24c-ac1465.mp3",
+  "file": "f716a24c-160309.mp3",
   "text": "ga !",
   "sent": "ga !",
-  "dur": 0.8,
+  "dur": 0.6,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "cherche: ga.": {
   "file": "bb0d0a47-83afc6.mp3",
@@ -22137,14 +22499,17 @@
   "score": 1
  },
  "celui-là, c'est: ce.": {
-  "file": "d9fb7d85-2fbdac.mp3",
+  "file": "d9fb7d85-9b9edd.mp3",
   "text": "Celui-là, c'est : ce.",
   "sent": "Celui-là, c'est : ce.",
-  "dur": 2.16,
+  "dur": 2.2,
   "cost": 8,
   "sttCost": 1,
   "stt": "Celui-là, c'est ce",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça!": {
   "file": "c8784511-fbedcc.mp3",
@@ -22300,14 +22665,17 @@
   "score": 1
  },
  "è, comme dans lait.": {
-  "file": "3b0909d3-1d9fbc.mp3",
+  "file": "3b0909d3-20109d.mp3",
   "text": "è, comme dans lait.",
   "sent": "è, comme dans lait.",
-  "dur": 1.92,
+  "dur": 1.95,
   "cost": 8,
   "sttCost": 1,
   "stt": "\"È\", comme dans \"lait\".",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "è, comme dans baleine.": {
   "file": "817700db-d3165c.mp3",
@@ -22470,14 +22838,17 @@
   "score": 1
  },
  "celui-là, c'est: ouin.": {
-  "file": "3c1baca8-eca975.mp3",
+  "file": "3c1baca8-a47623.mp3",
   "text": "Celui-là, c'est : ouin.",
   "sent": "Celui-là, c'est le son : /wɛ̃/.",
   "dur": 2.56,
   "cost": 12,
   "sttCost": 1,
   "stt": "Celui-là, c'est le son ouin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cherche: ouin.": {
   "file": "f5433496-ba0b0b.mp3",
@@ -22670,14 +23041,17 @@
   "score": 1
  },
  "cherche: fusée.": {
-  "file": "55c5f45c-c399d9.mp3",
+  "file": "55c5f45c-61768a.mp3",
   "text": "Cherche : fusée.",
   "sent": "Cherche : fusée.",
-  "dur": 1.92,
+  "dur": 1.95,
   "cost": 6,
   "sttCost": 1,
   "stt": "Cherche : fusée",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le mot: carotte!": {
   "file": "03c5d4c1-058f14.mp3",
@@ -23272,14 +23646,17 @@
   "score": 1
  },
  "ça, c'est: quille.": {
-  "file": "caf290c8-d02dde.mp3",
+  "file": "caf290c8-05b29f.mp3",
   "text": "Ça, c'est : quille.",
   "sent": "Ça, c'est : /kij/.",
-  "dur": 2.08,
+  "dur": 2.09,
   "cost": 7,
   "sttCost": 1,
   "stt": "Ça, c'est qui ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est: voiture.": {
   "file": "3d466d8c-bf17aa.mp3",
@@ -23302,14 +23679,17 @@
   "score": 1
  },
  "écris le mot: cadeau!": {
-  "file": "b642a077-68a780.mp3",
+  "file": "b642a077-c09d42.mp3",
   "text": "Écris le mot : cadeau !",
   "sent": "Écris le mot : cadeau !",
-  "dur": 1.84,
+  "dur": 1.86,
   "cost": 9,
   "sttCost": 1,
   "stt": "Écris le mot cadeau",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "écoute bien: cadeau.": {
   "file": "4e6f7544-cb9f68.mp3",
@@ -23512,13 +23892,16 @@
   "score": 1
  },
  "bra!": {
-  "file": "37689227-741604.mp3",
+  "file": "37689227-b9dc7c.mp3",
   "text": "bra !",
   "sent": "bra !",
-  "dur": 0.8,
+  "dur": 0.67,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.5 LUFS → -19.0"
+  ]
  },
  "écoute bien: couteau.": {
   "file": "b1767fd5-90be79.mp3",
@@ -23600,13 +23983,16 @@
   "score": 0.91
  },
  "cra!": {
-  "file": "51401136-6acca8.mp3",
+  "file": "51401136-dea982.mp3",
   "text": "cra !",
   "sent": "cra !",
-  "dur": 0.8,
+  "dur": 0.65,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: cra!": {
   "file": "b0dcbb09-8bc3ca.mp3",
@@ -23679,13 +24065,16 @@
   "score": 0.91
  },
  "dra!": {
-  "file": "fe8c7b75-dc9500.mp3",
+  "file": "fe8c7b75-826639.mp3",
   "text": "dra !",
   "sent": "dra !",
-  "dur": 0.8,
+  "dur": 0.7,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.8 LUFS → -19.0"
+  ]
  },
  "celui-là, c'est: dra.": {
   "file": "e7048a14-1f5399.mp3",
@@ -23815,14 +24204,17 @@
   "score": 1
  },
  "celui-là, c'est: gra.": {
-  "file": "2f9d9bf7-f9307d.mp3",
+  "file": "2f9d9bf7-495b4f.mp3",
   "text": "Celui-là, c'est : gra.",
   "sent": "Celui-là, c'est : gra.",
-  "dur": 2.16,
+  "dur": 2.19,
   "cost": 9,
   "sttCost": 1,
   "stt": "Celui-là, c'est gras",
-  "score": 0.93
+  "score": 0.93,
+  "polished": [
+   "clic"
+  ]
  },
  "cherche: gra.": {
   "file": "3a619e21-6a4c32.mp3",
@@ -23933,13 +24325,16 @@
   "score": 1
  },
  "tra!": {
-  "file": "9180e025-bf9c01.mp3",
+  "file": "9180e025-aa14fd.mp3",
   "text": "tra !",
   "sent": "tra !",
-  "dur": 0.72,
+  "dur": 0.62,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.5 LUFS → -19.0"
+  ]
  },
  "cherche: pri.": {
   "file": "fa0ab77e-1634f6.mp3",
@@ -24258,13 +24653,16 @@
   "score": 1
  },
  "gla!": {
-  "file": "2c5a5864-6cfa00.mp3",
+  "file": "2c5a5864-a5e122.mp3",
   "text": "gla !",
   "sent": "gla !",
-  "dur": 0.88,
+  "dur": 0.62,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.5 LUFS → -19.0"
+  ]
  },
  "touche le bloc qui fait le son: gla!": {
   "file": "fe66186f-b696d8.mp3",
@@ -24903,13 +25301,16 @@
   "score": 1
  },
  "écoute: clé.": {
-  "file": "142fae32-dd5be6.mp3",
+  "file": "142fae32-b471a3.mp3",
   "text": "Écoute : clé.",
   "sent": "Écoute : clé.",
-  "dur": 1.68,
+  "dur": 1.44,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.1 LUFS → -25.0"
+  ]
  },
  "ça, c'est: clé.": {
   "file": "6f458ca5-e83c4b.mp3",
@@ -24961,14 +25362,17 @@
   "score": 1
  },
  "écoute: train.": {
-  "file": "eefbee2b-799762.mp3",
+  "file": "eefbee2b-72c9bc.mp3",
   "text": "Écoute : train.",
   "sent": "Écoute : train.",
-  "dur": 1.6,
+  "dur": 1.46,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute : train",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.7 LUFS → -25.0"
+  ]
  },
  "ça, c'est: grenouille.": {
   "file": "f7c945ec-a5555d.mp3",
@@ -25468,22 +25872,28 @@
   "score": 1
  },
  "le rat!": {
-  "file": "f30ef070-04abb6.mp3",
+  "file": "f30ef070-1a45d9.mp3",
   "text": "Le rat !",
   "sent": "Le rat !",
-  "dur": 0.96,
+  "dur": 0.77,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.3 LUFS → -19.0"
+  ]
  },
  "le loup!": {
-  "file": "9788697d-7859f3.mp3",
+  "file": "9788697d-58938c.mp3",
   "text": "Le loup !",
   "sent": "Le loup !",
-  "dur": 0.88,
+  "dur": 0.94,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "le chat!": {
   "file": "57457c33-1ec204.mp3",
@@ -25513,31 +25923,40 @@
   "score": 1
  },
  "le riz!": {
-  "file": "e5beb8a2-0f7e82.mp3",
+  "file": "e5beb8a2-a305f7.mp3",
   "text": "Le riz !",
   "sent": "Le riz !",
-  "dur": 0.96,
+  "dur": 0.72,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.3 LUFS → -19.0"
+  ]
  },
  "le nez!": {
-  "file": "9841830a-e0ee55.mp3",
+  "file": "9841830a-ca65e9.mp3",
   "text": "Le nez !",
   "sent": "Le nez !",
-  "dur": 0.88,
+  "dur": 0.77,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.3 LUFS → -19.0"
+  ]
  },
  "le pied!": {
-  "file": "a7b26903-62a621.mp3",
+  "file": "a7b26903-b28913.mp3",
   "text": "Le pied !",
   "sent": "Le pied !",
-  "dur": 1.12,
+  "dur": 1.11,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "la fée!": {
   "file": "713916c6-01db96.mp3",
@@ -25558,13 +25977,16 @@
   "score": 1
  },
  "la main!": {
-  "file": "1c9542f6-a4d9bc.mp3",
+  "file": "1c9542f6-247e5f.mp3",
   "text": "La main !",
   "sent": "La main !",
-  "dur": 0.88,
+  "dur": 0.67,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.2 LUFS → -19.0"
+  ]
  },
  "le gant!": {
   "file": "0af51327-1bd3bf.mp3",
@@ -25630,13 +26052,16 @@
   "score": 1
  },
  "la lune!": {
-  "file": "ff05cb97-67ddae.mp3",
+  "file": "ff05cb97-7fb922.mp3",
   "text": "La lune !",
   "sent": "La lune !",
-  "dur": 1.04,
+  "dur": 0.86,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.6 LUFS → -19.0"
+  ]
  },
  "la vache!": {
   "file": "0c7744c6-a678b6.mp3",
@@ -27489,13 +27914,16 @@
   ]
  },
  "la mouche!": {
-  "file": "a7778f94-ae0e6e.mp3",
+  "file": "a7778f94-8ee2e2.mp3",
   "text": "La mouche !",
   "sent": "La mouche !",
-  "dur": 1.04,
+  "dur": 1.05,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "la loupe!": {
   "file": "cf17d04c-1ff094.mp3",
@@ -28186,14 +28614,17 @@
   "score": 1
  },
  "écoute: dans.": {
-  "file": "1ef590ef-0599b4.mp3",
+  "file": "1ef590ef-a18050.mp3",
   "text": "Écoute : dans.",
   "sent": "Écoute : /dɑ̃/.",
-  "dur": 1.68,
+  "dur": 1.39,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, dans",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.2 LUFS → -25.0"
+  ]
  },
  "écoute: elle.": {
   "file": "a3a8dbdd-047c67.mp3",
@@ -28206,14 +28637,17 @@
   "score": 1
  },
  "écoute: sur.": {
-  "file": "b7e68957-ba2e7e.mp3",
+  "file": "b7e68957-853693.mp3",
   "text": "Écoute : sur.",
   "sent": "Écoute : /syʁ/.",
-  "dur": 1.76,
+  "dur": 1.56,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, sûr",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.4 LUFS → -25.0"
+  ]
  },
  "écoute: avec.": {
   "file": "fc5cb87a-6a0a35.mp3",
@@ -28246,24 +28680,30 @@
   "score": 1
  },
  "écoute: des.": {
-  "file": "253bad39-a795ce.mp3",
+  "file": "253bad39-5bd97a.mp3",
   "text": "Écoute : des.",
   "sent": "Écoute : /de/.",
-  "dur": 1.52,
+  "dur": 1.42,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, D",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "écoute: du.": {
-  "file": "04087e96-dc883b.mp3",
+  "file": "04087e96-5c0534.mp3",
   "text": "Écoute : du.",
   "sent": "Écoute : /dy/.",
-  "dur": 1.68,
+  "dur": 1.49,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute, du",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.0 LUFS → -25.0"
+  ]
  },
  "écoute: pour.": {
   "file": "24a3720d-c4c959.mp3",
@@ -28338,10 +28778,10 @@
   ]
  },
  "écoute: ki… wi.": {
-  "file": "0504d36b-a62557.mp3",
+  "file": "0504d36b-1c2951.mp3",
   "text": "Écoute : ki… wi.",
   "sent": "Écoute : /ki/. /wi/.",
-  "dur": 2.4,
+  "dur": 2.28,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Qui? Oui",
@@ -28349,6 +28789,9 @@
   "marks": [
    1.12,
    1.96
+  ],
+  "polished": [
+   "-26.1 LUFS → -25.0"
   ]
  },
  "écoute: oi… zo.": {
@@ -28422,10 +28865,10 @@
   ]
  },
  "écoute: pou… ssin.": {
-  "file": "29cb26b2-f261cb.mp3",
+  "file": "29cb26b2-c31c4a.mp3",
   "text": "Écoute : pou… ssin.",
   "sent": "Écoute : /pu/. /sɛ̃/.",
-  "dur": 2.56,
+  "dur": 2.3,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Pouh, sein",
@@ -28433,6 +28876,9 @@
   "marks": [
    1.09,
    1.96
+  ],
+  "polished": [
+   "-26.4 LUFS → -25.0"
   ]
  },
  "écoute: dau… fin.": {
@@ -28478,10 +28924,10 @@
   ]
  },
  "écoute: fu… zée.": {
-  "file": "21c530af-ea25d6.mp3",
+  "file": "21c530af-65e6f9.mp3",
   "text": "Écoute : fu… zée.",
   "sent": "Écoute : /fy/. /ze/.",
-  "dur": 2.8,
+  "dur": 2.57,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Fusée",
@@ -28489,6 +28935,9 @@
   "marks": [
    1.16,
    2.16
+  ],
+  "polished": [
+   "-27.3 LUFS → -25.0"
   ]
  },
  "écoute: o… mar.": {
@@ -28720,24 +29169,30 @@
   "score": 1
  },
  "tu as bien travaillé aujourd'hui!": {
-  "file": "af8a0d17-febc37.mp3",
+  "file": "af8a0d17-fbeb79.mp3",
   "text": "Tu as bien travaillé aujourd'hui !",
   "sent": "Tu as bien travaillé aujourd'hui !",
-  "dur": 1.92,
+  "dur": 1.86,
   "cost": 14,
   "sttCost": 1,
   "stt": "Tu as bien travaillé aujourd'hui",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tes étoiles réveillent un ami!": {
-  "file": "2f6b51cb-7d9e41.mp3",
+  "file": "2f6b51cb-552fe8.mp3",
   "text": "Tes étoiles réveillent un ami !",
   "sent": "Tes étoiles réveillent un ami !",
-  "dur": 1.92,
+  "dur": 1.7,
   "cost": 12,
   "sttCost": 1,
   "stt": "Tes étoiles réveillent un ami",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.8 LUFS → -19.0"
+  ]
  },
  "encore une étoile, et un ami se réveille!": {
   "file": "9bb4daf9-5ac23c.mp3",
@@ -28820,14 +29275,17 @@
   "score": 1
  },
  "construis une tour de trois blocs!": {
-  "file": "bf1a3cdb-7bfd52.mp3",
+  "file": "bf1a3cdb-501007.mp3",
   "text": "Construis une tour de trois blocs !",
   "sent": "Construis une tour de trois blocs !",
-  "dur": 2.16,
+  "dur": 2.13,
   "cost": 14,
   "sttCost": 1,
   "stt": "Construit une tour de trois blocs",
-  "score": 0.96
+  "score": 0.96,
+  "polished": [
+   "clic"
+  ]
  },
  "il en faut trois.": {
   "file": "534a3d90-7c4c98.mp3",
@@ -29608,14 +30066,17 @@
   "score": 1
  },
  "ça fait combien?": {
-  "file": "9eee996e-b6c076.mp3",
+  "file": "9eee996e-0e702c.mp3",
   "text": "Ça fait combien ?",
   "sent": "Ça fait combien ?",
-  "dur": 1.12,
+  "dur": 1.13,
   "cost": 7,
   "sttCost": 0,
   "stt": "Ça fait combien?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "un bloc, et encore un.": {
   "file": "613ad47a-d4bd8e.mp3",
@@ -30604,14 +31065,17 @@
   "score": 1
  },
  "attrape la lettre: euh!": {
-  "file": "9b5a536e-c56c76.mp3",
+  "file": "9b5a536e-27338b.mp3",
   "text": "Attrape la lettre : euh !",
   "sent": "Attrape la lettre : /ə/ !",
-  "dur": 1.84,
+  "dur": 1.86,
   "cost": 10,
   "sttCost": 1,
   "stt": "Attrape la lettre E",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est la lettre: euh.": {
   "file": "7771bdf1-568484.mp3",
@@ -31084,14 +31548,17 @@
   "score": 1
  },
  "trois bougies allumées!": {
-  "file": "58800576-08340b.mp3",
+  "file": "58800576-f2d630.mp3",
   "text": "Trois bougies allumées !",
   "sent": "Trois bougies allumées !",
-  "dur": 1.68,
+  "dur": 1.42,
   "cost": 10,
   "sttCost": 0,
   "stt": "Trois bougies allumées",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.8 LUFS → -19.0"
+  ]
  },
  "allume quatre bougies!": {
   "file": "60326052-052515.mp3",
@@ -31194,14 +31661,17 @@
   "score": 1
  },
  "huit bougies allumées!": {
-  "file": "a6e45b5b-03d7ed.mp3",
+  "file": "a6e45b5b-71b26f.mp3",
   "text": "Huit bougies allumées !",
   "sent": "Huit bougies allumées !",
-  "dur": 1.6,
+  "dur": 1.44,
   "cost": 9,
   "sttCost": 0,
   "stt": "Huit bougies allumées",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "allume neuf bougies!": {
   "file": "63da5462-da1c5d.mp3",
@@ -31334,14 +31804,17 @@
   "score": 1
  },
  "tu as allumé sept bougies.": {
-  "file": "66a7f793-8e4b87.mp3",
+  "file": "66a7f793-67107a.mp3",
   "text": "Tu as allumé sept bougies.",
   "sent": "Tu as allumé sept bougies.",
-  "dur": 1.84,
+  "dur": 1.86,
   "cost": 10,
   "sttCost": 1,
   "stt": "Tu as allumé sept bougies",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu as allumé huit bougies.": {
   "file": "a625f325-36cf20.mp3",
@@ -31413,13 +31886,16 @@
   "score": 1
  },
  "va à droite!": {
-  "file": "58fa4f9b-afa128.mp3",
+  "file": "58fa4f9b-8f958c.mp3",
   "text": "Va à droite !",
   "sent": "Va à droite !",
-  "dur": 1.2,
+  "dur": 1.27,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.4 LUFS → -19.0"
+  ]
  },
  "va à droite, puis à droite!": {
   "file": "a0bb7a7a-c6f499.mp3",
@@ -31442,14 +31918,17 @@
   "score": 1
  },
  "va à droite, puis en bas!": {
-  "file": "d48d8797-61f9c1.mp3",
+  "file": "d48d8797-7f1317.mp3",
   "text": "Va à droite, puis en bas !",
   "sent": "Va à droite, puis en bas !",
-  "dur": 1.92,
+  "dur": 1.95,
   "cost": 10,
   "sttCost": 1,
   "stt": "Va à droite puis en bas",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "va en haut!": {
   "file": "de5d029a-6dbdc8.mp3",
@@ -31491,13 +31970,16 @@
   "score": 1
  },
  "va en bas!": {
-  "file": "1c8fa360-20b1aa.mp3",
+  "file": "1c8fa360-9c75c6.mp3",
   "text": "Va en bas !",
   "sent": "Va en bas !",
-  "dur": 1.2,
+  "dur": 0.94,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.5 LUFS → -19.0"
+  ]
  },
  "va en bas, puis à gauche!": {
   "file": "bae7b167-bcc998.mp3",
@@ -31740,13 +32222,16 @@
   "score": 1
  },
  "et après?": {
-  "file": "d86d0b50-5020ac.mp3",
+  "file": "d86d0b50-e41979.mp3",
   "text": "Et après ?",
   "sent": "Et après ?",
-  "dur": 0.96,
+  "dur": 0.95,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quelle fleur vient après?": {
   "file": "a2d8a0e1-565542.mp3",
@@ -31809,13 +32294,16 @@
   "score": 1
  },
  "laquelle?": {
-  "file": "bbf128db-d92106.mp3",
+  "file": "bbf128db-7c81b6.mp3",
   "text": "Laquelle ?",
   "sent": "Laquelle ?",
-  "dur": 0.88,
+  "dur": 0.86,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "une pièce est différente.": {
   "file": "1206eed2-5fd314.mp3",
@@ -32037,14 +32525,17 @@
   "score": 1
  },
  "tao t'a préparé un jeu.": {
-  "file": "68ae65ad-822d1b.mp3",
+  "file": "68ae65ad-a6e841.mp3",
   "text": "Tao t'a préparé un jeu.",
   "sent": "Tao t'a préparé un jeu.",
-  "dur": 1.68,
+  "dur": 1.64,
   "cost": 9,
   "sttCost": 0,
   "stt": "Tao t'a préparé un jeu",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tao t'a préparé un jeu!": {
   "file": "59ae4e10-20cf9c.mp3",
@@ -32187,24 +32678,30 @@
   "score": 1
  },
  "luna t'a préparé un jeu.": {
-  "file": "971a8171-afd73e.mp3",
+  "file": "971a8171-15d7fe.mp3",
   "text": "Luna t'a préparé un jeu.",
   "sent": "Luna t'a préparé un jeu.",
-  "dur": 1.6,
+  "dur": 1.62,
   "cost": 10,
   "sttCost": 0,
   "stt": "Luna t'a préparé un jeu",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "orageon fait un orage!": {
-  "file": "9da4b3dc-48557e.mp3",
+  "file": "9da4b3dc-76a791.mp3",
   "text": "Orageon fait un orage !",
   "sent": "Orageon fait un orage !",
-  "dur": 1.76,
+  "dur": 1.66,
   "cost": 9,
   "sttCost": 0,
   "stt": "Orageon fait un orage",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.6 LUFS → -19.0"
+  ]
  },
  "tu as gagné toutes les médailles de luna!": {
   "file": "86a56b46-df65b2.mp3",
@@ -32587,14 +33084,17 @@
   "score": 1
  },
  "ça, c'est sur la table.": {
-  "file": "d18635dd-bf9d35.mp3",
+  "file": "d18635dd-c3efd4.mp3",
   "text": "Ça, c'est sur la table.",
   "sent": "Ça, c'est sur la table.",
-  "dur": 1.68,
+  "dur": 1.72,
   "cost": 9,
   "sttCost": 0,
   "stt": "Ça, c'est sur la table",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cache brume sous la table!": {
   "file": "5ff9d454-0f5a91.mp3",
@@ -32607,14 +33107,17 @@
   "score": 1
  },
  "ça, c'est sous la table.": {
-  "file": "21f520ed-255de0.mp3",
+  "file": "21f520ed-e2d5f5.mp3",
   "text": "Ça, c'est sous la table.",
   "sent": "Ça, c'est sous la table.",
   "dur": 1.84,
   "cost": 10,
   "sttCost": 1,
   "stt": "Ça, c'est sous la table",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cache brume à côté de la table!": {
   "file": "55c15694-b9199e.mp3",
@@ -32627,24 +33130,30 @@
   "score": 1
  },
  "ça, c'est à côté de la table.": {
-  "file": "91d3890d-778d15.mp3",
+  "file": "91d3890d-a0dd24.mp3",
   "text": "Ça, c'est à côté de la table.",
   "sent": "Ça, c'est à côté de la table.",
-  "dur": 1.92,
+  "dur": 1.94,
   "cost": 12,
   "sttCost": 1,
   "stt": "Ça, c'est à côté de la table",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cache brume devant la table!": {
-  "file": "0b63ebf6-3235e6.mp3",
+  "file": "0b63ebf6-c647d7.mp3",
   "text": "Cache Brume devant la table !",
   "sent": "Cache Brume devant la table !",
-  "dur": 1.76,
+  "dur": 1.51,
   "cost": 12,
   "sttCost": 0,
   "stt": "Cache Brume devant la table",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.0 LUFS → -19.0"
+  ]
  },
  "ça, c'est devant la table.": {
   "file": "449189f3-abd270.mp3",
@@ -33073,14 +33582,17 @@
   "score": 1
  },
  "quelle image ça fait?": {
-  "file": "770cb314-02ed4b.mp3",
+  "file": "770cb314-dc584f.mp3",
   "text": "Quelle image ça fait ?",
   "sent": "Quelle image ça fait ?",
-  "dur": 1.28,
+  "dur": 1.26,
   "cost": 9,
   "sttCost": 0,
   "stt": "Quelle image ça fait",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "un jeton par son.": {
   "file": "340f5a33-6d917f.mp3",
@@ -33486,14 +33998,17 @@
   "score": 1
  },
  "une nouvelle lettre, et deux lettres qui font un son!": {
-  "file": "fabb4cfb-be8261.mp3",
+  "file": "fabb4cfb-02457a.mp3",
   "text": "Une nouvelle lettre, et deux lettres qui font un son !",
   "sent": "Une nouvelle lettre, et deux lettres qui font un son !",
-  "dur": 3.2,
+  "dur": 3.21,
   "cost": 22,
   "sttCost": 1,
   "stt": "Une nouvelle lettre et deux lettres qui font un son",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "deux nouvelles lettres!": {
   "file": "87b31596-5effc8.mp3",
@@ -33596,14 +34111,17 @@
   "score": 1
  },
  "pixel a besoin d'aide!": {
-  "file": "3c3185a7-d89cf6.mp3",
+  "file": "3c3185a7-344205.mp3",
   "text": "Pixel a besoin d'aide !",
   "sent": "Pixel a besoin d'aide !",
-  "dur": 1.68,
+  "dur": 1.42,
   "cost": 9,
   "sttCost": 0,
   "stt": "Pixel a besoin d'aide",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "mets dans le panier ce qu'il demande.": {
   "file": "edb04770-2627b2.mp3",
@@ -34456,14 +34974,17 @@
   "score": 1
  },
  "tu sais compter jusqu'à six!": {
-  "file": "ff06b89d-34005d.mp3",
+  "file": "ff06b89d-dc46b4.mp3",
   "text": "Tu sais compter jusqu'à six !",
   "sent": "Tu sais compter jusqu'à six !",
-  "dur": 1.76,
+  "dur": 1.77,
   "cost": 12,
   "sttCost": 0,
   "stt": "Tu sais compter jusqu'à six",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu sais trouver le tas le plus grand!": {
   "file": "ad267e6e-a9105d.mp3",
@@ -34516,14 +35037,17 @@
   "score": 1
  },
  "tu sais dire: premier, deuxième, troisième!": {
-  "file": "0f2a5148-1cc732.mp3",
+  "file": "0f2a5148-6e40db.mp3",
   "text": "Tu sais dire : premier, deuxième, troisième !",
   "sent": "Tu sais dire : premier, deuxième, troisième !",
-  "dur": 3.28,
+  "dur": 3.3,
   "cost": 18,
   "sttCost": 1,
   "stt": "Tu sais dire premier, deuxième, troisième",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu sais trouver les blocs cachés!": {
   "file": "b5b189eb-d1a9b0.mp3",
@@ -35096,14 +35620,17 @@
   "score": 1
  },
  "voici le son: o, comme: moto!": {
-  "file": "7b9dc90c-b40bec.mp3",
+  "file": "7b9dc90c-4add2d.mp3",
   "text": "Voici le son : o, comme : moto !",
   "sent": "Voici le son : /o/, comme : moto !",
-  "dur": 3.52,
+  "dur": 3.54,
   "cost": 14,
   "sttCost": 1,
   "stt": "Voici le son O comme moto",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "é!": {
   "file": "129598a0-6b0fde.mp3",
@@ -35196,14 +35723,17 @@
   "score": 1
  },
  "voici le son: fe, comme: fusée!": {
-  "file": "f0e8ccd8-481a1c.mp3",
+  "file": "f0e8ccd8-8768f2.mp3",
   "text": "Voici le son : fe, comme : fusée !",
   "sent": "Voici le son : /fː/, comme : fusée !",
-  "dur": 3.52,
+  "dur": 3.53,
   "cost": 14,
   "sttCost": 1,
   "stt": "Voici le son [f] comme fusée",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "fe… a… fa!": {
   "file": "48e54185-03f42e.mp3",
@@ -35422,13 +35952,16 @@
   "score": 1
  },
  "deux: fu.": {
-  "file": "fb984d0e-a53bf1.mp3",
+  "file": "fb984d0e-c5863e.mp3",
   "text": "Deux : fu.",
   "sent": "Deux : fu.",
-  "dur": 1.44,
+  "dur": 1.32,
   "cost": 19,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.1 LUFS → -25.0"
+  ]
  },
  "deux: fé.": {
   "file": "52a845a1-1a1986.mp3",
@@ -35440,13 +35973,16 @@
   "score": 1
  },
  "un: fé.": {
-  "file": "58de9790-4dad3a.mp3",
+  "file": "58de9790-575252.mp3",
   "text": "Un : fé.",
   "sent": "Un : fé.",
-  "dur": 1.36,
+  "dur": 1.38,
   "cost": 15,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est: fé.": {
   "file": "c5aaf546-06e445.mp3",
@@ -35635,14 +36171,17 @@
   "score": 1
  },
  "deux: chu.": {
-  "file": "5fc504ad-8fca2f.mp3",
+  "file": "5fc504ad-51ed9f.mp3",
   "text": "Deux : chu.",
   "sent": "Deux : /ʃy/.",
-  "dur": 1.6,
+  "dur": 1.62,
   "cost": 5,
   "sttCost": 0,
   "stt": "Deux, chu",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trois: chu.": {
   "file": "8fb6e20a-dc5977.mp3",
@@ -35782,22 +36321,28 @@
   "score": 1
  },
  "un: vi.": {
-  "file": "8c9bbdcd-03c2bc.mp3",
+  "file": "8c9bbdcd-036fef.mp3",
   "text": "Un : vi.",
   "sent": "Un : vi.",
-  "dur": 1.52,
+  "dur": 1.25,
   "cost": 15,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.1 LUFS → -25.0"
+  ]
  },
  "deux: vi.": {
-  "file": "abaa283a-9c69bd.mp3",
+  "file": "abaa283a-e937ab.mp3",
   "text": "Deux : vi.",
   "sent": "Deux : vi.",
-  "dur": 1.52,
+  "dur": 1.42,
   "cost": 19,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.2 LUFS → -25.0"
+  ]
  },
  "ça, c'est: vi.": {
   "file": "dbdff6c3-430e07.mp3",
@@ -35846,14 +36391,17 @@
   "score": 1
  },
  "un: vu.": {
-  "file": "8cb9d2e1-4ef2f3.mp3",
+  "file": "8cb9d2e1-59d83c.mp3",
   "text": "Un : vu.",
   "sent": "Un : /vy/.",
   "dur": 1.52,
   "cost": 4,
   "sttCost": 0,
   "stt": "Un : vue",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "deux: vu.": {
   "file": "0ba031fe-c2a9bc.mp3",
@@ -35904,13 +36452,16 @@
   "score": 1
  },
  "deux: vé.": {
-  "file": "833d9551-e0a6be.mp3",
+  "file": "833d9551-32e39e.mp3",
   "text": "Deux : vé.",
   "sent": "Deux : vé.",
-  "dur": 1.52,
+  "dur": 1.54,
   "cost": 19,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est: vé.": {
   "file": "46000776-cf5ce6.mp3",
@@ -35969,14 +36520,17 @@
   "score": 1
  },
  "celui-là, c'est: jou.": {
-  "file": "39fc50f9-e5af34.mp3",
+  "file": "39fc50f9-c54d9c.mp3",
   "text": "Celui-là, c'est : jou.",
   "sent": "Celui-là, c'est le son : /ʒu/.",
-  "dur": 2.48,
+  "dur": 2.49,
   "cost": 12,
   "sttCost": 1,
   "stt": "Celui-là, c'est le son jou",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cherche: jou.": {
   "file": "0b51132b-f745cf.mp3",
@@ -36113,14 +36667,17 @@
   "score": 0.96
  },
  "voici le son: se, comme: sapin!": {
-  "file": "5d5a6751-bcd5a2.mp3",
+  "file": "5d5a6751-673271.mp3",
   "text": "Voici le son : se, comme : sapin !",
   "sent": "Voici le son : /sː/, comme : sapin !",
-  "dur": 3.6,
+  "dur": 3.59,
   "cost": 14,
   "sttCost": 1,
   "stt": "Voici le son [ss] comme sapin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "se… o… so!": {
   "file": "167196cb-d4bef6.mp3",
@@ -36732,14 +37289,17 @@
   "score": 1
  },
  "deux: ri.": {
-  "file": "c00b8e5e-8f6d21.mp3",
+  "file": "c00b8e5e-ec7d0a.mp3",
   "text": "Deux : ri.",
   "sent": "Deux : /ʁi/.",
-  "dur": 1.6,
+  "dur": 1.59,
   "cost": 5,
   "sttCost": 0,
   "stt": "Deux : riz",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trois: ri.": {
   "file": "83c58bf3-8d8411.mp3",
@@ -36771,13 +37331,16 @@
   "score": 1
  },
  "un: mé.": {
-  "file": "7a000773-eab1da.mp3",
+  "file": "7a000773-65ee64.mp3",
   "text": "Un : mé.",
   "sent": "Un : mé.",
-  "dur": 1.44,
+  "dur": 1.43,
   "cost": 15,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "deux: mé.": {
   "file": "2fef90f2-8dfb6a.mp3",
@@ -36817,14 +37380,17 @@
   "score": 1
  },
  "ça, c'est: nou.": {
-  "file": "899ef1d6-ae8f43.mp3",
+  "file": "899ef1d6-137f0c.mp3",
   "text": "Ça, c'est : nou.",
   "sent": "Ça, c'est : /nu/.",
   "dur": 2.08,
   "cost": 7,
   "sttCost": 1,
   "stt": "Ça, c'est nous",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trois: nou.": {
   "file": "aaa6f74a-7b4bb1.mp3",
@@ -37101,14 +37667,17 @@
   ]
  },
  "un: maman.": {
-  "file": "070101e0-39f156.mp3",
+  "file": "070101e0-c4580b.mp3",
   "text": "Un : maman.",
   "sent": "Un : /mamɑ̃/.",
   "dur": 1.52,
   "cost": 5,
   "sttCost": 0,
   "stt": "Un: maman",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "deux: maman.": {
   "file": "30957f11-5d2573.mp3",
@@ -37476,14 +38045,17 @@
   ]
  },
  "écoute bien: fi.": {
-  "file": "efd71e04-05c99d.mp3",
+  "file": "efd71e04-ba2b6e.mp3",
   "text": "Écoute bien : fi.",
   "sent": "Écoute bien : /fi/.",
-  "dur": 1.84,
+  "dur": 1.63,
   "cost": 8,
   "sttCost": 0,
   "stt": "Écoute bien, fi",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.2 LUFS → -25.0"
+  ]
  },
  "écris la syllabe: fo!": {
   "file": "197df267-21464a.mp3",
@@ -37516,14 +38088,17 @@
   "score": 1
  },
  "écoute bien: fu.": {
-  "file": "0fb93b50-b61177.mp3",
+  "file": "0fb93b50-31acbb.mp3",
   "text": "Écoute bien : fu.",
   "sent": "Écoute bien : /fy/.",
-  "dur": 1.92,
+  "dur": 1.68,
   "cost": 8,
   "sttCost": 0,
   "stt": "Écoute bien : fut",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.5 LUFS → -25.0"
+  ]
  },
  "écris la syllabe: fé!": {
   "file": "c1be9d36-55cce3.mp3",
@@ -37566,14 +38141,17 @@
   "score": 1
  },
  "écoute bien: vi.": {
-  "file": "dd051e34-e31275.mp3",
+  "file": "dd051e34-8aa3b7.mp3",
   "text": "Écoute bien : vi.",
   "sent": "Écoute bien : /vi/.",
-  "dur": 1.84,
+  "dur": 1.63,
   "cost": 8,
   "sttCost": 0,
   "stt": "Écoute bien. Vis",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.6 LUFS → -25.0"
+  ]
  },
  "écris la syllabe: vo!": {
   "file": "abb157f7-9fe5a9.mp3",
@@ -37606,14 +38184,17 @@
   "score": 1
  },
  "écoute bien: va.": {
-  "file": "bd18738c-76df6b.mp3",
+  "file": "bd18738c-d48eca.mp3",
   "text": "Écoute bien : va.",
   "sent": "Écoute bien : va.",
-  "dur": 1.76,
+  "dur": 1.79,
   "cost": 31,
   "sttCost": 4,
   "stt": "Écoute bien. Va",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "écris la syllabe: vé!": {
   "file": "02134aa6-03840a.mp3",
@@ -37746,14 +38327,17 @@
   "score": 1
  },
  "écris la syllabe: na!": {
-  "file": "06573685-33c434.mp3",
+  "file": "06573685-b13c74.mp3",
   "text": "Écris la syllabe : na !",
   "sent": "Écris la syllabe : /na/ !",
-  "dur": 2,
+  "dur": 2.03,
   "cost": 10,
   "sttCost": 1,
   "stt": "Écris la syllabe na",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "écoute bien: na.": {
   "file": "56818ca4-09c630.mp3",
@@ -38135,14 +38719,17 @@
   ]
  },
  "touche le mot: ravi!": {
-  "file": "cc82e02b-c86f0d.mp3",
+  "file": "cc82e02b-68c291.mp3",
   "text": "Touche le mot : ravi !",
   "sent": "Touche le mot : /ʁavi/ !",
-  "dur": 1.92,
+  "dur": 1.91,
   "cost": 10,
   "sttCost": 1,
   "stt": "Touche le mot ravi",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "celui-là, c'est: ravi.": {
   "file": "42cea685-5dd714.mp3",
@@ -38215,14 +38802,17 @@
   "score": 0.95
  },
  "celui-là, c'est: von.": {
-  "file": "645c987a-a34a9b.mp3",
+  "file": "645c987a-d088fc.mp3",
   "text": "Celui-là, c'est : von.",
   "sent": "Celui-là, c'est : /vɔ̃/.",
-  "dur": 2.16,
+  "dur": 2.15,
   "cost": 30,
   "sttCost": 3,
   "stt": "Celui-là, c'est vont",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "construis le mot: fourmi!": {
   "file": "7e622a7f-e18d1d.mp3",
@@ -38595,14 +39185,17 @@
   "score": 1
  },
  "celui-là, c'est: fin.": {
-  "file": "ee25cc80-0528db.mp3",
+  "file": "ee25cc80-8b2454.mp3",
   "text": "Celui-là, c'est : fin.",
   "sent": "Celui-là, c'est le son : /fɛ̃/.",
-  "dur": 2.48,
+  "dur": 2.49,
   "cost": 12,
   "sttCost": 1,
   "stt": "Celui-là, c'est le son fin",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cherche: fin.": {
   "file": "23e06f2a-e258f0.mp3",
@@ -38928,13 +39521,16 @@
   "score": 1
  },
  "trois: papa.": {
-  "file": "fa93c370-70c0f0.mp3",
+  "file": "fa93c370-be85d5.mp3",
   "text": "Trois : papa.",
   "sent": "Trois : papa.",
-  "dur": 1.52,
+  "dur": 1.5,
   "cost": 23,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est: papa.": {
   "file": "db371b2c-6efe31.mp3",
@@ -38975,13 +39571,16 @@
   "score": 1
  },
  "trois: loto.": {
-  "file": "f1394b20-b50697.mp3",
+  "file": "f1394b20-fc7732.mp3",
   "text": "Trois : loto.",
   "sent": "Trois : loto.",
-  "dur": 1.52,
+  "dur": 1.53,
   "cost": 23,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "deux: lapin.": {
   "file": "52280211-1e98c5.mp3",
@@ -39518,14 +40117,17 @@
   "score": 1
  },
  "zo!": {
-  "file": "d07c9dc5-da1c5e.mp3",
+  "file": "d07c9dc5-d97b91.mp3",
   "text": "zo !",
   "sent": "Le son : /zo/ !",
-  "dur": 1.68,
+  "dur": 1.71,
   "cost": 6,
   "sttCost": 0,
   "stt": "Le son zo",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "celui-là, c'est: zu.": {
   "file": "dd942686-b3f6f4.mp3",
@@ -39638,14 +40240,17 @@
   "score": 1
  },
  "zou!": {
-  "file": "1fab4bd8-18bc6f.mp3",
+  "file": "1fab4bd8-d78758.mp3",
   "text": "zou !",
   "sent": "Le son : /zu/ !",
   "dur": 1.6,
   "cost": 6,
   "sttCost": 0,
   "stt": "Le son zou",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "voici le son: de, comme: dé!": {
   "file": "692efc25-1614a0.mp3",
@@ -39738,10 +40343,10 @@
   "score": 1
  },
  "que… a… ca!": {
-  "file": "43da99c4-8cb659.mp3",
+  "file": "43da99c4-e94a1e.mp3",
   "text": "que… a… ca !",
   "sent": "[calmly] /kə/. /a/. /ka/ !",
-  "dur": 2.15,
+  "dur": 2.17,
   "cost": 10,
   "sttCost": 1,
   "stt": "Que... Ah, ciao",
@@ -39750,6 +40355,9 @@
    0.11,
    1.03,
    1.67
+  ],
+  "polished": [
+   "clic"
   ]
  },
  "voici le son: que, comme: cadeau!": {
@@ -39963,14 +40571,17 @@
   "score": 1
  },
  "hein, comme dans peinture.": {
-  "file": "2ced6824-9bf71e.mp3",
+  "file": "2ced6824-fac963.mp3",
   "text": "hein, comme dans peinture.",
   "sent": "[calmly] /ɛ̃/, comme dans peinture.",
-  "dur": 2.4,
+  "dur": 2.37,
   "cost": 14,
   "sttCost": 1,
   "stt": "Un, comme dans peinture",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "voici le son: hein, comme: pain!": {
   "file": "db041382-f1851e.mp3",
@@ -40252,24 +40863,30 @@
   "score": 1
  },
  "carotte": {
-  "file": "2308781d-1c18dc.mp3",
+  "file": "2308781d-c96a6f.mp3",
   "text": "carotte",
   "sent": "[calmly] /kaʁot/.",
-  "dur": 1.12,
+  "dur": 0.67,
   "cost": 7,
   "sttCost": 0,
   "stt": "Carotte",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "guitare": {
-  "file": "24e203de-1d39f7.mp3",
+  "file": "24e203de-10c199.mp3",
   "text": "guitare",
   "sent": "[calmly] /gitaʁ/.",
-  "dur": 1.2,
+  "dur": 0.84,
   "cost": 7,
   "sttCost": 0,
   "stt": "Guitare",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.1 LUFS → -25.0"
+  ]
  },
  "montagne": {
   "file": "7ad29bba-50b39a.mp3",
@@ -40390,24 +41007,30 @@
   "score": 1
  },
  "tracteur": {
-  "file": "b1fc7d3b-903818.mp3",
+  "file": "b1fc7d3b-3e6135.mp3",
   "text": "tracteur",
   "sent": "[calmly] /tʁaktœʁ/.",
-  "dur": 1.2,
+  "dur": 0.86,
   "cost": 8,
   "sttCost": 0,
   "stt": "Tracteur",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.7 LUFS → -25.0"
+  ]
  },
  "train": {
-  "file": "78556c69-a146f9.mp3",
+  "file": "78556c69-36b8bc.mp3",
   "text": "train",
   "sent": "[calmly] /tʁɛ̃/.",
-  "dur": 0.88,
+  "dur": 0.53,
   "cost": 6,
   "sttCost": 0,
   "stt": "Train",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.6 LUFS → -25.0"
+  ]
  },
  "grenouille": {
   "file": "c9f90be5-8d369b.mp3",
@@ -40509,14 +41132,18 @@
   "score": 1
  },
  "princesse": {
-  "file": "ccb1c129-ade24a.mp3",
+  "file": "ccb1c129-8c4af5.mp3",
   "text": "princesse",
   "sent": "[calmly] /pʁɛ̃sɛs/.",
-  "dur": 1.2,
+  "dur": 1.09,
   "cost": 8,
   "sttCost": 0,
   "stt": "Princesse",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic",
+   "-27.1 LUFS → -25.0"
+  ]
  },
  "fil…": {
   "file": "c823be60-809b7e.mp3",
@@ -40586,31 +41213,40 @@
   "score": 1
  },
  "bus": {
-  "file": "5fd56df9-064300.mp3",
+  "file": "5fd56df9-3e5e9b.mp3",
   "text": "bus",
   "sent": "bus.",
-  "dur": 0.96,
+  "dur": 1.03,
   "cost": 20,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-28.5 LUFS → -25.0"
+  ]
  },
  "bus…": {
-  "file": "7fd50f6f-5a8175.mp3",
+  "file": "7fd50f6f-e97f02.mp3",
   "text": "bus…",
   "sent": "bus…",
-  "dur": 0.96,
+  "dur": 0.72,
   "cost": 20,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "os": {
-  "file": "5e342b17-29a811.mp3",
+  "file": "5e342b17-a2b208.mp3",
   "text": "os",
   "sent": "os.",
-  "dur": 0.88,
+  "dur": 0.89,
   "cost": 19,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "écoute: os.": {
   "file": "59abbd55-db5e9c.mp3",
@@ -40633,44 +41269,56 @@
   "score": 1
  },
  "sac": {
-  "file": "e31ca74e-98e820.mp3",
+  "file": "e31ca74e-c01f89.mp3",
   "text": "sac",
   "sent": "[calmly] /sak/.",
-  "dur": 1.12,
+  "dur": 0.77,
   "cost": 6,
   "sttCost": 0,
   "stt": "Sac",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-29.4 LUFS → -25.0"
+  ]
  },
  "sac…": {
-  "file": "7bee279e-40d44c.mp3",
+  "file": "7bee279e-2d25fc.mp3",
   "text": "sac…",
   "sent": "[calmly] /sak/.",
-  "dur": 1.04,
+  "dur": 0.72,
   "cost": 6,
   "sttCost": 0,
   "stt": "Sac",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-28.4 LUFS → -25.0"
+  ]
  },
  "écoute: sac.": {
-  "file": "3aebfa8e-281219.mp3",
+  "file": "3aebfa8e-3b5a49.mp3",
   "text": "Écoute : sac.",
   "sent": "Écoute : /sak/.",
-  "dur": 1.76,
+  "dur": 1.82,
   "cost": 6,
   "sttCost": 1,
   "stt": "Écoute. Sac",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.3 LUFS → -25.0"
+  ]
  },
  "ours": {
-  "file": "7e3ebd7e-838633.mp3",
+  "file": "7e3ebd7e-bc9861.mp3",
   "text": "ours",
   "sent": "[calmly] /uʁs/.",
-  "dur": 1.04,
+  "dur": 0.98,
   "cost": 6,
   "sttCost": 0,
   "stt": "Ours",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-27.4 LUFS → -25.0"
+  ]
  },
  "os…": {
   "file": "44e4fc41-869fcc.mp3",
@@ -40702,13 +41350,16 @@
   "score": 1
  },
  "nid": {
-  "file": "15a40584-b41847.mp3",
+  "file": "15a40584-adf49d.mp3",
   "text": "nid",
   "sent": "nid.",
-  "dur": 0.8,
+  "dur": 0.53,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.4 LUFS → -19.0"
+  ]
  },
  "nid…": {
   "file": "2d3ba4d0-591dd7.mp3",
@@ -40740,14 +41391,17 @@
   "score": 1
  },
  "ça finit par le son: che!": {
-  "file": "a453140b-d3d152.mp3",
+  "file": "a453140b-6a13bb.mp3",
   "text": "Ça finit par le son : che !",
   "sent": "Ça finit par le son : /ʃː/ !",
-  "dur": 2.16,
+  "dur": 2.18,
   "cost": 11,
   "sttCost": 1,
   "stt": "Ça finit par le son « chhh »",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quelle image finit par le son: me?": {
   "file": "4a6d8a7b-2228f6.mp3",
@@ -40930,14 +41584,17 @@
   "score": 1
  },
  "tu entends le son: re?": {
-  "file": "8e0a60e4-3a9a7e.mp3",
+  "file": "8e0a60e4-f5426d.mp3",
   "text": "Tu entends le son : re ?",
   "sent": "Tu entends le son : /ʁː/ ?",
-  "dur": 2,
+  "dur": 2.01,
   "cost": 10,
   "sttCost": 1,
   "stt": "Tu entends le son [r] ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tu entends le son: ve?": {
   "file": "59e4f288-73fa65.mp3",
@@ -41010,10 +41667,10 @@
   "score": 1
  },
  "écoute: che… a.": {
-  "file": "53afb534-2ebc56.mp3",
+  "file": "53afb534-869ce2.mp3",
   "text": "Écoute : che… a.",
   "sent": "Écoute : /ʃː/. /a/.",
-  "dur": 2.48,
+  "dur": 2.26,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Chut. Ah",
@@ -41021,6 +41678,9 @@
   "marks": [
    1.12,
    1.92
+  ],
+  "polished": [
+   "-27.2 LUFS → -25.0"
   ]
  },
  "écoute: re… a.": {
@@ -41066,10 +41726,10 @@
   ]
  },
  "écoute: re… i.": {
-  "file": "b910dd0d-69a3f3.mp3",
+  "file": "b910dd0d-29f98f.mp3",
   "text": "Écoute : re… i.",
   "sent": "Écoute : /ʁː/. /i/.",
-  "dur": 2.64,
+  "dur": 2.4,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute : R, i",
@@ -41077,6 +41737,9 @@
   "marks": [
    1.23,
    2.08
+  ],
+  "polished": [
+   "-26.3 LUFS → -25.0"
   ]
  },
  "écoute: ne… é.": {
@@ -41094,10 +41757,10 @@
   ]
  },
  "écoute: fe… é.": {
-  "file": "8897217c-9bde7b.mp3",
+  "file": "8897217c-012f86.mp3",
   "text": "Écoute : fe… é.",
   "sent": "Écoute : /fː/. /e/.",
-  "dur": 2.48,
+  "dur": 2.47,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Fff, è",
@@ -41105,13 +41768,16 @@
   "marks": [
    1.2,
    2.12
+  ],
+  "polished": [
+   "-27.5 LUFS → -25.0"
   ]
  },
  "écoute: fe… eu.": {
-  "file": "38b3e746-1640e7.mp3",
+  "file": "38b3e746-091adf.mp3",
   "text": "Écoute : fe… eu.",
   "sent": "Écoute : /fː/. /ø/.",
-  "dur": 2.72,
+  "dur": 2.75,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Euh",
@@ -41119,13 +41785,17 @@
   "marks": [
    1.24,
    2.08
+  ],
+  "polished": [
+   "clic",
+   "-30.6 LUFS → -25.0"
   ]
  },
  "écoute: ve… a… che.": {
-  "file": "9fe071b1-f3ab52.mp3",
+  "file": "9fe071b1-169562.mp3",
   "text": "Écoute : ve… a… che.",
   "sent": "Écoute : /vː/. /a/. /ʃː/.",
-  "dur": 3.44,
+  "dur": 3.38,
   "cost": 10,
   "sttCost": 1,
   "stt": "Écoute. V, A, CH",
@@ -41134,6 +41804,9 @@
    1.16,
    2.12,
    3.04
+  ],
+  "polished": [
+   "-28.0 LUFS → -25.0"
   ]
  },
  "écoute: me… in.": {
@@ -41151,10 +41824,10 @@
   ]
  },
  "écoute: fe… i… le.": {
-  "file": "ee967388-06255b.mp3",
+  "file": "ee967388-265037.mp3",
   "text": "Écoute : fe… i… le.",
   "sent": "Écoute : /fː/. /i/. /lː/.",
-  "dur": 3.04,
+  "dur": 3,
   "cost": 10,
   "sttCost": 1,
   "stt": "Écoute : f-i-l",
@@ -41163,6 +41836,9 @@
    1.2,
    1.84,
    2.64
+  ],
+  "polished": [
+   "-26.1 LUFS → -25.0"
   ]
  },
  "écoute: se… è… le.": {
@@ -41214,10 +41890,10 @@
   "score": 1
  },
  "écoute: o… se.": {
-  "file": "565084ba-fd048b.mp3",
+  "file": "565084ba-2598c5.mp3",
   "text": "Écoute : o… se.",
   "sent": "Écoute : /o/. /sː/.",
-  "dur": 2.64,
+  "dur": 2.54,
   "cost": 8,
   "sttCost": 1,
   "stt": "Écoute. Oh",
@@ -41225,6 +41901,9 @@
   "marks": [
    1.16,
    2.2
+  ],
+  "polished": [
+   "-26.4 LUFS → -25.0"
   ]
  },
  "écoute: me… ou… che.": {
@@ -41243,10 +41922,10 @@
   ]
  },
  "écoute: ou… re… se.": {
-  "file": "cc36ae28-eb6a38.mp3",
+  "file": "cc36ae28-f2f8f9.mp3",
   "text": "Écoute : ou… re… se.",
   "sent": "Écoute : /u/. /ʁː/. /sː/.",
-  "dur": 3.36,
+  "dur": 3.29,
   "cost": 10,
   "sttCost": 1,
   "stt": "Écoute : ou, r, s",
@@ -41255,6 +41934,9 @@
    1.24,
    2.16,
    2.92
+  ],
+  "polished": [
+   "-26.5 LUFS → -25.0"
   ]
  },
  "l'ours!": {
@@ -41282,13 +41964,16 @@
   ]
  },
  "le nid!": {
-  "file": "469a26e4-a20363.mp3",
+  "file": "469a26e4-d8c7e6.mp3",
   "text": "Le nid !",
   "sent": "Le nid !",
-  "dur": 0.88,
+  "dur": 0.94,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.9 LUFS → -19.0"
+  ]
  },
  "écoute: ne… i.": {
   "file": "d4d594a9-0bf9c2.mp3",
@@ -41321,10 +42006,10 @@
   ]
  },
  "écoute: se… ou… re… i.": {
-  "file": "3c913da9-5ec2d8.mp3",
+  "file": "3c913da9-416aa9.mp3",
   "text": "Écoute : se… ou… re… i.",
   "sent": "Écoute : /sː/. /u/. /ʁː/. /i/.",
-  "dur": 3.76,
+  "dur": 3.7,
   "cost": 12,
   "sttCost": 1,
   "stt": "Écoute. S, ou, r, i",
@@ -41334,6 +42019,9 @@
    1.96,
    2.88,
    3.46
+  ],
+  "polished": [
+   "-28.5 LUFS → -25.0"
   ]
  },
  "écoute: se… o… fe… a.": {
@@ -42855,13 +43543,16 @@
   "score": 1
  },
  "trente": {
-  "file": "348f403f-2682c5.mp3",
+  "file": "348f403f-52499c.mp3",
   "text": "trente",
   "sent": "trente.",
   "dur": 0.96,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-26.1 LUFS → -25.0"
+  ]
  },
  "trente et un": {
   "file": "07dd618f-efbf06.mp3",
@@ -42874,24 +43565,30 @@
   "score": 1
  },
  "trente-deux": {
-  "file": "c00860c4-3a5905.mp3",
+  "file": "c00860c4-621d83.mp3",
   "text": "trente-deux",
   "sent": "trente-deux.",
-  "dur": 0.8,
+  "dur": 0.81,
   "cost": 5,
   "sttCost": 0,
   "stt": "Trente-deux",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trente-cinq": {
-  "file": "e57880ff-377eb3.mp3",
+  "file": "e57880ff-c061c8.mp3",
   "text": "trente-cinq",
   "sent": "trente-cinq.",
-  "dur": 0.96,
+  "dur": 0.97,
   "cost": 5,
   "sttCost": 0,
   "stt": "Trente-cinq",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trente-quatre": {
   "file": "c4ebb080-d4fe42.mp3",
@@ -43290,14 +43987,17 @@
   "score": 1
  },
  "soixante-quatorze": {
-  "file": "0dd2d0ce-aa2004.mp3",
+  "file": "0dd2d0ce-5ef98c.mp3",
   "text": "soixante-quatorze",
   "sent": "soixante-quatorze.",
-  "dur": 1.36,
+  "dur": 1.38,
   "cost": 7,
   "sttCost": 0,
   "stt": "Soixante-quatorze",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "soixante-quinze": {
   "file": "83dab115-5b81db.mp3",
@@ -43330,14 +44030,17 @@
   "score": 1
  },
  "soixante-dix-sept": {
-  "file": "78a4fdfd-fc13d4.mp3",
+  "file": "78a4fdfd-91644a.mp3",
   "text": "soixante-dix-sept",
   "sent": "soixante-dix-sept.",
-  "dur": 1.28,
+  "dur": 1.3,
   "cost": 7,
   "sttCost": 0,
   "stt": "Soixante-dix-sept",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "soixante-dix-neuf": {
   "file": "c394bbf3-f5b966.mp3",
@@ -43350,14 +44053,17 @@
   "score": 1
  },
  "quatre-vingts": {
-  "file": "b79532c9-eab2da.mp3",
+  "file": "b79532c9-e9ea2e.mp3",
   "text": "quatre-vingts",
   "sent": "quatre-vingts.",
-  "dur": 1.04,
+  "dur": 1,
   "cost": 6,
   "sttCost": 0,
   "stt": "Quatre-vingt",
-  "score": 0.92
+  "score": 0.92,
+  "polished": [
+   "clic"
+  ]
  },
  "quatre-vingt-un": {
   "file": "e6f5eaf8-60a3b7.mp3",
@@ -43380,14 +44086,17 @@
   "score": 1
  },
  "quatre-vingt-trois": {
-  "file": "80985cee-f1d1fe.mp3",
+  "file": "80985cee-e85286.mp3",
   "text": "quatre-vingt-trois",
   "sent": "quatre-vingt-trois.",
-  "dur": 1.12,
+  "dur": 1.14,
   "cost": 16,
   "sttCost": 0,
   "stt": "Quatre-vingt-trois",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quatre-vingt-quatre": {
   "file": "b3321dd1-f0e151.mp3",
@@ -43470,14 +44179,17 @@
   "score": 1
  },
  "quatre-vingt-huit": {
-  "file": "edd8df85-38d139.mp3",
+  "file": "edd8df85-0a1bcf.mp3",
   "text": "quatre-vingt-huit",
   "sent": "quatre-vingt-huit.",
-  "dur": 1.2,
+  "dur": 1.22,
   "cost": 21,
   "sttCost": 0,
   "stt": "Quatre-vingt-huit",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quatre-vingt-treize": {
   "file": "28fc323e-c0e3db.mp3",
@@ -43530,14 +44242,17 @@
   "score": 1
  },
  "quatre-vingt-dix-huit": {
-  "file": "b1351d2d-963f51.mp3",
+  "file": "b1351d2d-53c10b.mp3",
   "text": "quatre-vingt-dix-huit",
   "sent": "quatre-vingt-dix-huit.",
-  "dur": 1.36,
+  "dur": 1.37,
   "cost": 9,
   "sttCost": 0,
   "stt": "Quatre-vingt-dix-huit",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "cent": {
   "file": "4ce280cf-f56b4e.mp3",
@@ -43586,13 +44301,16 @@
   "score": 1
  },
  "treize!": {
-  "file": "8ec4f5f7-db4988.mp3",
+  "file": "8ec4f5f7-073fec.mp3",
   "text": "treize !",
   "sent": "treize !",
-  "dur": 0.88,
+  "dur": 0.89,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "quatorze!": {
   "file": "fb457c41-fe6b8d.mp3",
@@ -43741,13 +44459,16 @@
   "score": 1
  },
  "trente!": {
-  "file": "db81ef3a-33f5a5.mp3",
+  "file": "db81ef3a-3a815a.mp3",
   "text": "trente !",
   "sent": "trente !",
-  "dur": 0.8,
+  "dur": 0.62,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-16.1 LUFS → -19.0"
+  ]
  },
  "trente-deux!": {
   "file": "3230887f-0de556.mp3",
@@ -43760,14 +44481,17 @@
   "score": 1
  },
  "trente-trois!": {
-  "file": "1ccd4d18-cbb5cf.mp3",
+  "file": "1ccd4d18-899a36.mp3",
   "text": "trente-trois !",
   "sent": "trente-trois !",
-  "dur": 1.04,
+  "dur": 1.03,
   "cost": 6,
   "sttCost": 0,
   "stt": "Trente-trois",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trente-cinq!": {
   "file": "1ab2dd7a-d2c929.mp3",
@@ -43780,14 +44504,17 @@
   "score": 1
  },
  "trente et un!": {
-  "file": "0f80c4ea-aaf4b0.mp3",
+  "file": "0f80c4ea-e9fe27.mp3",
   "text": "trente et un !",
   "sent": "trente et un !",
-  "dur": 0.88,
+  "dur": 0.89,
   "cost": 12,
   "sttCost": 0,
   "stt": "Trente-et-un",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "trente-quatre!": {
   "file": "a0070d73-ed228c.mp3",
@@ -43839,23 +44566,29 @@
   "score": 1
  },
  "quarante!": {
-  "file": "53965023-f0cb3c.mp3",
+  "file": "53965023-649a99.mp3",
   "text": "quarante !",
   "sent": "quarante !",
-  "dur": 0.96,
+  "dur": 0.77,
   "cost": 4,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.1 LUFS → -19.0"
+  ]
  },
  "quarante-deux!": {
-  "file": "05e759f0-084d03.mp3",
+  "file": "05e759f0-77962e.mp3",
   "text": "quarante-deux !",
   "sent": "quarante-deux !",
-  "dur": 0.96,
+  "dur": 0.82,
   "cost": 6,
   "sttCost": 0,
   "stt": "Quarante-deux",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.2 LUFS → -19.0"
+  ]
  },
  "quarante-trois!": {
   "file": "6d52596d-77b56f.mp3",
@@ -43868,24 +44601,30 @@
   "score": 1
  },
  "quarante-quatre!": {
-  "file": "c82814e0-cd0680.mp3",
+  "file": "c82814e0-b5e050.mp3",
   "text": "quarante-quatre !",
   "sent": "quarante-quatre !",
-  "dur": 1.04,
+  "dur": 0.89,
   "cost": 7,
   "sttCost": 0,
   "stt": "Quarante-quatre",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.7 LUFS → -19.0"
+  ]
  },
  "quarante et un!": {
-  "file": "f089feaf-3afbc3.mp3",
+  "file": "f089feaf-6386fa.mp3",
   "text": "quarante et un !",
   "sent": "quarante et un !",
-  "dur": 1.04,
+  "dur": 0.77,
   "cost": 12,
   "sttCost": 0,
   "stt": "Quarante et un",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.7 LUFS → -19.0"
+  ]
  },
  "quarante-cinq!": {
   "file": "3f8d8715-9a0b95.mp3",
@@ -44236,14 +44975,17 @@
   "score": 1
  },
  "quatre-vingt-un!": {
-  "file": "6e20b39b-5f1e7f.mp3",
+  "file": "6e20b39b-93a17c.mp3",
   "text": "quatre-vingt-un !",
   "sent": "quatre-vingt-un !",
-  "dur": 1.12,
+  "dur": 1.01,
   "cost": 7,
   "sttCost": 0,
   "stt": "Quatre-vingt-un",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.0 LUFS → -19.0"
+  ]
  },
  "quatre-vingt-deux!": {
   "file": "1616e460-3570c5.mp3",
@@ -44316,14 +45058,17 @@
   "score": 1
  },
  "quatre-vingt-neuf!": {
-  "file": "61e36b40-f55c38.mp3",
+  "file": "61e36b40-ff58e2.mp3",
   "text": "quatre-vingt-neuf !",
   "sent": "quatre-vingt-neuf !",
-  "dur": 1.2,
+  "dur": 1.1,
   "cost": 8,
   "sttCost": 0,
   "stt": "Quatre-vingt-neuf",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.8 LUFS → -19.0"
+  ]
  },
  "quatre-vingt-dix!": {
   "file": "16b2ac0b-aa7066.mp3",
@@ -44346,14 +45091,17 @@
   "score": 1
  },
  "quatre-vingt-huit!": {
-  "file": "10680f2c-1bd250.mp3",
+  "file": "10680f2c-d97dc8.mp3",
   "text": "quatre-vingt-huit !",
   "sent": "quatre-vingt-huit !",
-  "dur": 1.28,
+  "dur": 1.01,
   "cost": 16,
   "sttCost": 0,
   "stt": "Quatre-vingt-huit",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "quatre-vingt-douze!": {
   "file": "b4b376db-6af384.mp3",
@@ -44416,13 +45164,16 @@
   "score": 1
  },
  "cent!": {
-  "file": "f690f6aa-4d7b76.mp3",
+  "file": "f690f6aa-661738.mp3",
   "text": "cent !",
   "sent": "cent !",
-  "dur": 0.8,
+  "dur": 0.65,
   "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.1 LUFS → -19.0"
+  ]
  },
  "quatre-vingt-dix-huit!": {
   "file": "029cb9e4-d03a0d.mp3",
@@ -44714,14 +45465,17 @@
   "score": 1
  },
  "et sept unités…": {
-  "file": "368c7f09-4efe8a.mp3",
+  "file": "368c7f09-231000.mp3",
   "text": "et sept unités…",
   "sent": "et sept unités…",
   "dur": 1.36,
   "cost": 6,
   "sttCost": 0,
   "stt": "Et sept unités",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "et neuf unités…": {
   "file": "8c21ccf3-7fd1c0.mp3",
@@ -44794,14 +45548,17 @@
   "score": 1
  },
  "donne-moi: six pommes.": {
-  "file": "7cf598ae-c93aa8.mp3",
+  "file": "7cf598ae-e0c82d.mp3",
   "text": "Donne-moi : six pommes.",
   "sent": "Donne-moi : six pommes.",
-  "dur": 1.84,
+  "dur": 1.86,
   "cost": 9,
   "sttCost": 1,
   "stt": "Donne-moi six pommes",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche les pommes pour les mettre dans le panier!": {
   "file": "64fa823c-eaa2c2.mp3",
@@ -44964,14 +45721,17 @@
   "score": 1
  },
  "donne-moi: sept ballons.": {
-  "file": "db94f218-c9ec61.mp3",
+  "file": "db94f218-9d2ab0.mp3",
   "text": "Donne-moi : sept ballons.",
   "sent": "Donne-moi : sept ballons.",
-  "dur": 1.92,
+  "dur": 1.94,
   "cost": 10,
   "sttCost": 1,
   "stt": "Donne-moi sept ballons",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche les ballons pour les mettre dans le panier!": {
   "file": "88650210-4fe37d.mp3",
@@ -44984,14 +45744,17 @@
   "score": 1
  },
  "donne-moi: une fleur.": {
-  "file": "fbbc1c89-e7e91b.mp3",
+  "file": "fbbc1c89-60f595.mp3",
   "text": "Donne-moi : une fleur.",
   "sent": "Donne-moi : une fleur.",
-  "dur": 1.92,
+  "dur": 1.95,
   "cost": 9,
   "sttCost": 1,
   "stt": "Donne-moi une fleur",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "donne-moi: deux fleurs.": {
   "file": "510c7f7e-e4555c.mp3",
@@ -45034,14 +45797,17 @@
   "score": 1
  },
  "donne-moi: six fleurs.": {
-  "file": "4ba00f8a-27049f.mp3",
+  "file": "4ba00f8a-276984.mp3",
   "text": "Donne-moi : six fleurs.",
   "sent": "Donne-moi : six fleurs.",
-  "dur": 1.92,
+  "dur": 1.95,
   "cost": 9,
   "sttCost": 1,
   "stt": "Donne-moi six fleurs",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche les fleurs pour les mettre dans le panier!": {
   "file": "2202c2b4-dec5ee.mp3",
@@ -45574,24 +46340,30 @@
   "score": 1
  },
  "sixième…": {
-  "file": "c9501d41-51cbed.mp3",
+  "file": "c9501d41-efbfd7.mp3",
   "text": "Sixième…",
   "sent": "[calmly] /sizjɛm/…",
-  "dur": 1.2,
+  "dur": 1.14,
   "cost": 7,
   "sttCost": 0,
   "stt": "Sixième",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "touche le carré!": {
-  "file": "477e7349-1e35cd.mp3",
+  "file": "477e7349-d2611d.mp3",
   "text": "Touche le carré !",
   "sent": "Touche le carré !",
-  "dur": 1.04,
+  "dur": 0.89,
   "cost": 7,
   "sttCost": 0,
   "stt": "Touche le carré",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.8 LUFS → -19.0"
+  ]
  },
  "sixième!": {
   "file": "0943ff02-14161b.mp3",
@@ -45633,14 +46405,17 @@
   "score": 1
  },
  "touche le rond!": {
-  "file": "ea5ed95e-72c8e7.mp3",
+  "file": "ea5ed95e-65988d.mp3",
   "text": "Touche le rond !",
   "sent": "Touche le rond !",
-  "dur": 0.96,
+  "dur": 0.77,
   "cost": 6,
   "sttCost": 0,
   "stt": "Touche le rond",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.6 LUFS → -19.0"
+  ]
  },
  "un rond!": {
   "file": "66bfcc8e-617da7.mp3",
@@ -45822,14 +46597,17 @@
   "score": 1
  },
  "touche le ruban le plus long!": {
-  "file": "4ccf1b34-007fdf.mp3",
+  "file": "4ccf1b34-2db3ce.mp3",
   "text": "Touche le ruban le plus long !",
   "sent": "Touche le ruban le plus long !",
-  "dur": 1.76,
+  "dur": 1.49,
   "cost": 12,
   "sttCost": 0,
   "stt": "Touche le ruban le plus long",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "-17.9 LUFS → -19.0"
+  ]
  },
  "celui-là est plus long.": {
   "file": "a6162599-3eaa22.mp3",
@@ -46296,14 +47074,17 @@
   "score": 1
  },
  "tom en a trois.": {
-  "file": "6c92975c-7126d9.mp3",
+  "file": "6c92975c-1dcb98.mp3",
   "text": "Tom en a trois.",
   "sent": "Tom en a trois.",
-  "dur": 1.44,
+  "dur": 1.43,
   "cost": 6,
   "sttCost": 0,
   "stt": "Tom en a trois",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "léo en a quatre.": {
   "file": "63c35784-f5c59c.mp3",
@@ -46326,14 +47107,17 @@
   "score": 1
  },
  "tom en a quatre.": {
-  "file": "8533ae39-4a1175.mp3",
+  "file": "8533ae39-f1c536.mp3",
   "text": "Tom en a quatre.",
   "sent": "Tom en a quatre.",
-  "dur": 1.52,
+  "dur": 1.47,
   "cost": 6,
   "sttCost": 0,
   "stt": "Tom en a quatre",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "léo en a cinq.": {
   "file": "2df43031-50f6cf.mp3",
@@ -46366,13 +47150,16 @@
   "score": 1
  },
  "léo en a six.": {
-  "file": "327aead6-47256a.mp3",
+  "file": "327aead6-6906fc.mp3",
   "text": "Léo en a six.",
   "sent": "Léo en a six.",
-  "dur": 1.44,
+  "dur": 1.47,
   "cost": 5,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "léo a six bonbons.": {
   "file": "88ff3092-9064b4.mp3",
@@ -46404,14 +47191,17 @@
   "score": 1
  },
  "léo a sept bonbons.": {
-  "file": "65962b3c-b08982.mp3",
+  "file": "65962b3c-b46785.mp3",
   "text": "Léo a sept bonbons.",
   "sent": "Léo a sept bonbons.",
-  "dur": 1.6,
+  "dur": 1.61,
   "cost": 8,
   "sttCost": 0,
   "stt": "Léo a sept bonbons",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tom en a sept.": {
   "file": "cd1c5e87-d516bf.mp3",
@@ -46424,14 +47214,17 @@
   "score": 1
  },
  "léo en a huit.": {
-  "file": "377b42b8-e2244e.mp3",
+  "file": "377b42b8-e068ff.mp3",
   "text": "Léo en a huit.",
   "sent": "Léo en a huit.",
-  "dur": 1.52,
+  "dur": 1.55,
   "cost": 6,
   "sttCost": 0,
   "stt": "Léo en a huit",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tom en a huit.": {
   "file": "8dab2885-de7542.mp3",
@@ -46552,14 +47345,17 @@
   "score": 1
  },
  "tom en a trois de plus.": {
-  "file": "0fdeb02b-73ff9d.mp3",
+  "file": "0fdeb02b-4001da.mp3",
   "text": "Tom en a trois de plus.",
   "sent": "Tom en a trois de plus.",
-  "dur": 1.76,
+  "dur": 1.74,
   "cost": 9,
   "sttCost": 0,
   "stt": "Tom en a trois de plus",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "tom en a trois de moins.": {
   "file": "ac1aa4d1-85874e.mp3",
@@ -46702,14 +47498,17 @@
   "score": 1
  },
  "léo a cinq ballons.": {
-  "file": "7807c1d9-ecd7b0.mp3",
+  "file": "7807c1d9-5da048.mp3",
   "text": "Léo a cinq ballons.",
   "sent": "Léo a cinq ballons.",
-  "dur": 1.6,
+  "dur": 1.61,
   "cost": 8,
   "sttCost": 0,
   "stt": "Léo a cinq ballons",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "léo a quatre ballons.": {
   "file": "93606988-586980.mp3",
@@ -47100,14 +47899,17 @@
   "score": 0.86
  },
  "soudain, il entend un petit bruit.": {
-  "file": "5a1cb2b6-026780.mp3",
+  "file": "5a1cb2b6-e37d56.mp3",
   "text": "Soudain, il entend un petit bruit.",
   "sent": "Soudain, il entend un petit bruit.",
-  "dur": 2.16,
+  "dur": 2.2,
   "cost": 14,
   "sttCost": 1,
   "stt": "Soudain, il entend un petit bruit",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "kaze court dans la forêt, plus vite que le vent.": {
   "file": "26c2180b-f9740f.mp3",
@@ -47640,14 +48442,17 @@
   "score": 1
  },
  "qui avait soif?": {
-  "file": "54b95b2b-7b5530.mp3",
+  "file": "54b95b2b-e267b6.mp3",
   "text": "Qui avait soif ?",
   "sent": "Qui avait soif ?",
   "dur": 1.12,
   "cost": 6,
   "sttCost": 0,
   "stt": "Qui avait soif ?",
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "le soleil revient, et les salades sont toutes vertes.": {
   "file": "6c71cf90-b6417a.mp3",
@@ -48410,10 +49215,10 @@
   ]
  },
  "se… é… sé!": {
-  "file": "b23ebe51-5624a5.mp3",
+  "file": "b23ebe51-9be597.mp3",
   "text": "se… é… sé !",
   "sent": "[calmly] /sː/. /e/. /se/ !",
-  "dur": 2.48,
+  "dur": 2.33,
   "cost": 10,
   "sttCost": 1,
   "stt": "Yes. Euh, sí",
@@ -48422,6 +49227,9 @@
    0.32,
    1.2,
    2.05
+  ],
+  "polished": [
+   "-28.2 LUFS → -25.0"
   ]
  },
  "se… u… su!": {
@@ -48695,10 +49503,10 @@
   ]
  },
  "ne… i… ni!": {
-  "file": "efe04d55-dfc1ba.mp3",
+  "file": "efe04d55-314ea5.mp3",
   "text": "ne… i… ni !",
   "sent": "[calmly] /nː/. /i/. /ni/ !",
-  "dur": 2.66,
+  "dur": 2.38,
   "cost": 10,
   "sttCost": 1,
   "stt": "N, I, NI",
@@ -48707,13 +49515,16 @@
    0.22,
    1.1,
    2.02
+  ],
+  "polished": [
+   "-17.3 LUFS → -19.0"
   ]
  },
  "ne… o… no!": {
-  "file": "3b0e2995-84a929.mp3",
+  "file": "3b0e2995-baa353.mp3",
   "text": "ne… o… no !",
   "sent": "[calmly] /nː/. /o/. /no/ !",
-  "dur": 2.36,
+  "dur": 2.18,
   "cost": 10,
   "sttCost": 1,
   "stt": "Non. Oh non",
@@ -48722,6 +49533,9 @@
    0.16,
    1.04,
    1.72
+  ],
+  "polished": [
+   "-17.3 LUFS → -19.0"
   ]
  },
  "ne… u… nu!": {
@@ -49040,10 +49854,10 @@
   ]
  },
  "de… ou… dou!": {
-  "file": "51746fc9-387c62.mp3",
+  "file": "51746fc9-60fd4b.mp3",
   "text": "de… ou… dou !",
   "sent": "[calmly] /də/. /u/. /du/ !",
-  "dur": 2.4,
+  "dur": 2.42,
   "cost": 10,
   "sttCost": 1,
   "stt": "De où ? D'où ?",
@@ -49052,6 +49866,9 @@
    0.26,
    1.12,
    1.95
+  ],
+  "polished": [
+   "clic"
   ]
  },
  "ze… i… zi!": {
@@ -49334,13 +50151,16 @@
   ]
  },
  "le jus!": {
-  "file": "30e147cb-cde00b.mp3",
+  "file": "30e147cb-4918ff.mp3",
   "text": "Le jus !",
   "sent": "Le jus !",
-  "dur": 0.96,
+  "dur": 1,
   "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": [
+   "clic"
+  ]
  },
  "ça, c'est: nid.": {
   "file": "64953015-3e1308.mp3",
