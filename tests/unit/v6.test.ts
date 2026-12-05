@@ -261,11 +261,13 @@ describe('the imagier', () => {
         for (let q = 0; q < 6; q++) {
           const r = { stage: document.createElement('div'), choices: document.createElement('div'), bubble: () => {}, review: false } as never;
           game.setup(r);
-          const text = (r as { stage: HTMLElement }).stage.textContent! + (r as { choices: HTMLElement }).choices.textContent!;
+          // a drawn picture (👔, 🎀, 🧱) is an <img> standing for its emoji
+          const said = (el: HTMLElement) => { const c = el.cloneNode(true) as HTMLElement; c.querySelectorAll<HTMLElement>('img[data-pic]').forEach((i) => i.replaceWith(i.dataset.pic!)); return c.textContent!; };
+          const text = said((r as { stage: HTMLElement }).stage) + said((r as { choices: HTMLElement }).choices);
           shown += text;
           // a read level: the pictures of every question are named ones
           if (level.kind === 'read' && named.length > level.choices)
-            for (const b of (r as { choices: HTMLElement }).choices.querySelectorAll('button')) expect(named.map((n) => n.pic), `${level.name}: ${b.textContent}`).toContain(b.textContent!.trim());
+            for (const b of (r as { choices: HTMLElement }).choices.querySelectorAll('button')) expect(named.map((n) => n.pic), `${level.name}: ${said(b)}`).toContain(said(b).trim());
         }
         for (const n of named) expect(shown, `${level.name}: ${n.word}`).toContain(n.pic);
       }
