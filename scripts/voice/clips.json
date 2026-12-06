@@ -35550,14 +35550,15 @@
   "score": 1
  },
  "voici le son: i, comme: lit!": {
-  "file": "1fde8e96-85d7d8.mp3",
+  "file": "1fde8e96-210f24.mp3",
   "text": "Voici le son : i, comme : lit !",
-  "sent": "Voici le son : /i/, comme : lit !",
-  "dur": 3.28,
-  "cost": 13,
+  "sent": "Voici le son : /i/, comme : le lit !",
+  "dur": 3.6,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "Voici le son I comme lit",
-  "score": 1
+  "stt": "Voici le son I comme le lit",
+  "score": 1,
+  "polished": true
  },
  "voici le son: o, comme: moto!": {
   "file": "7b9dc90c-4add2d.mp3",
@@ -35691,14 +35692,15 @@
   ]
  },
  "voici le son: che, comme: chat!": {
-  "file": "43e8ba8e-2e583c.mp3",
+  "file": "43e8ba8e-b16f4e.mp3",
   "text": "Voici le son : che, comme : chat !",
-  "sent": "Voici le son : /ʃː/, comme : chat !",
-  "dur": 3.36,
-  "cost": 14,
+  "sent": "Voici le son : /ʃː/, comme : le chat !",
+  "dur": 3.6,
+  "cost": 15,
   "sttCost": 1,
-  "stt": "Voici le son [ch] comme chat",
-  "score": 1
+  "stt": "Voici le son. Ch comme le chat",
+  "score": 1,
+  "polished": true
  },
  "che… ou… chou!": {
   "file": "f02b45e9-70ed2c.mp3",
@@ -40501,14 +40503,15 @@
   "score": 1
  },
  "voici le son: an, comme: dent!": {
-  "file": "bb3cab42-0ec43f.mp3",
+  "file": "bb3cab42-d84409.mp3",
   "text": "Voici le son : an, comme : dent !",
-  "sent": "Voici le son : /ɑ̃/, comme : dent !",
-  "dur": 3.36,
-  "cost": 14,
+  "sent": "Voici le son : /ɑ̃/, comme : la dent !",
+  "dur": 3.44,
+  "cost": 15,
   "sttCost": 1,
-  "stt": "Voici le son an comme dent",
-  "score": 1
+  "stt": "Voici le son : an, comme la dent",
+  "score": 1,
+  "polished": true
  },
  "hein, comme dans peinture.": {
   "file": "2ced6824-fac963.mp3",
@@ -40524,14 +40527,15 @@
   ]
  },
  "voici le son: hein, comme: pain!": {
-  "file": "db041382-f1851e.mp3",
+  "file": "db041382-21014e.mp3",
   "text": "Voici le son : hein, comme : pain !",
-  "sent": "Voici le son : /ɛ̃/, comme : pain !",
-  "dur": 3.44,
-  "cost": 14,
+  "sent": "Voici le son : /ɛ̃/, comme : le pain !",
+  "dur": 3.52,
+  "cost": 15,
   "sttCost": 1,
-  "stt": "Voici le son un comme pain",
-  "score": 1
+  "stt": "Voici le son un comme le pain",
+  "score": 1,
+  "polished": true
  },
  "voici le son: hein, comme: peinture!": {
   "file": "6c530d60-2ccdc2.mp3",
