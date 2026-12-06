@@ -27,6 +27,8 @@ export interface LetterSpeech {
   name: string;
   /** un mot repère */
   ex: string;
+  /** la lettre n'est pas au début du mot repère : « on l'entend dans : cheval », pas « comme cheval » */
+  inside?: boolean;
   /** le son, écrit pour la voix (consonnes ; une voyelle se dit comme son nom ; '' : la lettre est muette) */
   sound?: string;
   /** le même son en API, envoyé à la voix enregistrée (scripts/voice/lines.ts) */
@@ -45,11 +47,11 @@ export const LETTER_SPEECH: Record<string, LetterSpeech> = {
   b: { name: 'b', ex: 'ballon', sound: 'beu', ipa: 'bə' },
   c: { name: 'c', ex: 'canard', sound: 'keu', ipa: 'kə' },
   d: { name: 'd', ex: 'dauphin', sound: 'deu', ipa: 'də' },
-  e: { name: 'euh', ex: 'cheval' },
+  e: { name: 'euh', ex: 'cheval', inside: true },
   f: { name: 'f', ex: 'fusée', sound: 'fff', ipa: 'fː' },
   g: { name: 'g', ex: 'gâteau', sound: 'gueu', ipa: 'ɡə' },
   h: { name: 'hache', ex: 'hibou', sound: '' },
-  i: { name: 'i', ex: 'souris' },
+  i: { name: 'i', ex: 'île' },
   j: { name: 'j', ex: 'judo', sound: 'jjj', ipa: 'ʒː' },
   k: { name: 'k', ex: 'kiwi', sound: 'keu', ipa: 'kə' },
   l: { name: 'l', ex: 'lune', sound: 'lll', ipa: 'lː' },
@@ -61,7 +63,7 @@ export const LETTER_SPEECH: Record<string, LetterSpeech> = {
   r: { name: 'r', ex: 'robot', sound: 'rrr', ipa: 'ʁː' },
   s: { name: 's', ex: 'soleil', sound: 'sss', ipa: 'sː' },
   t: { name: 't', ex: 'tortue', sound: 'teu', ipa: 'tə' },
-  u: { name: 'u', ex: 'lune' },
+  u: { name: 'u', ex: 'usine' },
   v: { name: 'v', ex: 'vélo', sound: 'vvv', ipa: 'vː' },
   w: { name: 'double vé', ex: 'wagon', sound: 'vvv', ipa: 'vː' },
   x: { name: 'x', ex: 'taxi', sound: 'ks', ipa: 'ks' },
@@ -72,8 +74,13 @@ export const LETTER_SPEECH: Record<string, LetterSpeech> = {
 /** « Voici la lettre : l. Elle fait : lll, comme lune. »; a vowel is said once, with its word. */
 export function letterIntro(c: string): string {
   const s = LETTER_SPEECH[c.toLowerCase()];
-  if (s.sound === undefined) return `Voici la lettre : ${s.name}, comme ${s.ex}.`;
+  if (s.sound === undefined) return s.inside ? `Voici la lettre : ${s.name}. On l'entend dans : ${s.ex}.` : `Voici la lettre : ${s.name}, comme ${s.ex}.`;
   return `Voici la lettre : ${s.name}. ${letterSound(c)}`;
+}
+/** said once the letter is found or traced: « l, comme lune ! », « euh, on l'entend dans : cheval ! » */
+export function letterDone(c: string): string {
+  const s = LETTER_SPEECH[c.toLowerCase()];
+  return s.inside ? `${s.name}, on l'entend dans : ${s.ex} !` : `${s.name}, comme ${s.ex} !`;
 }
 /** the sound of a consonant with its word, or that it says nothing (h) */
 export function letterSound(c: string): string {

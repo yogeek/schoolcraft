@@ -449,14 +449,14 @@ for (const [c, l] of Object.entries(LETTER_SPEECH)) {
   const x = LETTER_IPA[l.name];
   const named = (t: string) => (x ? addSay(t.replace('NAME', l.name), t.replace('NAME', `/${x}/`)) : add(t.replace('NAME', l.name)));
   // a vowel: its name with its word; a consonant: its name, then its sound with its word (letterIntro())
-  if (l.sound === undefined) named(`Voici la lettre : NAME, comme ${l.ex}.`);
+  if (l.sound === undefined) named(l.inside ? `Voici la lettre : NAME. On l'entend dans : ${l.ex}.` : `Voici la lettre : NAME, comme ${l.ex}.`);
   else {
     named('Voici la lettre : NAME.');
     // the sound alone, in IPA (written out, « lll » or « beu » would be spelled or read as a word)
     if (l.sound) addSay(letterSound(c), `Elle fait : /${l.ipa}/, comme ${l.ex}.`);
     else add(letterSound(c));
   }
-  named(`NAME, comme ${l.ex} !`);
+  named(l.inside ? `NAME, on l'entend dans : ${l.ex} !` : `NAME, comme ${l.ex} !`);
   // « Trois façons d'écrire »: the clue after a 2nd mistake (« Ça, c'est la lettre : … » is Kaze's)
   if (WRITING_LEVELS.some((v) => v.kind === 'forms' && v.chars.includes(c))) named('Cherche la lettre : NAME.');
 }

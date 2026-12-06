@@ -9,7 +9,7 @@
 // montrent tout le chemin, les suivantes un pointillé plus léger ; dans les niveaux de cursive, la
 // dernière lettre s'écrit de mémoire, juste après la démonstration de Pixel.
 import { NUMBER_WORDS } from '../content/counting';
-import { glyph, letterIntro, LETTER_SPEECH, wordDone, wordIntro, type Glyph, type WritingLevel } from '../content/writing';
+import { glyph, letterDone, letterIntro, wordDone, wordIntro, type Glyph, type WritingLevel } from '../content/writing';
 import type { Game, Round } from '../game';
 import { blockTexture } from '../pixel';
 import { COMMON_BLOCKS, pickWeighted, state } from '../state';
@@ -70,8 +70,7 @@ export function speech(gl: Glyph): { intro: string; done: string } {
     return { intro: `Voici le chiffre : ${w}.`, done: `${w} !` };
   }
   if (isWord(gl)) return { intro: wordIntro(gl.char), done: wordDone(gl.char) };
-  const s = LETTER_SPEECH[gl.char.toLowerCase()];
-  return { intro: letterIntro(gl.char), done: `${s.name}, comme ${s.ex} !` };
+  return { intro: letterIntro(gl.char), done: letterDone(gl.char) };
 }
 
 /** How much of the model a question shows: the whole path, a lighter one, or none once Pixel showed it. */

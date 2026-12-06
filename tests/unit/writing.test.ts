@@ -94,7 +94,8 @@ describe('what the voice says', () => {
   });
   it('a vowel: its name with its word (its sound is its name)', () => {
     expect(letterIntro('a')).toBe('Voici la lettre : a, comme ananas.');
-    expect(letterIntro('e')).toBe('Voici la lettre : euh, comme cheval.');
+    expect(letterIntro('e')).toBe("Voici la lettre : euh. On l'entend dans : cheval.");
+    expect(letterIntro('I')).toBe('Voici la lettre : i, comme île.');
   });
   it('every sound has its IPA for the recorded voice', () => {
     for (const [c, s] of Object.entries(LETTER_SPEECH)) if (s.sound) expect(s.ipa, c).toBeTruthy();

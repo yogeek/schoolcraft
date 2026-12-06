@@ -18384,14 +18384,14 @@
   "text": "Cherche la lettre : d."
  },
  {
-  "key": "voici la lettre: euh, comme cheval.",
-  "text": "Voici la lettre : euh, comme cheval.",
-  "say": "Voici la lettre : /ə/, comme cheval."
+  "key": "voici la lettre: euh. on l'entend dans: cheval.",
+  "text": "Voici la lettre : euh. On l'entend dans : cheval.",
+  "say": "Voici la lettre : /ə/. On l'entend dans : cheval."
  },
  {
-  "key": "euh, comme cheval!",
-  "text": "euh, comme cheval !",
-  "say": "[calmly] /ə/, comme cheval !"
+  "key": "euh, on l'entend dans: cheval!",
+  "text": "euh, on l'entend dans : cheval !",
+  "say": "[calmly] /ə/, on l'entend dans : cheval !"
  },
  {
   "key": "voici la lettre: f.",
@@ -18436,12 +18436,12 @@
   "text": "Cherche la lettre : hache."
  },
  {
-  "key": "voici la lettre: i, comme souris.",
-  "text": "Voici la lettre : i, comme souris."
+  "key": "voici la lettre: i, comme île.",
+  "text": "Voici la lettre : i, comme île."
  },
  {
-  "key": "i, comme souris!",
-  "text": "i, comme souris !"
+  "key": "i, comme île!",
+  "text": "i, comme île !"
  },
  {
   "key": "cherche la lettre: i.",
@@ -18612,12 +18612,12 @@
   "text": "Cherche la lettre : t."
  },
  {
-  "key": "voici la lettre: u, comme lune.",
-  "text": "Voici la lettre : u, comme lune."
+  "key": "voici la lettre: u, comme usine.",
+  "text": "Voici la lettre : u, comme usine."
  },
  {
-  "key": "u, comme lune!",
-  "text": "u, comme lune !"
+  "key": "u, comme usine!",
+  "text": "u, comme usine !"
  },
  {
   "key": "cherche la lettre: u.",

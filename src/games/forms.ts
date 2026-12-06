@@ -4,7 +4,7 @@
 // touched and asks again; then the answers tried fade away and Pixel names the letter to find; then
 // the right one shines. Once found, the three forms of the letter are shown side by side.
 import { sfx } from '../audio';
-import { glyph, LETTER_SPEECH, type WritingLevel } from '../content/writing';
+import { glyph, letterDone, LETTER_SPEECH, type WritingLevel } from '../content/writing';
 import type { Game, Round } from '../game';
 import { pickWeighted } from '../state';
 import { blockImg, h, shuffle } from '../ui';
@@ -72,8 +72,7 @@ export function formsGame(level: WritingLevel): Game {
         const strip = h('div', { class: 'form-strip', 'aria-hidden': 'true' }, ...FORMS.map((f) => h('div', { class: `choice static form-${f}` }, blockImg('plaque'), formFace(target, f))));
         r.stage.replaceChildren(strip);
         r.bubble(`${target.toUpperCase()}  ${target}`);
-        const s = LETTER_SPEECH[target];
-        await r.say(`${s.name}, comme ${s.ex} !`);
+        await r.say(letterDone(target));
       });
     }
     r.miss(b);

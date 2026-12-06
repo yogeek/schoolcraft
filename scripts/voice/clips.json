@@ -14537,26 +14537,6 @@
   "stt": "D comme dauphin",
   "score": 1
  },
- "voici la lettre: euh, comme cheval.": {
-  "file": "8e2c51a0-58b2b3.mp3",
-  "text": "Voici la lettre : euh, comme cheval.",
-  "sent": "Voici la lettre : /ə/, comme cheval.",
-  "dur": 3.28,
-  "cost": 14,
-  "sttCost": 1,
-  "stt": "Voici la lettre E comme cheval",
-  "score": 1
- },
- "euh, comme cheval!": {
-  "file": "2f826148-d19f8e.mp3",
-  "text": "euh, comme cheval !",
-  "sent": "[calmly] /ə/, comme cheval !",
-  "dur": 1.92,
-  "cost": 11,
-  "sttCost": 0,
-  "stt": "Oh, comme cheval",
-  "score": 1
- },
  "f, comme fusée!": {
   "file": "d4bb1854-ae0032.mp3",
   "text": "f, comme fusée !",
@@ -14575,26 +14555,6 @@
   "cost": 7,
   "sttCost": 1,
   "stt": "G comme gâteau",
-  "score": 1
- },
- "i, comme souris!": {
-  "file": "5a3c9d1f-1247bb.mp3",
-  "text": "i, comme souris !",
-  "sent": "i, comme souris !",
-  "dur": 1.52,
-  "cost": 7,
-  "sttCost": 0,
-  "stt": "I comme souris",
-  "score": 1
- },
- "voici la lettre: i, comme souris.": {
-  "file": "c6048e3f-231979.mp3",
-  "text": "Voici la lettre : i, comme souris.",
-  "sent": "Voici la lettre : i, comme souris.",
-  "dur": 3.12,
-  "cost": 14,
-  "sttCost": 1,
-  "stt": "Voici la lettre I comme souris",
   "score": 1
  },
  "j, comme judo!": {
@@ -14725,26 +14685,6 @@
   "cost": 7,
   "sttCost": 0,
   "stt": "T comme tortue",
-  "score": 1
- },
- "voici la lettre: u, comme lune.": {
-  "file": "81cbd02e-aa23d8.mp3",
-  "text": "Voici la lettre : u, comme lune.",
-  "sent": "Voici la lettre : u, comme lune.",
-  "dur": 3.28,
-  "cost": 13,
-  "sttCost": 1,
-  "stt": "Voici la lettre U comme lune",
-  "score": 1
- },
- "u, comme lune!": {
-  "file": "589b5e5a-42fb88.mp3",
-  "text": "u, comme lune !",
-  "sent": "u, comme lune !",
-  "dur": 1.6,
-  "cost": 6,
-  "sttCost": 0,
-  "stt": "U comme lune",
   "score": 1
  },
  "v, comme vélo!": {
@@ -50211,5 +50151,70 @@
   "sttCost": 0,
   "stt": "J",
   "score": 1
+ },
+ "euh, on l'entend dans: cheval!": {
+  "file": "1c2e04d5-5dd2cd.mp3",
+  "text": "euh, on l'entend dans : cheval !",
+  "sent": "[calmly] /ə/, on l'entend dans : cheval !",
+  "dur": 2.72,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Euh, on l'entend dans cheval",
+  "score": 1,
+  "polished": true
+ },
+ "voici la lettre: euh. on l'entend dans: cheval.": {
+  "file": "eab86833-7b5492.mp3",
+  "text": "Voici la lettre : euh. On l'entend dans : cheval.",
+  "sent": "Voici la lettre : /ə/. On l'entend dans : cheval.",
+  "dur": 4.16,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "Voici la lettre E. On l'entend dans cheval",
+  "score": 1,
+  "polished": true
+ },
+ "voici la lettre: i, comme île.": {
+  "file": "933a57a2-bff392.mp3",
+  "text": "Voici la lettre : i, comme île.",
+  "sent": "Voici la lettre : i, comme île.",
+  "dur": 3.12,
+  "cost": 12,
+  "sttCost": 1,
+  "stt": "Voici la lettre I comme île",
+  "score": 1,
+  "polished": true
+ },
+ "i, comme île!": {
+  "file": "22167452-ede385.mp3",
+  "text": "i, comme île !",
+  "sent": "i, comme île !",
+  "dur": 1.6,
+  "cost": 6,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true
+ },
+ "voici la lettre: u, comme usine.": {
+  "file": "dc0e2bb2-026685.mp3",
+  "text": "Voici la lettre : u, comme usine.",
+  "sent": "Voici la lettre : u, comme usine.",
+  "dur": 3.28,
+  "cost": 13,
+  "sttCost": 1,
+  "stt": "Voici la lettre U comme usine",
+  "score": 1,
+  "polished": true
+ },
+ "u, comme usine!": {
+  "file": "deb403f0-a8c858.mp3",
+  "text": "u, comme usine !",
+  "sent": "u, comme usine !",
+  "dur": 1.84,
+  "cost": 6,
+  "sttCost": 1,
+  "stt": "U comme usine",
+  "score": 1,
+  "polished": true
  }
 }
