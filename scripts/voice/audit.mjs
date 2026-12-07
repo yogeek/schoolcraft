@@ -151,7 +151,7 @@ if (!OFFLINE && todo.some(({ clip, alone }) => (clip.stt == null && !cache[clip.
 // ---- judge ----------------------------------------------------------------------------------------
 const saidSlash = (t) => /slash|barre oblique|\//i.test(t);
 /** words of the game that are also English words, heard wrong when said alone (« pain », « rat », « chat ») */
-const ENGLISH_TOO = new Set(['pain', 'rat', 'chat', 'main', 'lit', 'four', 'bras', 'train', 'lion', 'dent', 'os', 'car', 'bus', 'mur', 'pull', 'gant', 'pot']);
+const ENGLISH_TOO = new Set(['pain', 'rat', 'chat', 'main', 'lit', 'four', 'bras', 'train', 'lion', 'dent', 'os', 'or', 'car', 'bus', 'mur', 'pull', 'gant', 'pot']);
 const found = [];
 for (const it of todo) {
   const k = cache[it.clip.file] ?? {};

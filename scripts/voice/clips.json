@@ -2244,13 +2244,14 @@
   "score": 0.97
  },
  "or": {
-  "file": "5d342984-5b1781.mp3",
+  "file": "5d342984-1033df.mp3",
   "text": "Or",
-  "sent": "Or.",
-  "dur": 0.64,
-  "cost": 1,
+  "sent": "L'or.",
+  "dur": 0.72,
+  "cost": 2,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "tu n'as pas encore de blocs de verre.": {
   "file": "b595f4bc-a5526e.mp3",
@@ -41253,16 +41254,14 @@
   "polished": true
  },
  "os": {
-  "file": "5e342b17-a2b208.mp3",
+  "file": "5e342b17-bd10cd.mp3",
   "text": "os",
-  "sent": "os.",
-  "dur": 0.89,
-  "cost": 19,
-  "sttCost": 3,
+  "sent": "L'os.",
+  "dur": 0.8,
+  "cost": 2,
+  "sttCost": 0,
   "score": 1,
-  "polished": [
-   "clic"
-  ]
+  "polished": true
  },
  "écoute: os.": {
   "file": "59abbd55-db5e9c.mp3",
@@ -41337,13 +41336,14 @@
   ]
  },
  "os…": {
-  "file": "44e4fc41-869fcc.mp3",
+  "file": "44e4fc41-5cebd4.mp3",
   "text": "os…",
-  "sent": "os…",
-  "dur": 0.88,
-  "cost": 19,
-  "sttCost": 3,
-  "score": 1
+  "sent": "L'os.",
+  "dur": 0.8,
+  "cost": 2,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true
  },
  "ours…": {
   "file": "59e1002e-2b5567.mp3",
