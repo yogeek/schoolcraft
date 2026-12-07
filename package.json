@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "crawl": "playwright test -c playwright.crawl.config.ts",
+    "audit:voice": "node scripts/voice/audit.mjs --key-from ELEVENLABS_API_KEY_OTHER_USER"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

@@ -18384,9 +18384,13 @@
   "text": "Cherche la lettre : d."
  },
  {
-  "key": "voici la lettre: euh. on l'entend dans: cheval.",
-  "text": "Voici la lettre : euh. On l'entend dans : cheval.",
-  "say": "Voici la lettre : /ə/. On l'entend dans : cheval."
+  "key": "voici la lettre: euh.",
+  "text": "Voici la lettre : euh.",
+  "say": "Voici la lettre : /ə/."
+ },
+ {
+  "key": "on l'entend dans: cheval.",
+  "text": "On l'entend dans : cheval."
  },
  {
   "key": "euh, on l'entend dans: cheval!",
@@ -18659,8 +18663,8 @@
   "say": "Elle fait : /ks/, comme taxi."
  },
  {
-  "key": "x, comme taxi!",
-  "text": "x, comme taxi !"
+  "key": "x, on l'entend dans: taxi!",
+  "text": "x, on l'entend dans : taxi !"
  },
  {
   "key": "voici la lettre: i grec.",

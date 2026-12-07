@@ -66,7 +66,7 @@ export const LETTER_SPEECH: Record<string, LetterSpeech> = {
   u: { name: 'u', ex: 'usine' },
   v: { name: 'v', ex: 'vélo', sound: 'vvv', ipa: 'vː' },
   w: { name: 'double vé', ex: 'wagon', sound: 'vvv', ipa: 'vː' },
-  x: { name: 'x', ex: 'taxi', sound: 'ks', ipa: 'ks' },
+  x: { name: 'x', ex: 'taxi', inside: true, sound: 'ks', ipa: 'ks' },
   y: { name: 'i grec', ex: 'yoyo', sound: 'ye', ipa: 'jə' },
   z: { name: 'z', ex: 'zèbre', sound: 'zzz', ipa: 'zː' },
 };

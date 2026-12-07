@@ -449,7 +449,11 @@ for (const [c, l] of Object.entries(LETTER_SPEECH)) {
   const x = LETTER_IPA[l.name];
   const named = (t: string) => (x ? addSay(t.replace('NAME', l.name), t.replace('NAME', `/${x}/`)) : add(t.replace('NAME', l.name)));
   // a vowel: its name with its word; a consonant: its name, then its sound with its word (letterIntro())
-  if (l.sound === undefined) named(l.inside ? `Voici la lettre : NAME. On l'entend dans : ${l.ex}.` : `Voici la lettre : NAME, comme ${l.ex}.`);
+  // (say() looks each sentence up on its own: two sentences are two clips)
+  if (l.sound === undefined && l.inside) {
+    named('Voici la lettre : NAME.');
+    add(`On l'entend dans : ${l.ex}.`);
+  } else if (l.sound === undefined) named(`Voici la lettre : NAME, comme ${l.ex}.`);
   else {
     named('Voici la lettre : NAME.');
     // the sound alone, in IPA (written out, « lll » or « beu » would be spelled or read as a word)

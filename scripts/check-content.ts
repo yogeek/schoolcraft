@@ -3,7 +3,7 @@
 import { ANIMALS, COUNT_CHAPTERS, COUNT_LEVELS, DICE, GIVE_THINGS, LENGTH_SETS, NUMBER_WORDS, ORDINALS, SHAPES, STORY_KINDS, STORY_THINGS, THINGS, V6_COUNT_MAP, numberWord } from '../src/content/counting.ts';
 import { HEROES, regions } from '../src/content/heroes.ts';
 import { DRAWN_EMOJI } from '../src/emojiFallback.ts';
-import { ARTICLES, decode, DECOY_SYLLABLES, finalSound, graphemes, isVowelSound, PHONEME_TEXT, PIC_WORDS, picPhonemes, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS, V6_READING_MAP } from '../src/content/reading.ts';
+import { ARTICLES, decode, DECOY_SYLLABLES, finalSound, graphemes, ipa, isVowelSound, PHONEME_TEXT, PIC_WORDS, picPhonemes, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS, soundIpa, V6_READING_MAP } from '../src/content/reading.ts';
 import { TIPS } from '../src/content/tips.ts';
 import { CURSIVE_WORDS, GLYPHS, LETTER_SPEECH, NO_JOIN_AFTER, V6_WRITE_MAP, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -342,6 +342,45 @@ V6_WRITE_MAP.slice(1).forEach((n, i) => {
   const n = a === 'sounds' ? READING_CHAPTERS.length : a === 'write' ? WRITING_CHAPTERS.length : COUNT_CHAPTERS.length;
   if (TIPS[a].length !== n) err(`Idées parents (${a}) : ${TIPS[a].length} listes pour ${n} chapitres`);
 });
+
+// ---------------------------------------------------------------- mots repères
+// « l, comme lune » : le mot repère commence par la lettre (« i, comme souris » trompe l'enfant) ;
+// « on l'entend dans : cheval » (inside) ou « comme dans souris » : il la contient. Et on y entend le
+// son annoncé : « que, comme : cadeau » a bien /k/.
+const bare = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const soundsOf = (s: string) => s.replace(/ː/g, '').replace(/ɡ/g, 'g');
+// des mots que ipa() ne lit pas comme on les dit
+const SAID: Record<string, string> = { wagon: 'vagɔ̃' };
+const hasSound = (word: string, sound: string) => soundsOf(SAID[word] ?? ipa(word)).includes(soundsOf(sound).replace(/ə$/, ''));
+for (const [c, s] of Object.entries(LETTER_SPEECH)) {
+  const who = `Écrire, lettre « ${c} »`;
+  const w = bare(s.ex);
+  if (s.inside && !w.includes(c)) err(`${who} : on n'entend pas la lettre dans le mot repère « ${s.ex} »`);
+  if (!s.inside && !w.startsWith(c)) err(`${who} : « ${s.name}, comme ${s.ex} », mais « ${s.ex} » ne commence pas par ${c} (choisir un mot qui commence par ${c}, ou inside: true : « on l'entend dans : ${s.ex} »)`);
+  if (s.ipa && !hasSound(s.ex, s.ipa)) err(`${who} : « Elle fait : ${s.sound}, comme ${s.ex} », mais on n'entend pas /${s.ipa}/ dans « ${s.ex} » (/${ipa(s.ex)}/)`);
+}
+const examples = new Set<string>();
+const presented = new Set<string>();
+for (const l of READING_LEVELS) {
+  if (!('items' in l)) continue;
+  for (const it of l.items) {
+    // (les petits mots ont un exemple d'emploi : « le, le chat »)
+    if (!it.example?.startsWith('comme ') || examples.has(it.text + it.example)) continue;
+    const m = it.example.match(/^comme (dans )?(\S+)$/);
+    examples.add(it.text + it.example);
+    const who = `Lire, niveau « ${l.name} », « ${it.text}, ${it.example} »`;
+    if (!m) err(`${who} : le mot repère s'écrit « comme mot » ou « comme dans mot »`);
+    else if (m[1] ? !m[2].includes(it.text) : !m[2].startsWith(it.text)) err(`${who} : « ${m[2]} » ${m[1] ? 'ne contient pas' : 'ne commence pas par'} « ${it.text} »`);
+    else if (!hasSound(m[2], soundIpa(it.text))) err(`${who} : on n'entend pas /${soundIpa(it.text)}/ dans « ${m[2]} » (/${ipa(m[2])}/)`);
+  }
+  for (const p of l.present ?? []) {
+    if (presented.has(p.g + p.word)) continue;
+    presented.add(p.g + p.word);
+    const who = `Lire, niveau « ${l.name} », « Voici le son : ${p.speak}, comme : ${p.word} »`;
+    if (!bare(p.word).includes(bare(p.g))) err(`${who} : « ${p.word} » ne contient pas la lettre « ${p.g} »`);
+    else if (!hasSound(p.word, p.ipa)) err(`${who} : on n'entend pas /${p.ipa}/ dans « ${p.word} » (/${ipa(p.word)}/)`);
+  }
+}
 
 // ---------------------------------------------------------------- voix enregistrée
 const voiceDir = new URL('../public/voice/', import.meta.url);
