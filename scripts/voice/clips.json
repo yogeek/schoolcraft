@@ -3405,13 +3405,15 @@
   "score": 0.96
  },
  "dent": {
-  "file": "93f64ef0-61e7ff.mp3",
+  "file": "93f64ef0-12ea01.mp3",
   "text": "dent",
-  "sent": "dent.",
-  "dur": 0.8,
-  "cost": 2,
+  "sent": "[calmly] /dɑ̃/.",
+  "dur": 0.96,
+  "cost": 12,
   "sttCost": 0,
-  "score": 1
+  "stt": "Dans",
+  "score": 1,
+  "polished": true
  },
  "tape les syllabes du mot: dent!": {
   "file": "e333a6a7-2c6741.mp3",
@@ -3424,13 +3426,15 @@
   "score": 1
  },
  "gant": {
-  "file": "2351f4ff-874daa.mp3",
+  "file": "2351f4ff-bb5d11.mp3",
   "text": "gant",
-  "sent": "gant.",
-  "dur": 0.72,
-  "cost": 2,
+  "sent": "[calmly] /gɑ̃/.",
+  "dur": 0.96,
+  "cost": 30,
   "sttCost": 0,
-  "score": 1
+  "stt": "Go",
+  "score": 0.6,
+  "polished": true
  },
  "tape les syllabes du mot: gant!": {
   "file": "8645c8a6-120bab.mp3",
@@ -3443,13 +3447,15 @@
   "score": 1
  },
  "main": {
-  "file": "ea90e208-0c6944.mp3",
+  "file": "ea90e208-cbf15c.mp3",
   "text": "main",
-  "sent": "main.",
-  "dur": 0.8,
-  "cost": 2,
+  "sent": "[calmly] /mɛ̃/.",
+  "dur": 0.96,
+  "cost": 30,
   "sttCost": 0,
-  "score": 1
+  "stt": "Non",
+  "score": 0.6,
+  "polished": true
  },
  "tape les syllabes du mot: main!": {
   "file": "258ad5ff-45af33.mp3",
@@ -4092,27 +4098,26 @@
   "score": 1
  },
  "écoute: chat.": {
-  "file": "a76ca5bd-f1d442.mp3",
+  "file": "a76ca5bd-f1a8e2.mp3",
   "text": "Écoute : chat.",
-  "sent": "Écoute : chat.",
-  "dur": 1.6,
+  "sent": "Écoute : /ʃa/.",
+  "dur": 1.68,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute. Chat",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: chat?": {
-  "file": "824edd58-9cc036.mp3",
+  "file": "824edd58-fef0d9.mp3",
   "text": "Quelle image finit comme : chat ?",
-  "sent": "Quelle image finit comme : chat ?",
-  "dur": 2.44,
+  "sent": "Quelle image finit comme : /ʃa/ ?",
+  "dur": 2.24,
   "cost": 13,
   "sttCost": 1,
-  "stt": "Quelle image finit comme chat ?",
+  "stt": "Quelle image finit comme chat",
   "score": 1,
-  "polished": [
-   "clic"
-  ]
+  "polished": true
  },
  "quelle image finit comme: rat?": {
   "file": "bb097ff9-e7f974.mp3",
@@ -4145,13 +4150,15 @@
   "score": 1
  },
  "écoute: lit.": {
-  "file": "101a0016-2c18e5.mp3",
+  "file": "101a0016-c04bab.mp3",
   "text": "Écoute : lit.",
-  "sent": "Écoute : lit.",
+  "sent": "Écoute : /li/.",
   "dur": 1.68,
-  "cost": 5,
+  "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "stt": "Écoute, lis",
+  "score": 1,
+  "polished": true
  },
  "écoute: riz.": {
   "file": "e2e5b00a-59c361.mp3",
@@ -4166,14 +4173,15 @@
   ]
  },
  "quelle image finit comme: lit?": {
-  "file": "47ff7087-3c131d.mp3",
+  "file": "47ff7087-ef8626.mp3",
   "text": "Quelle image finit comme : lit ?",
   "sent": "Quelle image finit comme : lit ?",
   "dur": 2.32,
-  "cost": 13,
-  "sttCost": 1,
+  "cost": 52,
+  "sttCost": 4,
   "stt": "Quelle image finit comme lit",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: dé.": {
   "file": "1433a829-1a672b.mp3",
@@ -4272,87 +4280,92 @@
   "score": 1
  },
  "écoute: dent.": {
-  "file": "dd42eb88-5ccaa4.mp3",
+  "file": "dd42eb88-abf983.mp3",
   "text": "Écoute : dent.",
-  "sent": "Écoute : dent.",
+  "sent": "Écoute : /dɑ̃/.",
   "dur": 1.68,
   "cost": 6,
   "sttCost": 0,
-  "stt": "Écoute dans",
-  "score": 0.8
+  "stt": "Écoute, dans",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: dent?": {
-  "file": "5bcc3bb1-d28657.mp3",
+  "file": "5bcc3bb1-4fa5c8.mp3",
   "text": "Quelle image finit comme : dent ?",
-  "sent": "Quelle image finit comme : dent ?",
-  "dur": 2.24,
-  "cost": 13,
+  "sent": "Quelle image finit comme : /dɑ̃/ ?",
+  "dur": 2.4,
+  "cost": 14,
   "sttCost": 1,
   "stt": "Quelle image finit comme dent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: gant.": {
-  "file": "0b75aa4d-90d295.mp3",
+  "file": "0b75aa4d-d377a9.mp3",
   "text": "Écoute : gant.",
-  "sent": "Écoute : gant.",
-  "dur": 1.84,
-  "cost": 6,
-  "sttCost": 0,
-  "stt": "Écoute : gant",
-  "score": 1
- },
- "écoute: main.": {
-  "file": "96bef260-f0d5fc.mp3",
-  "text": "Écoute : main.",
-  "sent": "Écoute : main.",
+  "sent": "Écoute : /gɑ̃/.",
   "dur": 1.6,
   "cost": 6,
+  "sttCost": 0,
+  "stt": "Écoute. Gant",
+  "score": 1,
+  "polished": true
+ },
+ "écoute: main.": {
+  "file": "96bef260-b67e7e.mp3",
+  "text": "Écoute : main.",
+  "sent": "Écoute : /mɛ̃/.",
+  "dur": 1.84,
+  "cost": 6,
   "sttCost": 1,
-  "stt": "Écoute, main",
-  "score": 1
+  "stt": "Écoute. Main",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: gant?": {
-  "file": "b5584f0c-c27df7.mp3",
+  "file": "b5584f0c-d4edbb.mp3",
   "text": "Quelle image finit comme : gant ?",
-  "sent": "Quelle image finit comme : gant ?",
-  "dur": 2.32,
-  "cost": 13,
+  "sent": "Quelle image finit comme : /gɑ̃/ ?",
+  "dur": 2.24,
+  "cost": 14,
   "sttCost": 1,
   "stt": "Quelle image finit comme gant",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: pain.": {
-  "file": "25dde1bf-957a10.mp3",
+  "file": "25dde1bf-a3e97c.mp3",
   "text": "Écoute : pain.",
-  "sent": "Écoute : pain.",
-  "dur": 1.54,
+  "sent": "Écoute : /pɛ̃/.",
+  "dur": 1.52,
   "cost": 6,
   "sttCost": 0,
-  "stt": "Écoute, pain",
+  "stt": "Écoute, peint",
   "score": 1,
-  "polished": [
-   "-26.6 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "quelle image finit comme: pain?": {
-  "file": "b46297ea-1497bf.mp3",
+  "file": "b46297ea-c86c96.mp3",
   "text": "Quelle image finit comme : pain ?",
-  "sent": "Quelle image finit comme : pain ?",
-  "dur": 2.24,
-  "cost": 13,
+  "sent": "Quelle image finit comme : /pɛ̃/ ?",
+  "dur": 2.16,
+  "cost": 14,
   "sttCost": 1,
   "stt": "Quelle image finit comme pain",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: main?": {
-  "file": "9ae38759-61287d.mp3",
+  "file": "9ae38759-4f2b66.mp3",
   "text": "Quelle image finit comme : main ?",
-  "sent": "Quelle image finit comme : main ?",
+  "sent": "Quelle image finit comme : /mɛ̃/ ?",
   "dur": 2.32,
-  "cost": 13,
+  "cost": 14,
   "sttCost": 1,
   "stt": "Quelle image finit comme main",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: bouche.": {
   "file": "aeaf3aef-9b7810.mp3",
@@ -4420,24 +4433,26 @@
   "score": 1
  },
  "écoute: panda.": {
-  "file": "c42990b9-cd2189.mp3",
+  "file": "c42990b9-41aae2.mp3",
   "text": "Écoute : panda.",
-  "sent": "Écoute : panda.",
-  "dur": 1.68,
-  "cost": 6,
-  "sttCost": 0,
-  "stt": "Écoute panda",
-  "score": 1
+  "sent": "Écoute : /pɑ̃da/.",
+  "dur": 1.84,
+  "cost": 7,
+  "sttCost": 1,
+  "stt": "Écoute. Panda",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: panda?": {
-  "file": "5bdaa3f8-dfe572.mp3",
+  "file": "5bdaa3f8-e33e61.mp3",
   "text": "Quelle image finit comme : panda ?",
-  "sent": "Quelle image finit comme : panda ?",
-  "dur": 2.48,
+  "sent": "Quelle image finit comme : /pɑ̃da/ ?",
+  "dur": 2.4,
   "cost": 14,
   "sttCost": 1,
   "stt": "Quelle image finit comme panda ?",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: lama.": {
   "file": "7ae945cc-f1d0fd.mp3",
@@ -4460,24 +4475,26 @@
   "score": 1
  },
  "écoute: sofa.": {
-  "file": "31526616-e2ad9d.mp3",
+  "file": "31526616-3e7970.mp3",
   "text": "Écoute : sofa.",
-  "sent": "Écoute : sofa.",
-  "dur": 1.84,
+  "sent": "Écoute : /sofa/.",
+  "dur": 1.92,
   "cost": 6,
-  "sttCost": 1,
-  "stt": "Écoute, sofa",
-  "score": 1
+  "sttCost": 0,
+  "stt": "Écoute : sofa",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: sofa?": {
-  "file": "f35b576f-ab24d5.mp3",
+  "file": "f35b576f-435ea9.mp3",
   "text": "Quelle image finit comme : sofa ?",
   "sent": "Quelle image finit comme : sofa ?",
   "dur": 2.48,
-  "cost": 13,
-  "sttCost": 1,
-  "stt": "Quelle image finit comme sofa ?",
-  "score": 1
+  "cost": 55,
+  "sttCost": 4,
+  "stt": "Quelle image finit comme sofa",
+  "score": 1,
+  "polished": true
  },
  "écoute: hibou.": {
   "file": "57719d18-e81cfb.mp3",
@@ -4533,14 +4550,15 @@
   "score": 1
  },
  "écoute: kiwi.": {
-  "file": "fe0b80e7-926fc5.mp3",
+  "file": "fe0b80e7-111b92.mp3",
   "text": "Écoute : kiwi.",
-  "sent": "Écoute : kiwi.",
-  "dur": 1.76,
+  "sent": "Écoute : /kiwi/.",
+  "dur": 1.68,
   "cost": 6,
   "sttCost": 0,
-  "stt": "Écoute, Kiwi",
-  "score": 1
+  "stt": "Écoute : kiwi",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: souris?": {
   "file": "019ae495-860321.mp3",
@@ -4553,24 +4571,26 @@
   "score": 1
  },
  "quelle image finit comme: kiwi?": {
-  "file": "f257099e-339b9f.mp3",
+  "file": "f257099e-c94636.mp3",
   "text": "Quelle image finit comme : kiwi ?",
   "sent": "Quelle image finit comme : kiwi ?",
   "dur": 2.4,
-  "cost": 13,
-  "sttCost": 1,
+  "cost": 55,
+  "sttCost": 4,
   "stt": "Quelle image finit comme kiwi ?",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: taxi.": {
-  "file": "422e8637-9201b6.mp3",
+  "file": "422e8637-9934a4.mp3",
   "text": "Écoute : taxi.",
-  "sent": "Écoute : taxi.",
+  "sent": "Écoute : /taksi/.",
   "dur": 1.84,
-  "cost": 6,
+  "cost": 7,
   "sttCost": 0,
-  "stt": "Écoute, taxi",
-  "score": 1
+  "stt": "Écoute. Taxi",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: taxi?": {
   "file": "0bc295fe-486dfb.mp3",
@@ -4643,14 +4663,15 @@
   "score": 1
  },
  "écoute: robot.": {
-  "file": "75ea2e61-f3d520.mp3",
+  "file": "75ea2e61-3ff75b.mp3",
   "text": "Écoute : robot.",
-  "sent": "Écoute : robot.",
-  "dur": 1.68,
+  "sent": "Écoute : /ʁobo/.",
+  "dur": 1.84,
   "cost": 6,
   "sttCost": 0,
   "stt": "Écoute : robot",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: bateau.": {
   "file": "c37b843f-af266b.mp3",
@@ -4663,14 +4684,15 @@
   "score": 1
  },
  "quelle image finit comme: robot?": {
-  "file": "a6a60224-b3815e.mp3",
+  "file": "a6a60224-39e582.mp3",
   "text": "Quelle image finit comme : robot ?",
-  "sent": "Quelle image finit comme : robot ?",
-  "dur": 2.4,
+  "sent": "Quelle image finit comme : /ʁobo/ ?",
+  "dur": 2.48,
   "cost": 14,
   "sttCost": 1,
-  "stt": "Quelle image finit comme robot ?",
-  "score": 1
+  "stt": "Quelle image finit comme robot",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: bateau?": {
   "file": "971c636a-475d53.mp3",
@@ -4786,14 +4808,15 @@
   "score": 1
  },
  "écoute: piano.": {
-  "file": "2bec22c6-efc516.mp3",
+  "file": "2bec22c6-529de0.mp3",
   "text": "Écoute : piano.",
-  "sent": "Écoute : piano.",
-  "dur": 1.68,
-  "cost": 6,
-  "sttCost": 1,
-  "stt": "Écoute : piano",
-  "score": 1
+  "sent": "Écoute : /pjano/.",
+  "dur": 1.84,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Écoute. Piano",
+  "score": 1,
+  "polished": true
  },
  "écoute: mouton.": {
   "file": "9a8cba27-7b581a.mp3",
@@ -4886,18 +4909,15 @@
   "score": 1
  },
  "écoute: citron.": {
-  "file": "01337a46-199a55.mp3",
+  "file": "01337a46-fa5715.mp3",
   "text": "Écoute : citron.",
-  "sent": "Écoute : citron.",
-  "dur": 1.77,
-  "cost": 6,
-  "sttCost": 1,
-  "stt": "Écoute, citron",
+  "sent": "Écoute : /sitʁɔ̃/.",
+  "dur": 1.92,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Écoute : citron",
   "score": 1,
-  "polished": [
-   "clic",
-   "-27.4 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "quelle image finit comme: citron?": {
   "file": "a1191123-5c17a8.mp3",
@@ -5060,14 +5080,15 @@
   "score": 1
  },
  "écoute: raisin.": {
-  "file": "430488a5-38ad08.mp3",
+  "file": "430488a5-43330a.mp3",
   "text": "Écoute : raisin.",
-  "sent": "Écoute : raisin.",
-  "dur": 1.76,
-  "cost": 6,
+  "sent": "Écoute : /ʁɛzɛ̃/.",
+  "dur": 1.84,
+  "cost": 7,
   "sttCost": 0,
-  "stt": "Écoute : raisin",
-  "score": 1
+  "stt": "Écoute Raisin",
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: sapin?": {
   "file": "742b1299-3b59b3.mp3",
@@ -5149,17 +5170,15 @@
   "score": 1
  },
  "écoute: serpent.": {
-  "file": "65e4c340-810549.mp3",
+  "file": "65e4c340-e23300.mp3",
   "text": "Écoute : serpent.",
-  "sent": "Écoute : serpent.",
-  "dur": 1.82,
+  "sent": "Écoute : /sɛʁpɑ̃/.",
+  "dur": 2,
   "cost": 7,
-  "sttCost": 1,
-  "stt": "Écoute, serpent",
+  "sttCost": 0,
+  "stt": "Écoute serpent",
   "score": 1,
-  "polished": [
-   "-26.4 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "quelle image finit comme: café?": {
   "file": "bf79e2b6-df65d1.mp3",
@@ -5545,14 +5564,15 @@
   "score": 1
  },
  "écoute: koala.": {
-  "file": "3d74d9ab-c50efb.mp3",
+  "file": "3d74d9ab-42d6b0.mp3",
   "text": "Écoute : koala.",
-  "sent": "Écoute : koala.",
-  "dur": 1.76,
-  "cost": 6,
-  "sttCost": 1,
+  "sent": "Écoute : /koala/.",
+  "dur": 1.92,
+  "cost": 7,
+  "sttCost": 0,
   "stt": "Écoute koala",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "quelle image finit comme: koala?": {
   "file": "7576109e-76c5eb.mp3",
@@ -9797,37 +9817,37 @@
   "score": 1
  },
  "touche le mot: sofa!": {
-  "file": "fc68257a-1f2d21.mp3",
+  "file": "fc68257a-530748.mp3",
   "text": "Touche le mot : sofa !",
   "sent": "Touche le mot : sofa !",
   "dur": 1.92,
-  "cost": 9,
-  "sttCost": 1,
+  "cost": 39,
+  "sttCost": 3,
   "stt": "Touche le mot sofa",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "celui-là, c'est: sofa.": {
-  "file": "bbefe7c4-d9dc41.mp3",
+  "file": "bbefe7c4-e389b7.mp3",
   "text": "Celui-là, c'est : sofa.",
   "sent": "Celui-là, c'est : sofa.",
   "dur": 2.32,
-  "cost": 9,
-  "sttCost": 1,
+  "cost": 39,
+  "sttCost": 4,
   "stt": "Celui-là, c'est sofa",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "cherche: sofa.": {
-  "file": "7a930a0e-faeed2.mp3",
+  "file": "7a930a0e-795334.mp3",
   "text": "Cherche : sofa.",
   "sent": "Cherche : sofa.",
-  "dur": 1.71,
-  "cost": 6,
-  "sttCost": 1,
+  "dur": 1.92,
+  "cost": 27,
+  "sttCost": 3,
   "stt": "Cherche sofa",
   "score": 1,
-  "polished": [
-   "clic"
-  ]
+  "polished": true
  },
  "touche le mot: café!": {
   "file": "cd99d05d-af8f07.mp3",
@@ -10109,14 +10129,15 @@
   "score": 1
  },
  "ça, c'est: robot.": {
-  "file": "40414e48-a8c282.mp3",
+  "file": "40414e48-4aea2f.mp3",
   "text": "Ça, c'est : robot.",
-  "sent": "Ça, c'est : robot.",
-  "dur": 2,
-  "cost": 7,
-  "sttCost": 1,
+  "sent": "Ça, c'est : /ʁobo/.",
+  "dur": 2.08,
+  "cost": 8,
+  "sttCost": 0,
   "stt": "Ça, c'est robot",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: ro… bot.": {
   "file": "83977e5d-c13871.mp3",
@@ -10133,14 +10154,15 @@
   ]
  },
  "ça, c'est: sofa.": {
-  "file": "48569e21-accc16.mp3",
+  "file": "48569e21-d79b20.mp3",
   "text": "Ça, c'est : sofa.",
   "sent": "Ça, c'est : sofa.",
-  "dur": 2,
+  "dur": 2.08,
   "cost": 31,
   "sttCost": 4,
   "stt": "Ça, c'est sofa",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "ça, c'est: bébé.": {
   "file": "35dcef24-a3ff66.mp3",
@@ -12073,14 +12095,15 @@
   ]
  },
  "ça, c'est: chat.": {
-  "file": "0b69e6c6-2d342e.mp3",
+  "file": "0b69e6c6-3f2d72.mp3",
   "text": "Ça, c'est : chat.",
-  "sent": "Ça, c'est : chat.",
+  "sent": "Ça, c'est : /ʃa/.",
   "dur": 2.08,
   "cost": 7,
   "sttCost": 1,
   "stt": "Ça, c'est chat",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "ça, c'est: loup.": {
   "file": "80c0b4dc-41f62b.mp3",
@@ -12247,14 +12270,15 @@
   ]
  },
  "ça, c'est: citron.": {
-  "file": "4f252919-e5eb4e.mp3",
+  "file": "4f252919-0a8719.mp3",
   "text": "Ça, c'est : citron.",
-  "sent": "Ça, c'est : citron.",
-  "dur": 2,
+  "sent": "Ça, c'est : /sitʁɔ̃/.",
+  "dur": 2.16,
   "cost": 8,
   "sttCost": 1,
   "stt": "Ça, c'est citron",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: ci… tron.": {
   "file": "e049117a-76b8cc.mp3",
@@ -12976,13 +13000,15 @@
   "score": 1
  },
  "rat…": {
-  "file": "e93403a4-d4f714.mp3",
+  "file": "e93403a4-e32590.mp3",
   "text": "rat…",
-  "sent": "rat…",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /ʁa/.",
+  "dur": 0.96,
+  "cost": 12,
   "sttCost": 0,
-  "score": 1
+  "stt": "Rien",
+  "score": 1,
+  "polished": true
  },
  "loup…": {
   "file": "de3bd0d7-e88b51.mp3",
@@ -12994,13 +13020,14 @@
   "score": 1
  },
  "lit…": {
-  "file": "f0607116-db7bd0.mp3",
+  "file": "f0607116-9494ba.mp3",
   "text": "lit…",
   "sent": "lit…",
-  "dur": 0.8,
-  "cost": 2,
-  "sttCost": 0,
-  "score": 1
+  "dur": 0.88,
+  "cost": 20,
+  "sttCost": 3,
+  "score": 1,
+  "polished": true
  },
  "dé…": {
   "file": "3d974a65-ad0a67.mp3",
@@ -13051,31 +13078,37 @@
   "score": 1
  },
  "dent…": {
-  "file": "7527b10c-02f154.mp3",
+  "file": "7527b10c-9a8eeb.mp3",
   "text": "dent…",
-  "sent": "dent…",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /dɑ̃/.",
+  "dur": 1.04,
+  "cost": 12,
   "sttCost": 0,
-  "score": 1
+  "stt": "Dans",
+  "score": 1,
+  "polished": true
  },
  "gant…": {
-  "file": "5b842af9-d41258.mp3",
+  "file": "5b842af9-21eebe.mp3",
   "text": "gant…",
-  "sent": "gant…",
-  "dur": 0.88,
-  "cost": 2,
-  "sttCost": 0,
-  "score": 1
+  "sent": "[calmly] /gɑ̃/.",
+  "dur": 0.96,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "Go",
+  "score": 0.6,
+  "polished": true
  },
  "main…": {
-  "file": "f495e754-27dfeb.mp3",
+  "file": "f495e754-6c5819.mp3",
   "text": "main…",
-  "sent": "main…",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /mɛ̃/.",
+  "dur": 0.96,
+  "cost": 30,
   "sttCost": 0,
-  "score": 1
+  "stt": "Non",
+  "score": 0.6,
+  "polished": true
  },
  "pain…": {
   "file": "8abe6dcb-cea2f3.mp3",
@@ -13168,22 +13201,26 @@
   "score": 1
  },
  "panda": {
-  "file": "ebfc3e7b-ab348c.mp3",
+  "file": "ebfc3e7b-f3aa9c.mp3",
   "text": "panda",
-  "sent": "panda.",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /pɑ̃da/.",
+  "dur": 0.96,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "T'en as?",
+  "score": 1,
+  "polished": true
  },
  "panda…": {
-  "file": "72e522a5-7f3f09.mp3",
+  "file": "72e522a5-78d134.mp3",
   "text": "panda…",
-  "sent": "panda…",
+  "sent": "[calmly] /pɑ̃da/.",
   "dur": 0.96,
-  "cost": 2,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Panda",
+  "score": 1,
+  "polished": true
  },
  "lama": {
   "file": "5af0d478-5129d4.mp3",
@@ -13204,22 +13241,24 @@
   "score": 1
  },
  "sofa": {
-  "file": "df49a3a6-b5b08e.mp3",
+  "file": "df49a3a6-e389d9.mp3",
   "text": "sofa",
   "sent": "sofa.",
-  "dur": 0.8,
-  "cost": 2,
-  "sttCost": 0,
-  "score": 1
+  "dur": 0.96,
+  "cost": 20,
+  "sttCost": 3,
+  "score": 1,
+  "polished": true
  },
  "sofa…": {
-  "file": "6e112966-1fec1c.mp3",
+  "file": "6e112966-18aa24.mp3",
   "text": "sofa…",
   "sent": "sofa…",
   "dur": 1.04,
-  "cost": 2,
-  "sttCost": 0,
-  "score": 1
+  "cost": 20,
+  "sttCost": 3,
+  "score": 1,
+  "polished": true
  },
  "hibou": {
   "file": "bad60950-4ef2d2.mp3",
@@ -13276,43 +13315,48 @@
   "score": 1
  },
  "kiwi": {
-  "file": "bffdf499-38e15c.mp3",
+  "file": "bffdf499-ad4bb9.mp3",
   "text": "kiwi",
-  "sent": "kiwi.",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /kiwi/.",
+  "dur": 1.04,
+  "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "stt": "Kiwi",
+  "score": 1,
+  "polished": true
  },
  "kiwi…": {
-  "file": "a29c73cf-4006aa.mp3",
+  "file": "a29c73cf-00f70a.mp3",
   "text": "kiwi…",
-  "sent": "kiwi…",
-  "dur": 0.96,
-  "cost": 2,
+  "sent": "[calmly] /kiwi/.",
+  "dur": 1.04,
+  "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "stt": "Kiwi",
+  "score": 1,
+  "polished": true
  },
  "taxi": {
-  "file": "0e5e77a9-492810.mp3",
+  "file": "0e5e77a9-7483dd.mp3",
   "text": "taxi",
-  "sent": "taxi.",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /taksi/.",
+  "dur": 0.96,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Taxi",
+  "score": 1,
+  "polished": true
  },
  "taxi…": {
-  "file": "3db6977f-bca7c9.mp3",
+  "file": "3db6977f-348533.mp3",
   "text": "taxi…",
-  "sent": "taxi…",
-  "dur": 0.77,
-  "cost": 2,
+  "sent": "[calmly] /taksi/.",
+  "dur": 1.04,
+  "cost": 7,
   "sttCost": 0,
+  "stt": "Taxi",
   "score": 1,
-  "polished": [
-   "-26.6 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "fourmi": {
   "file": "6626e1a3-540bae.mp3",
@@ -13369,22 +13413,26 @@
   "score": 1
  },
  "robot": {
-  "file": "ce1430df-64642e.mp3",
+  "file": "ce1430df-84a94b.mp3",
   "text": "robot",
-  "sent": "robot.",
-  "dur": 0.72,
-  "cost": 2,
+  "sent": "[calmly] /ʁobo/.",
+  "dur": 1.28,
+  "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "stt": "Robot",
+  "score": 1,
+  "polished": true
  },
  "robot…": {
-  "file": "39af6319-966158.mp3",
+  "file": "39af6319-6aaaf7.mp3",
   "text": "robot…",
-  "sent": "robot…",
-  "dur": 0.96,
-  "cost": 2,
+  "sent": "[calmly] /ʁobo/.",
+  "dur": 1.2,
+  "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "stt": "Robot",
+  "score": 1,
+  "polished": true
  },
  "bateau": {
   "file": "4b31a0b5-fe9895.mp3",
@@ -13495,22 +13543,26 @@
   "score": 1
  },
  "piano": {
-  "file": "45e7afde-d22d49.mp3",
+  "file": "45e7afde-9a5de9.mp3",
   "text": "piano",
-  "sent": "piano.",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /pjano/.",
+  "dur": 1.04,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Piano",
+  "score": 1,
+  "polished": true
  },
  "piano…": {
-  "file": "118d77ce-a8c5f3.mp3",
+  "file": "118d77ce-599fe2.mp3",
   "text": "piano…",
-  "sent": "piano…",
+  "sent": "[calmly] /pjano/.",
   "dur": 1.04,
-  "cost": 2,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Piano",
+  "score": 1,
+  "polished": true
  },
  "mouton": {
   "file": "6b08bd65-60d2c6.mp3",
@@ -13589,22 +13641,26 @@
   "score": 1
  },
  "citron": {
-  "file": "d5b7f222-b4fa7f.mp3",
+  "file": "d5b7f222-2e6df2.mp3",
   "text": "citron",
-  "sent": "citron.",
-  "dur": 0.96,
-  "cost": 3,
+  "sent": "[calmly] /sitʁɔ̃/.",
+  "dur": 1.12,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Citron",
+  "score": 1,
+  "polished": true
  },
  "citron…": {
-  "file": "7b5e9812-b5fccf.mp3",
+  "file": "7b5e9812-79dadc.mp3",
   "text": "citron…",
-  "sent": "citron…",
-  "dur": 1.04,
-  "cost": 3,
+  "sent": "[calmly] /sitʁɔ̃/.",
+  "dur": 1.12,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Citron",
+  "score": 1,
+  "polished": true
  },
  "avion": {
   "file": "d2b8ff50-266945.mp3",
@@ -13755,22 +13811,26 @@
   "score": 1
  },
  "raisin": {
-  "file": "d08ea54b-9b1d9a.mp3",
+  "file": "d08ea54b-6cabb4.mp3",
   "text": "raisin",
-  "sent": "raisin.",
-  "dur": 0.88,
-  "cost": 3,
+  "sent": "[calmly] /ʁɛzɛ̃/.",
+  "dur": 1.12,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Raisin",
+  "score": 1,
+  "polished": true
  },
  "raisin…": {
-  "file": "42b25a55-6ac428.mp3",
+  "file": "42b25a55-b5843f.mp3",
   "text": "raisin…",
-  "sent": "raisin…",
-  "dur": 0.96,
-  "cost": 3,
+  "sent": "[calmly] /ʁɛzɛ̃/.",
+  "dur": 1.12,
+  "cost": 14,
   "sttCost": 0,
-  "score": 1
+  "stt": "Raisin",
+  "score": 1,
+  "polished": true
  },
  "fusée": {
   "file": "71930adc-6988e2.mp3",
@@ -13827,28 +13887,26 @@
   "score": 1
  },
  "serpent": {
-  "file": "449aeafc-b6c0d4.mp3",
+  "file": "449aeafc-282f7b.mp3",
   "text": "serpent",
-  "sent": "serpent.",
-  "dur": 1.01,
-  "cost": 3,
+  "sent": "[calmly] /sɛʁpɑ̃/.",
+  "dur": 1.2,
+  "cost": 7,
   "sttCost": 0,
+  "stt": "Serpent",
   "score": 1,
-  "polished": [
-   "-26.2 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "serpent…": {
-  "file": "a14624b8-86fc53.mp3",
+  "file": "a14624b8-2d342c.mp3",
   "text": "serpent…",
-  "sent": "serpent…",
-  "dur": 0.86,
-  "cost": 3,
+  "sent": "[calmly] /sɛʁpɑ̃/.",
+  "dur": 1.12,
+  "cost": 7,
   "sttCost": 0,
+  "stt": "Serpent",
   "score": 1,
-  "polished": [
-   "-26.8 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "canard": {
   "file": "37606bda-8ca73e.mp3",
@@ -14390,22 +14448,26 @@
   "score": 1
  },
  "koala": {
-  "file": "85bb2c19-9cfac7.mp3",
+  "file": "85bb2c19-07da05.mp3",
   "text": "koala",
-  "sent": "koala.",
-  "dur": 0.88,
-  "cost": 2,
+  "sent": "[calmly] /koala/.",
+  "dur": 1.12,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Koala",
+  "score": 1,
+  "polished": true
  },
  "koala…": {
-  "file": "a5097d4f-dda8b8.mp3",
+  "file": "a5097d4f-9f6f38.mp3",
   "text": "koala…",
-  "sent": "koala…",
+  "sent": "[calmly] /koala/.",
   "dur": 1.04,
-  "cost": 2,
+  "cost": 7,
   "sttCost": 0,
-  "score": 1
+  "stt": "Koala",
+  "score": 1,
+  "polished": true
  },
  "coccinelle": {
   "file": "fb024244-53280b.mp3",
@@ -14695,16 +14757,6 @@
   "cost": 6,
   "sttCost": 0,
   "stt": "V comme vélo",
-  "score": 1
- },
- "x, comme taxi!": {
-  "file": "fac8a0cd-d02a7f.mp3",
-  "text": "x, comme taxi !",
-  "sent": "x, comme taxi !",
-  "dur": 1.84,
-  "cost": 6,
-  "sttCost": 1,
-  "stt": "X comme taxi",
   "score": 1
  },
  "double vé, comme wagon!": {
@@ -21308,14 +21360,15 @@
   "score": 1
  },
  "ça, c'est: piano.": {
-  "file": "fd0a7007-9539ef.mp3",
+  "file": "fd0a7007-9c2751.mp3",
   "text": "Ça, c'est : piano.",
-  "sent": "Ça, c'est : piano.",
+  "sent": "Ça, c'est : /pjano/.",
   "dur": 2,
-  "cost": 7,
+  "cost": 8,
   "sttCost": 1,
   "stt": "Ça, c'est piano",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: pi… a… no.": {
   "file": "0850dcee-5e12e5.mp3",
@@ -21357,16 +21410,15 @@
   ]
  },
  "écoute: bus.": {
-  "file": "4cd8cb63-6b6d60.mp3",
+  "file": "4cd8cb63-5e93fc.mp3",
   "text": "Écoute : bus.",
-  "sent": "Écoute : bus.",
-  "dur": 1.63,
-  "cost": 5,
+  "sent": "Écoute : /bys/.",
+  "dur": 1.68,
+  "cost": 6,
   "sttCost": 0,
+  "stt": "Écoute, bus",
   "score": 1,
-  "polished": [
-   "-28.2 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "écris le mot: puma!": {
   "file": "a6a65eb7-10ad30.mp3",
@@ -21429,13 +21481,15 @@
   "score": 0.93
  },
  "ça, c'est: lit.": {
-  "file": "31af5c6b-196890.mp3",
+  "file": "31af5c6b-f18158.mp3",
   "text": "Ça, c'est : lit.",
-  "sent": "Ça, c'est : lit.",
+  "sent": "Ça, c'est : /li/.",
   "dur": 2,
-  "cost": 6,
-  "sttCost": 0,
-  "score": 1
+  "cost": 7,
+  "sttCost": 1,
+  "stt": "Ça, c'est Li",
+  "score": 1,
+  "polished": true
  },
  "ça, c'est: riz.": {
   "file": "e7d6c077-6ee5d7.mp3",
@@ -21517,34 +21571,37 @@
   "score": 1
  },
  "touche le mot: panda!": {
-  "file": "30b2c9f3-58ce5a.mp3",
+  "file": "30b2c9f3-78720e.mp3",
   "text": "Touche le mot : panda !",
-  "sent": "Touche le mot : panda !",
-  "dur": 1.84,
-  "cost": 9,
-  "sttCost": 1,
-  "stt": "Touche le mot panda",
-  "score": 1
- },
- "celui-là, c'est: panda.": {
-  "file": "3a591223-5a883f.mp3",
-  "text": "Celui-là, c'est : panda.",
-  "sent": "Celui-là, c'est : panda.",
-  "dur": 2.24,
+  "sent": "Touche le mot : /pɑ̃da/ !",
+  "dur": 2,
   "cost": 10,
   "sttCost": 1,
-  "stt": "Celui-là, c'est panda",
-  "score": 1
+  "stt": "Touche le mot panda",
+  "score": 1,
+  "polished": true
+ },
+ "celui-là, c'est: panda.": {
+  "file": "3a591223-3ccbff.mp3",
+  "text": "Celui-là, c'est : panda.",
+  "sent": "Celui-là, c'est : /pɑ̃da/.",
+  "dur": 2.32,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Celui-là, c'est Panda",
+  "score": 1,
+  "polished": true
  },
  "cherche: panda.": {
-  "file": "ed0bf721-d4534f.mp3",
+  "file": "ed0bf721-3b1cfa.mp3",
   "text": "Cherche : panda.",
-  "sent": "Cherche : panda.",
+  "sent": "Cherche : /pɑ̃da/.",
   "dur": 1.68,
-  "cost": 6,
+  "cost": 7,
   "sttCost": 0,
   "stt": "Cherche panda",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "touche le mot: lion!": {
   "file": "779cd0e1-26e0f9.mp3",
@@ -21867,14 +21924,15 @@
   "score": 1
  },
  "ça, c'est: panda.": {
-  "file": "e74e038c-6f60f0.mp3",
+  "file": "e74e038c-cf3348.mp3",
   "text": "Ça, c'est : panda.",
-  "sent": "Ça, c'est : panda.",
-  "dur": 1.92,
-  "cost": 7,
+  "sent": "Ça, c'est : /pɑ̃da/.",
+  "dur": 2.08,
+  "cost": 8,
   "sttCost": 1,
-  "stt": "Ça, c'est panda",
-  "score": 1
+  "stt": "Ça, c'est Panda",
+  "score": 1,
+  "polished": true
  },
  "écoute: sa… pin.": {
   "file": "948d21f4-3a8e9e.mp3",
@@ -23084,34 +23142,37 @@
   "score": 1
  },
  "touche le mot: raisin!": {
-  "file": "3460d6f5-7743b6.mp3",
+  "file": "3460d6f5-450b0e.mp3",
   "text": "Touche le mot : raisin !",
-  "sent": "Touche le mot : raisin !",
+  "sent": "Touche le mot : /ʁɛzɛ̃/ !",
   "dur": 1.92,
   "cost": 10,
-  "sttCost": 1,
+  "sttCost": 0,
   "stt": "Touche le mot raisin",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "celui-là, c'est: raisin.": {
-  "file": "8fcb3a63-9ecbf7.mp3",
+  "file": "8fcb3a63-1b896c.mp3",
   "text": "Celui-là, c'est : raisin.",
-  "sent": "Celui-là, c'est : raisin.",
-  "dur": 2.24,
+  "sent": "Celui-là, c'est : /ʁɛzɛ̃/.",
+  "dur": 2.4,
   "cost": 10,
   "sttCost": 1,
   "stt": "Celui-là, c'est raisin",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "cherche: raisin.": {
-  "file": "68d7711d-f2b5a3.mp3",
+  "file": "68d7711d-f2d44d.mp3",
   "text": "Cherche : raisin.",
-  "sent": "Cherche : raisin.",
-  "dur": 1.68,
+  "sent": "Cherche : /ʁɛzɛ̃/.",
+  "dur": 1.84,
   "cost": 7,
-  "sttCost": 0,
+  "sttCost": 1,
   "stt": "Cherche raisin",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "touche le mot: baleine!": {
   "file": "e8125ddb-7083b3.mp3",
@@ -23174,104 +23235,114 @@
   "score": 1
  },
  "touche le mot: serpent!": {
-  "file": "7bc401de-3689d1.mp3",
+  "file": "7bc401de-cc7c8c.mp3",
   "text": "Touche le mot : serpent !",
-  "sent": "Touche le mot : serpent !",
+  "sent": "Touche le mot : /sɛʁpɑ̃/ !",
   "dur": 1.92,
   "cost": 10,
-  "sttCost": 1,
+  "sttCost": 0,
   "stt": "Touche le mot serpent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "celui-là, c'est: serpent.": {
-  "file": "0d60ad5a-4c3e43.mp3",
+  "file": "0d60ad5a-6f1f2d.mp3",
   "text": "Celui-là, c'est : serpent.",
-  "sent": "Celui-là, c'est : serpent.",
-  "dur": 2.32,
-  "cost": 10,
+  "sent": "Celui-là, c'est : /sɛʁpɑ̃/.",
+  "dur": 2.4,
+  "cost": 11,
   "sttCost": 1,
   "stt": "Celui-là, c'est serpent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "cherche: serpent.": {
-  "file": "3db165e8-efcf85.mp3",
+  "file": "3db165e8-be161e.mp3",
   "text": "Cherche : serpent.",
-  "sent": "Cherche : serpent.",
+  "sent": "Cherche : /sɛʁpɑ̃/.",
   "dur": 1.92,
-  "cost": 7,
-  "sttCost": 1,
+  "cost": 8,
+  "sttCost": 0,
   "stt": "Cherche serpent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "touche le mot: dent!": {
-  "file": "cc928e98-63eb7d.mp3",
+  "file": "cc928e98-8d06e2.mp3",
   "text": "Touche le mot : dent !",
-  "sent": "Touche le mot : dent !",
+  "sent": "Touche le mot : /dɑ̃/ !",
   "dur": 1.84,
   "cost": 9,
   "sttCost": 0,
   "stt": "Touche le mot dent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "celui-là, c'est: dent.": {
-  "file": "ec5097c6-11cb42.mp3",
+  "file": "ec5097c6-6e787f.mp3",
   "text": "Celui-là, c'est : dent.",
-  "sent": "Celui-là, c'est : dent.",
-  "dur": 2.08,
-  "cost": 9,
+  "sent": "Celui-là, c'est : /dɑ̃/.",
+  "dur": 2.24,
+  "cost": 10,
   "sttCost": 1,
   "stt": "Celui-là, c'est dent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "cherche: dent.": {
-  "file": "e146b8c0-36c607.mp3",
+  "file": "e146b8c0-aeebd9.mp3",
   "text": "Cherche : dent.",
-  "sent": "Cherche : dent.",
-  "dur": 1.68,
+  "sent": "Cherche : /dɑ̃/.",
+  "dur": 1.76,
   "cost": 6,
   "sttCost": 0,
   "stt": "Cherche dans",
-  "score": 0.82
+  "score": 1,
+  "polished": true
  },
  "touche le mot: gant!": {
-  "file": "29dbccfd-fd6f86.mp3",
+  "file": "29dbccfd-2ee9f5.mp3",
   "text": "Touche le mot : gant !",
-  "sent": "Touche le mot : gant !",
-  "dur": 1.84,
-  "cost": 9,
-  "sttCost": 0,
-  "stt": "Touche le mot gant",
-  "score": 1
- },
- "celui-là, c'est: gant.": {
-  "file": "941bf1a7-1402f0.mp3",
-  "text": "Celui-là, c'est : gant.",
-  "sent": "Celui-là, c'est : gant.",
-  "dur": 2.08,
-  "cost": 9,
-  "sttCost": 1,
-  "stt": "Celui-là, c'est gant",
-  "score": 1
- },
- "cherche: gant.": {
-  "file": "fb2c0de5-b97b69.mp3",
-  "text": "Cherche : gant.",
-  "sent": "Cherche : gant.",
-  "dur": 1.6,
-  "cost": 6,
-  "sttCost": 1,
-  "stt": "Cherche gant",
-  "score": 1
- },
- "touche le mot: pain!": {
-  "file": "82f2fd7b-24fdda.mp3",
-  "text": "Touche le mot : pain !",
-  "sent": "Touche le mot : pain !",
+  "sent": "Touche le mot : /gɑ̃/ !",
   "dur": 1.76,
   "cost": 9,
   "sttCost": 0,
+  "stt": "Tous le mot gant",
+  "score": 1,
+  "polished": true
+ },
+ "celui-là, c'est: gant.": {
+  "file": "941bf1a7-59a09e.mp3",
+  "text": "Celui-là, c'est : gant.",
+  "sent": "Celui-là, c'est : /gɑ̃/.",
+  "dur": 2.24,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Celui-là, c'est gant",
+  "score": 1,
+  "polished": true
+ },
+ "cherche: gant.": {
+  "file": "fb2c0de5-f41381.mp3",
+  "text": "Cherche : gant.",
+  "sent": "Cherche : /gɑ̃/.",
+  "dur": 1.6,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Cherche gant",
+  "score": 1,
+  "polished": true
+ },
+ "touche le mot: pain!": {
+  "file": "82f2fd7b-2374ef.mp3",
+  "text": "Touche le mot : pain !",
+  "sent": "Touche le mot : /pɛ̃/ !",
+  "dur": 1.68,
+  "cost": 9,
+  "sttCost": 0,
   "stt": "Touche le mot pain",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "celui-là, c'est: pain.": {
   "file": "aa3f12f5-3f5211.mp3",
@@ -23284,14 +23355,15 @@
   "score": 1
  },
  "cherche: pain.": {
-  "file": "295d2b87-d7d923.mp3",
+  "file": "295d2b87-440665.mp3",
   "text": "Cherche : pain.",
-  "sent": "Cherche : pain.",
-  "dur": 1.6,
+  "sent": "Cherche : /pɛ̃/.",
+  "dur": 1.68,
   "cost": 6,
   "sttCost": 0,
   "stt": "Cherche pain",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "touche le mot: lait!": {
   "file": "4a465631-3f6edb.mp3",
@@ -23464,14 +23536,15 @@
   "score": 1
  },
  "ça, c'est: raisin.": {
-  "file": "cfc881e6-79744d.mp3",
+  "file": "cfc881e6-de61e0.mp3",
   "text": "Ça, c'est : raisin.",
-  "sent": "Ça, c'est : raisin.",
-  "dur": 2,
+  "sent": "Ça, c'est : /ʁɛzɛ̃/.",
+  "dur": 2.24,
   "cost": 8,
   "sttCost": 1,
   "stt": "Ça, c'est raisin",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "ça, c'est: baleine.": {
   "file": "506d4198-f014b9.mp3",
@@ -23522,14 +23595,15 @@
   ]
  },
  "ça, c'est: serpent.": {
-  "file": "0959a501-682e06.mp3",
+  "file": "0959a501-ca981b.mp3",
   "text": "Ça, c'est : serpent.",
-  "sent": "Ça, c'est : serpent.",
-  "dur": 2.08,
+  "sent": "Ça, c'est : /sɛʁpɑ̃/.",
+  "dur": 2.16,
   "cost": 8,
   "sttCost": 1,
   "stt": "Ça, c'est serpent",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "écoute: ser… pent.": {
   "file": "a47be51c-f93526.mp3",
@@ -23546,24 +23620,26 @@
   ]
  },
  "ça, c'est: dent.": {
-  "file": "83189723-ba14e3.mp3",
+  "file": "83189723-3899a2.mp3",
   "text": "Ça, c'est : dent.",
-  "sent": "Ça, c'est : dent.",
-  "dur": 1.84,
+  "sent": "Ça, c'est : /dɑ̃/.",
+  "dur": 2,
   "cost": 7,
-  "sttCost": 1,
-  "stt": "Ça, c'est dent",
-  "score": 1
+  "sttCost": 0,
+  "stt": "Ça, c'est dans",
+  "score": 1,
+  "polished": true
  },
  "ça, c'est: gant.": {
-  "file": "0a2dc6b2-26a2ed.mp3",
+  "file": "0a2dc6b2-7bc005.mp3",
   "text": "Ça, c'est : gant.",
-  "sent": "Ça, c'est : gant.",
-  "dur": 1.92,
+  "sent": "Ça, c'est : /gɑ̃/.",
+  "dur": 2.08,
   "cost": 7,
-  "sttCost": 1,
+  "sttCost": 0,
   "stt": "Ça, c'est gant",
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "ça, c'est: pain.": {
   "file": "27cab410-e72491.mp3",
@@ -39920,13 +39996,14 @@
   "score": 1
  },
  "deux: piano.": {
-  "file": "816bee20-628367.mp3",
+  "file": "816bee20-663bad.mp3",
   "text": "Deux : piano.",
   "sent": "Deux : piano.",
   "dur": 1.44,
   "cost": 23,
   "sttCost": 3,
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "dou!": {
   "file": "f2b4c5d6-08cf0e.mp3",
@@ -41157,28 +41234,24 @@
   "score": 1
  },
  "bus": {
-  "file": "5fd56df9-3e5e9b.mp3",
+  "file": "5fd56df9-af9cc1.mp3",
   "text": "bus",
   "sent": "bus.",
-  "dur": 1.03,
+  "dur": 0.88,
   "cost": 20,
   "sttCost": 3,
   "score": 1,
-  "polished": [
-   "-28.5 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "bus…": {
-  "file": "7fd50f6f-e97f02.mp3",
+  "file": "7fd50f6f-10a0ba.mp3",
   "text": "bus…",
   "sent": "bus…",
-  "dur": 0.72,
+  "dur": 0.96,
   "cost": 20,
   "sttCost": 3,
   "score": 1,
-  "polished": [
-   "-26.3 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "os": {
   "file": "5e342b17-a2b208.mp3",
@@ -50167,17 +50240,6 @@
   "score": 1,
   "polished": true
  },
- "voici la lettre: euh. on l'entend dans: cheval.": {
-  "file": "eab86833-7b5492.mp3",
-  "text": "Voici la lettre : euh. On l'entend dans : cheval.",
-  "sent": "Voici la lettre : /ə/. On l'entend dans : cheval.",
-  "dur": 4.16,
-  "cost": 20,
-  "sttCost": 1,
-  "stt": "Voici la lettre E. On l'entend dans cheval",
-  "score": 1,
-  "polished": true
- },
  "voici la lettre: i, comme île.": {
   "file": "933a57a2-bff392.mp3",
   "text": "Voici la lettre : i, comme île.",
@@ -50218,6 +50280,39 @@
   "cost": 6,
   "sttCost": 1,
   "stt": "U comme usine",
+  "score": 1,
+  "polished": true
+ },
+ "voici la lettre: euh.": {
+  "file": "0755585c-0e3770.mp3",
+  "text": "Voici la lettre : euh.",
+  "sent": "Voici la lettre : /ə/.",
+  "dur": 2.08,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Voici la lettre E",
+  "score": 1,
+  "polished": true
+ },
+ "on l'entend dans: cheval.": {
+  "file": "6cba4734-eeccac.mp3",
+  "text": "On l'entend dans : cheval.",
+  "sent": "On l'entend dans : cheval.",
+  "dur": 2.24,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "On l'entend dans cheval",
+  "score": 1,
+  "polished": true
+ },
+ "x, on l'entend dans: taxi!": {
+  "file": "5f966ea0-925d95.mp3",
+  "text": "x, on l'entend dans : taxi !",
+  "sent": "x, on l'entend dans : taxi !",
+  "dur": 2.48,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "X, on l'entend dans taxi",
   "score": 1,
   "polished": true
  }
