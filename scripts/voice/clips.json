@@ -41264,14 +41264,15 @@
   "polished": true
  },
  "écoute: os.": {
-  "file": "59abbd55-db5e9c.mp3",
+  "file": "59abbd55-8cd5c3.mp3",
   "text": "Écoute : os.",
-  "sent": "Écoute : /os/.",
-  "dur": 1.6,
+  "sent": "Écoute : /ɔs/.",
+  "dur": 1.68,
   "cost": 6,
   "sttCost": 0,
-  "stt": "Écoute, ose",
-  "score": 1
+  "stt": "Écoute, Os",
+  "score": 1,
+  "polished": true
  },
  "mouche…": {
   "file": "78e98502-c38691.mp3",
