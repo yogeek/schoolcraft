@@ -3219,13 +3219,14 @@
   "score": 1
  },
  "chat": {
-  "file": "a24bf9ab-46e996.mp3",
+  "file": "a24bf9ab-c97b5c.mp3",
   "text": "chat",
-  "sent": "chat.",
-  "dur": 0.8,
-  "cost": 2,
+  "sent": "Le chat.",
+  "dur": 0.88,
+  "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "tape les syllabes du mot: chat!": {
   "file": "2c4617da-4c0fd4.mp3",
@@ -3238,13 +3239,14 @@
   "score": 1
  },
  "rat": {
-  "file": "40ff0e38-45a83a.mp3",
+  "file": "40ff0e38-efc3ca.mp3",
   "text": "rat",
-  "sent": "rat.",
-  "dur": 0.8,
-  "cost": 2,
+  "sent": "Le rat.",
+  "dur": 0.96,
+  "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "tape les syllabes du mot: rat!": {
   "file": "456f52ff-5b72af.mp3",
@@ -3468,16 +3470,14 @@
   "score": 1
  },
  "pain": {
-  "file": "88446d95-cf26dc.mp3",
+  "file": "88446d95-4d6f52.mp3",
   "text": "pain",
-  "sent": "pain.",
-  "dur": 0.94,
-  "cost": 2,
+  "sent": "Le pain.",
+  "dur": 0.96,
+  "cost": 3,
   "sttCost": 0,
   "score": 1,
-  "polished": [
-   "-27.8 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "tape les syllabes du mot: pain!": {
   "file": "2f94e658-a7b9e2.mp3",
@@ -8072,13 +8072,14 @@
   "score": 1
  },
  "cherche: no.": {
-  "file": "ec766626-ba0a14.mp3",
+  "file": "ec766626-eee3bb.mp3",
   "text": "Cherche : no.",
-  "sent": "Cherche : no.",
-  "dur": 1.76,
-  "cost": 5,
+  "sent": "Cherche : nos.",
+  "dur": 1.68,
+  "cost": 6,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "nu!": {
   "file": "da720bd7-5daf9c.mp3",
@@ -8091,14 +8092,15 @@
   "score": 1
  },
  "touche le bloc qui fait le son: no!": {
-  "file": "0f215b8c-e6a79f.mp3",
+  "file": "0f215b8c-8e5831.mp3",
   "text": "Touche le bloc qui fait le son : no !",
-  "sent": "Touche le bloc qui fait le son : no !",
-  "dur": 2.72,
+  "sent": "Touche le bloc qui fait le son : nos !",
+  "dur": 2.64,
   "cost": 15,
   "sttCost": 1,
   "stt": "Touche le bloc qui fait le son no",
-  "score": 1
+  "score": 0.96,
+  "polished": true
  },
  "celui-là, c'est: no.": {
   "file": "df9ecb58-cca783.mp3",
@@ -12966,18 +12968,14 @@
   "score": 1
  },
  "chat…": {
-  "file": "b5e97f75-ded422.mp3",
+  "file": "b5e97f75-c12029.mp3",
   "text": "chat…",
-  "sent": "[calmly] /ʃa/.",
-  "dur": 0.9,
-  "cost": 6,
+  "sent": "Le chat.",
+  "dur": 0.96,
+  "cost": 3,
   "sttCost": 0,
-  "stt": "Cha.",
   "score": 1,
-  "polished": [
-   "clic",
-   "-26.3 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "trois syllabes!": {
   "file": "a4283c32-f62e12.mp3",
@@ -13000,13 +12998,12 @@
   "score": 1
  },
  "rat…": {
-  "file": "e93403a4-e32590.mp3",
+  "file": "e93403a4-aae064.mp3",
   "text": "rat…",
-  "sent": "[calmly] /ʁa/.",
+  "sent": "Le rat.",
   "dur": 0.96,
-  "cost": 12,
+  "cost": 3,
   "sttCost": 0,
-  "stt": "Rien",
   "score": 1,
   "polished": true
  },
@@ -13111,13 +13108,14 @@
   "polished": true
  },
  "pain…": {
-  "file": "8abe6dcb-cea2f3.mp3",
+  "file": "8abe6dcb-7f81ed.mp3",
   "text": "pain…",
-  "sent": "pain.",
+  "sent": "Le pain.",
   "dur": 0.88,
-  "cost": 2,
+  "cost": 3,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true
  },
  "feu…": {
   "file": "3a3bbe2d-4edce2.mp3",
@@ -38438,14 +38436,15 @@
   "score": 1
  },
  "écoute bien: no.": {
-  "file": "d686d352-b9ec71.mp3",
+  "file": "d686d352-30ba3b.mp3",
   "text": "Écoute bien : no.",
-  "sent": "Écoute bien : no.",
-  "dur": 1.92,
-  "cost": 31,
-  "sttCost": 3,
-  "stt": "Écoute bien. No",
-  "score": 1
+  "sent": "Écoute bien : nos.",
+  "dur": 1.68,
+  "cost": 7,
+  "sttCost": 0,
+  "stt": "Écoute bien : no",
+  "score": 0.92,
+  "polished": true
  },
  "écoute bien: nu.": {
   "file": "564fefd8-c2520f.mp3",
@@ -49232,22 +49231,20 @@
   ]
  },
  "se… é… sé!": {
-  "file": "b23ebe51-9be597.mp3",
+  "file": "b23ebe51-921db4.mp3",
   "text": "se… é… sé !",
-  "sent": "[calmly] /sː/. /e/. /se/ !",
-  "dur": 2.33,
-  "cost": 10,
-  "sttCost": 1,
-  "stt": "Yes. Euh, sí",
-  "score": 1,
+  "sent": "[calmly] /sː/. é. /se/ !",
+  "dur": 2.39,
+  "cost": 30,
+  "sttCost": 3,
+  "stt": "C'est... C'est",
+  "score": 0.8,
   "marks": [
-   0.32,
-   1.2,
-   2.05
+   0.19,
+   0.99,
+   1.83
   ],
-  "polished": [
-   "-28.2 LUFS → -25.0"
-  ]
+  "polished": true
  },
  "se… u… su!": {
   "file": "5f45cd47-63569b.mp3",

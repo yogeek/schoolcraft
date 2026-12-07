@@ -150,6 +150,8 @@ if (!OFFLINE && todo.some(({ clip, alone }) => (clip.stt == null && !cache[clip.
 
 // ---- judge ----------------------------------------------------------------------------------------
 const saidSlash = (t) => /slash|barre oblique|\//i.test(t);
+/** words of the game that are also English words, heard wrong when said alone (« pain », « rat », « chat ») */
+const ENGLISH_TOO = new Set(['pain', 'rat', 'chat', 'main', 'lit', 'four', 'bras', 'train', 'lion', 'dent', 'os', 'car', 'bus', 'mur', 'pull', 'gant', 'pot']);
 const found = [];
 for (const it of todo) {
   const k = cache[it.clip.file] ?? {};
@@ -170,6 +172,19 @@ for (const it of todo) {
       reasons.push(`la voix dit « slash » : « ${heard.trim()} »`);
       risk = Math.max(risk, 1);
     }
+  }
+  // what is sent, without listening: « no » written out is read « numéro »; a word that is also an
+  // English word, sent alone without its article, comes out English (« pain », « rat ») or wrong
+  // (« chat » said « chatte »): « Le pain. » in say-as.json
+  const plainSent = (it.clip.sent ?? '').replace(/\[[^\]]*\]|\/[^/]*\//g, ' ');
+  if (/(^|[^a-zà-ÿ'])no([^a-zà-ÿ']|$)/i.test(plainSent)) {
+    reasons.push('« no » écrit seul est lu « numéro » (écrire « nos » dans say-as.json)');
+    risk = Math.max(risk, 0.9);
+  }
+  const lone = plainSent.trim().toLowerCase().replace(/[.!?…]+$/, '').trim();
+  if (ENGLISH_TOO.has(lone)) {
+    reasons.push(`« ${lone} » seul, sans article, sonne souvent anglais (l'envoyer avec son article dans say-as.json, comme « Le pain. »)`);
+    risk = Math.max(risk, 0.8);
   }
   // a word that is also English (both transcripts give it), read with a clearly better score as English
   // (on a whole sentence the score is no sign: it moves with the punctuation)

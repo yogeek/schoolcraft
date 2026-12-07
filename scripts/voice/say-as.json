@@ -27,15 +27,15 @@
  "kaze court dans la forêt, plus vite que le vent.": "Kazé court dans la forêt, plus vite que le vent.",
  "kaze soulève la branche, tout doucement.": "Kazé soulève la branche, tout doucement.",
  "le lapin est libre, et il fait un bisou à kaze.": "Le lapin est libre, et il fait un bisou à Kazé.",
- "chat": "chat.",
- "pain": "pain.",
+ "chat": "Le chat.",
+ "pain": "Le pain.",
  "mur": "mur.",
  "nid": "nid.",
- "rat": "rat.",
+ "rat": "Le rat.",
  "baleine": "baleine.",
  "quille": "quille.",
  "écoute: quille.": "Écoute : quille.",
- "pain…": "pain.",
+ "pain…": "Le pain.",
  "mur…": "mur.",
  "nid…": "nid.",
  "super!": "[happily] Super !",
@@ -58,5 +58,18 @@
  "voici le son: hein, comme: pain!": "Voici le son : /ɛ̃/, comme : le pain !",
  "voici le son: i, comme: lit!": "Voici le son : /i/, comme : le lit !",
  "voici le son: che, comme: chat!": "Voici le son : /ʃː/, comme : le chat !",
- "voici le son: an, comme: dent!": "Voici le son : /ɑ̃/, comme : la dent !"
+ "voici le son: an, comme: dent!": "Voici le son : /ɑ̃/, comme : la dent !",
+ "rat…": "Le rat.",
+ "chat…": "Le chat.",
+ "cherche: no.": "Cherche : nos.",
+ "écoute bien: no.": "Écoute bien : nos.",
+ "touche le bloc qui fait le son: no!": "Touche le bloc qui fait le son : nos !",
+ "se… é… sé!": {
+  "say": "[calmly] /sː/. é. /se/ !",
+  "marks": [
+   9,
+   15,
+   18
+  ]
+ }
 }
