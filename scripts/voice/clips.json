@@ -37172,17 +37172,17 @@
   "score": 1
  },
  "re… a… ra!": {
-  "file": "e689a54d-dd1051.mp3",
+  "file": "e689a54d-a8155b.mp3",
   "text": "re… a… ra !",
-  "sent": "assemblé : /ʁ/@71f33a a@c2e5ed /ʁa/@a693fc",
-  "dur": 2.26,
+  "sent": "assemblé : /ʁ/@0ce883 a@c2e5ed /ʁa/@a693fc",
+  "dur": 2.34,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
   "marks": [
    0,
-   0.86,
-   1.64
+   0.93,
+   1.71
   ],
   "polished": true
  },
@@ -41970,16 +41970,16 @@
   "polished": true
  },
  "écoute: re… a.": {
-  "file": "b8fd5555-20ea60.mp3",
+  "file": "b8fd5555-2e755c.mp3",
   "text": "Écoute : re… a.",
-  "sent": "assemblé : head:Écoute :@42bea0 /ʁ/@71f33a a@c2e5ed",
-  "dur": 2.04,
+  "sent": "assemblé : head:Écoute :@42bea0 /ʁ/@0ce883 a@c2e5ed",
+  "dur": 2.11,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
   "marks": [
    0.8,
-   1.66
+   1.73
   ],
   "polished": true
  },
@@ -42012,16 +42012,16 @@
   "polished": true
  },
  "écoute: re… i.": {
-  "file": "b910dd0d-18385c.mp3",
+  "file": "b910dd0d-7c56e3.mp3",
   "text": "Écoute : re… i.",
-  "sent": "assemblé : head:Écoute :@42bea0 /ʁ/@71f33a i@de26f2",
-  "dur": 2.07,
+  "sent": "assemblé : head:Écoute :@42bea0 /ʁ/@0ce883 i@de26f2",
+  "dur": 2.14,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
   "marks": [
    0.8,
-   1.66
+   1.73
   ],
   "polished": true
  },
@@ -42189,17 +42189,17 @@
   "polished": true
  },
  "écoute: ou… re… se.": {
-  "file": "cc36ae28-49a57a.mp3",
+  "file": "cc36ae28-c12716.mp3",
   "text": "Écoute : ou… re… se.",
-  "sent": "assemblé : head:Écoute :@42bea0 ou@879963 /ʁ/@71f33a /s/@6f22e4",
-  "dur": 2.97,
+  "sent": "assemblé : head:Écoute :@42bea0 ou@879963 /ʁ/@0ce883 /s/@6f22e4",
+  "dur": 3.04,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
   "marks": [
    0.8,
    1.63,
-   2.49
+   2.56
   ],
   "polished": true
  },
@@ -42213,10 +42213,10 @@
   "score": 1
  },
  "écoute: me… u… re.": {
-  "file": "02a45ba9-0a8e72.mp3",
+  "file": "02a45ba9-c9bb67.mp3",
   "text": "Écoute : me… u… re.",
-  "sent": "assemblé : head:Écoute :@42bea0 /m/@791957 u@5d272f /ʁ/@71f33a",
-  "dur": 2.97,
+  "sent": "assemblé : head:Écoute :@42bea0 /m/@791957 u@5d272f /ʁ/@0ce883",
+  "dur": 3.04,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
@@ -42270,10 +42270,10 @@
   "polished": true
  },
  "écoute: se… ou… re… i.": {
-  "file": "3c913da9-7891cd.mp3",
+  "file": "3c913da9-008b49.mp3",
   "text": "Écoute : se… ou… re… i.",
-  "sent": "assemblé : head:Écoute :@42bea0 /s/@6f22e4 ou@879963 /ʁ/@71f33a i@de26f2",
-  "dur": 3.78,
+  "sent": "assemblé : head:Écoute :@42bea0 /s/@6f22e4 ou@879963 /ʁ/@0ce883 i@de26f2",
+  "dur": 3.85,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
@@ -42281,7 +42281,7 @@
    0.8,
    1.68,
    2.51,
-   3.37
+   3.44
   ],
   "polished": true
  },
@@ -42366,18 +42366,18 @@
   "polished": true
  },
  "écoute: re… è… ze… in.": {
-  "file": "06a5afb7-d1710e.mp3",
+  "file": "06a5afb7-924ea1.mp3",
   "text": "Écoute : re… è… ze… in.",
-  "sent": "assemblé : head:Écoute :@42bea0 /ʁ/@71f33a è@2726b2 /z/@18197b /ɛ̃/@c59cdd",
-  "dur": 3.54,
+  "sent": "assemblé : head:Écoute :@42bea0 /ʁ/@0ce883 è@2726b2 /z/@18197b /ɛ̃/@c59cdd",
+  "dur": 3.61,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
   "marks": [
    0.8,
-   1.66,
-   2.35,
-   3.23
+   1.73,
+   2.42,
+   3.3
   ],
   "polished": true
  },
@@ -42402,10 +42402,10 @@
   "score": 1
  },
  "écoute: o… me… a… re.": {
-  "file": "c3ea10c6-d22127.mp3",
+  "file": "c3ea10c6-72616c.mp3",
   "text": "Écoute : o… me… a… re.",
-  "sent": "assemblé : head:Écoute :@42bea0 o@6c88db /m/@791957 a@c2e5ed /ʁ/@71f33a",
-  "dur": 3.66,
+  "sent": "assemblé : head:Écoute :@42bea0 o@6c88db /m/@791957 a@c2e5ed /ʁ/@0ce883",
+  "dur": 3.73,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
@@ -49598,77 +49598,77 @@
   "polished": true
  },
  "re… i… ri!": {
-  "file": "26f99ddd-166b3f.mp3",
+  "file": "26f99ddd-912d6e.mp3",
   "text": "re… i… ri !",
-  "sent": "assemblé : /ʁ/@71f33a i@de26f2 /ʁi/@7bd74b",
-  "dur": 2.14,
-  "cost": 0,
-  "sttCost": 0,
-  "score": 1,
-  "marks": [
-   0,
-   0.86,
-   1.66
-  ],
-  "polished": true
- },
- "re… o… ro!": {
-  "file": "ed906aad-2b51b8.mp3",
-  "text": "re… o… ro !",
-  "sent": "assemblé : /ʁ/@71f33a o@6c88db /ʁo/@981c40",
-  "dur": 2,
-  "cost": 0,
-  "sttCost": 0,
-  "score": 1,
-  "marks": [
-   0,
-   0.86,
-   1.52
-  ],
-  "polished": true
- },
- "re… u… ru!": {
-  "file": "b60b12fd-277b94.mp3",
-  "text": "re… u… ru !",
-  "sent": "assemblé : /ʁ/@71f33a u@5d272f /ʁy/@dbf930",
-  "dur": 2.17,
-  "cost": 0,
-  "sttCost": 0,
-  "score": 1,
-  "marks": [
-   0,
-   0.86,
-   1.62
-  ],
-  "polished": true
- },
- "re… é… ré!": {
-  "file": "a994e439-c7f463.mp3",
-  "text": "re… é… ré !",
-  "sent": "assemblé : /ʁ/@71f33a é@e889d1 /ʁe/@a4b791",
-  "dur": 2,
-  "cost": 0,
-  "sttCost": 0,
-  "score": 1,
-  "marks": [
-   0,
-   0.86,
-   1.57
-  ],
-  "polished": true
- },
- "re… ou… rou!": {
-  "file": "9afcfcd9-e2d6c6.mp3",
-  "text": "re… ou… rou !",
-  "sent": "assemblé : /ʁ/@71f33a ou@879963 /ʁu/@fc8b45",
+  "sent": "assemblé : /ʁ/@0ce883 i@de26f2 /ʁi/@7bd74b",
   "dur": 2.22,
   "cost": 0,
   "sttCost": 0,
   "score": 1,
   "marks": [
    0,
-   0.86,
+   0.93,
+   1.74
+  ],
+  "polished": true
+ },
+ "re… o… ro!": {
+  "file": "ed906aad-0edaac.mp3",
+  "text": "re… o… ro !",
+  "sent": "assemblé : /ʁ/@0ce883 o@6c88db /ʁo/@981c40",
+  "dur": 2.07,
+  "cost": 0,
+  "sttCost": 0,
+  "score": 1,
+  "marks": [
+   0,
+   0.93,
+   1.59
+  ],
+  "polished": true
+ },
+ "re… u… ru!": {
+  "file": "b60b12fd-af0b29.mp3",
+  "text": "re… u… ru !",
+  "sent": "assemblé : /ʁ/@0ce883 u@5d272f /ʁy/@dbf930",
+  "dur": 2.24,
+  "cost": 0,
+  "sttCost": 0,
+  "score": 1,
+  "marks": [
+   0,
+   0.93,
    1.69
+  ],
+  "polished": true
+ },
+ "re… é… ré!": {
+  "file": "a994e439-3ef6ce.mp3",
+  "text": "re… é… ré !",
+  "sent": "assemblé : /ʁ/@0ce883 é@e889d1 /ʁe/@a4b791",
+  "dur": 2.07,
+  "cost": 0,
+  "sttCost": 0,
+  "score": 1,
+  "marks": [
+   0,
+   0.93,
+   1.64
+  ],
+  "polished": true
+ },
+ "re… ou… rou!": {
+  "file": "9afcfcd9-5cc145.mp3",
+  "text": "re… ou… rou !",
+  "sent": "assemblé : /ʁ/@0ce883 ou@879963 /ʁu/@fc8b45",
+  "dur": 2.29,
+  "cost": 0,
+  "sttCost": 0,
+  "score": 1,
+  "marks": [
+   0,
+   0.93,
+   1.76
   ],
   "polished": true
  },
