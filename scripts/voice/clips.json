@@ -49259,34 +49259,34 @@
   "polished": true
  },
  "fe… ou… fou!": {
-  "file": "109b6a99-c73fcd.mp3",
+  "file": "109b6a99-3ac762.mp3",
   "text": "fe… ou… fou !",
   "sent": "[articulating] /f/. ou. /fu/.",
-  "dur": 3.03,
+  "dur": 2.21,
   "cost": 12,
   "sttCost": 1,
-  "stt": "F, f, ou, fou.",
+  "stt": "choisi à l'oreille",
   "score": 1,
   "marks": [
-   0.83,
-   1.43,
-   2.43
+   0.06,
+   0.84,
+   1.74
   ],
   "polished": true
  },
  "che… i… chi!": {
-  "file": "2812c24d-ab6e03.mp3",
+  "file": "2812c24d-68b6fe.mp3",
   "text": "che… i… chi !",
-  "sent": "[articulating] /ʃ/. i. /ʃi/.",
-  "dur": 3.15,
+  "sent": "[articulating] /ʃː/. i. /ʃi/.",
+  "dur": 2.27,
   "cost": 22,
   "sttCost": 2,
-  "stt": "Sh-i-i",
+  "stt": "choisi à l'oreille",
   "score": 1,
   "marks": [
-   1.15,
-   1.79,
-   2.67
+   0.05,
+   0.78,
+   1.54
   ],
   "polished": true
  },
@@ -49339,18 +49339,18 @@
   "polished": true
  },
  "che… é… ché!": {
-  "file": "ead9cd51-bacd7d.mp3",
+  "file": "ead9cd51-6368fd.mp3",
   "text": "che… é… ché !",
-  "sent": "[articulating] /ʃ/. é. /ʃe/.",
-  "dur": 3.25,
+  "sent": "[articulating] /ʃ/. é. chez.",
+  "dur": 2.06,
   "cost": 11,
   "sttCost": 1,
-  "stt": "Shh, shh, i, sé.",
+  "stt": "choisi à l'oreille",
   "score": 1,
   "marks": [
-   1.01,
-   1.73,
-   2.61
+   0.05,
+   0.89,
+   1.63
   ],
   "polished": true
  },
@@ -49803,18 +49803,18 @@
   "polished": true
  },
  "me… u… mu!": {
-  "file": "1f43eaa7-20251a.mp3",
+  "file": "1f43eaa7-93b29b.mp3",
   "text": "me… u… mu !",
-  "sent": "[articulating] /m/. u. /my/.",
-  "dur": 2.65,
+  "sent": "[articulating] /m/. u. mû.",
+  "dur": 2.38,
   "cost": 11,
   "sttCost": 1,
-  "stt": "N, U, nu",
+  "stt": "choisi à l'oreille",
   "score": 1,
   "marks": [
-   0.21,
-   0.97,
-   2.04
+   0.04,
+   0.92,
+   1.79
   ],
   "polished": true
  },
@@ -49851,18 +49851,18 @@
   "polished": true
  },
  "ne… i… ni!": {
-  "file": "efe04d55-1a20fe.mp3",
+  "file": "efe04d55-6a405a.mp3",
   "text": "ne… i… ni !",
-  "sent": "[articulating] /n/. i. /ni/.",
-  "dur": 2.36,
+  "sent": "[articulating] /n/, i, /ni/.",
+  "dur": 1.99,
   "cost": 11,
   "sttCost": 1,
-  "stt": "N I MI",
+  "stt": "choisi à l'oreille",
   "score": 1,
   "marks": [
-   0.24,
-   0.84,
-   1.8
+   0.04,
+   0.87,
+   1.59
   ],
   "polished": true
  },
@@ -50155,18 +50155,18 @@
   "polished": true
  },
  "de… a… da!": {
-  "file": "c1930a71-35a21b.mp3",
+  "file": "c1930a71-624e0f.mp3",
   "text": "de… a… da !",
   "sent": "[articulating] /d/. a. /da/.",
-  "dur": 2.91,
+  "dur": 1.9,
   "cost": 11,
   "sttCost": 1,
-  "stt": "D, A, DA",
+  "stt": "choisi à l'oreille",
   "score": 1,
   "marks": [
-   0.71,
-   1.39,
-   2.35
+   0.05,
+   0.75,
+   1.44
   ],
   "polished": true
  },

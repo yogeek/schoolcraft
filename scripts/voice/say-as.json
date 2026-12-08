@@ -71,5 +71,37 @@
  "koala": "Le koala.",
  "koala…": "Le koala.",
  "écoute: koala.": "Écoute : coala.",
- "sept…": "/sɛt/."
+ "sept…": "/sɛt/.",
+ "me… u… mu!": {
+  "say": "[articulating] /m/. u. mû.",
+  "marks": [
+   15,
+   20,
+   23
+  ]
+ },
+ "ne… i… ni!": {
+  "say": "[articulating] /n/, i, /ni/.",
+  "marks": [
+   15,
+   20,
+   23
+  ]
+ },
+ "che… i… chi!": {
+  "say": "[articulating] /ʃː/. i. /ʃi/.",
+  "marks": [
+   15,
+   21,
+   24
+  ]
+ },
+ "che… é… ché!": {
+  "say": "[articulating] /ʃ/. é. chez.",
+  "marks": [
+   15,
+   20,
+   23
+  ]
+ }
 }
