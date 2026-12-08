@@ -4263,11 +4263,11 @@
  {
   "key": "fe… a… fa!",
   "text": "fe… a… fa !",
-  "say": "[clearly] /fː/. a. /fa/.",
+  "say": "[articulating] /f/. a. /fa/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4293,11 +4293,11 @@
  {
   "key": "fe… i… fi!",
   "text": "fe… i… fi !",
-  "say": "[clearly] /fː/. i. /fi/.",
+  "say": "[articulating] /f/. i. /fi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4323,11 +4323,11 @@
  {
   "key": "fe… o… fo!",
   "text": "fe… o… fo !",
-  "say": "[clearly] /fː/. o. faux.",
+  "say": "[articulating] /f/. o. /fo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -4353,11 +4353,11 @@
  {
   "key": "fe… u… fu!",
   "text": "fe… u… fu !",
-  "say": "[clearly] /fː/. u. /fy/.",
+  "say": "[articulating] /f/. u. /fy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4383,11 +4383,11 @@
  {
   "key": "fe… é… fé!",
   "text": "fe… é… fé !",
-  "say": "[clearly] /fː/. é. /fe/.",
+  "say": "[articulating] /f/. é. /fe/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4413,11 +4413,11 @@
  {
   "key": "fe… ou… fou!",
   "text": "fe… ou… fou !",
-  "say": "[clearly] /fː/. ou. /fu/.",
+  "say": "[articulating] /f/. ou. /fu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -4443,11 +4443,11 @@
  {
   "key": "che… a… cha!",
   "text": "che… a… cha !",
-  "say": "[clearly] /ʃː/. a. /ʃa/.",
+  "say": "[articulating] /ʃ/. a. /ʃa/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4473,11 +4473,11 @@
  {
   "key": "che… i… chi!",
   "text": "che… i… chi !",
-  "say": "[clearly] /ʃː/. i. /ʃi/.",
+  "say": "[articulating] /ʃ/. i. /ʃi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4503,11 +4503,11 @@
  {
   "key": "che… o… cho!",
   "text": "che… o… cho !",
-  "say": "[clearly] /ʃː/. o. chaud.",
+  "say": "[articulating] /ʃ/. o. /ʃo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -4533,11 +4533,11 @@
  {
   "key": "che… u… chu!",
   "text": "che… u… chu !",
-  "say": "[clearly] /ʃː/. u. /ʃy/.",
+  "say": "[articulating] /ʃ/. u. /ʃy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4563,11 +4563,11 @@
  {
   "key": "che… é… ché!",
   "text": "che… é… ché !",
-  "say": "[clearly] /ʃː/. é. /ʃe/.",
+  "say": "[articulating] /ʃ/. é. /ʃe/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4593,11 +4593,11 @@
  {
   "key": "che… ou… chou!",
   "text": "che… ou… chou !",
-  "say": "[clearly] /ʃː/. ou. /ʃu/.",
+  "say": "[articulating] /ʃ/. ou. /ʃu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -4623,11 +4623,11 @@
  {
   "key": "ve… a… va!",
   "text": "ve… a… va !",
-  "say": "[clearly] /vː/. a. /va/.",
+  "say": "[articulating] /v/. a. /va/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4653,11 +4653,11 @@
  {
   "key": "ve… i… vi!",
   "text": "ve… i… vi !",
-  "say": "[clearly] /vː/. i. /vi/.",
+  "say": "[articulating] /v/. i. /vi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4683,11 +4683,11 @@
  {
   "key": "ve… o… vo!",
   "text": "ve… o… vo !",
-  "say": "[clearly] /vː/. o. veau.",
+  "say": "[articulating] /v/. o. /vo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -4713,11 +4713,11 @@
  {
   "key": "ve… u… vu!",
   "text": "ve… u… vu !",
-  "say": "[clearly] /vː/. u. /vy/.",
+  "say": "[articulating] /v/. u. /vy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4743,11 +4743,11 @@
  {
   "key": "ve… é… vé!",
   "text": "ve… é… vé !",
-  "say": "[clearly] /vː/. é. /ve/.",
+  "say": "[articulating] /v/. é. /ve/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -4773,11 +4773,11 @@
  {
   "key": "ve… ou… vou!",
   "text": "ve… ou… vou !",
-  "say": "[clearly] /vː/. ou. /vu/.",
+  "say": "[articulating] /v/. ou. /vu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -5178,11 +5178,11 @@
  {
   "key": "je… a… ja!",
   "text": "je… a… ja !",
-  "say": "[clearly] /ʒː/. a. /ʒa/.",
+  "say": "[articulating] /ʒ/. a. /ʒa/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5208,11 +5208,11 @@
  {
   "key": "je… i… ji!",
   "text": "je… i… ji !",
-  "say": "[clearly] /ʒː/. i. /ʒi/.",
+  "say": "[articulating] /ʒ/. i. /ʒi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5238,11 +5238,11 @@
  {
   "key": "je… o… jo!",
   "text": "je… o… jo !",
-  "say": "[clearly] /ʒː/. o. /ʒo/.",
+  "say": "[articulating] /ʒ/. o. /ʒo/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5268,11 +5268,11 @@
  {
   "key": "je… u… ju!",
   "text": "je… u… ju !",
-  "say": "[clearly] /ʒː/. u. /ʒy/.",
+  "say": "[articulating] /ʒ/. u. /ʒy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5298,11 +5298,11 @@
  {
   "key": "je… é… jé!",
   "text": "je… é… jé !",
-  "say": "[clearly] /ʒː/. é. /ʒe/.",
+  "say": "[articulating] /ʒ/. é. /ʒe/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5328,11 +5328,11 @@
  {
   "key": "je… ou… jou!",
   "text": "je… ou… jou !",
-  "say": "[clearly] /ʒː/. ou. /ʒu/.",
+  "say": "[articulating] /ʒ/. ou. /ʒu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -5358,11 +5358,11 @@
  {
   "key": "se… a… sa!",
   "text": "se… a… sa !",
-  "say": "[clearly] /sː/. a. /sa/.",
+  "say": "[articulating] /s/. a. /sa/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5388,11 +5388,11 @@
  {
   "key": "se… i… si!",
   "text": "se… i… si !",
-  "say": "[clearly] /sː/. i. /si/.",
+  "say": "[articulating] /s/. i. /si/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5418,11 +5418,11 @@
  {
   "key": "se… o… so!",
   "text": "se… o… so !",
-  "say": "[clearly] /sː/. o. seau.",
+  "say": "[articulating] /s/. o. /so/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -5448,11 +5448,11 @@
  {
   "key": "se… u… su!",
   "text": "se… u… su !",
-  "say": "[clearly] /sː/. u. /sy/.",
+  "say": "[articulating] /s/. u. /sy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5478,11 +5478,11 @@
  {
   "key": "se… é… sé!",
   "text": "se… é… sé !",
-  "say": "[clearly] /sː/. é. /se/.",
+  "say": "[articulating] /s/. é. /se/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5508,11 +5508,11 @@
  {
   "key": "se… ou… sou!",
   "text": "se… ou… sou !",
-  "say": "[clearly] /sː/. ou. /su/.",
+  "say": "[articulating] /s/. ou. /su/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -5538,11 +5538,11 @@
  {
   "key": "le… a… la!",
   "text": "le… a… la !",
-  "say": "[clearly] /lː/. a. /la/.",
+  "say": "[articulating] /l/. a. /la/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5568,11 +5568,11 @@
  {
   "key": "le… i… li!",
   "text": "le… i… li !",
-  "say": "[clearly] /lː/. i. /li/.",
+  "say": "[articulating] /l/. i. /li/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5598,11 +5598,11 @@
  {
   "key": "le… o… lo!",
   "text": "le… o… lo !",
-  "say": "[clearly] /lː/. o. l'eau.",
+  "say": "[articulating] /l/. o. /lo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -5628,11 +5628,11 @@
  {
   "key": "le… u… lu!",
   "text": "le… u… lu !",
-  "say": "[clearly] /lː/. u. /ly/.",
+  "say": "[articulating] /l/. u. /ly/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5658,11 +5658,11 @@
  {
   "key": "le… é… lé!",
   "text": "le… é… lé !",
-  "say": "[clearly] /lː/. é. /le/.",
+  "say": "[articulating] /l/. é. /le/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5688,11 +5688,11 @@
  {
   "key": "le… ou… lou!",
   "text": "le… ou… lou !",
-  "say": "[clearly] /lː/. ou. /lu/.",
+  "say": "[articulating] /l/. ou. /lu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -5733,11 +5733,11 @@
  {
   "key": "re… a… ra!",
   "text": "re… a… ra !",
-  "say": "[clearly] /ʁː/. a. /ʁa/.",
+  "say": "[articulating] /ʁ/. a. /ʁa/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5763,11 +5763,11 @@
  {
   "key": "re… i… ri!",
   "text": "re… i… ri !",
-  "say": "[clearly] /ʁː/. i. /ʁi/.",
+  "say": "[articulating] /ʁ/. i. /ʁi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5793,11 +5793,11 @@
  {
   "key": "re… o… ro!",
   "text": "re… o… ro !",
-  "say": "[clearly] /ʁː/. o. rot.",
+  "say": "[articulating] /ʁ/. o. /ʁo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -5823,11 +5823,11 @@
  {
   "key": "re… u… ru!",
   "text": "re… u… ru !",
-  "say": "[clearly] /ʁː/. u. /ʁy/.",
+  "say": "[articulating] /ʁ/. u. /ʁy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5853,11 +5853,11 @@
  {
   "key": "re… é… ré!",
   "text": "re… é… ré !",
-  "say": "[clearly] /ʁː/. é. /ʁe/.",
+  "say": "[articulating] /ʁ/. é. /ʁe/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5883,11 +5883,11 @@
  {
   "key": "re… ou… rou!",
   "text": "re… ou… rou !",
-  "say": "[clearly] /ʁː/. ou. /ʁu/.",
+  "say": "[articulating] /ʁ/. ou. /ʁu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -5913,11 +5913,11 @@
  {
   "key": "me… a… ma!",
   "text": "me… a… ma !",
-  "say": "[clearly] /mə/. a. /ma/.",
+  "say": "[articulating] /m/. a. /ma/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5943,11 +5943,11 @@
  {
   "key": "me… i… mi!",
   "text": "me… i… mi !",
-  "say": "[clearly] /mə/. i. /mi/.",
+  "say": "[articulating] /m/. i. /mi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -5973,11 +5973,11 @@
  {
   "key": "me… o… mo!",
   "text": "me… o… mo !",
-  "say": "[clearly] /mə/. o. mot.",
+  "say": "[articulating] /m/. o. /mo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -6003,11 +6003,11 @@
  {
   "key": "me… u… mu!",
   "text": "me… u… mu !",
-  "say": "[clearly] /mə/. u. /my/.",
+  "say": "[articulating] /m/. u. /my/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -6033,11 +6033,11 @@
  {
   "key": "me… é… mé!",
   "text": "me… é… mé !",
-  "say": "[clearly] /mə/. é. /me/.",
+  "say": "[articulating] /m/. é. /me/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -6063,11 +6063,11 @@
  {
   "key": "me… ou… mou!",
   "text": "me… ou… mou !",
-  "say": "[clearly] /mə/. ou. /mu/.",
+  "say": "[articulating] /m/. ou. /mu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -6093,11 +6093,11 @@
  {
   "key": "ne… a… na!",
   "text": "ne… a… na !",
-  "say": "[clearly] /nə/. a. /na/.",
+  "say": "[articulating] /n/. a. /na/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -6123,11 +6123,11 @@
  {
   "key": "ne… i… ni!",
   "text": "ne… i… ni !",
-  "say": "[clearly] /nə/. i. /ni/.",
+  "say": "[articulating] /n/. i. /ni/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -6153,11 +6153,11 @@
  {
   "key": "ne… o… no!",
   "text": "ne… o… no !",
-  "say": "[clearly] /nə/. o. nos.",
+  "say": "[articulating] /n/. o. /no/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -6183,11 +6183,11 @@
  {
   "key": "ne… u… nu!",
   "text": "ne… u… nu !",
-  "say": "[clearly] /nə/. u. /ny/.",
+  "say": "[articulating] /n/. u. /ny/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -6213,11 +6213,11 @@
  {
   "key": "ne… é… né!",
   "text": "ne… é… né !",
-  "say": "[clearly] /nə/. é. /ne/.",
+  "say": "[articulating] /n/. é. /ne/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -6243,11 +6243,11 @@
  {
   "key": "ne… ou… nou!",
   "text": "ne… ou… nou !",
-  "say": "[clearly] /nə/. ou. /nu/.",
+  "say": "[articulating] /n/. ou. /nu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -6973,12 +6973,12 @@
  {
   "key": "vi… o… lon… ça fait: violon!",
   "text": "vi… o… lon… ça fait : violon !",
-  "say": "[clearly] /vi/. o. /lɔ̃/. Ça fait : violon !",
+  "say": "[articulating] /vi/. o. /lɔ̃/. Ça fait : violon !",
   "marks": [
-   11,
    16,
-   20,
-   36
+   21,
+   25,
+   41
   ]
  },
  {
@@ -8175,11 +8175,11 @@
  {
   "key": "pe… a… pa!",
   "text": "pe… a… pa !",
-  "say": "[clearly] /pə/. a. /pa/.",
+  "say": "[articulating] /p/. a. /pa/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8200,11 +8200,11 @@
  {
   "key": "pe… i… pi!",
   "text": "pe… i… pi !",
-  "say": "[clearly] /pə/. i. /pi/.",
+  "say": "[articulating] /p/. i. /pi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8225,11 +8225,11 @@
  {
   "key": "pe… o… po!",
   "text": "pe… o… po !",
-  "say": "[clearly] /pə/. o. pot.",
+  "say": "[articulating] /p/. o. /po/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -8250,11 +8250,11 @@
  {
   "key": "pe… u… pu!",
   "text": "pe… u… pu !",
-  "say": "[clearly] /pə/. u. /py/.",
+  "say": "[articulating] /p/. u. /py/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8275,11 +8275,11 @@
  {
   "key": "pe… é… pé!",
   "text": "pe… é… pé !",
-  "say": "[clearly] /pə/. é. /pe/.",
+  "say": "[articulating] /p/. é. /pe/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8305,11 +8305,11 @@
  {
   "key": "pe… ou… pou!",
   "text": "pe… ou… pou !",
-  "say": "[clearly] /pə/. ou. /pu/.",
+  "say": "[articulating] /p/. ou. /pu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -8330,11 +8330,11 @@
  {
   "key": "te… a… ta!",
   "text": "te… a… ta !",
-  "say": "[clearly] /tə/. a. /ta/.",
+  "say": "[articulating] /t/. a. /ta/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8355,11 +8355,11 @@
  {
   "key": "te… i… ti!",
   "text": "te… i… ti !",
-  "say": "[clearly] /tə/. i. /ti/.",
+  "say": "[articulating] /t/. i. /ti/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8380,11 +8380,11 @@
  {
   "key": "te… o… to!",
   "text": "te… o… to !",
-  "say": "[clearly] /tə/. o. tôt.",
+  "say": "[articulating] /t/. o. /to/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -8405,11 +8405,11 @@
  {
   "key": "te… u… tu!",
   "text": "te… u… tu !",
-  "say": "[clearly] /tə/. u. /ty/.",
+  "say": "[articulating] /t/. u. /ty/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8430,11 +8430,11 @@
  {
   "key": "te… é… té!",
   "text": "te… é… té !",
-  "say": "[clearly] /tə/. é. /te/.",
+  "say": "[articulating] /t/. é. /te/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8460,11 +8460,11 @@
  {
   "key": "te… ou… tou!",
   "text": "te… ou… tou !",
-  "say": "[clearly] /tə/. ou. /tu/.",
+  "say": "[articulating] /t/. ou. /tu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -8750,11 +8750,11 @@
  {
   "key": "be… a… ba!",
   "text": "be… a… ba !",
-  "say": "[clearly] /bə/. a. /ba/.",
+  "say": "[articulating] /b/. a. /ba/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8775,11 +8775,11 @@
  {
   "key": "be… i… bi!",
   "text": "be… i… bi !",
-  "say": "[clearly] /bə/. i. /bi/.",
+  "say": "[articulating] /b/. i. /bi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8800,11 +8800,11 @@
  {
   "key": "be… o… bo!",
   "text": "be… o… bo !",
-  "say": "[clearly] /bə/. o. beau.",
+  "say": "[articulating] /b/. o. /bo/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -8825,11 +8825,11 @@
  {
   "key": "be… u… bu!",
   "text": "be… u… bu !",
-  "say": "[clearly] /bə/. u. /by/.",
+  "say": "[articulating] /b/. u. /by/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8850,11 +8850,11 @@
  {
   "key": "be… é… bé!",
   "text": "be… é… bé !",
-  "say": "[clearly] /bə/. é. /be/.",
+  "say": "[articulating] /b/. é. /be/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -8880,11 +8880,11 @@
  {
   "key": "be… ou… bou!",
   "text": "be… ou… bou !",
-  "say": "[clearly] /bə/. ou. /bu/.",
+  "say": "[articulating] /b/. ou. /bu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -9566,12 +9566,12 @@
  {
   "key": "pi… a… no… ça fait: piano!",
   "text": "pi… a… no… ça fait : piano !",
-  "say": "[clearly] /pi/. a. /no/. Ça fait : piano !",
+  "say": "[articulating] /pi/. a. /no/. Ça fait : piano !",
   "marks": [
-   11,
    16,
-   20,
-   35
+   21,
+   25,
+   40
   ]
  },
  {
@@ -9602,11 +9602,11 @@
  {
   "key": "de… a… da!",
   "text": "de… a… da !",
-  "say": "[clearly] /də/. a. /da/.",
+  "say": "[articulating] /d/. a. /da/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9627,11 +9627,11 @@
  {
   "key": "de… i… di!",
   "text": "de… i… di !",
-  "say": "[clearly] /də/. i. /di/.",
+  "say": "[articulating] /d/. i. /di/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9652,11 +9652,11 @@
  {
   "key": "de… o… do!",
   "text": "de… o… do !",
-  "say": "[clearly] /də/. o. dos.",
+  "say": "[articulating] /d/. o. /do/.",
   "marks": [
-   11,
    16,
-   19
+   20,
+   24
   ]
  },
  {
@@ -9677,11 +9677,11 @@
  {
   "key": "de… u… du!",
   "text": "de… u… du !",
-  "say": "[clearly] /də/. u. /dy/.",
+  "say": "[articulating] /d/. u. /dy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9702,11 +9702,11 @@
  {
   "key": "de… é… dé!",
   "text": "de… é… dé !",
-  "say": "[clearly] /də/. é. /de/.",
+  "say": "[articulating] /d/. é. /de/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9732,11 +9732,11 @@
  {
   "key": "de… ou… dou!",
   "text": "de… ou… dou !",
-  "say": "[clearly] /də/. ou. /du/.",
+  "say": "[articulating] /d/. ou. /du/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -9762,11 +9762,11 @@
  {
   "key": "ze… a… za!",
   "text": "ze… a… za !",
-  "say": "[clearly] /zː/. a. /za/.",
+  "say": "[articulating] /z/. a. /za/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9792,11 +9792,11 @@
  {
   "key": "ze… i… zi!",
   "text": "ze… i… zi !",
-  "say": "[clearly] /zː/. i. /zi/.",
+  "say": "[articulating] /z/. i. /zi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9822,11 +9822,11 @@
  {
   "key": "ze… o… zo!",
   "text": "ze… o… zo !",
-  "say": "[clearly] /zː/. o. /zo/.",
+  "say": "[articulating] /z/. o. /zo/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9852,11 +9852,11 @@
  {
   "key": "ze… u… zu!",
   "text": "ze… u… zu !",
-  "say": "[clearly] /zː/. u. /zy/.",
+  "say": "[articulating] /z/. u. /zy/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9882,11 +9882,11 @@
  {
   "key": "ze… é… zé!",
   "text": "ze… é… zé !",
-  "say": "[clearly] /zː/. é. /ze/.",
+  "say": "[articulating] /z/. é. /ze/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -9912,11 +9912,11 @@
  {
   "key": "ze… ou… zou!",
   "text": "ze… ou… zou !",
-  "say": "[clearly] /zː/. ou. /zu/.",
+  "say": "[articulating] /z/. ou. /zu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -10042,12 +10042,12 @@
  {
   "key": "ra… di… o… ça fait: radio!",
   "text": "ra… di… o… ça fait : radio !",
-  "say": "[clearly] /ʁa/. /di/. o. Ça fait : radio !",
+  "say": "[articulating] /ʁa/. /di/. o. Ça fait : radio !",
   "marks": [
-   11,
-   17,
+   16,
    22,
-   35
+   27,
+   40
   ]
  },
  {
@@ -10148,12 +10148,12 @@
  {
   "key": "vi… dé… o… ça fait: vidéo!",
   "text": "vi… dé… o… ça fait : vidéo !",
-  "say": "[clearly] /vi/. /de/. o. Ça fait : vidéo !",
+  "say": "[articulating] /vi/. /de/. o. Ça fait : vidéo !",
   "marks": [
-   11,
-   17,
+   16,
    22,
-   35
+   27,
+   40
   ]
  },
  {
@@ -10853,11 +10853,11 @@
  {
   "key": "que… a… ca!",
   "text": "que… a… ca !",
-  "say": "[clearly] /kə/. a. /ka/.",
+  "say": "[articulating] /k/. a. /ka/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -10883,11 +10883,11 @@
  {
   "key": "que… a… ka!",
   "text": "que… a… ka !",
-  "say": "[clearly] /kə/. a. /ka/.",
+  "say": "[articulating] /k/. a. /ka/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -10913,11 +10913,11 @@
  {
   "key": "que… o… co!",
   "text": "que… o… co !",
-  "say": "[clearly] /kə/. o. /ko/.",
+  "say": "[articulating] /k/. o. /ko/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -10943,11 +10943,11 @@
  {
   "key": "que… ou… cou!",
   "text": "que… ou… cou !",
-  "say": "[clearly] /kə/. ou. /ku/.",
+  "say": "[articulating] /k/. ou. /ku/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -10973,11 +10973,11 @@
  {
   "key": "que… i… qui!",
   "text": "que… i… qui !",
-  "say": "[clearly] /kə/. i. /ki/.",
+  "say": "[articulating] /k/. i. /ki/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -11018,11 +11018,11 @@
  {
   "key": "gue… a… ga!",
   "text": "gue… a… ga !",
-  "say": "[clearly] /gə/. a. /ga/.",
+  "say": "[articulating] /g/. a. /ga/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -11048,11 +11048,11 @@
  {
   "key": "gue… o… go!",
   "text": "gue… o… go !",
-  "say": "[clearly] /gə/. o. /go/.",
+  "say": "[articulating] /g/. o. /go/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -11078,11 +11078,11 @@
  {
   "key": "gue… ou… gou!",
   "text": "gue… ou… gou !",
-  "say": "[clearly] /gə/. ou. /gu/.",
+  "say": "[articulating] /g/. ou. /gu/.",
   "marks": [
-   11,
    16,
-   21
+   20,
+   25
   ]
  },
  {
@@ -11108,11 +11108,11 @@
  {
   "key": "gue… i… gui!",
   "text": "gue… i… gui !",
-  "say": "[clearly] /gə/. i. /gi/.",
+  "say": "[articulating] /g/. i. /gi/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -11138,11 +11138,11 @@
  {
   "key": "gue… é… gué!",
   "text": "gue… é… gué !",
-  "say": "[clearly] /gə/. é. /ge/.",
+  "say": "[articulating] /g/. é. /ge/.",
   "marks": [
-   11,
    16,
-   20
+   20,
+   24
   ]
  },
  {
@@ -16364,64 +16364,64 @@
  {
   "key": "écoute: che… a.",
   "text": "Écoute : che… a.",
-  "say": "[clearly] Écoute : /ʃː/. a.",
+  "say": "[articulating] Écoute : /ʃ/. a.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: re… a.",
   "text": "Écoute : re… a.",
-  "say": "[clearly] Écoute : /ʁː/. a.",
+  "say": "[articulating] Écoute : /ʁ/. a.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: le… ou.",
   "text": "Écoute : le… ou.",
-  "say": "[clearly] Écoute : /lː/. ou.",
+  "say": "[articulating] Écoute : /l/. ou.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: le… i.",
   "text": "Écoute : le… i.",
-  "say": "[clearly] Écoute : /lː/. i.",
+  "say": "[articulating] Écoute : /l/. i.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: re… i.",
   "text": "Écoute : re… i.",
-  "say": "[clearly] Écoute : /ʁː/. i.",
+  "say": "[articulating] Écoute : /ʁ/. i.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: ne… é.",
   "text": "Écoute : ne… é.",
-  "say": "[clearly] Écoute : /nə/. é.",
+  "say": "[articulating] Écoute : /n/. é.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: fe… é.",
   "text": "Écoute : fe… é.",
-  "say": "[clearly] Écoute : /fː/. é.",
+  "say": "[articulating] Écoute : /f/. é.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
@@ -16431,10 +16431,10 @@
  {
   "key": "écoute: me… in.",
   "text": "Écoute : me… in.",
-  "say": "[clearly] Écoute : /mə/. /ɛ̃/.",
+  "say": "[articulating] Écoute : /m/. /ɛ̃/.",
   "marks": [
-   20,
-   26
+   25,
+   30
   ]
  },
  {
@@ -16444,20 +16444,20 @@
  {
   "key": "écoute: fe… eu.",
   "text": "Écoute : fe… eu.",
-  "say": "[clearly] Écoute : /fː/. euh.",
+  "say": "[articulating] Écoute : /f/. /ø/.",
   "marks": [
-   20,
-   25
+   25,
+   30
   ]
  },
  {
   "key": "écoute: le… u… ne.",
   "text": "Écoute : le… u… ne.",
-  "say": "[clearly] Écoute : /lː/. u. /nə/.",
+  "say": "[articulating] Écoute : /l/. u. /n/.",
   "marks": [
-   20,
    25,
-   29
+   29,
+   33
   ]
  },
  {
@@ -16467,11 +16467,11 @@
  {
   "key": "écoute: ve… a… che.",
   "text": "Écoute : ve… a… che.",
-  "say": "[clearly] Écoute : /vː/. a. /ʃː/.",
+  "say": "[articulating] Écoute : /v/. a. /ʃ/.",
   "marks": [
-   20,
    25,
-   29
+   29,
+   33
   ]
  },
  {
@@ -16481,31 +16481,31 @@
  {
   "key": "écoute: fe… i… le.",
   "text": "Écoute : fe… i… le.",
-  "say": "[clearly] Écoute : /fː/. i. /lː/.",
+  "say": "[articulating] Écoute : /f/. i. /l/.",
   "marks": [
-   20,
    25,
-   29
+   29,
+   33
   ]
  },
  {
   "key": "écoute: me… u… re.",
   "text": "Écoute : me… u… re.",
-  "say": "[clearly] Écoute : /mə/. u. /ʁː/.",
+  "say": "[articulating] Écoute : /m/. u. /ʁ/.",
   "marks": [
-   20,
    25,
-   29
+   29,
+   33
   ]
  },
  {
   "key": "écoute: se… è… le.",
   "text": "Écoute : se… è… le.",
-  "say": "[clearly] Écoute : /sː/. è. /lː/.",
+  "say": "[articulating] Écoute : /s/. è. /l/.",
   "marks": [
-   20,
    25,
-   29
+   29,
+   33
   ]
  },
  {
@@ -16515,10 +16515,10 @@
  {
   "key": "écoute: o… se.",
   "text": "Écoute : o… se.",
-  "say": "[clearly] Écoute : o. /sː/.",
+  "say": "[articulating] Écoute : o. /s/.",
   "marks": [
-   19,
-   23
+   24,
+   28
   ]
  },
  {
@@ -16528,21 +16528,21 @@
  {
   "key": "écoute: me… ou… che.",
   "text": "Écoute : me… ou… che.",
-  "say": "[clearly] Écoute : /mə/. ou. /ʃː/.",
+  "say": "[articulating] Écoute : /m/. ou. /ʃ/.",
   "marks": [
-   20,
    25,
-   30
+   29,
+   34
   ]
  },
  {
   "key": "écoute: ou… re… se.",
   "text": "Écoute : ou… re… se.",
-  "say": "[clearly] Écoute : ou. /ʁː/. /sː/.",
+  "say": "[articulating] Écoute : ou. /ʁ/. /s/.",
   "marks": [
-   19,
    24,
-   30
+   29,
+   34
   ]
  },
  {
@@ -16552,21 +16552,21 @@
  {
   "key": "écoute: ne… i.",
   "text": "Écoute : ne… i.",
-  "say": "[clearly] Écoute : /nə/. i.",
+  "say": "[articulating] Écoute : /n/. i.",
   "marks": [
-   20,
-   25
+   25,
+   29
   ]
  },
  {
   "key": "écoute: le… a… me… a.",
   "text": "Écoute : le… a… me… a.",
-  "say": "[clearly] Écoute : /lː/. a. /mə/. a.",
+  "say": "[articulating] Écoute : /l/. a. /m/. a.",
   "marks": [
-   20,
    25,
    29,
-   34
+   33,
+   37
   ]
  },
  {
@@ -16576,12 +16576,12 @@
  {
   "key": "écoute: se… o… fe… a.",
   "text": "Écoute : se… o… fe… a.",
-  "say": "[clearly] Écoute : /sː/. o. /fː/. a.",
+  "say": "[articulating] Écoute : /s/. o. /f/. a.",
   "marks": [
-   20,
    25,
    29,
-   34
+   33,
+   37
   ]
  },
  {
@@ -16591,12 +16591,12 @@
  {
   "key": "écoute: se… ou… re… i.",
   "text": "Écoute : se… ou… re… i.",
-  "say": "[clearly] Écoute : /sː/. ou. /ʁː/. i.",
+  "say": "[articulating] Écoute : /s/. ou. /ʁ/. i.",
   "marks": [
-   20,
    25,
-   30,
-   35
+   29,
+   34,
+   38
   ]
  },
  {
@@ -16606,12 +16606,12 @@
  {
   "key": "écoute: ve… é… le… o.",
   "text": "Écoute : ve… é… le… o.",
-  "say": "[clearly] Écoute : /vː/. é. /lː/. o.",
+  "say": "[articulating] Écoute : /v/. é. /l/. o.",
   "marks": [
-   20,
    25,
    29,
-   34
+   33,
+   37
   ]
  },
  {
@@ -16621,12 +16621,12 @@
  {
   "key": "écoute: che… a… me… o.",
   "text": "Écoute : che… a… me… o.",
-  "say": "[clearly] Écoute : /ʃː/. a. /mə/. o.",
+  "say": "[articulating] Écoute : /ʃ/. a. /m/. o.",
   "marks": [
-   20,
    25,
    29,
-   34
+   33,
+   37
   ]
  },
  {
@@ -16636,12 +16636,12 @@
  {
   "key": "écoute: me… è… ze… on.",
   "text": "Écoute : me… è… ze… on.",
-  "say": "[clearly] Écoute : /mə/. è. /zː/. /ɔ̃/.",
+  "say": "[articulating] Écoute : /m/. è. /z/. /ɔ̃/.",
   "marks": [
-   20,
    25,
    29,
-   35
+   33,
+   38
   ]
  },
  {
@@ -16651,12 +16651,12 @@
  {
   "key": "écoute: re… è… ze… in.",
   "text": "Écoute : re… è… ze… in.",
-  "say": "[clearly] Écoute : /ʁː/. è. /zː/. /ɛ̃/.",
+  "say": "[articulating] Écoute : /ʁ/. è. /z/. /ɛ̃/.",
   "marks": [
-   20,
    25,
    29,
-   35
+   33,
+   38
   ]
  },
  {
@@ -16666,12 +16666,12 @@
  {
   "key": "écoute: fe… u… ze… é.",
   "text": "Écoute : fe… u… ze… é.",
-  "say": "[clearly] Écoute : /fː/. u. /zː/. é.",
+  "say": "[articulating] Écoute : /f/. u. /z/. é.",
   "marks": [
-   20,
    25,
    29,
-   34
+   33,
+   37
   ]
  },
  {
@@ -16681,12 +16681,12 @@
  {
   "key": "écoute: o… me… a… re.",
   "text": "Écoute : o… me… a… re.",
-  "say": "[clearly] Écoute : o. /mə/. a. /ʁː/.",
+  "say": "[articulating] Écoute : o. /m/. a. /ʁ/.",
   "marks": [
-   19,
-   23,
+   24,
    28,
-   32
+   32,
+   36
   ]
  },
  {
@@ -16696,12 +16696,12 @@
  {
   "key": "écoute: ne… u… a… je.",
   "text": "Écoute : ne… u… a… je.",
-  "say": "[clearly] Écoute : /nə/. u. a. /ʒː/.",
+  "say": "[articulating] Écoute : /n/. u. a. /ʒ/.",
   "marks": [
-   20,
    25,
-   28,
-   32
+   29,
+   32,
+   36
   ]
  },
  {

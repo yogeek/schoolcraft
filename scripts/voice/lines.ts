@@ -278,21 +278,23 @@ function addSay(text: string, say: string, marks?: number[], tag?: string): void
  * An oral vowel said alone, spelled: between slashes the voice whispered or sighed it (« Écoute : /mː/.
  * /y/. /ʁː/. », « /ʃː/. /o/. /ʃo/ ! »). Nasal vowels stay in IPA, for the nasal check of generate.mjs.
  */
-const VOWEL_ALONE: Record<string, string> = { a: 'a', i: 'i', o: 'o', ɔ: 'o', y: 'u', u: 'ou', e: 'é', ɛ: 'è', ø: 'euh', œ: 'euh', ə: 'euh' };
+// (eu stays in IPA: spelled « euh », the voice drew it out as a hesitation)
+const VOWEL_ALONE: Record<string, string> = { a: 'a', i: 'i', o: 'o', ɔ: 'o', y: 'u', u: 'ou', e: 'é', ɛ: 'è' };
 /**
  * « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest. `spelled`: the
  * sounds of a blend or of a word said one by one (« /ʃː/. o. /ʃo/. », « Écoute : /mə/. u. /ʁː/. »).
- * Those, and syllables with a vowel alone, get [clearly], the tone the owner chose by ear (variants of
- * 2026-12-08): [happily] with « ! » between the sounds was too excited for children, [calmly] said the
- * vowel near a whisper. The syllable that ends a blend, in o, is a French word when there is one
- * (O_WORD: « /ʃo/ » and « /so/ » had an English accent there, « chaud » and « seau » do not).
+ * Those, and syllables with a vowel alone, get [articulating], the tone the owner chose by ear
+ * (variants of 2026-12-08): [happily] with « ! » between the sounds was too excited for children,
+ * [calmly] said the vowel near a whisper, [clearly] cleared its throat first (5 tries in 6).
  */
-const O_WORD: Record<string, string> = { fo: 'faux', ʃo: 'chaud', vo: 'veau', so: 'seau', lo: "l'eau", ʁo: 'rot', mo: 'mot', no: 'nos', po: 'pot', to: 'tôt', bo: 'beau', do: 'dos' };
 function sylSay(ipas: string[], head: string, tail: string, word?: string, spelled = false): { say: string; marks: number[] } {
   let say = head;
   let marks: number[] = [];
-  ipas.forEach((x, k) => {
-    const alone = VOWEL_ALONE[x] ?? (spelled && k === ipas.length - 1 ? O_WORD[x] : undefined);
+  ipas.forEach((x) => {
+    // a consonant alone, in a blend or a word said sound by sound: short, the phoneme itself (« /m/ »,
+    // « /p/ »), not held nor with an e (« me », « pe »: the owner heard a syllable, not the sound)
+    if (spelled && !/[aeiouyɛøœəɔɑ̃]/.test(x.replace(/[ːə]$/, ''))) x = x.replace(/[ːə]$/, '');
+    const alone = VOWEL_ALONE[x];
     if (alone) {
       marks.push(say.length);
       say += `${alone}. `;
@@ -304,7 +306,7 @@ function sylSay(ipas: string[], head: string, tail: string, word?: string, spell
   say = (say + tail).trim();
   if (word) marks.push(say.lastIndexOf(word));
   if (spelled || (say.startsWith('/') && ipas.some((x) => VOWEL_ALONE[x]))) {
-    const tone = '[clearly] ';
+    const tone = '[articulating] ';
     say = `${tone}${say}`;
     marks = marks.map((m) => m + tone.length);
   }

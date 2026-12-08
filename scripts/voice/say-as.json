@@ -64,14 +64,6 @@
  "cherche: no.": "Cherche : nos.",
  "écoute bien: no.": "Écoute bien : nos.",
  "touche le bloc qui fait le son: no!": "Touche le bloc qui fait le son : nos !",
- "se… é… sé!": {
-  "say": "[clearly] /sː/. é. /se/.",
-  "marks": [
-   11,
-   16,
-   19
-  ]
- },
  "os": "L'os.",
  "os…": "L'os.",
  "or": "L'or.",
