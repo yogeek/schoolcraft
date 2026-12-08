@@ -782,7 +782,8 @@ export const isVowelSound = (p: string): boolean => IPA_VOWELS.includes(p);
 
 /** a sound said alone, in IPA for the recorded voice: held (« ʃː »), or with a light e (« pə ») */
 export function phonemeIpa(p: string): string {
-  if (HELD.includes(p)) return `${p}ː`;
+  // m and n held sounded like a moan (« Le son : /nː/ ! » heard as a groan): « me », « ne »
+  if (HELD.includes(p) && p !== 'm' && p !== 'n') return `${p}ː`;
   return isVowelSound(p) ? p : `${p}ə`;
 }
 

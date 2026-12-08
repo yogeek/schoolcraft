@@ -274,18 +274,40 @@ function addSay(text: string, say: string, marks?: number[], tag?: string): void
   const key = voiceKey(text);
   if (!lines.has(key)) lines.set(key, { text, tag, say, ...(marks ? { marks } : {}) });
 }
-/** « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest */
-function sylSay(ipas: string[], head: string, tail: string, word?: string): { say: string; marks: number[] } {
+/**
+ * An oral vowel said alone, spelled: between slashes the voice whispered or sighed it (« Écoute : /mː/.
+ * /y/. /ʁː/. », « /ʃː/. /o/. /ʃo/ ! »). Nasal vowels stay in IPA, for the nasal check of generate.mjs.
+ */
+const VOWEL_ALONE: Record<string, string> = { a: 'a', i: 'i', o: 'o', ɔ: 'o', y: 'u', u: 'ou', e: 'é', ɛ: 'è', ø: 'euh', œ: 'euh', ə: 'euh' };
+/**
+ * « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest. `bang`: the
+ * sounds of a blend or of a word said one by one (« /ʃː/ ! o ! /ʃo/ ! »): with dots the voice let the
+ * middle and last ones fade (« Écoute : /mə/. u. /ʁː/. », the r 20 dB under the m).
+ * With a vowel alone, the tone is [happily]: under [calmly] the voice said the sounds softly, the vowel
+ * near a whisper (« [calmly] /kə/. a. /ka/ ! »: the a 8 dB under the « ka »; [happily]: 3 dB).
+ */
+function sylSay(ipas: string[], head: string, tail: string, word?: string, bang = false): { say: string; marks: number[] } {
   let say = head;
-  const marks: number[] = [];
+  let marks: number[] = [];
+  const sep = bang ? ' ! ' : '. ';
   for (const x of ipas) {
+    if (VOWEL_ALONE[x]) {
+      marks.push(say.length);
+      say += `${VOWEL_ALONE[x]}${sep}`;
+      continue;
+    }
     marks.push(say.length + 1); // the first sound, after the slash
-    say += `/${x}/. `;
+    say += `/${x}/${sep}`;
   }
   say = (say + tail).trim();
   if (word) marks.push(say.lastIndexOf(word));
+  if (say.startsWith('/') && (bang || ipas.some((x) => VOWEL_ALONE[x]))) {
+    say = `${HAPPY}${say}`;
+    marks = marks.map((m) => m + HAPPY.length);
+  }
   return { say, marks };
 }
+const HAPPY = '[happily] ';
 const sound = (it: Item) => `/${soundIpa(it.text)}/`;
 const wordIpa = (it: Item) => `/${ipa(it.text, it.mute ?? [])}/`;
 const sylIpa = (p: string) => `/${soundIpa(p)}/`;
@@ -310,8 +332,8 @@ const presentIpa = (p: Present) => (p.g === 'ill' ? 'ij' : [...p.ipa].filter((c)
 function present(p: Present, it: Item): void {
   addSay(presentLine(p), `Voici le son : /${presentIpa(p)}/, comme : ${p.word} !`);
   if (p.vowel) {
-    const { say, marks } = sylSay([presentIpa(p), soundIpa(p.vowel), soundIpa(it.text)], '', '');
-    addSay(blendLine(p, it.speak), `${say.replace(/\.$/, '')} !`, marks);
+    const { say, marks } = sylSay([presentIpa(p), soundIpa(p.vowel), soundIpa(it.text)], '', '', undefined, true);
+    addSay(blendLine(p, it.speak), say, marks);
   }
 }
 for (const level of READING_LEVELS) {
@@ -331,8 +353,8 @@ for (const level of READING_LEVELS) {
             const p = level.present?.find((x) => blendClue([x], it));
             if (p) {
               const v = it.text.slice(p.g.length);
-              const { say, marks } = sylSay([presentIpa(p), soundIpa(v), soundIpa(it.text)], '', '');
-              addSay(blendClue([p], it)!, `${say.replace(/\.$/, '')} !`, marks);
+              const { say, marks } = sylSay([presentIpa(p), soundIpa(v), soundIpa(it.text)], '', '', undefined, true);
+              addSay(blendClue([p], it)!, say, marks);
             }
           }
           break;
@@ -375,7 +397,8 @@ for (const level of READING_LEVELS) {
             addSay(`Écoute bien : ${s}.`, `Écoute bien : ${wordIpa(it)}.`);
           } else {
             addSay(`Écris la syllabe : ${s} !`, `Écris la syllabe : ${sound(it)} !`);
-            addSay(`Écoute bien : ${s}.`, `Écoute bien : ${sound(it)}.`);
+            // « Écoute bien : /mo/. » made the voice say « slash » (four tries in four)
+            addSay(`Écoute bien : ${s}.`, `Écoute bien le son : ${sound(it)}.`);
             addSay(`${s} !`, `Le son : ${sound(it)} !`);
           }
           break;
@@ -402,7 +425,7 @@ for (const w of PIC_WORDS) {
 }
 // the sounds of words (GS): each sound said alone and held when it can be (« /ʃː/. /a/. »)
 function sounds(w: PicWord): void {
-  const { say, marks } = sylSay(picPhonemes(w).map(phonemeIpa), 'Écoute : ', '');
+  const { say, marks } = sylSay(picPhonemes(w).map(phonemeIpa), 'Écoute : ', '', undefined, true);
   addSay(soundsLine(w), say, marks);
 }
 const phonemeSay = (p: string) => `/${phonemeIpa(p)}/`;

@@ -428,9 +428,20 @@ function pauseToRedo(l) {
   return !!pcm && syllableGaps(pcm, c.marks, l.text).some((g) => g < PAUSE_MS);
 }
 
+// --redo-stale: record again the clips sent differently from what would be sent now (a sentence that
+// lines.ts or say-as.json moved to IPA or respelled after its clip was made: « vo ! » still said from
+// its spelling, with an English accent); the plain-text fallback of an IPA sentence is not stale
+const REDO_STALE = args.includes('--redo-stale');
+function staleToRedo(l) {
+  const c = clips[l.key];
+  if (!c?.sent || c.sent === prompt(l)) return false;
+  // the plain text after three IPA tries cost at least three IPA clips
+  return c.sent !== prompt(l, true) || (c.cost ?? 0) < 3 * Math.ceil(prompt(l).length * 0.3);
+}
+
 // --only: just the sentences asked for (--redo…), not the missing ones
 const ONLY = args.includes('--only');
-const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (REDO_PAUSES && pauseToRedo(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
+const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (REDO_PAUSES && pauseToRedo(l)) || (REDO_STALE && staleToRedo(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
 console.log(`${todo.length} phrases à enregistrer (déjà : ${Object.keys(clips).length}, crédits déjà dépensés : ${spentBefore})`);
 if (args.includes('--dry-run')) {
   for (const l of todo) console.log(`  ${l.text}  →  ${prompt(l)}${l.marks ? `  [${l.marks}]` : ''}`);
