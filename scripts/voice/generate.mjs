@@ -288,6 +288,8 @@ async function transcribe(mp3) {
   const form = new FormData();
   form.append('model_id', 'scribe_v2');
   form.append('language_code', 'fr');
+  // noises are written between brackets (« [raclement de gorge] », « [tousse] »): a clip with one is recorded again
+  form.append('tag_audio_events', 'true');
   form.append('file', new Blob([mp3], { type: 'audio/mpeg' }), 'clip.mp3');
   const res = await api('/v1/speech-to-text', { method: 'POST', body: form });
   return { text: (await res.json()).text ?? '', cost: Number(res.headers.get('character-cost') ?? 0) };
@@ -351,6 +353,8 @@ async function record(line) {
     // a nasal heard as another one (/ɛ̃/ for /ɑ̃/): another try with the IPA, never the plain text
     const nasalMiss = !!check && ipa && hasIpaNasal(sent) && !sameNasals(sent, check.text);
     if (nasalMiss) score = Math.min(score, 0.6);
+    // a throat cleared, a cough or a breath before the sounds ([clearly] did it 5 times in 6)
+    if (check && /\[[^\]]*\]/.test(check.text)) score = Math.min(score, 0.6);
     if (dur > 1.2 + Math.max(line.text.length, sent.length - 10) * 0.12) score = Math.min(score, 0.5); // a voice that rambles or loops
     // syllables run together (« chameau » for « cha… meau »): another try
     if (runTogether) {
