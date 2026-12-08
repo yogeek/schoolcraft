@@ -36,15 +36,18 @@ ${s.rows.map((r) => `<div class="r" data-t="${esc(r.text.toLowerCase())}"><butto
 </details>`,
   )
   .join('\n')}
-<div id="out"><b>À refaire (<span id="n">0</span>) :</b><textarea id="list" readonly></textarea></div>
+<div id="out"><b>À refaire (<span id="n">0</span>) :</b> <button id="clear" type="button">Tout décocher</button><textarea id="list" readonly></textarea></div>
 <script>
 const KEY = ${JSON.stringify(key)}, audio = new Audio(), P = ${JSON.stringify(prefix)};
-const marked = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+// only the sentences of this page: a sentence ticked on an older page (another audit) is dropped
+const onPage = new Set([...document.querySelectorAll('input[data-k]')].map((c) => c.dataset.k));
+const marked = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter((k) => onPage.has(k)));
 const sync = () => { localStorage.setItem(KEY, JSON.stringify([...marked])); document.getElementById('list').value = [...marked].join('\\n'); document.getElementById('n').textContent = marked.size; };
 document.querySelectorAll('input[data-k]').forEach((c) => { c.checked = marked.has(c.dataset.k); c.closest('.r').classList.toggle('bad', c.checked);
   c.onchange = () => { c.checked ? marked.add(c.dataset.k) : marked.delete(c.dataset.k); c.closest('.r').classList.toggle('bad', c.checked); sync(); }; });
 document.querySelectorAll('button[data-f]').forEach((b) => (b.onclick = () => { audio.src = P + b.dataset.f; audio.play(); }));
 document.getElementById('q').oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('.r').forEach((r) => (r.hidden = q && !r.dataset.t.includes(q))); if (q) document.querySelectorAll('details').forEach((d) => (d.open = true)); };
+document.getElementById('clear').onclick = () => { marked.clear(); document.querySelectorAll('input[data-k]').forEach((c) => { c.checked = false; c.closest('.r').classList.remove('bad'); }); sync(); };
 sync();
 </script>
 `;
