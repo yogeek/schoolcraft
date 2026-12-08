@@ -12,7 +12,10 @@ import { currentProfile, keepSaves, profileName, profiles, resetAll, save, state
 import { childrenCard } from './profiles';
 import { decorChoice, setDecorChoice, type DecorChoice } from '../season';
 import { bubble, h, modal, topBar } from '../ui';
+import { THEME_IDS, THEMES } from '../content/themes';
+import { chooseTheme, themeId } from '../theme';
 import type { Ctx } from './types';
+import { worldScene } from './worlds';
 import { adaptationRows, alertsCard, checkInCard, fluencyCard, methodCard, more, setParentsTab, stayOnTab, tabToShow, type ParentsTab } from './parentsTools';
 import { markParentsSeen } from './welcome';
 import { APP_VERSION, markNewsRead, newsRead } from '../news';
@@ -320,6 +323,18 @@ export function parentsScreen(ctx: Ctx): void {
     return b;
   });
 
+  // the child's world (the rewards' look: pieces, house, chest, Pixel's accessory)
+  const worldButtons = THEME_IDS.map((id) => {
+    const name = THEMES[id].title.replace(/ !$/, '');
+    const b = h('button', { class: `world-card small${themeId() === id ? ' picked' : ''}`, 'data-monde': id, 'aria-label': name }, worldScene(id, 40), h('span', { class: 'world-name' }, name));
+    b.onclick = () => {
+      chooseTheme(id);
+      stayOnTab();
+      ctx.go('parents');
+    };
+    return b;
+  });
+
   const limit = h('select', { 'aria-label': 'Temps de jeu' });
   for (const m of SITTING_LIMITS) {
     const opt = h('option', { value: String(m) }, m === 0 ? 'Pas de limite' : `${m} min`);
@@ -379,6 +394,13 @@ export function parentsScreen(ctx: Ctx): void {
       h('div', { class: 'set-row' }, h('b', {}, plural ? `Classe de ${profileName(currentProfile())}` : 'Classe'), h('span', { class: 'set-ctl seg' }, ...gradeButtons)),
       gradeInfo,
       h('p', { class: 'muted' }, 'Fait démarrer chaque activité au bon endroit, sans jamais revenir en arrière.'),
+    ),
+    h(
+      'section',
+      { class: 'card' },
+      h('h2', {}, plural ? `Monde de ${profileName(currentProfile())}` : 'Le monde de l’enfant'),
+      h('div', { class: 'world-list' }, ...worldButtons),
+      more('Comment ça marche ?', h('p', {}, 'Change seulement l’habillage des récompenses : les pièces gagnées, la construction, le coffre et le costume de Pixel. Les exercices restent les mêmes. La construction déjà faite garde sa forme et prend l’apparence du nouveau monde.')),
     ),
     h(
       'section',

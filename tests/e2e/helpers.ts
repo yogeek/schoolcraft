@@ -4,10 +4,13 @@ import { NEWS } from '../../src/content/news';
 import { pieces, voiceKey } from '../../src/voiceKey';
 
 /** Open the app (muted: the voice is logged in window.__said) and collect page errors. A save has
- *  seen the newest « what's new » card unless it says otherwise (`newsSeen: ''` to see it). */
+ *  seen the newest « what's new » card unless it says otherwise (`newsSeen: ''` to see it), and its
+ *  child has chosen the block world unless it says otherwise (`theme: null` for « Choisis ton monde ! »). */
 export async function open(page: Page, hash = '', save?: Record<string, unknown>) {
   const errors: string[] = [];
   if (save && !('newsSeen' in save)) save = { newsSeen: NEWS[0].id, ...save };
+  const settings = save?.settings as Record<string, unknown> | undefined;
+  if (settings && !('theme' in settings)) save = { ...save, settings: { ...settings, theme: 'blocs' } };
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.addInitScript((s) => {

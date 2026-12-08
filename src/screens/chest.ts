@@ -6,9 +6,11 @@ import { sfx } from '../audio';
 import { burst, heroSVG } from '../heroArt';
 import { openNextGame } from '../heroGames';
 import { ACTIVITY_NAMES } from '../levels';
-import { CHEST_NAMES, chestSVG, foxSVG } from '../pixel';
+import { specialsLine } from '../content/themes';
+import { chestSVG, foxSVG } from '../pixel';
 import { ACTIVITIES, mission, save, SPECIAL_BLOCKS, state, type ActivityId, type BlockType } from '../state';
-import { blockImg, bubble, bumpCounter, h, HOUSE_SVG, mascot, reducedMotion, topBar } from '../ui';
+import { theme } from '../theme';
+import { bubble, bumpCounter, h, HOUSE_SVG, mascot, pieceImg, reducedMotion, topBar } from '../ui';
 import type { Ctx } from './types';
 
 /** The next activity of today's adventure, or null when all three are done. */
@@ -57,7 +59,7 @@ export function openChest(ctx: Ctx, then: () => void): void {
     art.classList.add('opened');
     if (!reducedMotion()) burst(art, 'stars', 22);
     loot.forEach((t, i) => {
-      const b = blockImg(t);
+      const b = pieceImg(t);
       b.style.animationDelay = `${i * 150}ms`;
       items.append(b);
     });
@@ -68,8 +70,8 @@ export function openChest(ctx: Ctx, then: () => void): void {
       items.append(key, h('span', { class: 'key-friend', html: heroSVG(friend, 'all', 56, 'idle') }));
     }
     done.hidden = false;
-    const names = [...new Set(specials)].map((t) => CHEST_NAMES[t]);
-    await ctx.say(`Des blocs spéciaux pour ta maison : ${names.join(' et ')} ! Et de l'or !`);
+    // the chest of the child's world: « Des trésors rares pour ton récif : algue, et corail ! Et des perles ! »
+    await ctx.say(`${specialsLine(theme(), [...new Set(specials)])} ${theme().gold}`);
     if (friend && overlay.isConnected && ctx.alive()) await ctx.say(`Et une clé ! ${friend.name} t'a préparé un jeu. Va voir tes amis pour jouer !`);
   };
   art.onclick = () => void open();

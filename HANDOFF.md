@@ -30,6 +30,15 @@ session, then `CLAUDE.md` (architecture, conventions) and `AGENTS.md` (how to wo
   `public/voice/`. A crawl of all 59 levels on 2026-11-10 found every spoken sentence recorded.
 - The owner is testing it with their own child and reports issues by ear and by watching them play.
 
+## Worlds (2026-11-29)
+
+- The rewards can be dressed in five worlds: blocks, ocean, space, enchanted forest, bakery. The
+  child picks one once (« Choisis ton monde ! »), the parents can change it. Only the pieces, the
+  place built, the chest, the scenery and Pixel's accessory change; the exercises stay the same.
+  See `CLAUDE.md` § Worlds. The study behind it is a Claude Doc in the project (« SchoolCraft :
+  étude des thèmes »).
+- 263 new sentences (about 75 per world, plus the picker); none of the existing ones changed.
+
 ## Recent work (since v3, commits 17f2871 to 4fa4242)
 
 - **Help grows with each mistake.** In Lire, the 1st mistake names what was touched, the 2nd fades

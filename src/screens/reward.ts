@@ -5,7 +5,9 @@ import { heroSVG } from '../heroArt';
 import { levelInfo, pickLevel, type SessionResult } from '../levels';
 import { beginScreen } from '../nav';
 import { state, type ActivityId, type BlockType } from '../state';
-import { blockImg, bubble, fr, h, mascot, topBar } from '../ui';
+import { buildInvite, wonLine } from '../content/themes';
+import { theme } from '../theme';
+import { bubble, fr, h, mascot, pieceImg, topBar } from '../ui';
 import { chestReady, missionStrip, nextInMission, openChest } from './chest';
 import { readyHero } from './heroes';
 import type { Ctx } from './types';
@@ -42,7 +44,7 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
   const ctx: Ctx = { go: prev.go, root: prev.root, ...beginScreen(prev.root) };
   sfx.fanfare();
   const n = won.length;
-  const blocks = `Tu as gagné ${n} bloc${n > 1 ? 's' : ''} !`;
+  const blocks = wonLine(theme(), n);
   const hero = readyHero();
   const next = nextInMission();
   const chest = chestReady();
@@ -52,7 +54,7 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
   // no question the child cannot answer (« On continue ? »), and never "ton héros" / "tes héros" in speech: voices sometimes glue the words (« tes-z-héros »)
   const invite = [
     newFriend ? 'Tes étoiles réveillent un ami !' : '',
-    chest ? "Tu as fini l'aventure du jour : un coffre t'attend !" : next && advanced ? `Maintenant, on va ${VERB[next]} !` : hero ? 'Tu veux colorier un ami ?' : 'Tu peux construire ta maison !',
+    chest ? "Tu as fini l'aventure du jour : un coffre t'attend !" : next && advanced ? `Maintenant, on va ${VERB[next]} !` : hero ? 'Tu veux colorier un ami ?' : buildInvite(theme()),
   ]
     .filter(Boolean)
     .join(' ');
@@ -79,7 +81,7 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
 
   const loot = h('div', { class: 'loot', 'aria-label': blocks });
   won.forEach((t, i) => {
-    const b = blockImg(t);
+    const b = pieceImg(t);
     b.style.animationDelay = `${i * 120}ms`;
     loot.append(b);
   });
@@ -105,7 +107,7 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
   }
   const colour = hero
     ? h('button', { class: 'btn big green' }, h('span', { class: 'btn-hero', html: heroSVG(hero, new Set(state.heroes.filled[hero.id] ?? []), 34) }), 'Colorier')
-    : h('button', { class: 'btn big green' }, blockImg('wood', 'block mini'), 'Ma maison');
+    : h('button', { class: 'btn big green' }, pieceImg('wood', 'block mini'), theme().place);
   colour.onclick = () => ctx.go(hero ? 'color' : 'build');
   const again = h('button', { class: 'btn big' }, result.next ? 'Niveau suivant' : 'Rejouer');
   // the next level, or this one again (an older level replayed from the map keeps the frontier)

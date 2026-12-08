@@ -3,6 +3,7 @@ import { sfx } from './audio';
 import { withPictures } from './emojiFallback';
 import { blockTexture, BLOCK_NAMES, foxSVG } from './pixel';
 import { COMMON_BLOCKS, save, state, totalBlocks, type BlockType } from './state';
+import { pieceName, pieceSrc, theme } from './theme';
 
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -20,8 +21,19 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
+/** A counting cube or a reading plaque: the same in every world (the voice says « bloc »). */
 export function blockImg(type: BlockType | 'plaque', cls = 'block'): HTMLImageElement {
   return h('img', { class: cls, src: blockTexture(type), alt: type === 'plaque' ? '' : BLOCK_NAMES[type], draggable: 'false' });
+}
+
+/** A piece won and built with, drawn in the child's world (theme.ts). */
+export function pieceImg(type: BlockType, cls = 'block'): HTMLImageElement {
+  return h('img', { class: cls, src: pieceSrc(type), alt: pieceName(type), draggable: 'false' });
+}
+
+/** « 3 blocs », « 1 trésor » (labels for screen readers) */
+export function piecesLabel(n: number): string {
+  return `${n} ${n > 1 ? theme().unit.many : theme().unit.one}`;
 }
 
 export function rand<T>(arr: readonly T[]): T {
@@ -64,7 +76,7 @@ export function reducedMotion(): boolean {
 let counterEl: HTMLElement | null = null;
 
 export function counter(): HTMLElement {
-  counterEl = h('div', { class: 'counter', role: 'status', 'aria-label': `${totalBlocks()} blocs` }, blockImg('grass', 'block mini'), h('span', {}, String(totalBlocks())));
+  counterEl = h('div', { class: 'counter', role: 'status', 'aria-label': piecesLabel(totalBlocks()) }, pieceImg('grass', 'block mini'), h('span', {}, String(totalBlocks())));
   return counterEl;
 }
 
@@ -72,7 +84,7 @@ export function counter(): HTMLElement {
 export function bumpCounter(): void {
   const span = counterEl?.querySelector('span');
   if (span) span.textContent = String(totalBlocks());
-  counterEl?.setAttribute('aria-label', `${totalBlocks()} blocs`);
+  counterEl?.setAttribute('aria-label', piecesLabel(totalBlocks()));
   if (!reducedMotion()) counterEl?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 300 });
 }
 
@@ -83,7 +95,7 @@ export function giveBlock(type: BlockType, from?: Element): void {
   if (!from || !counterEl || reducedMotion()) return bumpCounter();
   const a = from.getBoundingClientRect();
   const b = counterEl.getBoundingClientRect();
-  const fly = blockImg(type, 'block flying');
+  const fly = pieceImg(type, 'block flying');
   fly.style.left = `${a.left + a.width / 2 - 24}px`;
   fly.style.top = `${a.top + a.height / 2 - 24}px`;
   document.body.append(fly);

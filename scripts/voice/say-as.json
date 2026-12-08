@@ -75,5 +75,10 @@
  "unit:/my/": "mu",
  "unit:/ʃe/": "ché",
  "unit:/mi/": "mi",
- "unit:/ʁ/": "/ʁː/"
+ "unit:/ʁ/": "/ʁː/",
+ "roche de lune": "Roche de lune.",
+ "cristal de lune": "Cristal de lune.",
+ "liane": "Liane.",
+ "étoile de mer": "Étoile de mer.",
+ "cristal de mer": "Cristal de mer."
 }

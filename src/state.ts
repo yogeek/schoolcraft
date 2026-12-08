@@ -2,6 +2,7 @@
 import { V6_COUNT_MAP } from './content/counting';
 import { V6_READING_MAP } from './content/reading';
 import { V6_WRITE_MAP } from './content/writing';
+import { THEME_IDS, type ThemeId } from './content/themes';
 
 /** Blocks won by answering. The special ones only come from chests (the daily adventure). */
 export const COMMON_BLOCKS = ['grass', 'dirt', 'wood', 'stone', 'glass'] as const;
@@ -116,6 +117,9 @@ export interface GameState {
     shortGames: boolean;
     /** daily play cap in minutes (null = none; the play clock in playtime.ts reads it) */
     dayLimitMin: number | null;
+    /** the child's world (content/themes.ts); null = not chosen yet: the block world, and home
+     *  offers « Choisis ton monde ! » once. Added without a version bump (older saves: null). */
+    theme: ThemeId | null;
   };
   /** time played in the current sitting (resets after a long break) */
   play: { ms: number; last: number };
@@ -285,7 +289,7 @@ function fresh(): GameState {
     stepBack: {},
     imagier: [],
     newsSeen: '',
-    settings: { limitMin: 0, grade: null, wideTrace: false, letterSpacing: false, shortGames: false, dayLimitMin: null },
+    settings: { limitMin: 0, grade: null, wideTrace: false, letterSpacing: false, shortGames: false, dayLimitMin: null, theme: null },
     play: { ms: 0, last: 0 },
   };
 }
@@ -497,6 +501,8 @@ function sanitize(raw: unknown): GameState {
   base.settings.shortGames = s.settings?.shortGames === true;
   const daily = s.settings?.dayLimitMin;
   base.settings.dayLimitMin = typeof daily === 'number' && Number.isFinite(daily) && daily >= 5 && daily <= 600 ? Math.round(daily) : null;
+  const th = s.settings?.theme;
+  base.settings.theme = (THEME_IDS as readonly unknown[]).includes(th) ? (th as ThemeId) : null;
   base.play = { ms: count(s.play?.ms), last: count(s.play?.last) };
   return base;
 }

@@ -5,29 +5,32 @@
 import { sfx } from '../audio';
 import { columnRun, freshTower, NUMBER_WORDS as W, nextChallenge, onOldBlocks, solved, wrongPattern, type Planned } from '../challenge';
 import { burst } from '../heroArt';
-import { BLOCK_NAMES, blockTexture, ofBlock } from '../pixel';
+import { noneLine, pieceLine, towerAsk, towerCaption, towerDone, towerHas } from '../content/themes';
 import { BLOCK_TYPES, save, SPECIAL_BLOCKS, state, WORLD_COLS, WORLD_ROWS, type BlockType } from '../state';
-import { blockImg, bubble, setBubble, bumpCounter, h, mascot, modal, reducedMotion, topBar } from '../ui';
+import { pieceName, pieceSrc, theme } from '../theme';
+import { bubble, setBubble, bumpCounter, h, mascot, modal, pieceImg, reducedMotion, topBar } from '../ui';
 import type { Ctx } from './types';
 
 export function buildScreen(ctx: Ctx): void {
   let selected: BlockType | null = BLOCK_TYPES.find((t) => state.inventory[t] > 0) ?? null;
+  // the child's world: what the pieces are, where they go, and every line about them
+  const th = theme();
 
-  const grid = h('div', { class: 'world', role: 'grid', 'aria-label': 'Ma maison' });
+  const grid = h('div', { class: 'world', role: 'grid', 'aria-label': th.place });
   grid.style.setProperty('--cols', String(WORLD_COLS));
   grid.style.setProperty('--rows', String(WORLD_ROWS));
   const palette = h('div', { class: 'palette' });
-  const bub = bubble('Construis ta maison !');
+  const bub = bubble(`Construis ${th.yourPlace} !`);
   const cellEls: HTMLElement[][] = [];
-  const instructions = 'Choisis un bloc, puis touche le ciel pour le poser ! Touche un bloc posé pour le reprendre.';
+  const instructions = `${th.howTo} ${th.takeBack}`;
 
   function renderCell(r: number, c: number): void {
     const cell = cellEls[r][c];
     const t = state.world[r][c];
-    cell.style.backgroundImage = t ? `url(${blockTexture(t)})` : '';
+    cell.style.backgroundImage = t ? `url(${pieceSrc(t)})` : '';
     cell.classList.toggle('filled', !!t);
-    cell.classList.toggle('glass', t === 'glass');
-    cell.setAttribute('aria-label', t ? `bloc ${BLOCK_NAMES[t]}` : 'vide');
+    cell.classList.toggle('glass', t === 'glass' && th.id === 'blocs');
+    cell.setAttribute('aria-label', t ? pieceName(t) : 'vide');
   }
 
   for (let r = 0; r < WORLD_ROWS; r++) {
@@ -64,22 +67,22 @@ export function buildScreen(ctx: Ctx): void {
   const fox = mascot(70, () => void (ch && !won ? sayChallenge() : say(instructions)));
 
   function renderModel(): void {
-    if (!ch || won) return setBubble(bub, won ? 'Bravo !' : 'Construis ta maison !');
-    if (ch.kind === 'tower') model.replaceChildren(h('span', { class: 'model-n' }, String(ch.n)), blockImg('grass', 'block mini'));
+    if (!ch || won) return setBubble(bub, won ? 'Bravo !' : `Construis ${th.yourPlace} !`);
+    if (ch.kind === 'tower') model.replaceChildren(h('span', { class: 'model-n' }, String(ch.n)), pieceImg('grass', 'block mini'));
     else {
       const rest = ch.goal.slice(ch.model.length);
       // after two wrong tries the « ? » show the blocks that come next
-      model.replaceChildren(...ch.model.map((t) => blockImg(t, 'block mini')), ...rest.map((t) => (misses >= 2 ? blockImg(t, 'block mini shown') : h('span', { class: 'model-slot' }, '?'))));
+      model.replaceChildren(...ch.model.map((t) => pieceImg(t, 'block mini')), ...rest.map((t) => (misses >= 2 ? pieceImg(t, 'block mini shown') : h('span', { class: 'model-slot' }, '?'))));
     }
     // a caption for the adult who watches (the child hears it)
-    const caption = ch.kind === 'tower' ? `Une tour de ${ch.n} blocs` : ch.goal.length > ch.model.length ? 'Recopie et trouve la suite' : 'Recopie ce motif';
+    const caption = ch.kind === 'tower' ? towerCaption(th, ch.n) : ch.goal.length > ch.model.length ? 'Recopie et trouve la suite' : 'Recopie ce motif';
     bub.replaceChildren(model, h('span', { class: 'model-cap' }, caption));
     bub.setAttribute('aria-label', challengeText());
   }
 
   function challengeText(): string {
     if (!ch) return '';
-    if (ch.kind === 'tower') return `Construis une tour de ${W[ch.n]} blocs !`;
+    if (ch.kind === 'tower') return towerAsk(th, ch.n, W);
     return ch.goal.length > ch.model.length ? 'Recopie ce motif, puis trouve la suite !' : 'Recopie ce motif !';
   }
 
@@ -94,7 +97,7 @@ export function buildScreen(ctx: Ctx): void {
     for (const [i, t] of named.entries()) {
       if (my !== talk || !ctx.alive()) return;
       imgs[i]?.classList.add('lit');
-      await ctx.say(BLOCK_NAMES[t].replace(/^./, (x) => x.toUpperCase()));
+      await ctx.say(pieceLine(th, t));
       imgs[i]?.classList.remove('lit');
     }
     // the « ? » blink while Pixel asks what comes next
@@ -127,7 +130,7 @@ export function buildScreen(ctx: Ctx): void {
         const height = freshTower(fresh);
         if (height > 0 && height < ch.n && height !== toldHeight) {
           toldHeight = height;
-          void say(`${height === 1 ? 'Ta tour a un bloc.' : `Ta tour a ${W[height]} blocs.`} Il en faut ${W[ch.n]}.`);
+          void say(`${towerHas(th, height, W)} Il en faut ${W[ch.n]}.`);
         }
         return;
       }
@@ -149,7 +152,7 @@ export function buildScreen(ctx: Ctx): void {
       for (let k = top; k <= bottom; k++) mixed ||= !fresh.has(`${k},${c}`);
       if (!mixed && height > ch.n && height !== toldHeight && height < W.length) {
         toldHeight = height;
-        void say(`Ta tour a ${W[height]} blocs. Il en faut ${W[ch.n]}. Touche un bloc posé pour le reprendre.`);
+        void say(`${towerHas(th, height, W)} Il en faut ${W[ch.n]}. ${th.takeBack}`);
       }
     }
   }
@@ -164,7 +167,7 @@ export function buildScreen(ctx: Ctx): void {
     renderModel();
     another.hidden = false;
     const my = talk + 1;
-    const praise = ch.kind === 'tower' ? `Bravo ! Une tour de ${W[ch.n]} blocs !` : 'Bravo, tu as réussi le défi !';
+    const praise = ch.kind === 'tower' ? `Bravo ! ${towerDone(th, ch.n, W)}` : 'Bravo, tu as réussi le défi !';
     void say(praise).then(() => (ctx.alive() && won && my === talk ? ctx.say("Touche l'étoile pour un nouveau défi !") : undefined));
   }
 
@@ -183,7 +186,7 @@ export function buildScreen(ctx: Ctx): void {
     another.hidden = true;
     renderModel();
     if (ch) void sayChallenge();
-    else void say("Tu n'as plus de blocs. Joue à lire ou à compter pour en gagner !");
+    else void say(th.empty);
   };
 
   function tapCell(r: number, c: number): void {
@@ -199,8 +202,8 @@ export function buildScreen(ctx: Ctx): void {
     } else {
       if (!selected || state.inventory[selected] <= 0) {
         sfx.oops();
-        setBubble(bub, 'Plus de blocs !');
-        void say("Tu n'as plus de blocs. Joue à lire ou à compter pour en gagner !");
+        setBubble(bub, `Plus de ${th.unit.many} !`);
+        void say(th.empty);
         return;
       }
       state.world[r][c] = selected;
@@ -222,15 +225,15 @@ export function buildScreen(ctx: Ctx): void {
     palette.replaceChildren(
       ...BLOCK_TYPES.filter((t) => state.inventory[t] > 0 || !(SPECIAL_BLOCKS as readonly string[]).includes(t)).map((t) => {
         const n = state.inventory[t];
-        const b = h('button', { class: `slot${t === selected ? ' selected' : ''}${n === 0 ? ' empty' : ''}`, 'aria-label': `${BLOCK_NAMES[t]} : ${n}` }, blockImg(t), h('span', { class: 'qty' }, String(n)));
+        const b = h('button', { class: `slot${t === selected ? ' selected' : ''}${n === 0 ? ' empty' : ''}`, 'aria-label': `${pieceName(t)} : ${n}` }, pieceImg(t), h('span', { class: 'qty' }, String(n)));
         b.onclick = () => {
           sfx.tap();
           if (n === 0) {
-            void say(`Tu n'as pas encore de blocs ${ofBlock(t)}.`);
+            void say(noneLine(th, t));
             return;
           }
           selected = t;
-          void say(BLOCK_NAMES[t]);
+          void say(pieceLine(th, t));
           renderPalette();
         };
         return b;
@@ -243,10 +246,10 @@ export function buildScreen(ctx: Ctx): void {
   const tidy = h('button', { class: 'btn tidy' }, 'Tout ranger');
   tidy.onclick = () => {
     sfx.tap();
-    void say('Tu veux ranger tous les blocs ? Ta maison va disparaître.');
+    void say(th.tidy);
     modal({
       title: 'Tout ranger ?',
-      body: [h('p', { class: 'muted center' }, 'Les blocs reviennent dans ta réserve.')],
+      body: [h('p', { class: 'muted center' }, th.tidyNote)],
       actions: [
         {
           label: 'Oui, ranger',
@@ -277,7 +280,7 @@ export function buildScreen(ctx: Ctx): void {
     h(
       'main',
       { class: 'screen build' },
-      topBar(() => ctx.go('home'), 'Ma maison'),
+      topBar(() => ctx.go('home'), th.place),
       h('div', { class: 'hero small' }, fox, bub),
       h('div', { class: 'world-wrap' }, h('div', { class: 'world-frame' }, grid, h('div', { class: 'world-ground', 'aria-hidden': 'true' }))),
       palette,

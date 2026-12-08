@@ -41,6 +41,7 @@ import {
 } from '../../src/content/reading.ts';
 import { CURSIVE_WORDS, LETTER_SPEECH, letterSound, wordDone, wordIntro, WRITING_LEVELS } from '../../src/content/writing.ts';
 import { BLOCK_NAMES, CHEST_NAMES } from '../../src/pixel.ts';
+import { buildInvite, homeInvite, noneLine, PICK_WORLD, pieceLine, SLOTS, SPECIAL_SLOTS, specialsLine, THEMES, towerAsk, towerDone, towerHas, wonLine } from '../../src/content/themes.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)); // a Windows path too (pathname gives /D:/…)
@@ -127,7 +128,6 @@ for (const l of [...READING_LEVELS, ...WRITING_LEVELS, ...COUNT_LEVELS]) {
 }
 
 // ---------------------------------------------------------------- reward screen
-for (const n of range(0, 12)) add(`Tu as gagné ${n} bloc${n > 1 ? 's' : ''} !`);
 for (const n of range(2, maxLevel)) {
   add(`Et tu passes au niveau ${n} !`);
   add(`On passe au niveau ${n}.`);
@@ -236,13 +236,7 @@ for (const s of [
 for (const s of ["Ça, c'est la gauche.", "Ça, c'est la droite.", "Ça, c'est en haut.", "Ça, c'est en bas.", 'Trouve le chemin du trésor !', "Oh non, ce n'est pas le trésor. On recommence !", 'Suis les pointillés !']) add(s);
 
 // Pixel's building challenges (challenge.ts, screens/build.ts)
-for (const n of ['trois', 'quatre', 'cinq', 'six', 'sept']) {
-  add(`Construis une tour de ${n} blocs !`);
-  add(`Une tour de ${n} blocs !`);
-  add(`Il en faut ${n}.`);
-}
-add('Ta tour a un bloc.');
-for (const n of ['deux', 'trois', 'quatre', 'cinq', 'six', 'sept']) add(`Ta tour a ${n} blocs.`);
+for (const n of ['trois', 'quatre', 'cinq', 'six', 'sept']) add(`Il en faut ${n}.`);
 for (const s of ['Pas tout à fait. Écoute bien le motif !', 'Regarde bien le motif en entier !']) add(s);
 for (const s of ['Recopie ce motif !', 'Recopie ce motif, puis trouve la suite !', "Et après, qu'est-ce qui vient ?", 'À toi de trouver la suite !', 'Bravo, tu as réussi le défi !', "Touche l'étoile pour un nouveau défi !"]) add(s);
 // the next hero wakes up with stars (screens/heroes.ts: starsLine)
@@ -577,6 +571,42 @@ for (const a of range(1, 10))
     if (a - b >= 1) add(`${W[a]} moins ${W[b]}, ça fait ${W[a - b]} !`);
   }
 
+// ---------------------------------------------------------------- the child's world (content/themes.ts)
+// everything said about the pieces, the place built with them and the chest, in every world
+// (templates the scan cannot expand: the sentences come from the world's data)
+const TOWER_WORDS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit']; // challenge.ts NUMBER_WORDS
+add(PICK_WORLD);
+// Pixel's introduction on home (a template since the last sentence depends on the world)
+add('Coucou ! Je suis Pixel. Chaque jour, on part à l’aventure : on lit, on écrit et on compte ! Avec tes étoiles, tu réveilles tes amis.');
+for (const t of Object.values(THEMES)) {
+  add(t.title);
+  add(t.intro);
+  add(buildInvite(t));
+  add(homeInvite(t));
+  // a game brings 1 to 3 pieces (ui.ts gameBlocks); the block world had 0 to 12 recorded before
+  for (const n of t.id === 'blocs' ? range(0, 12) : range(1, 3)) add(wonLine(t, n));
+  // the chest gives one special kind and the next one (screens/chest.ts)
+  SPECIAL_SLOTS.forEach((a, i) => {
+    add(specialsLine(t, [a]));
+    add(specialsLine(t, [a, SPECIAL_SLOTS[(i + 1) % SPECIAL_SLOTS.length]]));
+  });
+  add(t.gold);
+  for (const sl of SLOTS) {
+    const ipaName = t.pieces[sl].ipa;
+    if (ipaName) addSay(pieceLine(t, sl), `/${ipaName}/.`);
+    else add(pieceLine(t, sl));
+    add(noneLine(t, sl));
+  }
+  add(`${t.howTo} ${t.takeBack}`);
+  add(t.empty);
+  add(t.tidy);
+  // Pixel's building challenges (challenge.ts, screens/build.ts)
+  for (const n of [3, 4, 5, 6, 7]) {
+    add(towerAsk(t, n, TOWER_WORDS));
+    add(towerDone(t, n, TOWER_WORDS));
+  }
+  for (const n of [1, 2, 3, 4, 5, 6, 7]) add(towerHas(t, n, TOWER_WORDS));
+}
 // ---------------------------------------------------------------- Compter V2 (games/counting2.ts)
 // what the child can do once a level is passed (reward screen)
 for (const l of COUNT_LEVELS) if (l.learned) add(l.learned);

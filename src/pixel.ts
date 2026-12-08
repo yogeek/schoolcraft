@@ -3,15 +3,15 @@
 import { festive } from './season.ts'; // with its extension: scripts/voice/lines.ts runs this file under Node
 import type { BlockType } from './state';
 
-function rng(seed: number): () => number {
+export function rng(seed: number): () => number {
   return () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
   };
 }
 
-type RGB = [number, number, number];
-const shade = ([r, g, b]: RGB, k: number): string =>
+export type RGB = [number, number, number];
+export const shade = ([r, g, b]: RGB, k: number): string =>
   `rgb(${Math.max(0, Math.min(255, r * k)) | 0},${Math.max(0, Math.min(255, g * k)) | 0},${Math.max(0, Math.min(255, b * k)) | 0})`;
 
 const BASE: Record<BlockType, RGB> = {
@@ -131,6 +131,12 @@ const FOX_COLORS: Record<string, string> = { o: '#f08a24', k: '#2b1a10', w: '#ff
 // same fox, eyes closed (pause screen)
 const FOX_SLEEP = FOX.map((row, y) => (y === 5 ? 'oooooooooooooo' : y === 6 ? 'ookkoooooookko' : row));
 
+/** pixels drawn over the fox by the child's world (themeArt.ts ACCESSORIES); y < 0 is above its head */
+let foxExtra: [number, number, string][] = [];
+export function setFoxAccessory(extra: [number, number, string][]): void {
+  foxExtra = extra;
+}
+
 // Christmas: a red hat between the ears, leaning to the right. Its rows start 3 above the fox (it
 // pokes out of the picture, which keeps its size: the layout does not move).
 const FOX_HAT = [
@@ -144,25 +150,32 @@ const FOX_HAT = [
 ];
 const HAT_COLORS: Record<string, string> = { r: '#d7262e', d: '#a3151c', w: '#ffffff', s: '#dbe6ef' };
 
-export function foxSVG(size = 120, sleeping = false): string {
+export function foxSVG(size = 120, sleeping = false, extra = foxExtra): string {
   const rows = sleeping ? FOX_SLEEP : FOX;
   const w = rows[0].length;
-  const h = rows.length;
+  // at Christmas the red hat takes the place of a world's headwear (helmet, crown, chef's hat)
+  const hat = festive();
+  if (hat && extra.some(([, y]) => y < 0)) extra = [];
+  const top = Math.max(0, ...extra.map(([, y]) => -y));
+  const h = rows.length + top;
   let rects = '';
+  const rect = (x: number, y: number, col: string) => (rects += `<rect x="${x}" y="${y + top}" width="1.02" height="1.02" fill="${col}"/>`);
   rows.forEach((row, y) =>
     [...row].forEach((ch, x) => {
       const col = FOX_COLORS[ch];
-      if (col) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col}"/>`;
+      if (col) rect(x, y, col);
     }),
   );
-  const hat = festive();
+  // a sleeping fox keeps its eyes closed under a mask
+  for (const [x, y, col] of extra) if (!(sleeping && (y === 5 || y === 6) && col === '#a8e4ff')) rect(x, y, col);
   if (hat)
     FOX_HAT.forEach((row, y) =>
       [...row].forEach((ch, x) => {
         const col = HAT_COLORS[ch];
-        if (col) rects += `<rect x="${x}" y="${y - 3}" width="1.02" height="1.02" fill="${col}"/>`;
+        if (col) rect(x, y - 3, col);
       }),
     );
+  // the fox keeps its size: a world's hat makes the picture taller, not the fox smaller
   return `<svg class="fox${hat ? ' hatted' : ''}" viewBox="0 0 ${w} ${h}" width="${size}" height="${(size * h) / w}" shape-rendering="crispEdges" aria-hidden="true"${hat ? ' overflow="visible"' : ''}>${rects}</svg>`;
 }
 
@@ -212,7 +225,11 @@ const CHEST_OPEN = [
   'kwbbbbbbbbbbbbwk',
   'kkkkkkkkkkkkkkkk',
 ];
-const CHEST_COLORS: Record<string, string> = { k: '#3b2412', w: '#a0662f', b: '#7a4b2a', g: '#f7c843', y: '#fff3a0' };
+let CHEST_COLORS: Record<string, string> = { k: '#3b2412', w: '#a0662f', b: '#7a4b2a', g: '#f7c843', y: '#fff3a0' };
+/** the chest of the child's world (themeArt.ts CHEST_COLORS) */
+export function setChestColors(colors: Record<string, string>): void {
+  CHEST_COLORS = colors;
+}
 
 // Christmas: the chest is wrapped like a present (red, with a gold ribbon down the middle)
 const GIFT_COLORS: Record<string, string> = { k: '#3a0d10', w: '#e0393f', b: '#b81f2a', g: '#f7c843', y: '#fff3a0' };
