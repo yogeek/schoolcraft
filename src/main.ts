@@ -5,6 +5,7 @@ import { GAME_HEROES, isGameHero } from './heroGames';
 import { heroSVG } from './heroArt';
 import { currentLevel, parentSetLevel, unlockAll } from './levels';
 import { beginScreen } from './nav';
+import { applyDecor } from './season';
 import { nearLimit, overLimit, startPlayClock, tickPlayClock } from './playtime';
 import { activityScreen } from './screens/activity';
 import { buildScreen } from './screens/build';
@@ -27,6 +28,7 @@ function go(name: ScreenName, activity?: ActivityId): void {
   // time is up: every screen leads to the pause, except the parents' area
   if (name !== 'parents' && overLimit()) name = 'pause';
   shown = name;
+  applyDecor(); // the Christmas look comes and goes with the date
   const ctx: Ctx = { go, root: app, ...beginScreen(app) };
   switch (name) {
     case 'home':

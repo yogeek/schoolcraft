@@ -9,6 +9,7 @@ import { foxSVG } from '../pixel';
 import { addExtraToday, DAY_LIMITS, dayLimitMin, EXTRA_MIN, limitKind, playedMinutes, resetPlayClock, setDayLimit, SITTING_LIMITS, todayMinutes } from '../playtime';
 import { currentProfile, keepSaves, profileName, profiles, resetAll, save, state, today, totalBlocks, type ActivityId, type Grade } from '../state';
 import { childrenCard } from './profiles';
+import { decorChoice, setDecorChoice, type DecorChoice } from '../season';
 import { bubble, h, modal, topBar } from '../ui';
 import type { Ctx } from './types';
 import { adaptationsCard, alertsCard, checkInCard, fluencyCard, methodCard } from './parentsTools';
@@ -64,6 +65,34 @@ function voiceCard(ctx: Ctx): HTMLElement {
       'Les voix de l’appareil changent d’un téléphone ou d’un navigateur à l’autre. Pour une voix plus naturelle : sur iPhone ou iPad, Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis téléchargez une voix « améliorée » ou « premium » ; sur Android, installez les voix françaises du moteur « Services vocaux Google » ; sur ordinateur, Chrome propose « Google français » et Edge des voix « Natural ».',
     ),
     h('p', { class: 'muted' }, 'Les voix marquées « en ligne » envoient les phrases de Pixel au service du navigateur pour les prononcer. Ce sont seulement les phrases du jeu, jamais le prénom de l’enfant.'),
+  );
+}
+
+/** The Christmas decoration: by itself in December (to 6 January), always, or never. Per device. */
+function decorCard(): HTMLElement {
+  const pick = h('select', { 'aria-label': 'Décor de Noël' });
+  const options: [DecorChoice, string][] = [
+    ['', 'Automatique : du 1er décembre au 6 janvier'],
+    ['noel', 'Toujours'],
+    ['normal', 'Jamais'],
+  ];
+  for (const [v, label] of options) pick.append(h('option', { value: v }, label));
+  pick.value = decorChoice();
+  const saved = h('span', { class: 'saved', role: 'status' }, '');
+  pick.onchange = () => {
+    setDecorChoice(pick.value as DecorChoice);
+    saved.textContent = '✓ enregistré';
+  };
+  return h(
+    'section',
+    { class: 'card' },
+    h('h2', {}, 'Décor de Noël'),
+    h('label', { class: 'field' }, 'Afficher : ', pick, ' ', saved),
+    h(
+      'p',
+      { class: 'muted' },
+      'Pixel et ses amis portent un bonnet, la neige tombe, une guirlande brille et le coffre devient un cadeau. Seul le décor change : les jeux, les textes et la voix restent les mêmes. Ce réglage vaut pour cet appareil.',
+    ),
   );
 }
 
@@ -355,6 +384,7 @@ export function parentsScreen(ctx: Ctx): void {
         methodCard(),
         adaptationsCard(),
         voiceCard(ctx),
+        decorCard(),
         h(
           'section',
           { class: 'card' },
