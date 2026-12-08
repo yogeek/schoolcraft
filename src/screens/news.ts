@@ -94,8 +94,8 @@ export function showKidNews(ctx: Ctx, release: Release, then: () => void): void 
   });
 }
 
-/** « Quoi de neuf » for the parents: the newest release open, the older ones folded. */
-export function newsCard(ctx: Ctx): HTMLElement {
+/** « Quoi de neuf » for the parents: every release folded, the newest open while it is new to them. */
+export function newsCard(ctx: Ctx, openNewest = true): HTMLElement {
   const release = (r: Release, open: boolean) => {
     const d = h('details', { class: 'news-release' }, h('summary', {}, `Version ${r.id} · ${frenchDate(r.date)}`), h('ul', {}, ...r.parents.map((l) => h('li', {}, fr(l)))));
     d.open = open;
@@ -106,7 +106,7 @@ export function newsCard(ctx: Ctx): HTMLElement {
     'section',
     { class: 'card news-card' },
     h('h2', {}, 'Quoi de neuf'),
-    ...NEWS.map((r, i) => release(r, i === 0)),
+    ...NEWS.map((r, i) => release(r, openNewest && i === 0)),
     replay ?? '',
     replay ? h('p', { class: 'muted' }, 'Pixel montre une seule annonce à chaque enfant, sur l’accueil, quand une nouveauté le concerne.') : '',
   );

@@ -5788,6 +5788,207 @@ body.spaced .word-card.sentence {
   }
 }
 
+/* the parents' area: three tabs (Suivi, Réglages, Infos) */
+.ptabs {
+  display: flex;
+  width: 100%;
+  max-width: 760px;
+  margin-bottom: 12px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.ptab {
+  flex: 1;
+  min-height: 48px;
+  padding: 6px 4px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-right: 3px solid var(--ink);
+}
+.ptab:last-child {
+  border-right: 0;
+}
+.ptab[aria-selected='true'] {
+  background: var(--green);
+  color: #fff;
+  text-shadow: 1px 1px 0 var(--shadow);
+}
+.parents-screen .cards {
+  max-width: 760px;
+}
+.parents-screen .card h2 {
+  margin-bottom: 4px;
+}
+.parents-screen .card > p:first-of-type,
+.parents-screen .card .muted {
+  margin: 2px 0 6px;
+}
+/* an explanation folded away */
+.more {
+  margin: 6px 0;
+}
+.more > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1f5a96;
+  padding: 4px 0;
+  min-height: 32px;
+}
+.more > p,
+.more > ul {
+  margin: 4px 0 8px;
+}
+#method .more {
+  border-top: 2px solid #e6dfcc;
+  margin: 0;
+  padding: 4px 0;
+}
+#method .more > summary {
+  color: var(--ink);
+  padding: 6px 0;
+}
+/* a setting: its name on the left, its control on the right */
+.set-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 0;
+  border-top: 2px solid #e6dfcc;
+}
+.card > .set-row:first-child,
+.card > h2 + .set-row {
+  border-top: 0;
+}
+.set-ctl {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.set-ctl.seg {
+  gap: 0;
+}
+.set-ctl.seg .btn {
+  box-shadow: none;
+  border-width: 3px;
+  margin-left: -3px;
+  min-width: 56px;
+  justify-content: center;
+}
+.parents-screen .toggle.set-row {
+  align-items: center;
+  padding: 8px 0;
+}
+.parents-screen .toggle.set-row > span {
+  flex: 1;
+}
+/* Suivi: the three activities, folded */
+.acts {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.act + .act {
+  border-top: 2px solid #e6dfcc;
+}
+.act > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 28px 8px 0;
+  position: relative;
+}
+.act > summary::-webkit-details-marker {
+  display: none;
+}
+.act > summary::after {
+  content: '›';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.act[open] > summary::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+.act-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+.act-head b {
+  font-size: 1.2rem;
+}
+.act-acq {
+  margin-left: auto !important;
+  font-size: 0.95rem;
+}
+.act .skill-bar {
+  margin: 4px 0 0;
+}
+.act-body {
+  padding: 4px 0 12px;
+}
+.acts .legend {
+  border-top: 2px solid #e6dfcc;
+  padding-top: 6px;
+  font-size: 0.9rem;
+}
+.week-card .week {
+  height: 96px;
+  margin: 4px 0;
+}
+.parents-screen .version {
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+.parents-screen .version .build {
+  color: #e4eefa;
+}
+.week-sum {
+  margin: 0;
+}
+/* the two tools side by side when there is room */
+.tools {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .tools {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.tools .card {
+  height: 100%;
+}
+.news-note .btn {
+  margin-top: 4px;
+}
+/* a stuck child: the ideas fold under the line, « Vu » stays on the right */
+.alert-card .alert {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0 10px;
+}
+.alert-card .alert > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.alert-card .alert > .btn {
+  margin-top: 4px;
+}
+
 /* a stuck child: the parents see it first */
 .alert-card {
   background: #fff4dc;

@@ -34,6 +34,30 @@ test('the Enter key opens the parents\' area and stays there (it must not press 
   expect(errors).toEqual([]);
 });
 
+test('three tabs: « Suivi » first, a setting changed keeps « Réglages » open, back to « Suivi » next time', async ({ page }) => {
+  const errors = await open(page, '', childSave({ alerts: [{ activity: 'sounds', level: 3, day: TODAY, kind: 'stuck' }] }));
+  await enterParents(page);
+  await expect(page.getByRole('tab', { name: 'Suivi' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#alerts')).toContainText('Lire, niveau 3');
+  await expect(page.locator('.act')).toHaveCount(3);
+  // an activity opens on its level, its skills and the ideas of its chapter
+  await page.locator('.act summary').first().click();
+  await expect(page.getByRole('combobox', { name: 'Niveau Lire' })).toBeVisible();
+  await expect(page.locator('.act .tips').first()).toBeVisible();
+  // the class: the area is drawn again, still on « Réglages »
+  await page.getByRole('tab', { name: 'Réglages' }).click();
+  await page.getByRole('button', { name: 'Grande section' }).click();
+  await expect(page.getByRole('tab', { name: 'Réglages' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.parents-screen .saved').first()).toContainText('✓');
+  await page.getByRole('tab', { name: 'Infos' }).click();
+  await expect(page.locator('#method')).toBeVisible();
+  await expect(page.locator('.version')).toBeVisible();
+  await page.getByRole('button', { name: 'Accueil' }).click();
+  await enterParents(page);
+  await expect(page.getByRole('tab', { name: 'Suivi' })).toHaveAttribute('aria-selected', 'true');
+  expect(errors).toEqual([]);
+});
+
 test('fluency minute: the parent marks errors, then the last word read; the child hears nothing', async ({ page }) => {
   await page.clock.install();
   const errors = await open(page, '', childSave({ settings: { grade: 'CP', limitMin: 0 }, levels: { sounds: { current: 18, unlocked: 18 } } }));
@@ -85,6 +109,7 @@ test('daily limit: in its last two minutes, home stops calling the child to play
   // a child who played before (no introduction of Pixel)
   const errors = await open(page, '', childSave({ history: { [TODAY]: { ms: 29 * 60_000, good: 3 } }, stats: { 'count:count:3': { box: 2, ok: 1, ko: 0 } } }));
   await enterParents(page);
+  await page.getByRole('tab', { name: 'Réglages' }).click();
   await page.getByRole('combobox', { name: 'Temps de jeu par jour' }).selectOption('30');
   await page.getByRole('button', { name: 'Accueil' }).click();
   await expect(page.locator('.screen.home')).toHaveClass(/quiet/);
@@ -95,6 +120,7 @@ test('daily limit: in its last two minutes, home stops calling the child to play
 test('daily limit reached: the pause says « à demain », a parent can allow ten more minutes', async ({ page }) => {
   const errors = await open(page, '', childSave({ history: { [TODAY]: { ms: 31 * 60_000, good: 3 } } }));
   await enterParents(page);
+  await page.getByRole('tab', { name: 'Réglages' }).click();
   await page.getByRole('combobox', { name: 'Temps de jeu par jour' }).selectOption('30');
   await page.getByRole('button', { name: 'Accueil' }).click();
   await expect(page.locator('.screen.pause.day-over')).toBeVisible();

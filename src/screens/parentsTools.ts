@@ -20,6 +20,29 @@ const DAY_FMT = (day: string) => {
 
 const shownWord = (w: ShownWord | CheckItem) => letters('text' in w ? w.text : w.show, w.mute);
 
+/** The parents' area has three tabs: what the child does, the settings, the things read once. */
+export type ParentsTab = 'follow' | 'settings' | 'infos';
+let parentsTab: ParentsTab = 'follow';
+let keepTab = false;
+/** the tab to show: the one left open when the area is drawn again from inside it, else « Suivi » */
+export function tabToShow(): ParentsTab {
+  const t = keepTab ? parentsTab : 'follow';
+  keepTab = false;
+  return t;
+}
+export function setParentsTab(t: ParentsTab): void {
+  parentsTab = t;
+}
+/** call before `ctx.go('parents')` from inside the area: it opens again on the same tab */
+export function stayOnTab(): void {
+  keepTab = true;
+}
+
+/** An explanation folded away: the parents open it when they want it. */
+export function more(label: string, ...body: (Node | string)[]): HTMLElement {
+  return h('details', { class: 'more' }, h('summary', {}, label), ...body);
+}
+
 // ---------------------------------------------------------------- fluency minute
 const FLUENCY_SECS = 60;
 
@@ -36,25 +59,20 @@ export function fluencyCard(): HTMLElement {
     'section',
     { class: 'card', id: 'fluency' },
     h('h2', {}, 'Lecture d’une minute'),
-    h(
-      'p',
-      {},
-      'Combien de mots votre enfant lit-il correctement en une minute ? Les mots viennent des niveaux de lecture déjà réussis. Montrez l’écran à l’enfant : il lit les mots dans l’ordre, à voix haute ; vous touchez ceux qu’il lit mal. Pixel ne dit rien, et l’enfant n’entend aucun résultat.',
-    ),
-    words.length < 5 ? h('p', { class: 'muted' }, 'Pas encore assez de mots : cette lecture s’ouvre quand l’enfant a réussi un niveau où l’on lit des mots.') : '',
-    start,
+    h('p', {}, 'L’enfant lit des mots à voix haute, vous touchez ceux qu’il lit mal.'),
+    h('div', { class: 'grade-row' }, start, words.length < 5 ? h('span', { class: 'muted' }, 'Après un niveau où l’on lit des mots.') : ''),
     history,
-    h(
-      'p',
-      { class: 'muted' },
-      'Repère indicatif : en fin de CP, environ 50 mots lus correctement par minute dans un texte (repères annuels de l’Éducation nationale) ; des mots isolés se lisent un peu moins vite. Ce qui compte, c’est la progression d’une fois sur l’autre, pas un chiffre isolé. Une fois par mois suffit.',
+    more(
+      'Comment faire ?',
+      h('p', {}, 'Les mots viennent des niveaux de lecture déjà réussis. Montrez l’écran à l’enfant : il lit les mots dans l’ordre. Pixel ne dit rien, et l’enfant n’entend aucun résultat.'),
+      h('p', {}, 'Repère indicatif : en fin de CP, environ 50 mots lus correctement par minute dans un texte (repères de l’Éducation nationale) ; des mots isolés se lisent un peu moins vite. Comptez surtout la progression. Une fois par mois suffit.'),
     ),
   );
 }
 
 /** The last results, as small bars (words correct per minute). */
 function fluencyChart(list: FluencyResult[]): HTMLElement {
-  if (!list.length) return h('p', { class: 'muted' }, 'Pas encore de lecture d’une minute.');
+  if (!list.length) return h('div', {});
   const max = Math.max(20, ...list.map((r) => r.wcpm));
   const chart = h('div', { class: 'flu-chart', role: 'img', 'aria-label': list.map((r) => `${DAY_FMT(r.day)} : ${r.wcpm} mots par minute`).join(', ') });
   for (const r of list) {
@@ -62,7 +80,7 @@ function fluencyChart(list: FluencyResult[]): HTMLElement {
     bar.style.height = `${Math.round((r.wcpm / max) * 100)}%`;
     chart.append(h('div', { class: 'flu-col' }, h('span', { class: 'flu-n' }, String(r.wcpm)), h('div', { class: 'flu-track' }, bar), h('span', { class: 'flu-day' }, DAY_FMT(r.day))));
   }
-  return h('div', {}, chart, h('p', { class: 'muted' }, 'Mots lus correctement par minute, les 10 dernières fois.'));
+  return h('div', {}, chart, h('p', { class: 'muted' }, 'Mots lus correctement par minute.'));
 }
 
 /** The minute itself: words, a timer, the parent marks the errors and then the last word read. */
@@ -163,7 +181,7 @@ export function checkInCard(): HTMLElement {
     last.replaceChildren(
       ...(['sounds', 'write', 'count'] as ActivityId[]).map((a) => {
         const c = [...history].reverse().find((x) => x.activity === a);
-        if (!c) return h('p', { class: 'muted' }, `${ACTIVITY_NAMES[a]} : pas encore fait.`);
+        if (!c) return '';
         const ok = c.items.filter((x) => x.ok).length;
         const todo = c.items.filter((x) => !x.ok).map((x) => x.label);
         return h('p', {}, h('b', {}, `${ACTIVITY_NAMES[a]}`), ` (${DAY_FMT(c.day)}) : ${ok} sur ${c.items.length}`, todo.length ? ` · à revoir : ${todo.join(', ')}` : ' · tout est acquis');
@@ -180,7 +198,7 @@ export function checkInCard(): HTMLElement {
     'section',
     { class: 'card', id: 'checkin' },
     h('h2', {}, 'Petit bilan'),
-    h('p', {}, 'Cinq questions, loin du jeu, pour voir si ce qui a été réussi dans les niveaux est vraiment acquis. Vous posez la question, vous notez. Pas de récompense, pas d’écran pour l’enfant (sauf pour lire).'),
+    h('p', {}, 'Cinq questions posées par vous, loin du jeu, pour vérifier ce qui est acquis.'),
     h('div', { class: 'grade-row' }, ...buttons),
     last,
   );
@@ -252,7 +270,7 @@ const LEVELS_OF: Record<ActivityId, readonly unknown[]> = { sounds: READING_LEVE
 export function alertsCard(): HTMLElement | null {
   const list = alerts();
   if (!list.length) return null;
-  const card = h('section', { class: 'card alert-card', id: 'alerts', role: 'region', 'aria-label': 'Votre enfant bloque' }, h('h2', {}, 'Un niveau qui résiste'));
+  const card = h('section', { class: 'card alert-card', id: 'alerts', role: 'region', 'aria-label': 'Votre enfant bloque' }, h('h2', {}, list.length > 1 ? 'Des niveaux qui résistent' : 'Un niveau qui résiste'));
   for (const a of list) {
     const name = LEVEL_NAMES[a.activity][a.level - 1] ?? '';
     const tips = TIPS[a.activity][chapterOf(a.activity, a.level)] ?? [];
@@ -260,9 +278,12 @@ export function alertsCard(): HTMLElement | null {
     const box = h(
       'div',
       { class: 'alert' },
-      h('p', {}, h('b', {}, `${ACTIVITY_NAMES[a.activity]}, niveau ${a.level}${name ? ` « ${name} »` : ''}`), ` : plusieurs parties sans le réussir (depuis le ${DAY_FMT(a.day)}).`),
-      h('p', { class: 'muted' }, `C’est normal : chaque enfant a son rythme. ${a.level > 1 ? 'Le jeu propose déjà de revenir un peu en arrière. Vous pouvez aussi faire' : 'C’est le tout premier niveau : le mieux est de s’entraîner'} ensemble, sans écran :`),
-      h('ul', {}, ...tips.map((t) => h('li', {}, t))),
+      h('p', {}, h('b', {}, `${ACTIVITY_NAMES[a.activity]}, niveau ${a.level}${name ? ` « ${name} »` : ''}`), ` : plusieurs parties sans réussir, depuis le ${DAY_FMT(a.day).replace(/\.$/, '')}.`),
+      more(
+        'Idées à faire ensemble, sans écran',
+        h('p', { class: 'muted' }, `C’est normal : chaque enfant a son rythme.${a.level > 1 ? ' Le jeu propose déjà de revenir un peu en arrière.' : ''}`),
+        h('ul', {}, ...tips.map((t) => h('li', {}, t))),
+      ),
       seen,
     );
     seen.onclick = () => {
@@ -278,12 +299,13 @@ export function alertsCard(): HTMLElement | null {
 // ---------------------------------------------------------------- adaptations
 type Toggle = 'wideTrace' | 'letterSpacing' | 'shortGames';
 const TOGGLES: { key: Toggle; label: string; note: string }[] = [
-  { key: 'wideTrace', label: 'Tracé plus tolérant', note: 'Écrire : le doigt peut s’écarter davantage du chemin (motricité fine en cours, dyspraxie).' },
-  { key: 'letterSpacing', label: 'Lettres plus espacées', note: 'Lire : plus d’espace entre les lettres et les mots (aide reconnue pour les enfants qui confondent les lettres, dyslexie).' },
-  { key: 'shortGames', label: 'Parties plus courtes', note: 'Quatre questions par partie au lieu de cinq ou six (attention, fatigue).' },
+  { key: 'wideTrace', label: 'Tracé plus tolérant', note: 'Écrire : le doigt peut s’écarter davantage du chemin (dyspraxie).' },
+  { key: 'letterSpacing', label: 'Lettres plus espacées', note: 'Lire : plus d’espace entre les lettres (dyslexie).' },
+  { key: 'shortGames', label: 'Parties plus courtes', note: 'Quatre questions par partie au lieu de cinq ou six.' },
 ];
 
-export function adaptationsCard(): HTMLElement {
+/** The three adaptations, one check box each (in the « Confort » card of the settings). */
+export function adaptationRows(): HTMLElement[] {
   const settings = state.settings as unknown as Partial<Record<Toggle, boolean>>;
   const saved = h('span', { class: 'saved', role: 'status' }, '');
   const rows = TOGGLES.map((t) => {
@@ -296,9 +318,9 @@ export function adaptationsCard(): HTMLElement {
       (Reflect.get(ui, 'applyDisplaySettings') as (() => void) | undefined)?.();
       saved.textContent = '✓ enregistré';
     };
-    return h('label', { class: 'toggle' }, box, h('span', {}, h('b', {}, t.label), h('br', {}), h('span', { class: 'muted' }, t.note)));
+    return h('label', { class: 'toggle set-row' }, h('span', {}, h('b', {}, t.label), h('br', {}), h('span', { class: 'muted' }, t.note)), box);
   });
-  return h('section', { class: 'card', id: 'adapt' }, h('h2', {}, 'Adaptations'), ...rows, saved);
+  return [...rows, saved];
 }
 
 // ---------------------------------------------------------------- the method
@@ -314,41 +336,52 @@ function periodTable(a: ActivityId): HTMLElement {
   );
 }
 
+/** The method, one folded section per idea: the parents open what they want to read. */
 export function methodCard(): HTMLElement {
   const stories = storyResults();
   const heard = Object.keys(stories).filter((id) => HEROES.some((x) => x.id === id));
+  const understood = heard.filter((id) => stories[id]).length;
   return h(
     'section',
     { class: 'card', id: 'method' },
     h('h2', {}, 'La méthode'),
-    h(
-      'ul',
-      { class: 'method' },
+    more(
+      'Lire : une méthode syllabique',
       h(
-        'li',
+        'p',
         {},
-        h('b', {}, 'Lire, une méthode syllabique et explicite : '),
-        'd’abord les sons de la langue à l’oral (syllabes, rimes, premier son), puis chaque lettre ou groupe de lettres avec son son, dans l’ordre conseillé par le Conseil scientifique de l’Éducation nationale (les sons fréquents et qui se prolongent d’abord). L’enfant fusionne les sons en syllabes, puis lit des mots entièrement déchiffrables avec ce qu’il a appris (le jeu le vérifie mot par mot), puis des phrases. La voix ne lit jamais à sa place, sauf pour aider après une erreur.',
+        'D’abord les sons de la langue à l’oral (syllabes, rimes, premier son), puis chaque lettre ou groupe de lettres avec son son, dans l’ordre conseillé par le Conseil scientifique de l’Éducation nationale (les sons fréquents et qui se prolongent d’abord). L’enfant fusionne les sons en syllabes, puis lit des mots entièrement déchiffrables avec ce qu’il a appris (le jeu le vérifie mot par mot), puis des phrases. La voix ne lit jamais à sa place, sauf pour aider après une erreur.',
       ),
-      h('li', {}, h('b', {}, 'Écrire : '), 'voir, entendre et tracer la lettre en même temps aide à la reconnaître et à la lire (Bara, Gentaz et Colé ; Longcamp). Capitales, chiffres, puis cursive par familles de gestes. Le tracé au doigt complète le crayon, il ne le remplace pas.'),
-      h('li', {}, h('b', {}, 'Compter : '), 'une piste où l’on dit les nombres en avançant (Siegler et Ramani), le coup d’œil sur les dés et le cadre de dix, la décomposition (« combien sont cachés ? »), puis le calcul et les petits problèmes.'),
-      h(
-        'li',
-        {},
-        h('b', {}, 'Une aide qui grandit : '),
-        'après une erreur, Pixel redit la consigne ; après la deuxième, il donne un indice (le son, les syllabes, on compte ensemble) ; à la troisième, la bonne réponse brille. L’enfant n’est jamais laissé devant le même échec.',
-      ),
-      h(
-        'li',
-        {},
-        h('b', {}, 'Pas de série à tenir, pas de surprise : '),
-        'un jour sans jeu ne fait rien perdre. Les récompenses sont prévisibles (les étoiles réveillent les amis, le coffre du jour contient toujours la même quantité de blocs) : on joue pour apprendre, pas pour ne pas « casser sa série » ni pour tenter sa chance. Les félicitations portent sur l’effort et la stratégie, jamais sur l’enfant lui-même.',
-      ),
-      h('li', {}, h('b', {}, 'Révisions espacées : '), 'les notions ratées reviennent plus souvent, celles qui sont sues plus rarement.'),
-      h('li', {}, h('b', {}, 'Comprendre à l’oral : '), `quand un ami se réveille, Pixel raconte sa petite histoire et pose une question (${heard.length} histoire${heard.length > 1 ? 's' : ''} écoutée${heard.length > 1 ? 's' : ''}, ${heard.filter((id) => stories[id]).length} comprise${heard.filter((id) => stories[id]).length > 1 ? 's' : ''} du premier coup).`),
     ),
-    h('h3', {}, 'Où en est-on dans l’année ?'),
-    h('p', { class: 'muted' }, 'À titre indicatif, d’après les programmes : chaque enfant avance à son rythme.'),
-    h('div', { class: 'period-tables' }, periodTable('sounds'), periodTable('write'), periodTable('count')),
+    more('Écrire : voir, entendre, tracer', h('p', {}, 'Voir, entendre et tracer la lettre en même temps aide à la reconnaître et à la lire (Bara, Gentaz et Colé ; Longcamp). Capitales, chiffres, puis cursive par familles de gestes. Le tracé au doigt complète le crayon, il ne le remplace pas.')),
+    more('Compter : la piste, le coup d’œil, la décomposition', h('p', {}, 'Une piste où l’on dit les nombres en avançant (Siegler et Ramani), le coup d’œil sur les dés et le cadre de dix, la décomposition (« combien sont cachés ? »), puis le calcul et les petits problèmes.')),
+    more(
+      'Une aide qui grandit',
+      h('p', {}, 'Après une erreur, Pixel redit la consigne ; après la deuxième, il donne un indice (le son, les syllabes, on compte ensemble) ; à la troisième, la bonne réponse brille. L’enfant n’est jamais laissé devant le même échec.'),
+    ),
+    more(
+      'Étoiles, amis et blocs',
+      h(
+        'p',
+        {},
+        'Un niveau est réussi avec 80 % de bonnes réponses du premier coup. Les étoiles gagnées réveillent les amis (un nouveau toutes les 5 étoiles), que l’enfant colorie. Chaque partie finie rapporte 1 à 3 blocs selon les étoiles (un seul quand elle ne bat pas le record du niveau) ; les blocs servent à construire la maison.',
+      ),
+      h(
+        'p',
+        {},
+        'Pas de série à tenir, pas de surprise : un jour sans jeu ne fait rien perdre, et le coffre du jour contient toujours la même quantité de blocs. On joue pour apprendre, pas pour ne pas « casser sa série » ni pour tenter sa chance. Les félicitations portent sur l’effort et la stratégie, jamais sur l’enfant lui-même.',
+      ),
+    ),
+    more(
+      'Révisions et pastilles',
+      h('p', {}, 'Les notions ratées reviennent plus souvent, celles qui sont sues plus rarement. ', h('span', { class: 'chip box3' }, 'acquis'), ' réussi du premier coup sur deux jours différents, ', h('span', { class: 'chip box2' }, 'en cours'), ' réussi une fois, ', h('span', { class: 'chip box1' }, 'à revoir'), ' raté la dernière fois.'),
+    ),
+    more('Un peu chaque jour', h('p', {}, 'Le plus efficace : 10 à 15 minutes par jour, plutôt qu’une longue séance.')),
+    more('Comprendre à l’oral', h('p', {}, `Quand un ami se réveille, Pixel raconte sa petite histoire et pose une question (${heard.length} histoire${heard.length > 1 ? 's' : ''} écoutée${heard.length > 1 ? 's' : ''}, ${understood} comprise${understood > 1 ? 's' : ''} du premier coup).`)),
+    more(
+      'Où en est-on dans l’année ?',
+      h('p', { class: 'muted' }, 'À titre indicatif, d’après les programmes : chaque enfant avance à son rythme.'),
+      h('div', { class: 'period-tables' }, periodTable('sounds'), periodTable('write'), periodTable('count')),
+    ),
   );
 }

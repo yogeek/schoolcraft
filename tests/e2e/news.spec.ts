@@ -79,7 +79,11 @@ test('the parents: a dot until « Quoi de neuf » is read, the version, and the 
   const [, a, b] = /(\d+) fois (\d+)/.exec(label)!;
   await page.locator('.gate-input').fill(String(Number(a) * Number(b)));
   await page.getByRole('button', { name: 'Entrer' }).click();
-  // not read yet: first card of the area, the newest release open
+  // not read yet: a note first on « Suivi » leads to « Infos », the newest release open
+  const note = page.locator('.cards > .card').first();
+  await expect(note).toHaveClass(/news-note/);
+  await note.getByRole('button', { name: 'Lire' }).click();
+  await expect(page.getByRole('tab', { name: 'Infos' })).toHaveAttribute('aria-selected', 'true');
   const news = page.locator('.cards > .card').first();
   await expect(news).toHaveClass(/news-card/);
   await expect(news.locator('details').first()).toHaveAttribute('open', '');
