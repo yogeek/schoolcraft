@@ -14,7 +14,18 @@ self.addEventListener('install', (e) => {
   // `reload`: straight from the server. Through the HTTP cache (GitHub Pages sends max-age=600) the
   // install stored the previous index.html next to the new build files: it pointed to build files no
   // longer on the server, and the app stayed white.
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))));
+  // a failed install deletes its half-filled cache: an empty cache must not be kept later as « the
+  // previous version » in place of the real one
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' }))))
+      .catch((err) =>
+        caches.delete(CACHE).then(() => {
+          throw err;
+        }),
+      ),
+  );
   self.skipWaiting();
 });
 

@@ -3,6 +3,7 @@
 // Then a coach mark shows where the parents' area is, and a dot stays on its button until the
 // parents have opened it once on this device.
 import { applyGrade, GRADE_NAMES } from '../levels';
+import { newsRead } from '../news';
 import { save, state, type Grade } from '../state';
 import { fr, h, modal } from '../ui';
 import type { Ctx } from './types';
@@ -25,6 +26,12 @@ export function parentsSeen(): boolean {
   } catch {
     return true; // no storage: never nag
   }
+}
+
+/** the dot on home's « Parents »: their area never opened on this device, or the newest release
+ *  notes (« Quoi de neuf ») not read yet; opening the area clears both */
+export function parentsDot(): boolean {
+  return !parentsSeen() || !newsRead();
 }
 
 export function markParentsSeen(): void {

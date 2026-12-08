@@ -5,7 +5,8 @@ import { GAME_HEROES, isGameHero } from './heroGames';
 import { heroSVG } from './heroArt';
 import { currentLevel, parentSetLevel, unlockAll } from './levels';
 import { beginScreen } from './nav';
-import { overLimit, startPlayClock, tickPlayClock } from './playtime';
+import { applyDecor } from './season';
+import { nearLimit, overLimit, startPlayClock, tickPlayClock } from './playtime';
 import { activityScreen } from './screens/activity';
 import { buildScreen } from './screens/build';
 import { chestReady, missionStrip, nextInMission, openChest, restScreen } from './screens/chest';
@@ -15,9 +16,12 @@ import { mapScreen } from './screens/map';
 import { askWhoOnce, whoButton } from './screens/profiles';
 import { parentGate, parentsScreen, pauseScreen } from './screens/parents';
 import type { Ctx, ScreenName } from './screens/types';
-import { coachParents, parentsSeen, takeCoach, welcomeDialog } from './screens/welcome';
+import { coachParents, parentsDot, takeCoach, welcomeDialog } from './screens/welcome';
+import { showKidNews } from './screens/news';
+import { pendingKid, settleNews } from './news';
+import { festive } from './season';
 import { exploring, keepSaves, mission, setExploring, state, type ActivityId } from './state';
-import { blockImg, bubble, counter, h, installTapFix, mascot, reducedMotion, setBubble } from './ui';
+import { blockImg, bubble, counter, h, installTapFix, mascot, reducedMotion, setBubble, userTouched } from './ui';
 
 const app = document.getElementById('app')!;
 let shown: ScreenName = 'home';
@@ -27,6 +31,7 @@ function go(name: ScreenName, activity?: ActivityId): void {
   // time is up: every screen leads to the pause, except the parents' area
   if (name !== 'parents' && overLimit()) name = 'pause';
   shown = name;
+  applyDecor(); // the Christmas look comes and goes with the date
   const ctx: Ctx = { go, root: app, ...beginScreen(app) };
   switch (name) {
     case 'home':
@@ -58,6 +63,8 @@ function go(name: ScreenName, activity?: ActivityId): void {
 let homeSpoke = -1e9;
 /** Pixel introduced itself in this visit (a child who has not played yet hears it on each launch) */
 let introduced = false;
+/** the kid card of what's new was shown in this visit (one at most) */
+let newsShown = false;
 
 /** this child has not finished a single game yet */
 function brandNew(): boolean {
@@ -65,6 +72,7 @@ function brandNew(): boolean {
 }
 
 function homeScreen(ctx: Ctx): void {
+  settleNews(brandNew()); // a child who has not played yet never hears old news (also after a reset)
   const welcome =
     'Coucou ! Je suis Pixel. Chaque jour, on part à l’aventure : on lit, on écrit et on compte ! Avec tes étoiles, tu réveilles tes amis. Avec les blocs, tu construis ta maison.';
 
@@ -91,6 +99,8 @@ function homeScreen(ctx: Ctx): void {
     html: last ? heroSVG(last, 'all', 84, 'idle') : heroSVG(next, new Set(state.heroes.filled[next.id] ?? []), 84),
   });
 
+  // the last minutes before a time limit: nothing invites the child to start something new
+  const quiet = nearLimit();
   // today's adventure: one game of each activity, then a chest
   const todo = nextInMission();
   const ready = chestReady();
@@ -104,14 +114,16 @@ function homeScreen(ctx: Ctx): void {
   adventure.onclick = () => {
     sfx.unlock();
     sfx.tap();
-    if (ready) return openChest(ctx, () => ctx.go('home'));
-    if (todo) return ctx.go(todo); // straight into the game: its level intro speaks
+    // home may have stayed open overnight: look at today's adventure again
+    const todoNow = nextInMission();
+    if (chestReady()) return openChest(ctx, () => ctx.go('home'));
+    if (todoNow) return ctx.go(todoNow); // straight into the game: its level intro speaks
     void ctx.say(adventureSpeech);
   };
 
   const fox = mascot(130, () => void ctx.say(welcome));
-  const bub = bubble(ready ? 'Un coffre t’attend !' : 'Coucou ! On joue ?');
-  const parents = h('button', { class: `parents${parentsSeen() ? '' : ' unseen'}` }, 'Parents');
+  const bub = bubble(quiet ? 'Bientôt la pause !' : ready ? 'Un coffre t’attend !' : 'Coucou ! On joue ?');
+  const parents = h('button', { class: `parents${parentsDot() ? ' unseen' : ''}` }, 'Parents');
   parents.onclick = () => parentGate(() => ctx.go('parents'));
   const who = exploring ? null : whoButton();
   const logo = h('h1', { class: 'logo' }, 'SchoolCraft');
@@ -119,7 +131,7 @@ function homeScreen(ctx: Ctx): void {
   ctx.root.append(
     h(
       'main',
-      { class: 'screen home' },
+      { class: `screen home${quiet ? ' quiet' : ''}` },
       h('header', { class: 'topbar' }, h('div', { class: 'top-left' }, parents, who ?? ''), logo, counter()),
       h('div', { class: 'hero' }, fox, bub),
       adventure,
@@ -140,10 +152,10 @@ function homeScreen(ctx: Ctx): void {
   // A child who has not played yet first hears Pixel introduce itself. Home drawn again right away
   // (class chosen, child picked) does not say it twice.
   const speak = () => {
-    if (!navigator.userActivation?.hasBeenActive || performance.now() - homeSpoke < 3000) return;
+    if (!userTouched() || performance.now() - homeSpoke < 3000) return;
     homeSpoke = performance.now();
     const started = mission().done.length > 0;
-    const next = ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : 'Tu peux colorier tes amis, ou construire ta maison !';
+    const next = quiet ? "Bientôt l'heure de la pause !" : ready ? "Bravo, tu as fini l'aventure du jour ! Ouvre ton coffre !" : todo ? (started ? "Touche l'aventure du jour pour continuer !" : "Touche l'aventure du jour pour commencer !") : 'Tu peux colorier tes amis, ou construire ta maison !';
     if (!introduced && brandNew()) {
       introduced = true;
       setBubble(bub, 'Coucou ! Je suis Pixel !');
@@ -154,10 +166,22 @@ function homeScreen(ctx: Ctx): void {
   // Pixel keeps quiet while the parents fill in the welcome dialog, and while the coach mark
   // shows them their area: it speaks to the child once the device is handed over
   // several children: who is playing comes first, so the class is set on the right child's save
+  // What's new comes after « Qui joue ? », the welcome dialog and the coach mark, before Pixel's
+  // usual line; once per visit, never in parent mode
+  const news = exploring || newsShown ? null : pendingKid(state.newsSeen, festive());
+  const thenNews = () => {
+    if (!news || !ctx.alive()) return speak();
+    newsShown = true;
+    showKidNews(ctx, news, () => {
+      if (ctx.alive()) speak();
+    });
+  };
   if (state.settings.grade === null) {
     if (!askWhoOnce(() => ctx.alive() && welcomeDialog(ctx))) welcomeDialog(ctx);
-  } else if (takeCoach()) coachParents(speak);
-  else {
+  } else if (takeCoach()) coachParents(thenNews);
+  else if (news) {
+    if (!askWhoOnce(thenNews)) thenNews();
+  } else {
     if (!exploring) askWhoOnce();
     speak();
   }
@@ -211,9 +235,14 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // time limit: free-play screens have no natural end, so the pause comes to them
-startPlayClock(() => {
-  if (overLimit() && (shown === 'home' || shown === 'heroes' || shown === 'build' || shown === 'map')) go('pause');
-});
+// (time on the pause screen is a break: after 30 minutes the child can play again)
+startPlayClock(
+  () => {
+    if (shown === 'pause' && !overLimit()) return go('home');
+    if (overLimit() && (shown === 'home' || shown === 'heroes' || shown === 'build' || shown === 'map')) go('pause');
+  },
+  () => shown === 'pause',
+);
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {

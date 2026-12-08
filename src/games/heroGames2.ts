@@ -32,8 +32,11 @@ async function shine(r: Round, el: Element | null | undefined): Promise<void> {
 
 /** Number answers around `answer` (from `lo` to `hi`), as written plaques. */
 function numberChoices(r: Round, answer: number, lo: number, hi: number, count: number, pick: (k: number, b: HTMLButtonElement) => void): HTMLButtonElement[] {
-  const near = shuffle(range(lo, hi).filter((k) => k !== answer)).sort((a, b) => Math.abs(a - answer) - Math.abs(b - answer));
-  const values = [answer, ...near.slice(0, count - 1)].sort((a, b) => a - b);
+  // `count` numbers in a row around the answer, the answer at a random place among them (always in
+  // the middle, a child could win by touching the middle button without counting)
+  const n = Math.min(count, hi - lo + 1);
+  const start = Math.min(Math.max(lo, answer - Math.floor(Math.random() * n)), hi - n + 1);
+  const values = range(start, start + n - 1);
   const buttons = values.map((k) => {
     const b = plaque(String(k), 'big-number', String(k));
     b.dataset.n = String(k);
@@ -272,17 +275,20 @@ export function pousseGame(tier: number): Game {
       unit = [...key].map(Number);
       colours = shuffle([...FLOWERS]);
       const kinds = Math.max(...unit) + 1;
-      // two whole units (or three short ones), then the gaps: one, two at the last tier
+      // two whole units (or three short ones), then a few more flowers, then the gaps (one, two at the
+      // last tier): the cut falls anywhere in the pattern, so the answer is not always its first flower
       const reps = unit.length === 2 ? 3 : 2;
-      const seq = Array.from({ length: unit.length * reps + 2 }, (_, i) => unit[i % unit.length]);
       const holes = tier === 2 ? 2 : 1;
-      const known = seq.slice(0, seq.length - 2);
-      answers = seq.slice(known.length, known.length + holes);
+      const cut = unit.length * reps + Math.floor(Math.random() * unit.length);
+      const seq = Array.from({ length: cut + holes }, (_, i) => unit[i % unit.length]);
+      const known = seq.slice(0, cut);
+      answers = seq.slice(cut);
       filled = 0;
       const row = h('div', { class: 'garden', role: 'img', 'aria-label': 'Le motif de fleurs' });
       shown = known.map((k) => h('span', { class: 'flower', html: flowerSVG(colours[k].petal) }));
       gaps = answers.map(() => h('span', { class: 'flower gap' }, '?'));
       row.append(...shown, ...gaps);
+      row.style.setProperty('--n', String(seq.length));
       r.stage.append(h('span', { class: 'game-friend', html: heroArt('pousse', 64) }), row);
       buttons = shuffle(range(0, Math.max(kinds, 3) - 1)).map((k) => {
         const b = h('button', { class: 'choice flower-btn', 'aria-label': `la fleur ${colours[k].id}` }, h('span', { class: 'flower', html: flowerSVG(colours[k].petal) }));

@@ -7,10 +7,17 @@
     "dev": "vite --host",
     "check": "node --experimental-strip-types --no-warnings scripts/check-content.ts",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "crawl": "playwright test -c playwright.crawl.config.ts",
+    "audit:voice": "node scripts/voice/audit.mjs --key-from ELEVENLABS_API_KEY_OTHER_USER"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "jsdom": "^31.0.1",
     "typescript": "~5.9.3",
-    "vite": "~6.4.5"
+    "vite": "~6.4.5",
+    "vitest": "^5.1.2"
   }
 }

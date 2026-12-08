@@ -1,5 +1,6 @@
 // Small DOM helpers shared by every screen.
 import { sfx } from './audio';
+import { withPictures } from './emojiFallback';
 import { blockTexture, BLOCK_NAMES, foxSVG } from './pixel';
 import { COMMON_BLOCKS, save, state, totalBlocks, type BlockType } from './state';
 
@@ -14,7 +15,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(
     else if (k === 'html') el.innerHTML = v;
     else el.setAttribute(k, v);
   }
-  el.append(...children);
+  // an emoji this device cannot draw (🪰, 🪺 on Windows 10, older tablets) becomes a drawing
+  el.append(...children.flatMap((c) => (typeof c === 'string' ? withPictures(c) : [c])));
   return el;
 }
 
@@ -35,6 +37,20 @@ export function shuffle<T>(arr: T[]): T[] {
 }
 
 export const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/**
+ * Display settings of the parents' area, on <body>: `spaced` (reading text spaced out). Called at
+ * startup (below) and by the parents' area after a change.
+ */
+export function applyDisplaySettings(): void {
+  try {
+    document.body.classList.toggle('spaced', state.settings.letterSpacing);
+    document.body.classList.toggle('wide-trace', state.settings.wideTrace);
+  } catch {
+    /* no document (content checks under Node) */
+  }
+}
+if (typeof document !== 'undefined' && document.body) applyDisplaySettings();
 
 export function reducedMotion(): boolean {
   try {
@@ -118,6 +134,12 @@ export function mascot(size: number, onTap?: () => void): HTMLElement {
   return fox;
 }
 
+// Safari before 16.4 has no navigator.userActivation: note the first touch ourselves
+let touchedOnce = false;
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', () => (touchedOnce = true), { capture: true, once: true });
+/** the page was touched at least once (before that, speech may be refused on some devices) */
+export const userTouched = (): boolean => navigator.userActivation?.hasBeenActive ?? touchedOnce;
+
 /** French typography: no-break space before ! ? : ; and inside « » (a lone "!" never starts a line). */
 export function fr(text: string): string {
   return text.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
@@ -162,9 +184,16 @@ export function modal(opts: { title: string; body?: (Node | string)[]; actions: 
   });
   const panel = h('div', { class: `panel ${opts.cls ?? ''}`.trim(), role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title }, h('h2', {}, fr(opts.title)), ...(opts.body ?? []), h('div', { class: 'panel-actions' }, ...buttons));
   const overlay = h('div', { class: 'overlay' }, panel);
-  const close = () => overlay.remove();
+  // keyboard and screen readers: focus goes into the dialog, and back where it was when it closes
+  const before = document.activeElement as HTMLElement | null;
+  panel.tabIndex = -1;
+  const close = () => {
+    overlay.remove();
+    if (before?.isConnected) before.focus({ preventScroll: true });
+  };
   if (opts.dismissable !== false) overlay.onclick = (e) => e.target === overlay && close();
   document.body.append(overlay);
+  panel.focus({ preventScroll: true });
   return { close, panel };
 }
 
@@ -227,7 +256,14 @@ export function installTapFix(): void {
       clear();
       const r = el.getBoundingClientRect();
       const inside = e.clientX >= r.left - SLOP && e.clientX <= r.right + SLOP && e.clientY >= r.top - SLOP && e.clientY <= r.bottom + SLOP;
-      if (!inside || !el.isConnected) return;
+      if (!el.isConnected) {
+        // the pressed button was replaced (next question) before the finger lifted: the browser's
+        // own click would land on whatever is there now, a new answer the child never chose
+        handled = true;
+        swallowUntil = performance.now() + 1000;
+        return;
+      }
+      if (!inside) return;
       handled = true;
       swallowUntil = performance.now() + 1000;
       el.click();
@@ -262,8 +298,77 @@ export function installTapFix(): void {
     true,
   );
 
+  // Tab stays inside an open dialog (the welcome dialog, the parents' question…): the buttons of
+  // the screen behind it must not be reachable
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const dialogs = document.querySelectorAll<HTMLElement>('.overlay [aria-modal="true"], .overlay [role="dialog"]');
+    const dlg = dialogs[dialogs.length - 1];
+    if (!dlg) return;
+    const items = [...dlg.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, textarea, [href], [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const inside = dlg.contains(document.activeElement);
+    if (!inside || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
+
   // no "save image" / context menu on long press
   document.addEventListener('contextmenu', (e) => {
     if ((e.target as Element | null)?.closest('#app, .overlay')) e.preventDefault();
   });
+
+  keepFocus();
+}
+
+// ---------- keyboard focus across re-renders ----------
+// The games rebuild their answers for each question (and the screens their whole page): the focused
+// button leaves the page and the focus falls back to <body>, so a keyboard user had to tab through
+// the top bar again. When that happens to a keyboard user, the focus goes to the same button if it
+// is still there (same label), else to the first answer of the new question.
+function keepFocus(): void {
+  let last: { el: HTMLElement; label: string; area: string } | null = null;
+  let keyboard = false;
+  // the focus ring only for a keyboard: some tablet browsers (Android WebView) draw it on the button
+  // under the finger of the next screen, which gave the answer away
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) {
+      keyboard = true;
+      document.documentElement.classList.add('kbd');
+    }
+  }, true);
+  document.addEventListener('pointerdown', () => {
+    keyboard = false;
+    document.documentElement.classList.remove('kbd');
+  }, true);
+  const AREAS = '.choices, .stage, .actions, .tiles, .map, .topbar';
+  document.addEventListener('focusin', (e) => {
+    const el = e.target as HTMLElement | null;
+    if (!el || el === document.body || !el.matches?.('button, [tabindex]')) return;
+    let visible = keyboard;
+    try {
+      visible ||= el.matches(':focus-visible');
+    } catch {
+      /* old browsers */
+    }
+    last = visible ? { el, label: el.getAttribute('aria-label') ?? el.textContent ?? '', area: el.closest(AREAS)?.className.split(' ')[0] ?? '' } : null;
+  });
+  const app = document.getElementById('app') ?? document.body;
+  new MutationObserver(() => {
+    if (!last || last.el.isConnected || !keyboard) return;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const lost = last;
+    last = null;
+    const ok = (b: HTMLElement) => b.offsetParent !== null && !(b as HTMLButtonElement).disabled;
+    const buttons = [...app.querySelectorAll<HTMLElement>('button')].filter(ok);
+    const area = (b: HTMLElement) => b.closest(AREAS)?.className.split(' ')[0] ?? '';
+    const same = buttons.find((b) => (b.getAttribute('aria-label') ?? b.textContent ?? '') === lost.label && area(b) === lost.area);
+    // never a top bar button (home, back): a key still held could press it
+    const next = same ?? buttons.find((b) => b.closest('.choices')) ?? buttons.find((b) => b.closest('.stage'));
+    next?.focus({ preventScroll: true });
+  }).observe(app, { childList: true, subtree: true });
 }

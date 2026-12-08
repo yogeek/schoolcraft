@@ -10,6 +10,11 @@ export const TIPS: Record<'sounds' | 'write' | 'count', string[][]> = {
       'Au supermarché : « Trouve quelque chose qui commence comme… pomme ! »',
     ],
     [
+      'Jouez au robot qui parle son par son : « ch… a… », l’enfant devine le mot (chat). Puis c’est à son tour !',
+      'Choisissez un son qui se prolonge (« sss », « fff », « mmm ») : qui l’entend dans le mot que vous dites ?',
+      'Comptez les sons d’un petit mot en levant un doigt par son : « s… o… l », trois sons !',
+    ],
+    [
       'Dites le son des lettres (« mmm », « sss ») plutôt que leur nom : c’est le son qui sert à lire.',
       'Cherchez les lettres de son prénom sur les affiches, les boîtes, les livres.',
       'Tracez une lettre dans son dos avec le doigt : à l’enfant de deviner laquelle.',
@@ -55,19 +60,31 @@ export const TIPS: Record<'sounds' | 'write' | 'count', string[][]> = {
     [
       'Comptez les marches de l’escalier, les fourchettes, les boutons, en touchant chaque objet.',
       'Jouez à la bataille avec les cartes de 1 à 6 : qui a le plus ?',
+      '« Donne-moi trois cuillères » : l’enfant apporte le nombre demandé, puis vous comptez ensemble pour vérifier.',
     ],
     [
       'Dessinez une bande de cases numérotées de 1 à 10, en ligne droite, et jouez avec un dé et deux pions : en avançant, dites le numéro de chaque case. Un plateau en ligne droite aide mieux qu’un parcours qui tourne.',
       'Le jeu de la boîte : cachez quelques jetons sous un bol, montrez combien il y en a en tout et combien restent dehors : combien sont cachés ?',
       'Montrez des quantités avec les doigts, d’un coup : « cinq et deux ».',
+      'Dans une file (peluches, voitures), demandez le premier, le troisième, le dernier.',
+    ],
+    [
+      'Cherchez des formes dans la maison : une fenêtre carrée, une assiette ronde, une porte rectangulaire, une part de pizza en triangle.',
+      'Comparez des longueurs (ficelles, crayons, cuillères) en les posant côte à côte, au même départ ; mesurez une table en pas ou en mains.',
     ],
     [
       'En mettant la table : « Il faut six assiettes, il y en a quatre, combien en manque-t-il ? »',
       'Inventez de petits problèmes avec les jouets ou le goûter.',
+      'Comparez : « J’ai cinq billes, tu en as deux de plus. Combien en as-tu ? » Alignez les billes deux par deux pour voir la différence.',
     ],
     [
       'Faites des paquets de dix (pailles, Lego) et comptez : dix, onze, douze…',
       'Repérez les nombres jusqu’à vingt sur un calendrier, une règle, une horloge.',
+    ],
+    [
+      'Comptez une grosse collection (pâtes, trombones) en faisant des paquets de dix : « trois paquets et quatre, trente-quatre ».',
+      'Comptez de dix en dix avec des pièces de dix centimes, ou en sautant sur un mètre ruban.',
+      'Montrez deux nombres comme 34 et 43 : lequel est le plus grand ? Regardez d’abord les dizaines.',
     ],
   ],
 };

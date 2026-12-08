@@ -4,12 +4,17 @@
 // et un mot repère, puis l'enfant suit le chemin dans le bon sens, trait après trait. Le doigt
 // fait avancer l'encre seulement le long du chemin, dans l'ordre ; s'il lève le doigt, il reprend
 // là où il s'était arrêté. Une lettre réussie se construit en blocs.
+//
+// Le modèle s'efface au fil du jeu (estompage, guidance dégressive) : les deux premières questions
+// montrent tout le chemin, les suivantes un pointillé plus léger ; dans les niveaux de cursive, la
+// dernière lettre s'écrit de mémoire, juste après la démonstration de Pixel.
 import { NUMBER_WORDS } from '../content/counting';
-import { glyph, LETTER_SPEECH, type Glyph, type WritingLevel } from '../content/writing';
+import { glyph, letterDone, letterIntro, wordDone, wordIntro, type Glyph, type WritingLevel } from '../content/writing';
 import type { Game, Round } from '../game';
 import { blockTexture } from '../pixel';
-import { COMMON_BLOCKS, pickWeighted } from '../state';
+import { COMMON_BLOCKS, pickWeighted, state } from '../state';
 import { blockImg, h, rand, reducedMotion } from '../ui';
+import { formsGame } from './forms';
 
 const NS = 'http://www.w3.org/2000/svg';
 const STEP = 2; // distance between two checkpoints of a stroke, in box units (the box is 100 high)
@@ -55,44 +60,72 @@ function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string,
   return el;
 }
 
-/** What the voice says to introduce a glyph, and after it is traced. */
-function speech(gl: Glyph): { intro: string; done: string } {
+/** a word in cursive (« lune »), not a single letter */
+const isWord = (gl: Glyph) => gl.char.length > 1;
+
+/** What the voice says to introduce a glyph (a letter: its name, then its sound), and after it is traced. */
+export function speech(gl: Glyph): { intro: string; done: string } {
   if (gl.script === 'dig') {
     const w = NUMBER_WORDS[Number(gl.char)];
     return { intro: `Voici le chiffre : ${w}.`, done: `${w} !` };
   }
-  const s = LETTER_SPEECH[gl.char.toLowerCase()];
-  return { intro: `Voici la lettre : ${s.name}, comme ${s.ex}.`, done: `${s.name}, comme ${s.ex} !` };
+  if (isWord(gl)) return { intro: wordIntro(gl.char), done: wordDone(gl.char) };
+  return { intro: letterIntro(gl.char), done: letterDone(gl.char) };
+}
+
+/** How much of the model a question shows: the whole path, a lighter one, or none once Pixel showed it. */
+export type Model = 'full' | 'light' | 'hide' | 'memory';
+/** the model of the n-th question of a level (from 1): it fades as the game goes on */
+export function modelFor(level: WritingLevel, n: number): Model {
+  if (level.memory) return 'memory';
+  if (n <= 2) return 'full';
+  return n >= 5 && level.fade === 'hide' ? 'hide' : 'light';
+}
+
+/** the parents' inclusion setting: a wider road for fingers that need it (read defensively: the
+ *  field may be missing from older saves) */
+const wideTrace = () => (state.settings as { wideTrace?: boolean }).wideTrace === true;
+/** how much farther the finger may go from the road, and from the green dot, with the wide setting */
+export const WIDE = 1.6;
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+/**
+ * Tolerances follow the finger, not the drawing: they are set in screen pixels, then turned into box
+ * units for the board's current size (`scale`: pixels per unit), and kept within bounds of the letter
+ * (the grey road is 13 units wide: a finger on the road moves the ink; a cursive letter is 30 units high).
+ */
+export function tolerances(scale: number, memory: boolean, wide: boolean) {
+  const adv = clamp((memory ? 25 : 22) / scale, 7, memory ? 11 : 10); // the finger is "on" a checkpoint within this distance
+  const k = wide ? WIDE : 1;
+  return {
+    adv,
+    skip: adv * 1.3, // the ink may pass a checkpoint this far from the finger (a corner cut a little)
+    off: clamp((memory ? 50 : 44) / scale, 14, 22) * k, // farther than this from the path: off the path
+    start: clamp(40 / scale, 12, 20) * k, // where a stroke may be started or taken up again
+  };
 }
 
 export function writingGame(level: WritingLevel): Game {
+  if (level.kind === 'forms') return formsGame(level);
   const memory = !!level.memory;
-  // Tolerances follow the finger, not the drawing: they are set in screen pixels, then turned into
-  // box units for the board's current size, and kept within bounds of the letter (the grey road is
-  // 13 units wide: a finger on the road moves the ink; a cursive letter is 30 units high).
-  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-  const tol = (scale: number) => {
-    const adv = clamp((memory ? 25 : 22) / scale, 7, memory ? 11 : 10); // the finger is "on" a checkpoint within this distance
-    return {
-      adv,
-      skip: adv * 1.3, // the ink may pass a checkpoint this far from the finger (a corner cut a little)
-      off: clamp((memory ? 50 : 44) / scale, 14, 22), // farther than this from the path: off the path
-      start: clamp(40 / scale, 12, 20), // where a stroke may be started or taken up again
-    };
-  };
+  const tol = (scale: number) => tolerances(scale, memory, wideTrace());
   let prev: string | undefined;
   let saidRepeat = false;
+  let count = 0; // questions of this level so far: the model fades as they go
   /** the question being shown */
-  let cur: { demo(): Promise<void>; intro: string; started(): boolean; go(): void } | null = null;
+  let cur: { demo(): Promise<void>; intro: string; model: Model; hide(on: boolean): void; started(): boolean; go(): void } | null = null;
 
   return {
-    praise: ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Superbe lettre !', 'Bien écrit !', 'Bravo !'],
+    // « Superbe lettre ! » only after a letter (not a digit, nor a word)
+    praise: level.chars[0].length > 1 || level.script === 'dig' ? ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Bien écrit !', 'Bravo !'] : ['Joli tracé !', 'Bravo, tu as bien suivi le chemin !', 'Superbe lettre !', 'Bien écrit !', 'Bravo !'],
 
     setup(r: Round): string {
       const char = pickWeighted(level.chars, (c) => `write:${level.script}:${c}`, prev);
       prev = char;
       const gl = glyph(level.script, char);
       const words = speech(gl);
+      const model = modelFor(level, ++count);
+      const word = isWord(gl);
       // the bubble is never empty, from the level intro on (ask() says the same)
       r.bubble(memory ? 'Écris de mémoire !' : 'Regarde bien !');
       let demoing = false;
@@ -104,32 +137,35 @@ export function writingGame(level: WritingLevel): Game {
       let stuck = 0; // since when the finger moves without the ink going forward
 
       // ---------- the board
-      const view = svg('svg', { viewBox: `${(gl.w - 100) / 2} 0 100 100`, class: 'trace-svg', 'aria-hidden': 'true' });
-      const x0 = (gl.w - 100) / 2;
+      // a letter sits in the middle of a square box 100 wide; a word has a box as wide as itself
+      const x0 = word ? 0 : (gl.w - 100) / 2;
+      const boxW = word ? gl.w : 100;
+      const view = svg('svg', { viewBox: `${x0} 0 ${boxW} 100`, class: 'trace-svg', 'aria-hidden': 'true' });
       const lines = gl.script === 'cur' ? [8, 42, 72, 96] : [12, 88];
       for (const y of lines) {
-        view.append(svg('line', { x1: x0, x2: x0 + 100, y1: y, y2: y, class: y === 72 ? 'trace-line base' : 'trace-line' }));
+        view.append(svg('line', { x1: x0, x2: x0 + boxW, y1: y, y2: y, class: y === 72 ? 'trace-line base' : 'trace-line' }));
       }
       const roads = gl.strokes.map((d) => svg('path', { d, class: `trace-road${memory ? ' faint' : ''}` }));
       const dashes = gl.strokes.map((d) => svg('path', { d, class: 'trace-dash' }));
       const inks = gl.strokes.map((d) => svg('path', { d, class: 'trace-ink' }));
       const blocks = svg('g', { class: 'trace-blocks' });
       const marker = svg('g', { class: 'trace-start' });
-      const startDot = svg('circle', { r: 6.5 });
+      const startDot = svg('circle', { r: wideTrace() ? 8.5 : 6.5 });
       const arrow = svg('path', { d: 'M-3 -3.4 L3.6 0 L-3 3.4 Z', class: 'trace-arrow' });
       const number = svg('text', { class: 'trace-num', 'text-anchor': 'middle', dy: '-9' });
       marker.append(startDot, arrow, number);
       const pen = svg('circle', { r: 5, class: 'trace-pen', visibility: 'hidden' });
       view.append(...roads, ...(memory ? [] : dashes), ...inks, blocks, marker, pen);
 
-      const board = h('div', { class: 'trace-board waiting', role: 'img', 'aria-label': `Tracer : ${gl.char}` });
+      const board = h('div', { class: `trace-board waiting${model === 'light' ? ' model-light' : ''}`, role: 'img', 'aria-label': `Tracer : ${gl.char}` });
       board.append(view);
       r.stage.classList.add('trace-stage');
       r.stage.append(board);
 
-      // beside the board: the same letter as printed in books, or the quantity of a digit
+      // beside the board: the same letter (or word) as printed in books, or the quantity of a digit
       if (gl.script === 'cur') {
-        r.stage.append(h('div', { class: 'trace-side' }, h('div', { class: 'choice static', 'aria-hidden': 'true' }, blockImg('plaque'), h('span', { class: 'glyph' }, gl.char))));
+        const len = `len${Math.min(gl.char.length, 4)}`;
+        r.stage.append(h('div', { class: 'trace-side' }, h('div', { class: `choice static${word ? ' word' : ''}`, 'aria-hidden': 'true' }, blockImg('plaque'), h('span', { class: `glyph ${len}` }, gl.char))));
       } else if (gl.script === 'dig' && gl.char !== '0') {
         const frame = h('div', { class: 'mini-frame', 'aria-hidden': 'true' });
         for (let i = 0; i < Number(gl.char); i++) frame.append(blockImg('gold'));
@@ -146,6 +182,16 @@ export function writingGame(level: WritingLevel): Game {
         });
       });
       const lens = roads.map((p) => p.getTotalLength());
+      if (word) {
+        // a word keeps only the height it uses (with its road around it, and the writing lines), so
+        // that its letters are as big as the screen allows; the board takes the word's shape
+        const ys = pts.flat().map((p) => p.y);
+        const y0 = Math.floor(Math.min(Math.min(...ys) - 9, 34));
+        const y1 = Math.ceil(Math.max(Math.max(...ys) + 9, 80));
+        view.setAttribute('viewBox', `${x0} ${y0} ${boxW} ${y1 - y0}`);
+        board.classList.add('wide');
+        board.style.setProperty('--ratio', (boxW / (y1 - y0)).toFixed(3));
+      }
       inks.forEach((ink, i) => {
         ink.style.strokeDasharray = `${lens[i] + 1}`;
         ink.style.strokeDashoffset = `${lens[i] + 1}`;
@@ -268,20 +314,10 @@ export function writingGame(level: WritingLevel): Game {
       }
 
       // ---------- the child traces
-      view.addEventListener('pointerdown', (e) => {
-        if (!r.open() || demoing || waiting || stroke >= pts.length) return;
-        const p = toBox(e);
-        if (dist(p, pts[stroke][at]) > tol(scale()).start) {
-          nudge();
-          r.bubble(at === 0 && stroke === 0 ? 'Commence au point vert !' : 'Continue au point vert !');
-          // a child who cannot read does not know the green dot matters: say it (not at every touch)
-          if (performance.now() - hinted > 4000) {
-            hinted = performance.now();
-            void r.say(at === 0 && stroke === 0 ? 'Pose ton doigt sur le point vert.' : 'Continue au point vert, et suis le chemin.');
-          }
-          return;
-        }
+      /** the finger starts (or goes on with) the stroke from p */
+      const begin = (e: PointerEvent, p: Pt) => {
         stuck = 0;
+        slid = -1;
         pointer = e.pointerId;
         last = p;
         try {
@@ -292,6 +328,35 @@ export function writingGame(level: WritingLevel): Game {
         movePen(p);
         e.preventDefault();
         if (lens[stroke] < DOT) endStroke(); // the dot of i and j
+      };
+      /** a finger put down away from the dot: it is taken if it slides onto the dot */
+      let slid = -1;
+      view.addEventListener('pointerdown', (e) => {
+        if (!r.open() || demoing || waiting || stroke >= pts.length) return;
+        const p = toBox(e);
+        const near = tol(scale()).start;
+        if (dist(p, pts[stroke][at]) <= near) return begin(e, p);
+        // back at the start of the stroke after a slip: the stroke starts again (a child does that)
+        // (not late in a closed stroke, o or 0, whose start is near its end: that would lose the stroke)
+        if (at > 0 && at < pts[stroke].length * 0.6 && dist(p, pts[stroke][0]) <= near) {
+          at = 0;
+          showInk(stroke, 0);
+          placeMarker();
+          return begin(e, p);
+        }
+        slid = e.pointerId;
+        nudge();
+        r.bubble(at === 0 && stroke === 0 ? 'Commence au point vert !' : 'Continue au point vert !');
+        // a child who cannot read does not know the green dot matters: say it (not at every touch)
+        if (performance.now() - hinted > 4000) {
+          hinted = performance.now();
+          void r.say(at === 0 && stroke === 0 ? 'Pose ton doigt sur le point vert.' : 'Continue au point vert, et suis le chemin.');
+        }
+      });
+      view.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== slid || pointer !== -1 || !r.open() || demoing || waiting || stroke >= pts.length) return;
+        const p = toBox(e);
+        if (dist(p, pts[stroke][at]) <= tol(scale()).start) begin(e, p);
       });
 
       const endStroke = () => {
@@ -351,9 +416,12 @@ export function writingGame(level: WritingLevel): Game {
           offs++;
           if (offs >= 2) r.miss(null); // the first slip is free: small fingers are not pencils
           nudge();
-          // every third slip, Pixel shows again, and says so (in memory mode, the path comes back)
+          // every third slip, Pixel shows again, and says so (in memory mode, or once the model has
+          // faded, the path comes back for this question)
           if (offs % 3 === 0) {
             roads.forEach((road) => road.classList.remove('faint'));
+            board.classList.remove('model-light', 'model-hide');
+            cur = cur && { ...cur, model: 'full' };
             const s = stroke;
             const a = at;
             void (async () => {
@@ -379,6 +447,7 @@ export function writingGame(level: WritingLevel): Game {
       });
 
       const lift = (e: PointerEvent) => {
+        if (e.pointerId === slid) slid = -1;
         if (e.pointerId !== pointer) return;
         pointer = -1;
         movePen(null);
@@ -390,7 +459,9 @@ export function writingGame(level: WritingLevel): Game {
         waiting = false;
         board.classList.remove('waiting');
       };
-      cur = { demo, intro: words.intro, started: () => stroke > 0 || at > 0, go };
+      /** the last question of a cursive level: the path hides once Pixel has shown it */
+      const hide = (on: boolean) => board.classList.toggle('model-hide', on);
+      cur = { demo, intro: words.intro, model, hide, started: () => stroke > 0 || at > 0, go };
       return `write:${level.script}:${char}`;
     },
 
@@ -407,6 +478,12 @@ export function writingGame(level: WritingLevel): Game {
       r.hold(false);
       if (!r.open()) return;
       t.go();
+      if (t.model === 'hide') {
+        t.hide(true);
+        r.bubble('De mémoire !');
+        await r.say('Le chemin se cache ! À toi, de mémoire. Pose ton doigt sur le point vert.');
+        return;
+      }
       r.bubble('À toi !');
       await r.say(memory ? 'Écris-la de mémoire. Pose ton doigt sur le point vert.' : 'À toi ! Pose ton doigt sur le point vert, et suis le chemin.');
     },
@@ -420,7 +497,9 @@ export function writingGame(level: WritingLevel): Game {
       }
       r.hold(true);
       await r.say(t.intro);
+      t.hide(false);
       await t.demo();
+      if (t.model === 'hide') t.hide(true);
       r.hold(false);
       t.go();
       if (r.open()) await r.say('À toi !');

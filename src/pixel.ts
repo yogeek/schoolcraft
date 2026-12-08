@@ -1,5 +1,6 @@
 // Procedural pixel-art: 16×16 block textures and the mascot "Pixel" the fox.
 // Everything is original artwork generated in code (no external assets).
+import { festive } from './season.ts'; // with its extension: scripts/voice/lines.ts runs this file under Node
 import type { BlockType } from './state';
 
 function rng(seed: number): () => number {
@@ -130,6 +131,19 @@ const FOX_COLORS: Record<string, string> = { o: '#f08a24', k: '#2b1a10', w: '#ff
 // same fox, eyes closed (pause screen)
 const FOX_SLEEP = FOX.map((row, y) => (y === 5 ? 'oooooooooooooo' : y === 6 ? 'ookkoooooookko' : row));
 
+// Christmas: a red hat between the ears, leaning to the right. Its rows start 3 above the fox (it
+// pokes out of the picture, which keeps its size: the layout does not move).
+const FOX_HAT = [
+  '..........ww..',
+  '.........rww..',
+  '......drrr....',
+  '.....drrrr....',
+  '....drrrrr....',
+  '...wwwwwwww...',
+  '...ssssssss...',
+];
+const HAT_COLORS: Record<string, string> = { r: '#d7262e', d: '#a3151c', w: '#ffffff', s: '#dbe6ef' };
+
 export function foxSVG(size = 120, sleeping = false): string {
   const rows = sleeping ? FOX_SLEEP : FOX;
   const w = rows[0].length;
@@ -141,7 +155,15 @@ export function foxSVG(size = 120, sleeping = false): string {
       if (col) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col}"/>`;
     }),
   );
-  return `<svg class="fox" viewBox="0 0 ${w} ${h}" width="${size}" height="${(size * h) / w}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  const hat = festive();
+  if (hat)
+    FOX_HAT.forEach((row, y) =>
+      [...row].forEach((ch, x) => {
+        const col = HAT_COLORS[ch];
+        if (col) rects += `<rect x="${x}" y="${y - 3}" width="1.02" height="1.02" fill="${col}"/>`;
+      }),
+    );
+  return `<svg class="fox${hat ? ' hatted' : ''}" viewBox="0 0 ${w} ${h}" width="${size}" height="${(size * h) / w}" shape-rendering="crispEdges" aria-hidden="true"${hat ? ' overflow="visible"' : ''}>${rects}</svg>`;
 }
 
 /** « de bois », « d'or », « d'herbe » */
@@ -162,6 +184,8 @@ export const BLOCK_NAMES: Record<BlockType, string> = {
   flower: 'fleurs',
   crystal: 'cristal',
 };
+/** the special blocks as the chest says them, with their article (« des briques et des feuilles ») */
+export const CHEST_NAMES: Partial<Record<BlockType, string>> = { brick: 'des briques', leaves: 'des feuilles', flower: 'des fleurs', crystal: 'du cristal' };
 
 // The daily adventure's chest. '.' = transparent.
 const CHEST = [
@@ -190,12 +214,20 @@ const CHEST_OPEN = [
 ];
 const CHEST_COLORS: Record<string, string> = { k: '#3b2412', w: '#a0662f', b: '#7a4b2a', g: '#f7c843', y: '#fff3a0' };
 
+// Christmas: the chest is wrapped like a present (red, with a gold ribbon down the middle)
+const GIFT_COLORS: Record<string, string> = { k: '#3a0d10', w: '#e0393f', b: '#b81f2a', g: '#f7c843', y: '#fff3a0' };
+const ribbon = (rows: string[]) => rows.map((row) => [...row].map((ch, x) => ((x === 7 || x === 8) && (ch === 'b' || ch === 'w') ? 'g' : ch)).join(''));
+const GIFT = ribbon(CHEST);
+const GIFT_OPEN = ribbon(CHEST_OPEN);
+
 export function chestSVG(size = 120, open = false): string {
-  const rows = open ? CHEST_OPEN : CHEST;
+  const gift = festive();
+  const rows = gift ? (open ? GIFT_OPEN : GIFT) : open ? CHEST_OPEN : CHEST;
+  const colors = gift ? GIFT_COLORS : CHEST_COLORS;
   let rects = '';
   rows.forEach((row, y) =>
     [...row].forEach((ch, x) => {
-      const col = CHEST_COLORS[ch];
+      const col = colors[ch];
       if (col) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col}"/>`;
     }),
   );

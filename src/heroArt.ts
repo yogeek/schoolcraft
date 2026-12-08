@@ -1,5 +1,6 @@
 // Rendering of heroes (SVG) and celebration particles.
 import { regions, type Effect, type Hero } from './content/heroes';
+import { festive } from './season';
 
 export type Paint = 'all' | 'none' | 'silhouette' | Set<string>;
 
@@ -27,7 +28,61 @@ export function heroSVG(hero: Hero, paint: Paint, size = 120, cls = ''): string 
       }
     }),
   );
-  return `<svg class="hero-svg ${cls}" viewBox="0 0 ${w} ${h}" width="${size}" height="${(size * h) / w}" shape-rendering="crispEdges" aria-hidden="true">${body}<g class="eyes">${eyes}</g></svg>`;
+  // Christmas: a hat on the head; the picture keeps its size (the hat pokes out of it)
+  const hat = paint !== 'silhouette' && festive() ? hatOf(hero) : '';
+  return `<svg class="hero-svg ${cls}" viewBox="0 0 ${w} ${h}" width="${size}" height="${(size * h) / w}" shape-rendering="crispEdges" aria-hidden="true"${hat ? ' overflow="visible"' : ''}>${body}<g class="eyes">${eyes}</g>${hat}</svg>`;
+}
+
+// The Christmas hat: a white brim on the top of the head, a red cap flopping to the right with its
+// pompom hanging by the brim, all outlined like the heroes. Placed on the first row at least 5 cells
+// wide (under ears or antennas), so the eyes stay free; it pokes at most 3 cells above the picture.
+const HAT = [
+  '..drrrr...',
+  '.drrrrrrww',
+  'wwwwwww.ww',
+];
+const HAT_COLORS: Record<string, string> = { r: '#d7262e', d: '#a3151c', w: '#ffffff' };
+const HAT_FILL = HAT.flatMap((row, y) => [...row].flatMap((ch, dx) => (HAT_COLORS[ch] ? [[dx, y - 2, HAT_COLORS[ch]] as const] : [])));
+const hats = new Map<string, string>();
+function hatOf(hero: Hero): string {
+  const hit = hats.get(hero.id);
+  if (hit !== undefined) return hit;
+  let top = 0;
+  let left = 0;
+  let right = hero.rows[0].length - 1;
+  for (let y = 0; y < hero.rows.length; y++) {
+    const row = hero.rows[y];
+    const a = row.search(/[^.]/);
+    const b = row.length - 1 - [...row].reverse().join('').search(/[^.]/);
+    if (a >= 0 && b - a >= 4) {
+      top = y;
+      left = a;
+      right = b;
+      break;
+    }
+  }
+  const x0 = Math.round((left + right + 1) / 2 - 3.5);
+  const filled = new Map<string, string>();
+  for (const [dx, dy, col] of HAT_FILL) filled.set(`${x0 + dx},${top + dy}`, col);
+  let outline = '';
+  const seen = new Set<string>();
+  for (const key of filled.keys()) {
+    const [x, y] = key.split(',').map(Number);
+    for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const k = `${x + ox},${y + oy}`;
+      if (filled.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      outline += `<rect x="${x + ox}" y="${y + oy}" width="1.03" height="1.03" fill="#222"/>`;
+    }
+  }
+  let fill = '';
+  for (const [key, col] of filled) {
+    const [x, y] = key.split(',');
+    fill += `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${col}"/>`;
+  }
+  const svg = `<g class="hat">${outline}${fill}</g>`;
+  hats.set(hero.id, svg);
+  return svg;
 }
 
 export function isComplete(hero: Hero, filled: string[]): boolean {

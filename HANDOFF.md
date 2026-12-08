@@ -3,6 +3,23 @@
 State of SchoolCraft at tag `v3.1` (2026-11-10), and what to do next. Read this first in a fresh
 session, then `CLAUDE.md` (architecture, conventions) and `AGENTS.md` (how to work on the repo).
 
+## Update 2026-12-08: version 2.0 on the local branch `v2` (not pushed)
+
+- `v2` holds the V2 work (levels in the CSEN order, Écrire and Compter V2, the parents' tools, the
+  friends' stories), the Christmas decoration and, since this update, **what's new**: Pixel's card
+  on home (« Regarde ! Il neige, et tes amis ont un bonnet, comme moi ! », only while the Christmas
+  decoration is shown, once per child) and « Quoi de neuf » in the parents' area with the version
+  (2.0) and the build hash. See `CLAUDE.md` § What's new. **Each release: add an entry at the top of
+  `src/content/news.ts`, then record its kid line.**
+- `scripts/voice/lines.ts` had stopped running since the Christmas commit (`pixel.ts` imported
+  `./season` without its extension, which Node refuses); `pixel.ts` now imports `./season.ts`
+  (`allowImportingTsExtensions` in `tsconfig.json`).
+- Voice on this Windows computer: the key is `ELEVENLABS_API_KEY_3` in `.env` (pass it as
+  `ELEVENLABS_API_KEY` for one command, never print it). `ffmpeg` is not on the PATH: put
+  `~/.lunii-qt` first in it (`PATH="/c/Users/Guillaume/.lunii-qt:$PATH"`), or a run spends the
+  text-to-speech credits and records nothing (19 credits lost that way on 2026-12-08; the kid line
+  then cost 20).
+
 ## Where things stand
 
 - Live on GitHub Pages, deployed by CI on every push to `main`. Installed copies update themselves

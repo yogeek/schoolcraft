@@ -14,8 +14,8 @@ Instructions for any coding agent working on SchoolCraft.
   spoken. Keep code comments and commit messages in English, as they are now.
 - **Commit and push only when the owner asks.** Every push to `main` deploys to GitHub Pages
   through CI.
-- **Before a commit,** run `npx tsc --noEmit`, `npm run check` and `npm run build`. There is no
-  unit-test runner.
+- **Before a commit,** run `npx tsc --noEmit`, `npm run check`, `npm test` and `npm run build`;
+  `npm run e2e` after a change to a screen, a game or the layout (it plays the levels in Chromium).
 - **Test in a browser** with the dev hooks:
   - `?mute` logs the speech in `window.__said`;
   - `#play=sounds:N`, `write:N` and `count:N` open a level directly;
@@ -45,6 +45,12 @@ node scripts/voice/review.mjs ~/perso/schoolcraft-voice-lab/ecoute-N.html voice/
 - **`npm run check`** fails when a listed clip is missing or no longer used.
 - **The voice cannot be judged by speech-to-text alone.** Ask the owner to listen to new clips on a
   review page.
+
+## Each release
+
+Add an entry at the top of `src/content/news.ts`: the version, the date and short plain lines for the
+parents (« Quoi de neuf »), and a kid line only for something the child sees (Pixel says it once on
+home). Then record its voice (above). See `CLAUDE.md` § What's new.
 
 ## Project rules
 

@@ -6,9 +6,9 @@ import { sfx } from '../audio';
 import { burst, heroSVG } from '../heroArt';
 import { openNextGame } from '../heroGames';
 import { ACTIVITY_NAMES } from '../levels';
-import { BLOCK_NAMES, chestSVG, foxSVG } from '../pixel';
+import { CHEST_NAMES, chestSVG, foxSVG } from '../pixel';
 import { ACTIVITIES, mission, save, SPECIAL_BLOCKS, state, type ActivityId, type BlockType } from '../state';
-import { blockImg, bubble, bumpCounter, h, HOUSE_SVG, mascot, reducedMotion, shuffle, topBar } from '../ui';
+import { blockImg, bubble, bumpCounter, h, HOUSE_SVG, mascot, reducedMotion, topBar } from '../ui';
 import type { Ctx } from './types';
 
 /** The next activity of today's adventure, or null when all three are done. */
@@ -25,8 +25,12 @@ export function chestReady(): boolean {
 /** Open today's chest (once a day). */
 export function openChest(ctx: Ctx, then: () => void): void {
   const m = mission();
-  if (m.chest) return then();
-  const specials = shuffle([...SPECIAL_BLOCKS]).slice(0, 2);
+  // a new day began since the chest was offered (midnight): today's chest waits for today's games
+  if (m.chest || nextInMission() !== null) return then();
+  // no lottery: always five blocks, the special ones in turn (bricks and leaves, then leaves and
+  // flowers…), so a chest is a known reward for the day's work, not a draw to come back for
+  const k = state.chests;
+  const specials = [SPECIAL_BLOCKS[k % SPECIAL_BLOCKS.length], SPECIAL_BLOCKS[(k + 1) % SPECIAL_BLOCKS.length]];
   const loot: BlockType[] = [specials[0], specials[0], specials[1], 'gold', 'gold'];
   m.chest = true;
   state.chests++;
@@ -64,8 +68,8 @@ export function openChest(ctx: Ctx, then: () => void): void {
       items.append(key, h('span', { class: 'key-friend', html: heroSVG(friend, 'all', 56, 'idle') }));
     }
     done.hidden = false;
-    const names = [...new Set(specials)].map((t) => BLOCK_NAMES[t]);
-    await ctx.say(`Des blocs spéciaux pour ta maison : ${names.join(', et ')} ! Et de l'or !`);
+    const names = [...new Set(specials)].map((t) => CHEST_NAMES[t]);
+    await ctx.say(`Des blocs spéciaux pour ta maison : ${names.join(' et ')} ! Et de l'or !`);
     if (friend && overlay.isConnected && ctx.alive()) await ctx.say(`Et une clé ! ${friend.name} t'a préparé un jeu. Va voir tes amis pour jouer !`);
   };
   art.onclick = () => void open();
