@@ -11,8 +11,9 @@ const TICK_MS = 5000;
 export const NEAR_MS = 2 * 60_000;
 /** per sitting, in minutes (0 = no limit) */
 export const SITTING_LIMITS = [0, 10, 15, 20, 30, 45];
-/** per day, in minutes (0 = no limit): WHO 2019 and AAP, about one hour a day at this age */
-export const DAY_LIMITS = [0, 30, 45, 60];
+/** per day, in minutes (0 = no limit): WHO 2019 says at most one hour before 5, less is better; the French
+ *  screens commission (2024) and health ministry (2026) advise an occasional use, with an adult, before 6 */
+export const DAY_LIMITS = [0, 15, 20, 30, 45, 60];
 /** what « Encore un peu » adds to today's limit */
 export const EXTRA_MIN = 10;
 

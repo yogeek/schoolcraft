@@ -391,7 +391,7 @@ export function parentsScreen(ctx: Ctx): void {
       more(
         'Comment ça marche ?',
         h('p', {}, `Quand le temps est écoulé, le jeu s’arrête sur un écran de pause : seul un adulte peut le relancer. La séance repart à zéro après 30 minutes sans jouer. Quand la limite du jour est atteinte, le jeu dit « À demain ». Deux minutes avant une limite, Pixel n’invite plus à commencer un nouveau jeu.${plural ? ' Chaque enfant a son propre réglage.' : ''}`),
-        h('p', {}, 'L’Organisation mondiale de la santé (2019) conseille au plus une heure d’écran par jour avant 5 ans, et l’Académie américaine de pédiatrie environ une heure de programmes de qualité entre 2 et 5 ans, si possible avec un adulte.'),
+        h('p', {}, 'Avant 6 ans, les autorités françaises conseillent un usage des écrans exceptionnel, avec des contenus éducatifs et un adulte à côté (commission « Enfants et écrans », 2024 ; ministère de la Santé, 2026). L’Organisation mondiale de la santé (2019) fixe au plus une heure d’écran par jour avant 5 ans, et moins, c’est mieux. Après 6 ans, on garde des règles claires, un temps limité et des pauses. Pour progresser ici, 10 à 15 minutes par jour suffisent.'),
       ),
     ),
     h('section', { class: 'card', id: 'adapt' }, h('h2', {}, 'Confort'), ...adaptationRows(), ...voiceRow(ctx), ...decorRow()),
