@@ -27000,19 +27000,19 @@
   ]
  },
  "ra… di… o… ça fait: radio!": {
-  "file": "ed1602df-1f8890.mp3",
+  "file": "ed1602df-175dc4.mp3",
   "text": "ra… di… o… ça fait : radio !",
-  "sent": "[happily] /ʁa/. /di/. o. Ça fait : radio !",
-  "dur": 3.66,
-  "cost": 51,
-  "sttCost": 3,
-  "stt": "Ra-di-o, ça fait radio",
-  "score": 0.8,
+  "sent": "[clearly] /ʁa/. /di/. o. Ça fait : radio !",
+  "dur": 3.83,
+  "cost": 17,
+  "sttCost": 1,
+  "stt": "Ra-di-o. Ça fait radio",
+  "score": 1,
   "marks": [
-   0.23,
-   0.87,
-   1.42,
-   3.07
+   0.15,
+   0.91,
+   1.59,
+   3.11
   ],
   "polished": true
  },
@@ -27078,17 +27078,17 @@
   ]
  },
  "vi… dé… o… ça fait: vidéo!": {
-  "file": "c6705c67-96ddb6.mp3",
+  "file": "c6705c67-fc6035.mp3",
   "text": "vi… dé… o… ça fait : vidéo !",
-  "sent": "vi. dé. o. Ça fait : vidéo !",
-  "dur": 3.67,
-  "cost": 62,
-  "sttCost": 7,
-  "stt": "Vi-dé-o. Ça fait vidéo",
-  "score": 0.8,
+  "sent": "[clearly] /vi/. /de/. o. Ça fait : vidéo !",
+  "dur": 3.75,
+  "cost": 17,
+  "sttCost": 1,
+  "stt": "Vi-dé-o, ça fait vidéo",
+  "score": 1,
   "marks": [
-   0,
-   0.94,
+   0.19,
+   0.84,
    1.43,
    3.03
   ],
@@ -27208,19 +27208,19 @@
   "score": 1
  },
  "pi… a… no… ça fait: piano!": {
-  "file": "9903efdf-53b094.mp3",
+  "file": "9903efdf-35843a.mp3",
   "text": "pi… a… no… ça fait : piano !",
-  "sent": "[happily] /pi/. a. /no/. Ça fait : piano !",
-  "dur": 3.58,
-  "cost": 51,
-  "sttCost": 3,
-  "stt": "Puis ? Ah non, ça fait piano",
-  "score": 0.8,
+  "sent": "[clearly] /pi/. a. /no/. Ça fait : piano !",
+  "dur": 4.03,
+  "cost": 17,
+  "sttCost": 1,
+  "stt": "Pi-a-no, ça fait piano",
+  "score": 1,
   "marks": [
-   0.14,
-   0.66,
-   1.34,
-   2.75
+   0.22,
+   0.79,
+   1.53,
+   3.37
   ],
   "polished": true
  },
@@ -27390,19 +27390,19 @@
   ]
  },
  "vi… o… lon… ça fait: violon!": {
-  "file": "91a222ab-2a0994.mp3",
+  "file": "91a222ab-95a6a3.mp3",
   "text": "vi… o… lon… ça fait : violon !",
-  "sent": "[happily] /vi/. o. /lɔ̃/. Ça fait : violon !",
-  "dur": 3.65,
+  "sent": "[clearly] /vi/. o. /lɔ̃/. Ça fait : violon !",
+  "dur": 3.59,
   "cost": 90,
   "sttCost": 5,
-  "stt": "Violon, ça fait violon",
+  "stt": "Vi-o-lon. Ça fait violon",
   "score": 0.8,
   "marks": [
-   0.2,
-   0.73,
-   1.37,
-   2.85
+   0.18,
+   0.76,
+   1.39,
+   3.03
   ],
   "polished": true
  },
@@ -36107,18 +36107,18 @@
   ]
  },
  "fe… a… fa!": {
-  "file": "48e54185-8f007a.mp3",
+  "file": "48e54185-7072c5.mp3",
   "text": "fe… a… fa !",
-  "sent": "[happily] /fː/ ! a ! /fa/ !",
-  "dur": 2.46,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Fa, ah, fa",
-  "score": 0.8,
+  "sent": "[clearly] /fː/. a. /fa/.",
+  "dur": 2.63,
+  "cost": 20,
+  "sttCost": 2,
+  "stt": "[raclement de gorge] Fa, fa",
+  "score": 1,
   "marks": [
-   0.26,
-   1.1,
-   1.99
+   0.27,
+   1.03,
+   2.07
   ],
   "polished": true
  },
@@ -36134,18 +36134,18 @@
   "polished": true
  },
  "che… ou… chou!": {
-  "file": "f02b45e9-61fc84.mp3",
+  "file": "f02b45e9-235cf1.mp3",
   "text": "che… ou… chou !",
-  "sent": "[happily] /ʃː/ ! ou ! /ʃu/ !",
-  "dur": 2.68,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Chut ! Ouh ! Chou !",
-  "score": 0.8,
+  "sent": "[clearly] /ʃː/. ou. /ʃu/.",
+  "dur": 2.38,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Sh-ou, shoe",
+  "score": 1,
   "marks": [
-   0.77,
-   1.16,
-   2
+   0.22,
+   0.78,
+   1.82
   ],
   "polished": true
  },
@@ -36170,18 +36170,18 @@
   "score": 1
  },
  "ve… i… vi!": {
-  "file": "70c7c725-e5691a.mp3",
+  "file": "70c7c725-b5d045.mp3",
   "text": "ve… i… vi !",
-  "sent": "[happily] /vː/ ! i ! /vi/ !",
-  "dur": 2.54,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "V, I, VI",
-  "score": 0.8,
+  "sent": "[clearly] /vː/. i. /vi/.",
+  "dur": 2.46,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "V, i, vi",
+  "score": 1,
   "marks": [
-   0.2,
-   1.1,
-   1.87
+   0.18,
+   0.94,
+   1.86
   ],
   "polished": true
  },
@@ -37017,18 +37017,18 @@
   "score": 1
  },
  "je… u… ju!": {
-  "file": "d6e481ad-8086b7.mp3",
+  "file": "d6e481ad-20474a.mp3",
   "text": "je… u… ju !",
-  "sent": "[happily] /ʒː/ ! u ! /ʒy/ !",
-  "dur": 2.45,
-  "cost": 33,
+  "sent": "[clearly] /ʒː/. u. /ʒy/.",
+  "dur": 2.64,
+  "cost": 10,
   "sttCost": 1,
-  "stt": "Je, eu, ju",
-  "score": 0.8,
+  "stt": "[raclement de gorge] Je jure",
+  "score": 1,
   "marks": [
-   0.3,
-   0.93,
-   1.73
+   0.27,
+   1.04,
+   2
   ],
   "polished": true
  },
@@ -37056,18 +37056,18 @@
   ]
  },
  "se… o… so!": {
-  "file": "167196cb-f15e65.mp3",
+  "file": "167196cb-1bf41f.mp3",
   "text": "se… o… so !",
-  "sent": "[happily] /sː/ ! o ! /so/ !",
-  "dur": 2.37,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Oh, so",
-  "score": 0.8,
+  "sent": "[clearly] /sː/. o. seau.",
+  "dur": 2.11,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "S, O, SO",
+  "score": 1,
   "marks": [
-   0.3,
-   0.93,
-   1.73
+   0.27,
+   0.75,
+   1.55
   ],
   "polished": true
  },
@@ -37082,18 +37082,18 @@
   "score": 1
  },
  "le… i… li!": {
-  "file": "e7c2b651-a7aa6d.mp3",
+  "file": "e7c2b651-f6bdd0.mp3",
   "text": "le… i… li !",
-  "sent": "[happily] /lː/ ! i ! /li/ !",
-  "dur": 2.44,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Le i, li",
-  "score": 0.8,
+  "sent": "[clearly] /lː/. i. /li/.",
+  "dur": 2.48,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] In, li",
+  "score": 1,
   "marks": [
-   0.15,
-   0.92,
-   1.75
+   0.2,
+   1.04,
+   1.92
   ],
   "polished": true
  },
@@ -37178,18 +37178,18 @@
   "score": 1
  },
  "re… a… ra!": {
-  "file": "e689a54d-2f3912.mp3",
+  "file": "e689a54d-136cd6.mp3",
   "text": "re… a… ra !",
-  "sent": "[happily] /ʁː/ ! a ! /ʁa/ !",
-  "dur": 2.46,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "[rire] Ah, rat !",
-  "score": 0.8,
+  "sent": "[clearly] /ʁː/. a. /ʁa/.",
+  "dur": 2.56,
+  "cost": 20,
+  "sttCost": 2,
+  "stt": "R, A, RA",
+  "score": 1,
   "marks": [
-   0.27,
-   1.02,
-   1.82
+   0.21,
+   0.96,
+   1.96
   ],
   "polished": true
  },
@@ -37205,18 +37205,18 @@
   "polished": true
  },
  "me… ou… mou!": {
-  "file": "b1c96db9-349896.mp3",
+  "file": "b1c96db9-d58be6.mp3",
   "text": "me… ou… mou !",
-  "sent": "[happily] /mə/ ! ou ! /mu/ !",
-  "dur": 2.47,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Meuh ! Ouh ! Mou !",
-  "score": 0.8,
+  "sent": "[clearly] /mə/. ou. /mu/.",
+  "dur": 2.55,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "M, ou, mou",
+  "score": 1,
   "marks": [
-   0.2,
-   1.08,
-   1.72
+   0.19,
+   0.95,
+   1.95
   ],
   "polished": true
  },
@@ -37242,18 +37242,18 @@
   "polished": true
  },
  "ne… é… né!": {
-  "file": "64967809-0b1063.mp3",
+  "file": "64967809-37bae8.mp3",
   "text": "ne… é… né !",
-  "sent": "[happily] /nə/ ! é ! /ne/ !",
-  "dur": 2.3,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ne, eh, ne",
-  "score": 0.8,
+  "sent": "[clearly] /nə/. é. /ne/.",
+  "dur": 2.47,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ne, é, né",
+  "score": 1,
   "marks": [
-   0.3,
-   1.02,
-   1.66
+   0.27,
+   1.03,
+   2.05
   ],
   "polished": true
  },
@@ -39433,18 +39433,18 @@
   "score": 1
  },
  "pe… a… pa!": {
-  "file": "c0102741-0de87e.mp3",
+  "file": "c0102741-5c4838.mp3",
   "text": "pe… a… pa !",
-  "sent": "[happily] /pə/ ! a ! /pa/ !",
-  "dur": 2.13,
-  "cost": 22,
-  "sttCost": 2,
-  "stt": "Peuh ! Ah ! Bah !",
+  "sent": "[clearly] /pə/. a. /pa/.",
+  "dur": 2.27,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Pe, a, pa",
   "score": 1,
   "marks": [
-   0.12,
-   0.77,
-   1.54
+   0.07,
+   0.83,
+   1.75
   ],
   "polished": true
  },
@@ -39469,18 +39469,18 @@
   "score": 1
  },
  "te… i… ti!": {
-  "file": "97992461-8c5aaf.mp3",
+  "file": "97992461-bbf752.mp3",
   "text": "te… i… ti !",
-  "sent": "[happily] /tə/ ! i ! /ti/ !",
-  "dur": 2.35,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux, i, ti",
-  "score": 0.8,
+  "sent": "[clearly] /tə/. i. /ti/.",
+  "dur": 2.24,
+  "cost": 20,
+  "sttCost": 1,
+  "stt": "T-I-T",
+  "score": 1,
   "marks": [
-   0.12,
-   0.91,
-   1.67
+   0.1,
+   0.8,
+   1.64
   ],
   "polished": true
  },
@@ -39738,18 +39738,18 @@
   "score": 1
  },
  "be… o… bo!": {
-  "file": "57b3768d-b56dd9.mp3",
+  "file": "57b3768d-2f2b2a.mp3",
   "text": "be… o… bo !",
-  "sent": "[happily] /bə/ ! o ! /bo/ !",
-  "dur": 2.4,
-  "cost": 11,
+  "sent": "[clearly] /bə/. o. beau.",
+  "dur": 2.53,
+  "cost": 10,
   "sttCost": 1,
-  "stt": "Beuh ! Oh ! Beau !",
+  "stt": "Beau, eau, beau",
   "score": 1,
   "marks": [
-   0.3,
-   0.88,
-   1.68
+   0.25,
+   1.09,
+   2.05
   ],
   "polished": true
  },
@@ -40655,18 +40655,18 @@
   "score": 1
  },
  "de… u… du!": {
-  "file": "1efb8bf1-c74828.mp3",
+  "file": "1efb8bf1-ad00d3.mp3",
   "text": "de… u… du !",
-  "sent": "[happily] /də/ ! u ! /dy/ !",
-  "dur": 2.48,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux, une, dix",
-  "score": 0.8,
+  "sent": "[clearly] /də/. u. /dy/.",
+  "dur": 2.66,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "De, u, du",
+  "score": 1,
   "marks": [
-   0.28,
-   1.12,
-   1.88
+   0.22,
+   1.14,
+   2.06
   ],
   "polished": true
  },
@@ -40691,18 +40691,18 @@
   "score": 1
  },
  "ze… o… zo!": {
-  "file": "345547cd-237d81.mp3",
+  "file": "345547cd-771b50.mp3",
   "text": "ze… o… zo !",
-  "sent": "[happily] /zː/ ! o ! /zo/ !",
-  "dur": 2.38,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Oh, zo !",
-  "score": 0.8,
+  "sent": "[clearly] /zː/. o. /zo/.",
+  "dur": 2.64,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Z, zoo",
+  "score": 1,
   "marks": [
-   0.3,
-   0.94,
-   1.66
+   0.36,
+   1.2,
+   2.08
   ],
   "polished": true
  },
@@ -40737,18 +40737,18 @@
   "score": 1
  },
  "que… a… ca!": {
-  "file": "43da99c4-2a95cd.mp3",
+  "file": "43da99c4-761d29.mp3",
   "text": "que… a… ca !",
-  "sent": "[happily] /kə/ ! a ! /ka/ !",
-  "dur": 2.18,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Que ah, qu'a",
-  "score": 0.8,
+  "sent": "[clearly] /kə/. a. /ka/.",
+  "dur": 2.32,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "K A KA",
+  "score": 1,
   "marks": [
-   0.14,
-   0.9,
-   1.54
+   0.19,
+   0.88,
+   1.76
   ],
   "polished": true
  },
@@ -40773,34 +40773,34 @@
   "score": 1
  },
  "que… a… ka!": {
-  "file": "4ca4ff6c-9f966d.mp3",
+  "file": "4ca4ff6c-93685b.mp3",
   "text": "que… a… ka !",
-  "sent": "[happily] /kə/ ! a ! /ka/ !",
-  "dur": 2.17,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Que ? Ah, qu'y a",
-  "score": 0.8,
+  "sent": "[clearly] /kə/. a. /ka/.",
+  "dur": 2.32,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "K-A, KA",
+  "score": 1,
   "marks": [
-   0.15,
-   0.89,
-   1.53
+   0.19,
+   0.88,
+   1.76
   ],
   "polished": true
  },
  "que… i… qui!": {
-  "file": "67226249-fb379d.mp3",
+  "file": "67226249-6a0c05.mp3",
   "text": "que… i… qui !",
-  "sent": "[happily] /kə/ ! i ! /ki/ !",
-  "dur": 2.16,
-  "cost": 22,
-  "sttCost": 2,
-  "stt": "Que, i, qui",
+  "sent": "[clearly] /kə/. i. /ki/.",
+  "dur": 2.26,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "K I Ki",
   "score": 1,
   "marks": [
-   0.15,
-   1.01,
-   1.52
+   0.2,
+   0.9,
+   1.78
   ],
   "polished": true
  },
@@ -40855,18 +40855,18 @@
   "score": 1
  },
  "gue… o… go!": {
-  "file": "af96509a-93d7fc.mp3",
+  "file": "af96509a-19de7d.mp3",
   "text": "gue… o… go !",
-  "sent": "[happily] /gə/ ! o ! /go/ !",
-  "dur": 2.39,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Gue, oh, go!",
-  "score": 0.8,
+  "sent": "[clearly] /gə/. o. /go/.",
+  "dur": 2.48,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "G O. Go",
+  "score": 1,
   "marks": [
    0.28,
-   1.03,
-   1.84
+   0.96,
+   1.92
   ],
   "polished": true
  },
@@ -40881,18 +40881,18 @@
   "score": 1
  },
  "gue… i… gui!": {
-  "file": "792e09f1-e21682.mp3",
+  "file": "792e09f1-79ccda.mp3",
   "text": "gue… i… gui !",
-  "sent": "[happily] /gə/ ! i ! /gi/ !",
-  "dur": 2.32,
-  "cost": 22,
+  "sent": "[clearly] /gə/. i. /gi/.",
+  "dur": 2.56,
+  "cost": 20,
   "sttCost": 2,
-  "stt": "Gue, i, gui",
+  "stt": "G I, gui",
   "score": 1,
   "marks": [
-   0.23,
-   0.88,
-   1.65
+   0.28,
+   1.04,
+   1.96
   ],
   "polished": true
  },
@@ -41975,201 +41975,201 @@
   "polished": true
  },
  "écoute: che… a.": {
-  "file": "53afb534-2be9b1.mp3",
+  "file": "53afb534-05e254.mp3",
   "text": "Écoute : che… a.",
-  "sent": "Écoute : /ʃː/ ! a !",
-  "dur": 2.16,
-  "cost": 8,
+  "sent": "[clearly] Écoute : /ʃː/. a.",
+  "dur": 2.39,
+  "cost": 11,
   "sttCost": 1,
   "stt": "Écoute. Chut ! Ah",
   "score": 1,
   "marks": [
-   1.04,
-   1.76
-  ],
-  "polished": true
- },
- "écoute: re… a.": {
-  "file": "b8fd5555-e219e6.mp3",
-  "text": "Écoute : re… a.",
-  "sent": "Écoute : /ʁː/ ! a !",
-  "dur": 2.32,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute. R, a",
-  "score": 1,
-  "marks": [
-   1.12,
-   1.76
-  ],
-  "polished": true
- },
- "écoute: le… ou.": {
-  "file": "b3f11092-357bea.mp3",
-  "text": "Écoute : le… ou.",
-  "sent": "Écoute : /lː/ ! ou !",
-  "dur": 2.24,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute. Lul, où ?",
-  "score": 1,
-  "marks": [
-   1.09,
-   1.76
-  ],
-  "polished": true
- },
- "écoute: le… i.": {
-  "file": "99453bcf-81540f.mp3",
-  "text": "Écoute : le… i.",
-  "sent": "Écoute : /lː/ ! i !",
-  "dur": 2.24,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute : le i",
-  "score": 1,
-  "marks": [
-   1.08,
-   1.89
-  ],
-  "polished": true
- },
- "écoute: re… i.": {
-  "file": "b910dd0d-8a77e2.mp3",
-  "text": "Écoute : re… i.",
-  "sent": "Écoute : /ʁː/ ! i !",
-  "dur": 2.32,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute : R I",
-  "score": 1,
-  "marks": [
-   1.12,
-   1.76
-  ],
-  "polished": true
- },
- "écoute: ne… é.": {
-  "file": "bf6a1884-7687c0.mp3",
-  "text": "Écoute : ne… é.",
-  "sent": "Écoute : /nə/ ! é !",
-  "dur": 2.47,
-  "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute. Ne, er",
-  "score": 1,
-  "marks": [
-   1.15,
+   1.19,
    1.83
   ],
   "polished": true
  },
- "écoute: fe… é.": {
-  "file": "8897217c-f60a94.mp3",
-  "text": "Écoute : fe… é.",
-  "sent": "Écoute : /fː/ ! é !",
-  "dur": 2.16,
-  "cost": 8,
+ "écoute: re… a.": {
+  "file": "b8fd5555-b029ec.mp3",
+  "text": "Écoute : re… a.",
+  "sent": "[clearly] Écoute : /ʁː/. a.",
+  "dur": 2.48,
+  "cost": 11,
   "sttCost": 1,
-  "stt": "Écoute. F, è",
+  "stt": "Écoute. Rrr A",
   "score": 1,
   "marks": [
-   1.08,
-   1.76
+   1.32,
+   1.92
+  ],
+  "polished": true
+ },
+ "écoute: le… ou.": {
+  "file": "b3f11092-4c05f2.mp3",
+  "text": "Écoute : le… ou.",
+  "sent": "[clearly] Écoute : /lː/. ou.",
+  "dur": 2.34,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Écoute : l, ou",
+  "score": 1,
+  "marks": [
+   1.16,
+   1.78
+  ],
+  "polished": true
+ },
+ "écoute: le… i.": {
+  "file": "99453bcf-c8d56b.mp3",
+  "text": "Écoute : le… i.",
+  "sent": "[clearly] Écoute : /lː/. i.",
+  "dur": 2.05,
+  "cost": 33,
+  "sttCost": 0,
+  "stt": "Écoute, le i",
+  "score": 0.8,
+  "marks": [
+   1.1,
+   1.53
+  ],
+  "polished": true
+ },
+ "écoute: re… i.": {
+  "file": "b910dd0d-b3f6d7.mp3",
+  "text": "Écoute : re… i.",
+  "sent": "[clearly] Écoute : /ʁː/. i.",
+  "dur": 2.66,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Écoute : R, I",
+  "score": 1,
+  "marks": [
+   1.3,
+   2.1
+  ],
+  "polished": true
+ },
+ "écoute: ne… é.": {
+  "file": "bf6a1884-72c9cf.mp3",
+  "text": "Écoute : ne… é.",
+  "sent": "[clearly] Écoute : /nə/. é.",
+  "dur": 2.59,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Écoute. Ne. Et",
+  "score": 1,
+  "marks": [
+   1.27,
+   2.03
+  ],
+  "polished": true
+ },
+ "écoute: fe… é.": {
+  "file": "8897217c-7966c1.mp3",
+  "text": "Écoute : fe… é.",
+  "sent": "[clearly] Écoute : /fː/. é.",
+  "dur": 2.28,
+  "cost": 11,
+  "sttCost": 1,
+  "stt": "Écoute : f, é",
+  "score": 1,
+  "marks": [
+   1.28,
+   1.72
   ],
   "polished": true
  },
  "écoute: fe… eu.": {
-  "file": "38b3e746-02bd45.mp3",
+  "file": "38b3e746-4cef4d.mp3",
   "text": "Écoute : fe… eu.",
-  "sent": "Écoute : /fː/ ! euh !",
-  "dur": 2.48,
-  "cost": 8,
+  "sent": "[clearly] Écoute : /fː/. euh.",
+  "dur": 2.83,
+  "cost": 12,
   "sttCost": 1,
-  "stt": "Écoute. [souffle] Uh.",
+  "stt": "Écoute. Euh",
   "score": 1,
   "marks": [
-   1.09,
-   1.79
+   1.31,
+   1.95
   ],
   "polished": true
  },
  "écoute: ve… a… che.": {
-  "file": "9fe071b1-75a240.mp3",
+  "file": "9fe071b1-9cbc59.mp3",
   "text": "Écoute : ve… a… che.",
-  "sent": "Écoute : /vː/ ! a ! /ʃː/ !",
-  "dur": 2.96,
-  "cost": 10,
+  "sent": "[clearly] Écoute : /vː/. a. /ʃː/.",
+  "dur": 3.03,
+  "cost": 13,
   "sttCost": 1,
-  "stt": "Écoute. Vou, a, ch",
+  "stt": "Écoute : V, A, CH",
   "score": 1,
   "marks": [
-   1.09,
-   1.84,
-   2.48
+   1.23,
+   1.83,
+   2.63
   ],
   "polished": true
  },
  "écoute: me… in.": {
-  "file": "646c6498-e3bb0a.mp3",
+  "file": "646c6498-b2b599.mp3",
   "text": "Écoute : me… in.",
-  "sent": "Écoute : /mə/ ! /ɛ̃/ !",
-  "dur": 2.32,
-  "cost": 9,
+  "sent": "[clearly] Écoute : /mə/. /ɛ̃/.",
+  "dur": 2.85,
+  "cost": 12,
   "sttCost": 1,
-  "stt": "Écoute. Ne, un",
+  "stt": "Écoute. Me, un",
   "score": 1,
   "marks": [
-   1.08,
-   1.76
-  ],
-  "polished": true
- },
- "écoute: fe… i… le.": {
-  "file": "ee967388-cbd413.mp3",
-  "text": "Écoute : fe… i… le.",
-  "sent": "Écoute : /fː/ ! i ! /lː/ !",
-  "dur": 2.88,
-  "cost": 10,
-  "sttCost": 1,
-  "stt": "Écoute. F-I-L",
-  "score": 1,
-  "marks": [
-   1.08,
-   1.68,
-   2.39
-  ],
-  "polished": true
- },
- "écoute: se… è… le.": {
-  "file": "80f7275f-9dfe5e.mp3",
-  "text": "Écoute : se… è… le.",
-  "sent": "Écoute : /sː/ ! è ! /lː/ !",
-  "dur": 2.8,
-  "cost": 10,
-  "sttCost": 1,
-  "stt": "Écoute : s, è, u",
-  "score": 1,
-  "marks": [
-   1,
-   1.68,
+   1.29,
    2.29
   ],
   "polished": true
  },
- "écoute: le… u… ne.": {
-  "file": "78c15270-c2123a.mp3",
-  "text": "Écoute : le… u… ne.",
-  "sent": "Écoute : /lː/ ! u ! /nə/ !",
-  "dur": 3.04,
-  "cost": 10,
+ "écoute: fe… i… le.": {
+  "file": "ee967388-55c54f.mp3",
+  "text": "Écoute : fe… i… le.",
+  "sent": "[clearly] Écoute : /fː/. i. /lː/.",
+  "dur": 3.3,
+  "cost": 13,
   "sttCost": 1,
-  "stt": "Écoute : le, u, ne",
+  "stt": "Écoute : f-i-l",
   "score": 1,
   "marks": [
-   1.08,
-   1.76,
-   2.52
+   1.34,
+   1.86,
+   2.74
+  ],
+  "polished": true
+ },
+ "écoute: se… è… le.": {
+  "file": "80f7275f-73f151.mp3",
+  "text": "Écoute : se… è… le.",
+  "sent": "[clearly] Écoute : /sː/. è. /lː/.",
+  "dur": 3.14,
+  "cost": 13,
+  "sttCost": 1,
+  "stt": "Écoute : s, è, l",
+  "score": 1,
+  "marks": [
+   1.3,
+   1.86,
+   2.7
+  ],
+  "polished": true
+ },
+ "écoute: le… u… ne.": {
+  "file": "78c15270-5b4285.mp3",
+  "text": "Écoute : le… u… ne.",
+  "sent": "[clearly] Écoute : /lː/. u. /nə/.",
+  "dur": 2.84,
+  "cost": 39,
+  "sttCost": 3,
+  "stt": "Écoute : L-U, ne",
+  "score": 0.8,
+  "marks": [
+   1.2,
+   1.68,
+   2.32
   ],
   "polished": true
  },
@@ -42192,49 +42192,49 @@
   "score": 1
  },
  "écoute: o… se.": {
-  "file": "565084ba-66ee69.mp3",
+  "file": "565084ba-cb1705.mp3",
   "text": "Écoute : o… se.",
-  "sent": "Écoute : o ! /sː/ !",
-  "dur": 2.32,
-  "cost": 8,
+  "sent": "[clearly] Écoute : o. /sː/.",
+  "dur": 2.44,
+  "cost": 11,
   "sttCost": 1,
-  "stt": "Écoute. Oh! Ssss",
+  "stt": "Écoute : O, S",
   "score": 1,
   "marks": [
-   1.12,
-   1.84
+   1.08,
+   1.96
   ],
   "polished": true
  },
  "écoute: me… ou… che.": {
-  "file": "0d52fe95-fc2358.mp3",
+  "file": "0d52fe95-04a940.mp3",
   "text": "Écoute : me… ou… che.",
-  "sent": "Écoute : /mə/ ! ou ! /ʃː/ !",
-  "dur": 2.88,
-  "cost": 11,
+  "sent": "[clearly] Écoute : /mə/. ou. /ʃː/.",
+  "dur": 3.23,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "Écoute. Meuh ou chh",
+  "stt": "Écoute, me ou chut",
   "score": 1,
   "marks": [
-   1.03,
-   1.76,
-   2.4
+   1.11,
+   1.95,
+   2.83
   ],
   "polished": true
  },
  "écoute: ou… re… se.": {
-  "file": "cc36ae28-923bcf.mp3",
+  "file": "cc36ae28-8b8251.mp3",
   "text": "Écoute : ou… re… se.",
-  "sent": "Écoute : ou ! /ʁː/ ! /sː/ !",
-  "dur": 3.28,
-  "cost": 11,
+  "sent": "[clearly] Écoute : ou. /ʁː/. /sː/.",
+  "dur": 3.35,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "Écoute. Ou, rh, ss",
+  "stt": "Écoute. Ou, rrr, sss",
   "score": 1,
   "marks": [
-   1.17,
-   1.92,
-   2.8
+   1.03,
+   2.15,
+   2.99
   ],
   "polished": true
  },
@@ -42248,18 +42248,18 @@
   "score": 1
  },
  "écoute: me… u… re.": {
-  "file": "02a45ba9-401e0b.mp3",
+  "file": "02a45ba9-420bbb.mp3",
   "text": "Écoute : me… u… re.",
-  "sent": "Écoute : /mə/ ! u ! /ʁː/ !",
-  "dur": 3.04,
-  "cost": 10,
-  "sttCost": 1,
-  "stt": "Écoute : me, u, rrr",
+  "sent": "[clearly] Écoute : /mə/. u. /ʁː/.",
+  "dur": 2.98,
+  "cost": 39,
+  "sttCost": 3,
+  "stt": "Écoute : me, u, r",
   "score": 1,
   "marks": [
-   1.03,
-   1.84,
-   2.48
+   1.18,
+   1.86,
+   2.53
   ],
   "polished": true
  },
@@ -42276,153 +42276,153 @@
   ]
  },
  "écoute: ne… i.": {
-  "file": "d4d594a9-9303f8.mp3",
+  "file": "d4d594a9-61b922.mp3",
   "text": "Écoute : ne… i.",
-  "sent": "Écoute : /nə/ ! i !",
-  "dur": 2.32,
-  "cost": 8,
+  "sent": "[clearly] Écoute : /nə/. i.",
+  "dur": 2.6,
+  "cost": 11,
   "sttCost": 1,
-  "stt": "Écoute : ne, i",
+  "stt": "Écoute, ne dis",
   "score": 1,
   "marks": [
-   1.14,
-   1.76
+   1.28,
+   2.04
   ],
   "polished": true
  },
  "écoute: le… a… me… a.": {
-  "file": "af91eba6-bc878a.mp3",
+  "file": "af91eba6-6a634b.mp3",
   "text": "Écoute : le… a… me… a.",
-  "sent": "Écoute : /lː/ ! a ! /mə/ ! a !",
-  "dur": 3.84,
-  "cost": 12,
+  "sent": "[clearly] Écoute : /lː/. a. /mə/. a.",
+  "dur": 3.63,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "Écoute : le, a, me, a",
+  "stt": "Écoute : le a me a",
   "score": 1,
   "marks": [
-   1.08,
-   1.84,
+   1.19,
+   1.87,
    2.55,
-   3.41
+   3.23
   ],
   "polished": true
  },
  "écoute: se… ou… re… i.": {
-  "file": "3c913da9-7442d5.mp3",
+  "file": "3c913da9-ab2d36.mp3",
   "text": "Écoute : se… ou… re… i.",
-  "sent": "Écoute : /sː/ ! ou ! /ʁː/ ! i !",
-  "dur": 3.6,
-  "cost": 12,
-  "sttCost": 1,
+  "sent": "[clearly] Écoute : /sː/. ou. /ʁː/. i.",
+  "dur": 3.54,
+  "cost": 45,
+  "sttCost": 3,
   "stt": "Écoute : s, ou, r, i",
-  "score": 1,
+  "score": 0.8,
   "marks": [
-   1.04,
-   1.6,
-   2.4,
-   3.04
+   1.3,
+   1.78,
+   2.66,
+   3.14
   ],
   "polished": true
  },
  "écoute: se… o… fe… a.": {
-  "file": "29ab5dd6-359f7d.mp3",
+  "file": "29ab5dd6-c744bf.mp3",
   "text": "Écoute : se… o… fe… a.",
-  "sent": "Écoute : /sː/ ! o ! /fː/ ! a !",
-  "dur": 3.36,
-  "cost": 12,
+  "sent": "[clearly] Écoute : /sː/. o. /fː/. a.",
+  "dur": 3.49,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "Écoute : s-o-f-a",
+  "stt": "Écoute : s, o, f, a",
   "score": 1,
   "marks": [
-   1.04,
-   1.68,
-   2.28,
-   2.96
+   1.25,
+   1.65,
+   2.41,
+   2.93
   ],
   "polished": true
  },
  "écoute: ve… é… le… o.": {
-  "file": "1200c0d8-ce5a54.mp3",
+  "file": "1200c0d8-1a19b2.mp3",
   "text": "Écoute : ve… é… le… o.",
-  "sent": "Écoute : /vː/ ! é ! /lː/ ! o !",
-  "dur": 3.84,
-  "cost": 12,
-  "sttCost": 1,
-  "stt": "Écoute : V-E-L-O",
+  "sent": "[clearly] Écoute : /vː/. é. /lː/. o.",
+  "dur": 3.62,
+  "cost": 28,
+  "sttCost": 2,
+  "stt": "Écoute : V et L O",
   "score": 1,
   "marks": [
-   1.09,
-   1.76,
-   2.61,
-   3.36
+   1.26,
+   1.86,
+   2.62,
+   3.22
   ],
   "polished": true
  },
  "écoute: che… a… me… o.": {
-  "file": "4ebc3071-05aed0.mp3",
+  "file": "4ebc3071-cb973c.mp3",
   "text": "Écoute : che… a… me… o.",
-  "sent": "Écoute : /ʃː/ ! a ! /mə/ ! o !",
-  "dur": 3.36,
-  "cost": 12,
-  "sttCost": 1,
+  "sent": "[clearly] Écoute : /ʃː/. a. /mə/. o.",
+  "dur": 3.53,
+  "cost": 42,
+  "sttCost": 3,
   "stt": "Écoute. Ch-a-me-au",
-  "score": 1,
+  "score": 0.8,
   "marks": [
-   1.04,
-   1.68,
-   2.23,
-   2.96
+   1.22,
+   1.77,
+   2.45,
+   3.09
   ],
   "polished": true
  },
  "écoute: me… è… ze… on.": {
-  "file": "0329f690-09732a.mp3",
+  "file": "0329f690-ad81a6.mp3",
   "text": "Écoute : me… è… ze… on.",
-  "sent": "Écoute : /mə/ ! è ! /zː/ ! /ɔ̃/ !",
-  "dur": 3.68,
-  "cost": 13,
+  "sent": "[clearly] Écoute : /mə/. è. /zː/. /ɔ̃/.",
+  "dur": 3.94,
+  "cost": 16,
   "sttCost": 1,
-  "stt": "Écoute. Me, é, z, on",
+  "stt": "Écoute : me, es, z, ons",
   "score": 1,
   "marks": [
-   1.03,
-   1.68,
-   2.6,
-   3.28
+   1.26,
+   2.02,
+   2.86,
+   3.58
   ],
   "polished": true
  },
  "écoute: fe… u… ze… é.": {
-  "file": "5e3b4596-791e81.mp3",
+  "file": "5e3b4596-179481.mp3",
   "text": "Écoute : fe… u… ze… é.",
-  "sent": "Écoute : /fː/ ! u ! /zː/ ! é !",
-  "dur": 3.68,
-  "cost": 12,
-  "sttCost": 1,
-  "stt": "Écoute. F, U, Z, É",
+  "sent": "[clearly] Écoute : /fː/. u. /zː/. é.",
+  "dur": 3.3,
+  "cost": 28,
+  "sttCost": 2,
+  "stt": "Écoute : f-u-z-é",
   "score": 1,
   "marks": [
-   1.08,
-   1.76,
-   2.52,
-   3.28
+   1.18,
+   1.62,
+   2.42,
+   2.9
   ],
   "polished": true
  },
  "écoute: re… è… ze… in.": {
-  "file": "06a5afb7-54219b.mp3",
+  "file": "06a5afb7-de5fe6.mp3",
   "text": "Écoute : re… è… ze… in.",
-  "sent": "Écoute : /ʁː/ ! è ! /zː/ ! /ɛ̃/ !",
-  "dur": 3.92,
-  "cost": 26,
-  "sttCost": 2,
-  "stt": "Écoute : R, é, z, un",
+  "sent": "[clearly] Écoute : /ʁː/. è. /zː/. /ɛ̃/.",
+  "dur": 4.1,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Écoute. R-é-s-in",
   "score": 1,
   "marks": [
-   1.12,
-   1.84,
-   2.76,
-   3.44
+   1.3,
+   1.94,
+   2.9,
+   3.7
   ],
   "polished": true
  },
@@ -42447,19 +42447,19 @@
   "score": 1
  },
  "écoute: o… me… a… re.": {
-  "file": "c3ea10c6-f25704.mp3",
+  "file": "c3ea10c6-4bc4c6.mp3",
   "text": "Écoute : o… me… a… re.",
-  "sent": "Écoute : o ! /mə/ ! a ! /ʁː/ !",
-  "dur": 3.76,
-  "cost": 12,
+  "sent": "[clearly] Écoute : o. /mə/. a. /ʁː/.",
+  "dur": 4.02,
+  "cost": 14,
   "sttCost": 1,
-  "stt": "Écoute : O me a R",
+  "stt": "Écoute : O, me, a, r",
   "score": 1,
   "marks": [
-   1.12,
-   1.75,
-   2.56,
-   3.28
+   1.14,
+   1.98,
+   2.74,
+   3.62
   ],
   "polished": true
  },
@@ -42493,19 +42493,19 @@
   "score": 1
  },
  "écoute: ne… u… a… je.": {
-  "file": "8c5a9ded-94b680.mp3",
+  "file": "8c5a9ded-960aa2.mp3",
   "text": "Écoute : ne… u… a… je.",
-  "sent": "Écoute : /nə/ ! u ! a ! /ʒː/ !",
-  "dur": 3.76,
-  "cost": 24,
-  "sttCost": 2,
-  "stt": "Écoute : N, U, A, Je",
+  "sent": "[clearly] Écoute : /nə/. u. a. /ʒː/.",
+  "dur": 4.02,
+  "cost": 14,
+  "sttCost": 1,
+  "stt": "Écoute : N-E, U, A, J",
   "score": 1,
   "marks": [
-   1.16,
-   1.84,
-   2.64,
-   3.28
+   1.34,
+   2.02,
+   2.74,
+   3.54
   ],
   "polished": true
  },
@@ -47187,12 +47187,13 @@
   "score": 1
  },
  "sept…": {
-  "file": "93afbda7-02a1e6.mp3",
+  "file": "93afbda7-d94226.mp3",
   "text": "Sept…",
-  "sent": "Sept.",
-  "dur": 0.88,
+  "sent": "/sɛt/.",
+  "dur": 0.8,
   "cost": 2,
   "sttCost": 0,
+  "stt": "Sept",
   "score": 1,
   "polished": true
  },
@@ -49194,1202 +49195,1202 @@
   "score": 1
  },
  "fe… i… fi!": {
-  "file": "89ff3a85-87086d.mp3",
+  "file": "89ff3a85-9c6a38.mp3",
   "text": "fe… i… fi !",
-  "sent": "[happily] /fː/ ! i ! /fi/ !",
-  "dur": 2.44,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "F-I, fi",
-  "score": 0.8,
+  "sent": "[clearly] /fː/. i. /fi/.",
+  "dur": 2.27,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "F, i, fi",
+  "score": 1,
   "marks": [
-   0.26,
-   1,
-   1.78
+   0.23,
+   0.75,
+   1.67
   ],
   "polished": true
  },
  "fe… o… fo!": {
-  "file": "03b5ee85-226e7e.mp3",
+  "file": "03b5ee85-5cc49a.mp3",
   "text": "fe… o… fo !",
-  "sent": "[happily] /fː/ ! o ! /fo/ !",
-  "dur": 2.45,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Fou ! Oh fou !",
-  "score": 0.8,
+  "sent": "[clearly] /fː/. o. faux.",
+  "dur": 2.35,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Fu, fu",
+  "score": 1,
   "marks": [
-   0.3,
-   1.01,
-   1.85
+   0.23,
+   0.99,
+   1.71
   ],
   "polished": true
  },
  "fe… u… fu!": {
-  "file": "aabec165-d138cd.mp3",
+  "file": "aabec165-6d45fe.mp3",
   "text": "fe… u… fu !",
-  "sent": "[happily] /fː/ ! u ! /fy/ !",
-  "dur": 2.56,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ça y est, si",
-  "score": 0.8,
+  "sent": "[clearly] /fː/. u. /fy/.",
+  "dur": 2.7,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Fu, fu",
+  "score": 1,
   "marks": [
-   0.3,
-   1.04,
-   1.81
+   0.26,
+   1.18,
+   2.1
   ],
   "polished": true
  },
  "fe… é… fé!": {
-  "file": "0de39419-9e7fbe.mp3",
+  "file": "0de39419-991647.mp3",
   "text": "fe… é… fé !",
-  "sent": "[happily] /fː/ ! é ! /fe/ !",
-  "dur": 2.53,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Eh, c'est",
-  "score": 0.8,
-  "marks": [
-   0.23,
-   1.09,
-   1.81
-  ],
-  "polished": true
- },
- "fe… ou… fou!": {
-  "file": "109b6a99-e85289.mp3",
-  "text": "fe… ou… fou !",
-  "sent": "[happily] /fː/ ! ou ! /fu/ !",
-  "dur": 2.62,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Fah! Ouh! Fou!",
-  "score": 0.8,
-  "marks": [
-   0.29,
-   1.02,
-   1.86
-  ],
-  "polished": true
- },
- "che… i… chi!": {
-  "file": "2812c24d-bf3ed0.mp3",
-  "text": "che… i… chi !",
-  "sent": "[happily] /ʃː/ ! i ! /ʃi/ !",
-  "dur": 2.84,
-  "cost": 11,
+  "sent": "[clearly] /fː/. é. /fe/.",
+  "dur": 2.24,
+  "cost": 10,
   "sttCost": 1,
-  "stt": "Shh. Shh. E. C.",
+  "stt": "F-é, fé",
   "score": 1,
   "marks": [
-   0.84,
-   1.56,
-   2.2
-  ],
-  "polished": true
- },
- "che… a… cha!": {
-  "file": "5857b69d-cf4545.mp3",
-  "text": "che… a… cha !",
-  "sent": "[happily] /ʃː/ ! a ! /ʃa/ !",
-  "dur": 2.65,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Chut, chut ! Ah, chat.",
-  "score": 0.8,
-  "marks": [
-   0.76,
-   1.45,
-   2.01
-  ],
-  "polished": true
- },
- "che… o… cho!": {
-  "file": "e529a3a9-550481.mp3",
-  "text": "che… o… cho !",
-  "sent": "[happily] /ʃː/ ! o ! /ʃo/ !",
-  "dur": 2.84,
-  "cost": 11,
-  "sttCost": 1,
-  "stt": "Oh, sûr !",
-  "score": 1,
-  "marks": [
-   0.71,
-   1.32,
-   2.12
-  ],
-  "polished": true
- },
- "che… u… chu!": {
-  "file": "bdad3855-7ac3d3.mp3",
-  "text": "che… u… chu !",
-  "sent": "[happily] /ʃː/ ! u ! /ʃy/ !",
-  "dur": 2.91,
-  "cost": 11,
-  "sttCost": 1,
-  "stt": "Chut! Chut! Chut!",
-  "score": 1,
-  "marks": [
-   0.78,
-   1.47,
-   2.25
-  ],
-  "polished": true
- },
- "che… é… ché!": {
-  "file": "ead9cd51-25b4a5.mp3",
-  "text": "che… é… ché !",
-  "sent": "[happily] /ʃː/ ! é ! /ʃe/ !",
-  "dur": 3,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Chut! Hé! Chut, chut!",
-  "score": 0.8,
-  "marks": [
-   0.85,
-   1.85,
-   2.42
-  ],
-  "polished": true
- },
- "ve… a… va!": {
-  "file": "2fea9d45-958db7.mp3",
-  "text": "ve… a… va !",
-  "sent": "[happily] /vː/ ! a ! /va/ !",
-  "dur": 2.45,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "V, A, V",
-  "score": 0.8,
-  "marks": [
-   0.28,
-   1.09,
-   1.86
-  ],
-  "polished": true
- },
- "ve… o… vo!": {
-  "file": "43738745-b1451b.mp3",
-  "text": "ve… o… vo !",
-  "sent": "[happily] /vː/ ! o ! /vo/ !",
-  "dur": 2.45,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Veuh ! Oh ! Wow !",
-  "score": 0.8,
-  "marks": [
-   0.21,
-   1.01,
-   1.65
-  ],
-  "polished": true
- },
- "ve… u… vu!": {
-  "file": "3deea7a5-0eaa06.mp3",
-  "text": "ve… u… vu !",
-  "sent": "[happily] /vː/ ! u ! /vy/ !",
-  "dur": 2.56,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "V, U, V",
-  "score": 0.8,
-  "marks": [
-   0.28,
-   1.12,
-   1.88
-  ],
-  "polished": true
- },
- "ve… é… vé!": {
-  "file": "42f00a19-a5645a.mp3",
-  "text": "ve… é… vé !",
-  "sent": "[happily] /vː/ ! é ! /ve/ !",
-  "dur": 2.49,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Vous, et, eux",
-  "score": 0.8,
-  "marks": [
-   0.23,
-   1.05,
-   1.77
-  ],
-  "polished": true
- },
- "ve… ou… vou!": {
-  "file": "86d04539-88bb1a.mp3",
-  "text": "ve… ou… vou !",
-  "sent": "[happily] /vː/ ! ou ! /vu/ !",
-  "dur": 2.16,
-  "cost": 11,
-  "sttCost": 1,
-  "stt": "Vous, où, vous ?",
-  "score": 1,
-  "marks": [
-   0.23,
-   1.01,
-   1.57
-  ],
-  "polished": true
- },
- "je… o… jo!": {
-  "file": "e2a594ed-128cc3.mp3",
-  "text": "je… o… jo !",
-  "sent": "[happily] /ʒː/ ! o ! /ʒo/ !",
-  "dur": 2.56,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Je... Oh! Jo!",
-  "score": 0.8,
-  "marks": [
-   0.29,
-   1.12,
-   1.84
-  ],
-  "polished": true
- },
- "je… i… ji!": {
-  "file": "b172491d-8f60a2.mp3",
-  "text": "je… i… ji !",
-  "sent": "[happily] /ʒː/ ! i ! /ʒi/ !",
-  "dur": 2.55,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Je, I, J",
-  "score": 0.8,
-  "marks": [
-   0.19,
-   1.11,
-   1.83
-  ],
-  "polished": true
- },
- "je… a… ja!": {
-  "file": "e0266ecd-9f6eed.mp3",
-  "text": "je… a… ja !",
-  "sent": "[happily] /ʒː/ ! a ! /ʒa/ !",
-  "dur": 2.04,
-  "cost": 33,
-  "sttCost": 0,
-  "stt": "Ja, ja",
-  "score": 0.8,
-  "marks": [
-   0.27,
-   0.45,
-   1.36
-  ],
-  "polished": true
- },
- "je… é… jé!": {
-  "file": "83894b49-826246.mp3",
-  "text": "je… é… jé !",
-  "sent": "[happily] /ʒː/ ! é ! /ʒe/ !",
-  "dur": 2.61,
-  "cost": 33,
-  "sttCost": 2,
-  "stt": "J'ai, j'ai, j'ai !",
-  "score": 0.8,
-  "marks": [
-   0.26,
-   1.17,
-   1.97
-  ],
-  "polished": true
- },
- "je… ou… jou!": {
-  "file": "06a0d539-46117d.mp3",
-  "text": "je… ou… jou !",
-  "sent": "[happily] /ʒː/ ! ou ! /ʒu/ !",
-  "dur": 2.43,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Je, ou, jou",
-  "score": 0.8,
-  "marks": [
-   0.26,
-   0.99,
-   1.79
-  ],
-  "polished": true
- },
- "se… a… sa!": {
-  "file": "1db3eb77-7bc003.mp3",
-  "text": "se… a… sa !",
-  "sent": "[happily] /sː/ ! a ! /sa/ !",
-  "dur": 2.42,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ça, ah ça",
-  "score": 0.8,
-  "marks": [
-   0.29,
-   1.14,
-   1.82
-  ],
-  "polished": true
- },
- "se… i… si!": {
-  "file": "5c3cfdd7-4e28d2.mp3",
-  "text": "se… i… si !",
-  "sent": "[happily] /sː/ ! i ! /si/ !",
-  "dur": 2.29,
-  "cost": 22,
-  "sttCost": 2,
-  "stt": "C'est oui, si",
-  "score": 1,
-  "marks": [
-   0.29,
-   0.93,
-   1.69
-  ],
-  "polished": true
- },
- "se… é… sé!": {
-  "file": "b23ebe51-921db4.mp3",
-  "text": "se… é… sé !",
-  "sent": "[calmly] /sː/. é. /se/ !",
-  "dur": 2.39,
-  "cost": 30,
-  "sttCost": 3,
-  "stt": "C'est... C'est",
-  "score": 0.8,
-  "marks": [
-   0.19,
-   0.99,
-   1.83
-  ],
-  "polished": true
- },
- "se… u… su!": {
-  "file": "5f45cd47-0226f5.mp3",
-  "text": "se… u… su !",
-  "sent": "[happily] /sː/ ! u ! /sy/ !",
-  "dur": 2.35,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "C'est une cible",
-  "score": 0.8,
-  "marks": [
-   0.31,
-   0.99,
-   1.77
-  ],
-  "polished": true
- },
- "se… ou… sou!": {
-  "file": "c6074b89-998714.mp3",
-  "text": "se… ou… sou !",
-  "sent": "[happily] /sː/ ! ou ! /su/ !",
-  "dur": 2.21,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ouh ! Sous",
-  "score": 0.8,
-  "marks": [
-   0.34,
-   1.06,
-   1.7
-  ],
-  "polished": true
- },
- "le… a… la!": {
-  "file": "228ac2e1-2b0d90.mp3",
-  "text": "le… a… la !",
-  "sent": "[happily] /lː/ ! a ! /la/ !",
-  "dur": 2.53,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Le ah là",
-  "score": 0.8,
-  "marks": [
-   0.25,
-   1.09,
-   1.91
-  ],
-  "polished": true
- },
- "le… o… lo!": {
-  "file": "38598761-880af9.mp3",
-  "text": "le… o… lo !",
-  "sent": "[happily] /lː/ ! o ! /lo/ !",
-  "dur": 2.4,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Là. Oh non",
-  "score": 0.8,
-  "marks": [
-   0.25,
-   0.88,
+   0.2,
+   0.72,
    1.68
   ],
   "polished": true
  },
- "le… u… lu!": {
-  "file": "1b62ef51-e1a2b8.mp3",
-  "text": "le… u… lu !",
-  "sent": "[happily] /lː/ ! u ! /ly/ !",
-  "dur": 2.41,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "La, u, lu",
-  "score": 0.8,
+ "fe… ou… fou!": {
+  "file": "109b6a99-3768e0.mp3",
+  "text": "fe… ou… fou !",
+  "sent": "[clearly] /fː/. ou. /fu/.",
+  "dur": 2.43,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "F, ou, fou",
+  "score": 1,
   "marks": [
    0.23,
-   0.89,
-   1.77
-  ],
-  "polished": true
- },
- "le… é… lé!": {
-  "file": "61a7fb49-9ce6df.mp3",
-  "text": "le… é… lé !",
-  "sent": "[happily] /lː/ ! é ! /le/ !",
-  "dur": 2.3,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "La, et, les",
-  "score": 0.8,
-  "marks": [
-   0.15,
-   0.86,
-   1.58
-  ],
-  "polished": true
- },
- "le… ou… lou!": {
-  "file": "24c1ac29-ff9429.mp3",
-  "text": "le… ou… lou !",
-  "sent": "[happily] /lː/ ! ou ! /lu/ !",
-  "dur": 2.5,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "L, O, LO",
-  "score": 0.8,
-  "marks": [
-   0.21,
-   1.12,
-   1.7
-  ],
-  "polished": true
- },
- "re… i… ri!": {
-  "file": "26f99ddd-f94271.mp3",
-  "text": "re… i… ri !",
-  "sent": "[happily] /ʁː/ ! i ! /ʁi/ !",
-  "dur": 2.45,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "[rire] I, ris",
-  "score": 0.8,
-  "marks": [
-   0.22,
-   1.01,
-   1.73
-  ],
-  "polished": true
- },
- "re… o… ro!": {
-  "file": "ed906aad-34933a.mp3",
-  "text": "re… o… ro !",
-  "sent": "[happily] /ʁː/ ! o ! /ʁo/ !",
-  "dur": 3.05,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Re, o, ro",
-  "score": 0.8,
-  "marks": [
-   0.96,
-   1.69,
-   2.33
-  ],
-  "polished": true
- },
- "re… u… ru!": {
-  "file": "b60b12fd-c738b5.mp3",
-  "text": "re… u… ru !",
-  "sent": "[happily] /ʁː/ ! u ! /ʁy/ !",
-  "dur": 2.55,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "R, U, ru",
-  "score": 0.8,
-  "marks": [
-   0.24,
-   0.95,
+   0.83,
    1.83
   ],
   "polished": true
  },
- "re… é… ré!": {
-  "file": "a994e439-77f093.mp3",
-  "text": "re… é… ré !",
-  "sent": "[happily] /ʁː/ ! é ! /ʁe/ !",
-  "dur": 2.41,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "[rire] Hé, ré",
+ "che… i… chi!": {
+  "file": "2812c24d-f1eaab.mp3",
+  "text": "che… i… chi !",
+  "sent": "[clearly] /ʃː/. i. /ʃi/.",
+  "dur": 2.34,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Sh i shi",
+  "score": 1,
+  "marks": [
+   0.26,
+   0.82,
+   1.78
+  ],
+  "polished": true
+ },
+ "che… a… cha!": {
+  "file": "5857b69d-99b224.mp3",
+  "text": "che… a… cha !",
+  "sent": "[clearly] /ʃː/. a. /ʃa/.",
+  "dur": 2.38,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Sh a sha",
+  "score": 1,
+  "marks": [
+   0.22,
+   0.86,
+   1.82
+  ],
+  "polished": true
+ },
+ "che… o… cho!": {
+  "file": "e529a3a9-07b27b.mp3",
+  "text": "che… o… cho !",
+  "sent": "[clearly] /ʃː/. o. chaud.",
+  "dur": 2.26,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Chut ! Oh, chut",
+  "score": 1,
+  "marks": [
+   0.26,
+   0.82,
+   1.62
+  ],
+  "polished": true
+ },
+ "che… u… chu!": {
+  "file": "bdad3855-f812e8.mp3",
+  "text": "che… u… chu !",
+  "sent": "[clearly] /ʃː/. u. /ʃy/.",
+  "dur": 2.5,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Sh, ü, shü",
+  "score": 1,
+  "marks": [
+   0.26,
+   0.98,
+   1.94
+  ],
+  "polished": true
+ },
+ "che… é… ché!": {
+  "file": "ead9cd51-62060e.mp3",
+  "text": "che… é… ché !",
+  "sent": "[clearly] /ʃː/. é. /ʃe/.",
+  "dur": 2.38,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Shh, eh, cheh",
+  "score": 1,
+  "marks": [
+   0.22,
+   0.86,
+   1.74
+  ],
+  "polished": true
+ },
+ "ve… a… va!": {
+  "file": "2fea9d45-b10bd8.mp3",
+  "text": "ve… a… va !",
+  "sent": "[clearly] /vː/. a. /va/.",
+  "dur": 2.55,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] A va.",
+  "score": 1,
+  "marks": [
+   0.23,
+   1.03,
+   1.95
+  ],
+  "polished": true
+ },
+ "ve… o… vo!": {
+  "file": "43738745-d43986.mp3",
+  "text": "ve… o… vo !",
+  "sent": "[clearly] /vː/. o. veau.",
+  "dur": 2.64,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] V, vo",
+  "score": 1,
+  "marks": [
+   0.24,
+   1.04,
+   2
+  ],
+  "polished": true
+ },
+ "ve… u… vu!": {
+  "file": "3deea7a5-04027b.mp3",
+  "text": "ve… u… vu !",
+  "sent": "[clearly] /vː/. u. /vy/.",
+  "dur": 2.72,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] U, vu",
+  "score": 1,
+  "marks": [
+   0.24,
+   1.12,
+   2.16
+  ],
+  "polished": true
+ },
+ "ve… é… vé!": {
+  "file": "42f00a19-7ccc64.mp3",
+  "text": "ve… é… vé !",
+  "sent": "[clearly] /vː/. é. /ve/.",
+  "dur": 2.71,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] V. V.",
+  "score": 1,
+  "marks": [
+   0.23,
+   1.11,
+   2.07
+  ],
+  "polished": true
+ },
+ "ve… ou… vou!": {
+  "file": "86d04539-5c10c4.mp3",
+  "text": "ve… ou… vou !",
+  "sent": "[clearly] /vː/. ou. /vu/.",
+  "dur": 2.58,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Vou, vou",
+  "score": 1,
+  "marks": [
+   0.26,
+   1.06,
+   2.06
+  ],
+  "polished": true
+ },
+ "je… o… jo!": {
+  "file": "e2a594ed-92f220.mp3",
+  "text": "je… o… jo !",
+  "sent": "[clearly] /ʒː/. o. /ʒo/.",
+  "dur": 2.2,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "G-O, go",
   "score": 0.8,
+  "marks": [
+   0.17,
+   0.68,
+   1.64
+  ],
+  "polished": true
+ },
+ "je… i… ji!": {
+  "file": "b172491d-1879da.mp3",
+  "text": "je… i… ji !",
+  "sent": "[clearly] /ʒː/. i. /ʒi/.",
+  "dur": 2.66,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Ji, ji",
+  "score": 1,
+  "marks": [
+   0.21,
+   1.06,
+   2.18
+  ],
+  "polished": true
+ },
+ "je… a… ja!": {
+  "file": "e0266ecd-731164.mp3",
+  "text": "je… a… ja !",
+  "sent": "[clearly] /ʒː/. a. /ʒa/.",
+  "dur": 1.95,
+  "cost": 30,
+  "sttCost": 0,
+  "stt": "Ja, ja",
+  "score": 0.8,
+  "marks": [
+   0.16,
+   0.23,
+   1.47
+  ],
+  "polished": true
+ },
+ "je… é… jé!": {
+  "file": "83894b49-ce06fb.mp3",
+  "text": "je… é… jé !",
+  "sent": "[clearly] /ʒː/. é. /ʒe/.",
+  "dur": 2.03,
+  "cost": 30,
+  "sttCost": 0,
+  "stt": "J'ai, j'ai",
+  "score": 0.8,
+  "marks": [
+   0.18,
+   0.34,
+   1.47
+  ],
+  "polished": true
+ },
+ "je… ou… jou!": {
+  "file": "06a0d539-c4f0ba.mp3",
+  "text": "je… ou… jou !",
+  "sent": "[clearly] /ʒː/. ou. /ʒu/.",
+  "dur": 2.39,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "J-ou, jou",
+  "score": 1,
+  "marks": [
+   0.19,
+   0.95,
+   1.91
+  ],
+  "polished": true
+ },
+ "se… a… sa!": {
+  "file": "1db3eb77-213df6.mp3",
+  "text": "se… a… sa !",
+  "sent": "[clearly] /sː/. a. /sa/.",
+  "dur": 2.51,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Ça, ça",
+  "score": 1,
   "marks": [
    0.27,
-   0.97,
-   1.77
+   1.15,
+   1.95
   ],
   "polished": true
  },
- "re… ou… rou!": {
-  "file": "9afcfcd9-b9bbf7.mp3",
-  "text": "re… ou… rou !",
-  "sent": "[happily] /ʁː/ ! ou ! /ʁu/ !",
-  "dur": 2.93,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ah re ou rou",
-  "score": 0.8,
+ "se… i… si!": {
+  "file": "5c3cfdd7-6f8298.mp3",
+  "text": "se… i… si !",
+  "sent": "[clearly] /sː/. i. /si/.",
+  "dur": 2.26,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "S, I, SI",
+  "score": 1,
   "marks": [
-   0.8,
-   1.7,
-   2.29
+   0.22,
+   0.74,
+   1.66
   ],
   "polished": true
  },
- "me… a… ma!": {
-  "file": "fbb9cd9f-c55e76.mp3",
-  "text": "me… a… ma !",
-  "sent": "[happily] /mə/ ! a ! /ma/ !",
-  "dur": 2.39,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Meuh, ah, ma",
-  "score": 0.8,
+ "se… é… sé!": {
+  "file": "b23ebe51-db8b96.mp3",
+  "text": "se… é… sé !",
+  "sent": "[clearly] /sː/. é. /se/.",
+  "dur": 2.38,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "S-A-C",
+  "score": 1,
   "marks": [
-   0.2,
-   1.03,
+   0.22,
+   0.9,
+   1.74
+  ],
+  "polished": true
+ },
+ "se… u… su!": {
+  "file": "5f45cd47-5a6c06.mp3",
+  "text": "se… u… su !",
+  "sent": "[clearly] /sː/. u. /sy/.",
+  "dur": 2.27,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "S, U, SU",
+  "score": 1,
+  "marks": [
+   0.27,
+   0.83,
    1.75
   ],
   "polished": true
  },
- "me… i… mi!": {
-  "file": "dd74c97f-831743.mp3",
-  "text": "me… i… mi !",
-  "sent": "[happily] /mə/ ! i ! /mi/ !",
-  "dur": 2.39,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Me, il, mi",
-  "score": 0.8,
+ "se… ou… sou!": {
+  "file": "c6074b89-6f893d.mp3",
+  "text": "se… ou… sou !",
+  "sent": "[clearly] /sː/. ou. /su/.",
+  "dur": 2.72,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge]",
+  "score": 1,
   "marks": [
-   0.23,
-   1.03,
+   0.28,
+   1.12,
+   2.12
+  ],
+  "polished": true
+ },
+ "le… a… la!": {
+  "file": "228ac2e1-e50a66.mp3",
+  "text": "le… a… la !",
+  "sent": "[clearly] /lː/. a. /la/.",
+  "dur": 2.64,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] L, la",
+  "score": 1,
+  "marks": [
+   0.2,
+   1.04,
+   2.08
+  ],
+  "polished": true
+ },
+ "le… o… lo!": {
+  "file": "38598761-949eb3.mp3",
+  "text": "le… o… lo !",
+  "sent": "[clearly] /lː/. o. l'eau.",
+  "dur": 2.36,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Le lot",
+  "score": 1,
+  "marks": [
+   0.16,
+   1,
    1.8
   ],
   "polished": true
  },
- "me… o… mo!": {
-  "file": "dd75755b-101275.mp3",
-  "text": "me… o… mo !",
-  "sent": "[happily] /mə/ ! o ! /mo/ !",
-  "dur": 2.38,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Mais oh mon!",
-  "score": 0.8,
+ "le… u… lu!": {
+  "file": "1b62ef51-920731.mp3",
+  "text": "le… u… lu !",
+  "sent": "[clearly] /lː/. u. /ly/.",
+  "dur": 2.64,
+  "cost": 20,
+  "sttCost": 2,
+  "stt": "[raclement de gorge] U. Lu.",
+  "score": 1,
   "marks": [
-   0.28,
+   0.2,
+   1.12,
+   2.08
+  ],
+  "polished": true
+ },
+ "le… é… lé!": {
+  "file": "61a7fb49-b74cd1.mp3",
+  "text": "le… é… lé !",
+  "sent": "[clearly] /lː/. é. /le/.",
+  "dur": 2.64,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] L, lé",
+  "score": 1,
+  "marks": [
+   0.2,
+   1.04,
+   2.08
+  ],
+  "polished": true
+ },
+ "le… ou… lou!": {
+  "file": "24c1ac29-648400.mp3",
+  "text": "le… ou… lou !",
+  "sent": "[clearly] /lː/. ou. /lu/.",
+  "dur": 2.8,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Lou. Lou",
+  "score": 1,
+  "marks": [
+   0.2,
+   1.04,
+   2.16
+  ],
+  "polished": true
+ },
+ "re… i… ri!": {
+  "file": "26f99ddd-48eb5c.mp3",
+  "text": "re… i… ri !",
+  "sent": "[clearly] /ʁː/. i. /ʁi/.",
+  "dur": 2.27,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "R-I, ri",
+  "score": 1,
+  "marks": [
+   0.22,
+   0.67,
+   1.63
+  ],
+  "polished": true
+ },
+ "re… o… ro!": {
+  "file": "ed906aad-1112ee.mp3",
+  "text": "re… o… ro !",
+  "sent": "[clearly] /ʁː/. o. rot.",
+  "dur": 2.31,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Oh, rot",
+  "score": 1,
+  "marks": [
+   0.17,
+   0.87,
+   1.67
+  ],
+  "polished": true
+ },
+ "re… u… ru!": {
+  "file": "b60b12fd-ca1e4a.mp3",
+  "text": "re… u… ru !",
+  "sent": "[clearly] /ʁː/. u. /ʁy/.",
+  "dur": 2.54,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "R, U, ru",
+  "score": 1,
+  "marks": [
+   0.18,
+   0.94,
+   1.98
+  ],
+  "polished": true
+ },
+ "re… é… ré!": {
+  "file": "a994e439-9b95ee.mp3",
+  "text": "re… é… ré !",
+  "sent": "[clearly] /ʁː/. é. /ʁe/.",
+  "dur": 2.4,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ré-é, ré",
+  "score": 1,
+  "marks": [
+   0.2,
+   0.88,
+   1.84
+  ],
+  "polished": true
+ },
+ "re… ou… rou!": {
+  "file": "9afcfcd9-71e128.mp3",
+  "text": "re… ou… rou !",
+  "sent": "[clearly] /ʁː/. ou. /ʁu/.",
+  "dur": 2.47,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "R, ou, rou",
+  "score": 1,
+  "marks": [
+   0.19,
+   0.95,
+   1.99
+  ],
+  "polished": true
+ },
+ "me… a… ma!": {
+  "file": "fbb9cd9f-73d0e5.mp3",
+  "text": "me… a… ma !",
+  "sent": "[clearly] /mə/. a. /ma/.",
+  "dur": 2.62,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Me, a, ma",
+  "score": 1,
+  "marks": [
+   0.18,
    1.02,
-   1.7
+   2.06
+  ],
+  "polished": true
+ },
+ "me… i… mi!": {
+  "file": "dd74c97f-67ef60.mp3",
+  "text": "me… i… mi !",
+  "sent": "[clearly] /mə/. i. /mi/.",
+  "dur": 2.47,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ne, i, ni",
+  "score": 1,
+  "marks": [
+   0.19,
+   1.03,
+   2.03
+  ],
+  "polished": true
+ },
+ "me… o… mo!": {
+  "file": "dd75755b-3bc546.mp3",
+  "text": "me… o… mo !",
+  "sent": "[clearly] /mə/. o. mot.",
+  "dur": 2.46,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Me, au, mot",
+  "score": 1,
+  "marks": [
+   0.18,
+   1.02,
+   1.9
   ],
   "polished": true
  },
  "me… u… mu!": {
-  "file": "1f43eaa7-5ad538.mp3",
+  "file": "1f43eaa7-21f3cd.mp3",
   "text": "me… u… mu !",
-  "sent": "[happily] /mə/ ! u ! /my/ !",
-  "dur": 2.37,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Me, u, nu",
-  "score": 0.8,
+  "sent": "[clearly] /mə/. u. /my/.",
+  "dur": 2.64,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "M U M",
+  "score": 1,
   "marks": [
-   0.23,
-   1.01,
-   1.76
+   0.28,
+   1.2,
+   2.19
   ],
   "polished": true
  },
  "me… é… mé!": {
-  "file": "63e86eb9-4211a4.mp3",
+  "file": "63e86eb9-f6654d.mp3",
   "text": "me… é… mé !",
-  "sent": "[happily] /mə/ ! é ! /me/ !",
-  "dur": 2.5,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Me et mais",
-  "score": 0.8,
+  "sent": "[clearly] /mə/. é. /me/.",
+  "dur": 2.39,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Me et mes",
+  "score": 1,
   "marks": [
-   0.28,
-   1.14,
-   1.86
+   0.19,
+   1.03,
+   1.96
   ],
   "polished": true
  },
  "ne… a… na!": {
-  "file": "e354edb5-854d47.mp3",
+  "file": "e354edb5-5ee33e.mp3",
   "text": "ne… a… na !",
-  "sent": "[happily] /nə/ ! a ! /na/ !",
-  "dur": 2.34,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Non! Ah non",
-  "score": 0.8,
+  "sent": "[clearly] /nə/. a. /na/.",
+  "dur": 2.62,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ne, a, na",
+  "score": 1,
   "marks": [
-   0.3,
-   1.06,
-   1.62
+   0.26,
+   1.1,
+   2.06
   ],
   "polished": true
  },
  "ne… i… ni!": {
-  "file": "efe04d55-a70345.mp3",
+  "file": "efe04d55-da9b53.mp3",
   "text": "ne… i… ni !",
-  "sent": "[happily] /nə/ ! i ! /ni/ !",
-  "dur": 2.28,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Non, il, ni",
-  "score": 0.8,
+  "sent": "[clearly] /nə/. i. /ni/.",
+  "dur": 2.23,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ne, i, ni",
+  "score": 1,
   "marks": [
-   0.3,
-   0.92,
-   1.64
-  ],
-  "polished": true
- },
- "ne… o… no!": {
-  "file": "3b0e2995-0a12c8.mp3",
-  "text": "ne… o… no !",
-  "sent": "[happily] /nə/ ! o ! /no/ !",
-  "dur": 2.39,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Neuf. Oh non",
-  "score": 0.8,
-  "marks": [
-   0.3,
-   1.03,
-   1.78
-  ],
-  "polished": true
- },
- "ne… u… nu!": {
-  "file": "f3fe3185-3dab67.mp3",
-  "text": "ne… u… nu !",
-  "sent": "[happily] /nə/ ! u ! /ny/ !",
-  "dur": 2.38,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Non, euh, non",
-  "score": 0.8,
-  "marks": [
-   0.23,
-   0.94,
-   1.78
-  ],
-  "polished": true
- },
- "ne… ou… nou!": {
-  "file": "3f1562b9-21777b.mp3",
-  "text": "ne… ou… nou !",
-  "sent": "[happily] /nə/ ! ou ! /nu/ !",
-  "dur": 2.36,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Ne ou nous",
-  "score": 0.8,
-  "marks": [
-   0.28,
-   0.92,
-   1.64
-  ],
-  "polished": true
- },
- "pe… i… pi!": {
-  "file": "7ce7d941-7f0750.mp3",
-  "text": "pe… i… pi !",
-  "sent": "[happily] /pə/ ! i ! /pi/ !",
-  "dur": 2.37,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Pe, i, pi",
-  "score": 0.8,
-  "marks": [
-   0.12,
-   0.93,
+   0.19,
+   0.87,
    1.75
   ],
   "polished": true
  },
- "pe… o… po!": {
-  "file": "ffbb1441-4c5044.mp3",
-  "text": "pe… o… po !",
-  "sent": "[happily] /pə/ ! o ! /po/ !",
-  "dur": 2.05,
-  "cost": 11,
+ "ne… o… no!": {
+  "file": "3b0e2995-5dd0f3.mp3",
+  "text": "ne… o… no !",
+  "sent": "[clearly] /nə/. o. nos.",
+  "dur": 2.33,
+  "cost": 9,
   "sttCost": 1,
-  "stt": "Beuh ! Oh beuh",
+  "stt": "Ne, au, nos",
   "score": 1,
   "marks": [
-   0.12,
-   0.77,
-   1.46
+   0.21,
+   0.97,
+   1.85
+  ],
+  "polished": true
+ },
+ "ne… u… nu!": {
+  "file": "f3fe3185-1907db.mp3",
+  "text": "ne… u… nu !",
+  "sent": "[clearly] /nə/. u. /ny/.",
+  "dur": 2.63,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ne, u, nu",
+  "score": 1,
+  "marks": [
+   0.19,
+   1.11,
+   2.07
+  ],
+  "polished": true
+ },
+ "ne… ou… nou!": {
+  "file": "3f1562b9-eebcd0.mp3",
+  "text": "ne… ou… nou !",
+  "sent": "[clearly] /nə/. ou. /nu/.",
+  "dur": 2.71,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Ne, ou, nous",
+  "score": 1,
+  "marks": [
+   0.27,
+   1.11,
+   2.15
+  ],
+  "polished": true
+ },
+ "pe… i… pi!": {
+  "file": "7ce7d941-037b3b.mp3",
+  "text": "pe… i… pi !",
+  "sent": "[clearly] /pə/. i. /pi/.",
+  "dur": 2.53,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Pe, pi",
+  "score": 1,
+  "marks": [
+   0.17,
+   1.09,
+   1.97
+  ],
+  "polished": true
+ },
+ "pe… o… po!": {
+  "file": "ffbb1441-ed50c6.mp3",
+  "text": "pe… o… po !",
+  "sent": "[clearly] /pə/. o. pot.",
+  "dur": 2.08,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "P O pot",
+  "score": 1,
+  "marks": [
+   0.1,
+   0.72,
+   1.52
   ],
   "polished": true
  },
  "pe… u… pu!": {
-  "file": "f019a731-ce8a5e.mp3",
+  "file": "f019a731-ccb46b.mp3",
   "text": "pe… u… pu !",
-  "sent": "[happily] /pə/ ! u ! /py/ !",
+  "sent": "[clearly] /pə/. u. /py/.",
   "dur": 2.88,
-  "cost": 11,
+  "cost": 10,
   "sttCost": 1,
-  "stt": "Peu, une, deux, deux",
+  "stt": "[raclement de gorge] Pou, pou.",
   "score": 1,
   "marks": [
-   0.88,
-   1.52,
-   2.49
+   0.28,
+   1.2,
+   2.24
   ],
   "polished": true
  },
  "pe… é… pé!": {
-  "file": "ef9a2539-ad1142.mp3",
+  "file": "ef9a2539-689284.mp3",
   "text": "pe… é… pé !",
-  "sent": "[happily] /pə/ ! é ! /pe/ !",
-  "dur": 2.18,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Peu impayé",
-  "score": 0.8,
+  "sent": "[clearly] /pə/. é. /pe/.",
+  "dur": 2.5,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "P A P",
+  "score": 1,
   "marks": [
    0.12,
-   0.9,
-   1.54
+   0.98,
+   1.94
   ],
   "polished": true
  },
  "pe… ou… pou!": {
-  "file": "4b735869-ac1ed9.mp3",
+  "file": "4b735869-130a0d.mp3",
   "text": "pe… ou… pou !",
-  "sent": "[happily] /pə/ ! ou ! /pu/ !",
-  "dur": 2.21,
-  "cost": 11,
+  "sent": "[clearly] /pə/. ou. /pu/.",
+  "dur": 2.71,
+  "cost": 10,
   "sttCost": 1,
-  "stt": "Peuh ! Ouh ! Pouh !",
+  "stt": "[raclement de gorge] Ou, pou.",
   "score": 1,
   "marks": [
-   0.12,
-   0.77,
-   1.62
+   0.19,
+   1.03,
+   2.11
   ],
   "polished": true
  },
  "te… a… ta!": {
-  "file": "25898bb1-c6f86a.mp3",
+  "file": "25898bb1-e323f7.mp3",
   "text": "te… a… ta !",
-  "sent": "[happily] /tə/ ! a ! /ta/ !",
-  "dur": 2.5,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux, trois, trois",
+  "sent": "[clearly] /tə/. a. /ta/.",
+  "dur": 2.12,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "T-A. Ta",
   "score": 0.8,
   "marks": [
-   0.13,
-   1.06,
-   1.78
+   0.1,
+   0.6,
+   1.6
   ],
   "polished": true
  },
  "te… o… to!": {
-  "file": "4f9a6051-4bbc1c.mp3",
+  "file": "4f9a6051-35d496.mp3",
   "text": "te… o… to !",
-  "sent": "[happily] /tə/ ! o ! /to/ !",
-  "dur": 2.17,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux, oh, deux",
-  "score": 0.8,
+  "sent": "[clearly] /tə/. o. tôt.",
+  "dur": 2.15,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "Two, ou two",
+  "score": 1,
   "marks": [
-   0.14,
-   0.81,
-   1.62
+   0.17,
+   0.87,
+   1.71
   ],
   "polished": true
  },
  "te… u… tu!": {
-  "file": "4f7f5611-bc4576.mp3",
+  "file": "4f7f5611-d2620b.mp3",
   "text": "te… u… tu !",
-  "sent": "[happily] /tə/ ! u ! /ty/ !",
-  "dur": 2.29,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Te, eu, tu",
-  "score": 0.8,
+  "sent": "[clearly] /tə/. u. /ty/.",
+  "dur": 2.4,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "T, U, TU",
+  "score": 1,
   "marks": [
-   0.13,
-   0.93,
-   1.65
+   0.18,
+   0.96,
+   1.88
   ],
   "polished": true
  },
  "te… é… té!": {
-  "file": "71625e59-14a3d3.mp3",
+  "file": "71625e59-fd61dc.mp3",
   "text": "te… é… té !",
-  "sent": "[happily] /tə/ ! é ! /te/ !",
-  "dur": 2.36,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux, et thé",
-  "score": 0.8,
+  "sent": "[clearly] /tə/. é. /te/.",
+  "dur": 2.24,
+  "cost": 30,
+  "sttCost": 1,
+  "stt": "Two E T",
+  "score": 1,
   "marks": [
-   0.21,
-   1.08,
+   0.19,
+   0.72,
    1.72
   ],
   "polished": true
  },
  "te… ou… tou!": {
-  "file": "e075e589-2d2e68.mp3",
+  "file": "e075e589-2f0261.mp3",
   "text": "te… ou… tou !",
-  "sent": "[happily] /tə/ ! ou ! /tu/ !",
-  "dur": 2.16,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux, ouh, deux",
-  "score": 0.8,
+  "sent": "[clearly] /tə/. ou. /tu/.",
+  "dur": 2.4,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Te ou tou",
+  "score": 1,
   "marks": [
-   0.21,
-   0.8,
-   1.58
+   0.18,
+   0.88,
+   1.8
   ],
   "polished": true
  },
  "be… a… ba!": {
-  "file": "d36dbead-39ebd4.mp3",
+  "file": "d36dbead-84e622.mp3",
   "text": "be… a… ba !",
-  "sent": "[happily] /bə/ ! a ! /ba/ !",
-  "dur": 2.45,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Bouh ! Ah ! Bah",
-  "score": 0.8,
+  "sent": "[clearly] /bə/. a. /ba/.",
+  "dur": 2.48,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "B-A, ba",
+  "score": 1,
   "marks": [
-   0.2,
-   1.14,
-   1.77
+   0.26,
+   1.04,
+   1.96
   ],
   "polished": true
  },
  "be… u… bu!": {
-  "file": "fcbcb0dd-d6e277.mp3",
+  "file": "fcbcb0dd-0e6d3f.mp3",
   "text": "be… u… bu !",
-  "sent": "[happily] /bə/ ! u ! /by/ !",
-  "dur": 3.01,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Beuh, euh, du, du",
-  "score": 0.8,
+  "sent": "[clearly] /bə/. u. /by/.",
+  "dur": 2.48,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "B-U, bu",
+  "score": 1,
   "marks": [
-   0.92,
-   1.65,
-   2.62
+   0.2,
+   1.04,
+   2.02
   ],
   "polished": true
  },
  "be… i… bi!": {
-  "file": "751b8abd-37d7c7.mp3",
+  "file": "751b8abd-03f1f7.mp3",
   "text": "be… i… bi !",
-  "sent": "[happily] /bə/ ! i ! /bi/ !",
-  "dur": 2.32,
-  "cost": 11,
+  "sent": "[clearly] /bə/. i. /bi/.",
+  "dur": 2.59,
+  "cost": 10,
   "sttCost": 1,
-  "stt": "Beuh, i, bi",
+  "stt": "[raclement de gorge] B. I.",
   "score": 1,
   "marks": [
-   0.23,
-   0.96,
-   1.67
+   0.31,
+   0.99,
+   2.21
   ],
   "polished": true
  },
  "be… é… bé!": {
-  "file": "6bd3c339-4e9403.mp3",
+  "file": "6bd3c339-34fb47.mp3",
   "text": "be… é… bé !",
-  "sent": "[happily] /bə/ ! é ! /be/ !",
+  "sent": "[clearly] /bə/. é. /be/.",
   "dur": 2.46,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "V. E. B.",
-  "score": 0.8,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "B-É-B",
+  "score": 1,
   "marks": [
-   0.2,
-   0.94,
-   1.83
+   0.24,
+   1.1,
+   2.06
   ],
   "polished": true
  },
  "be… ou… bou!": {
-  "file": "5d783239-888c48.mp3",
+  "file": "5d783239-c890bc.mp3",
   "text": "be… ou… bou !",
-  "sent": "[happily] /bə/ ! ou ! /bu/ !",
-  "dur": 2.52,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Beuh ! Ouh ! Bouh !",
-  "score": 0.8,
+  "sent": "[clearly] /bə/. ou. /bu/.",
+  "dur": 2.63,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "B-O, bo",
+  "score": 1,
   "marks": [
-   0.2,
-   1.13,
-   1.76
+   0.19,
+   1.03,
+   2.03
   ],
   "polished": true
  },
  "de… a… da!": {
-  "file": "c1930a71-ae8fc2.mp3",
+  "file": "c1930a71-0086a3.mp3",
   "text": "de… a… da !",
-  "sent": "[happily] /də/ ! a ! /da/ !",
-  "dur": 2.24,
-  "cost": 22,
-  "sttCost": 2,
-  "stt": "Deux. Ah, deux",
+  "sent": "[clearly] /də/. a. /da/.",
+  "dur": 2.48,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "De, a, da",
   "score": 1,
   "marks": [
-   0.23,
+   0.2,
    1.04,
-   1.76
+   2
   ],
   "polished": true
  },
  "de… i… di!": {
-  "file": "1e2c1641-d6efdd.mp3",
+  "file": "1e2c1641-75b315.mp3",
   "text": "de… i… di !",
-  "sent": "[happily] /də/ ! i ! /di/ !",
-  "dur": 2.46,
-  "cost": 33,
-  "sttCost": 3,
+  "sent": "[clearly] /də/. i. /di/.",
+  "dur": 2.4,
+  "cost": 10,
+  "sttCost": 1,
   "stt": "De, i, di",
-  "score": 0.8,
+  "score": 1,
   "marks": [
-   0.28,
-   1.1,
-   1.87
+   0.26,
+   0.96,
+   1.88
   ],
   "polished": true
  },
  "de… é… dé!": {
-  "file": "0d5b8f59-b000d4.mp3",
+  "file": "0d5b8f59-479695.mp3",
   "text": "de… é… dé !",
-  "sent": "[happily] /də/ ! é ! /de/ !",
-  "dur": 2.41,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux et dés",
-  "score": 0.8,
+  "sent": "[clearly] /də/. é. /de/.",
+  "dur": 2.49,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "De et des",
+  "score": 1,
   "marks": [
-   0.28,
-   1.13,
-   1.86
+   0.21,
+   0.97,
+   1.98
   ],
   "polished": true
  },
  "de… o… do!": {
-  "file": "e7f37a11-5296a1.mp3",
+  "file": "e7f37a11-c29410.mp3",
   "text": "de… o… do !",
-  "sent": "[happily] /də/ ! o ! /do/ !",
-  "dur": 2.4,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "De, au, do",
-  "score": 0.8,
+  "sent": "[clearly] /də/. o. dos.",
+  "dur": 2.41,
+  "cost": 9,
+  "sttCost": 1,
+  "stt": "De, au, d'os",
+  "score": 1,
   "marks": [
-   0.28,
-   0.96,
-   1.85
+   0.21,
+   0.97,
+   1.77
   ],
   "polished": true
  },
  "de… ou… dou!": {
-  "file": "51746fc9-8a07db.mp3",
+  "file": "51746fc9-3f5f10.mp3",
   "text": "de… ou… dou !",
-  "sent": "[happily] /də/ ! ou ! /du/ !",
-  "dur": 2.29,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Deux ou doux",
-  "score": 0.8,
-  "marks": [
-   0.23,
-   0.93,
-   1.65
-  ],
-  "polished": true
- },
- "ze… i… zi!": {
-  "file": "5437c4fd-e6200c.mp3",
-  "text": "ze… i… zi !",
-  "sent": "[happily] /zː/ ! i ! /zi/ !",
-  "dur": 2.58,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Z-I-Z",
-  "score": 0.8,
-  "marks": [
-   0.25,
-   1.06,
-   1.86
-  ],
-  "polished": true
- },
- "ze… a… za!": {
-  "file": "b451542d-c6741e.mp3",
-  "text": "ze… a… za !",
-  "sent": "[happily] /zː/ ! a ! /za/ !",
-  "dur": 2.69,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Z, A, Z.",
-  "score": 0.8,
-  "marks": [
-   0.33,
-   1.25,
-   2.05
-  ],
-  "polished": true
- },
- "ze… u… zu!": {
-  "file": "cbacbded-c9542c.mp3",
-  "text": "ze… u… zu !",
-  "sent": "[happily] /zː/ ! u ! /zy/ !",
+  "sent": "[clearly] /də/. ou. /du/.",
   "dur": 2.55,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Z, Ü, ZÜ",
-  "score": 0.8,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "De ou du",
+  "score": 1,
   "marks": [
-   0.56,
-   1.19,
+   0.27,
+   0.95,
    1.99
   ],
   "polished": true
  },
+ "ze… i… zi!": {
+  "file": "5437c4fd-b67e32.mp3",
+  "text": "ze… i… zi !",
+  "sent": "[clearly] /zː/. i. /zi/.",
+  "dur": 2.29,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Z, I, Z",
+  "score": 1,
+  "marks": [
+   0.22,
+   0.69,
+   1.73
+  ],
+  "polished": true
+ },
+ "ze… a… za!": {
+  "file": "b451542d-5ca0ba.mp3",
+  "text": "ze… a… za !",
+  "sent": "[clearly] /zː/. a. /za/.",
+  "dur": 2.72,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "[raclement de gorge] Z, za",
+  "score": 1,
+  "marks": [
+   0.32,
+   1.12,
+   2.08
+  ],
+  "polished": true
+ },
+ "ze… u… zu!": {
+  "file": "cbacbded-35d617.mp3",
+  "text": "ze… u… zu !",
+  "sent": "[clearly] /zː/. u. /zy/.",
+  "dur": 2.48,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Z, Ü, Z.",
+  "score": 1,
+  "marks": [
+   0.2,
+   0.96,
+   1.92
+  ],
+  "polished": true
+ },
  "ze… é… zé!": {
-  "file": "f998a829-e92b16.mp3",
+  "file": "f998a829-93cdcb.mp3",
   "text": "ze… é… zé !",
-  "sent": "[happily] /zː/ ! é ! /ze/ !",
-  "dur": 2.81,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "E, Z",
-  "score": 0.8,
+  "sent": "[clearly] /zː/. é. /ze/.",
+  "dur": 2.14,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Z-é, zé",
+  "score": 1,
   "marks": [
-   0.44,
-   1.29,
-   2.09
-  ],
-  "polished": true
- },
- "ze… ou… zou!": {
-  "file": "eb57d359-a10b69.mp3",
-  "text": "ze… ou… zou !",
-  "sent": "[happily] /zː/ ! ou ! /zu/ !",
-  "dur": 2.46,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Z, U, Zu",
-  "score": 0.8,
-  "marks": [
-   0.36,
-   1.1,
-   1.9
-  ],
-  "polished": true
- },
- "que… o… co!": {
-  "file": "076f5ca8-c8344e.mp3",
-  "text": "que… o… co !",
-  "sent": "[happily] /kə/ ! o ! /ko/ !",
-  "dur": 2.22,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Que oh quoi?",
-  "score": 0.8,
-  "marks": [
-   0.15,
-   1.07,
+   0.24,
+   0.62,
    1.58
   ],
   "polished": true
  },
- "que… ou… cou!": {
-  "file": "d225638a-2bb965.mp3",
-  "text": "que… ou… cou !",
-  "sent": "[happily] /kə/ ! ou ! /ku/ !",
-  "dur": 2.29,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Que ? Ouh ! Cool",
-  "score": 0.8,
+ "ze… ou… zou!": {
+  "file": "eb57d359-668df8.mp3",
+  "text": "ze… ou… zou !",
+  "sent": "[clearly] /zː/. ou. /zu/.",
+  "dur": 2.63,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Z, ou, zou",
+  "score": 1,
   "marks": [
-   0.15,
-   0.85,
-   1.57
+   0.19,
+   0.95,
+   1.99
+  ],
+  "polished": true
+ },
+ "que… o… co!": {
+  "file": "076f5ca8-516524.mp3",
+  "text": "que… o… co !",
+  "sent": "[clearly] /kə/. o. /ko/.",
+  "dur": 2.32,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "K-O, KO",
+  "score": 1,
+  "marks": [
+   0.2,
+   0.88,
+   1.76
+  ],
+  "polished": true
+ },
+ "que… ou… cou!": {
+  "file": "d225638a-b5fedc.mp3",
+  "text": "que… ou… cou !",
+  "sent": "[clearly] /kə/. ou. /ku/.",
+  "dur": 2.4,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "Q, U, qu",
+  "score": 1,
+  "marks": [
+   0.18,
+   0.96,
+   1.84
   ],
   "polished": true
  },
  "gue… a… ga!": {
-  "file": "5cbbb9f6-4c9cbd.mp3",
+  "file": "5cbbb9f6-24d890.mp3",
   "text": "gue… a… ga !",
-  "sent": "[happily] /gə/ ! a ! /ga/ !",
-  "dur": 2.47,
-  "cost": 33,
-  "sttCost": 3,
-  "stt": "Gueuh ! Ah ! Ga !",
-  "score": 0.8,
+  "sent": "[clearly] /gə/. a. /ga/.",
+  "dur": 2.56,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "G A GA",
+  "score": 1,
   "marks": [
    0.2,
-   1.03,
-   1.79
+   1.04,
+   1.96
   ],
   "polished": true
  },
  "gue… ou… gou!": {
-  "file": "8066b4e4-af2aff.mp3",
+  "file": "8066b4e4-e3d1ab.mp3",
   "text": "gue… ou… gou !",
-  "sent": "[happily] /gə/ ! ou ! /gu/ !",
-  "dur": 2.32,
-  "cost": 22,
-  "sttCost": 2,
-  "stt": "Gueu, ou, gou",
+  "sent": "[clearly] /gə/. ou. /gu/.",
+  "dur": 2.58,
+  "cost": 10,
+  "sttCost": 1,
+  "stt": "G, ou, goût",
   "score": 1,
   "marks": [
-   0.23,
-   1.09,
-   1.72
+   0.22,
+   1.06,
+   1.98
   ],
   "polished": true
  },
  "gue… é… gué!": {
-  "file": "f986f80f-f2b008.mp3",
+  "file": "f986f80f-b48346.mp3",
   "text": "gue… é… gué !",
-  "sent": "[happily] /gə/ ! é ! /ge/ !",
-  "dur": 2.56,
-  "cost": 33,
-  "sttCost": 3,
+  "sent": "[clearly] /gə/. é. /ge/.",
+  "dur": 2.72,
+  "cost": 10,
+  "sttCost": 1,
   "stt": "Gue, é, gué",
-  "score": 0.8,
+  "score": 1,
   "marks": [
-   0.3,
+   0.2,
    1.12,
-   1.87
+   2.16
   ],
   "polished": true
  },

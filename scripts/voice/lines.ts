@@ -280,34 +280,36 @@ function addSay(text: string, say: string, marks?: number[], tag?: string): void
  */
 const VOWEL_ALONE: Record<string, string> = { a: 'a', i: 'i', o: 'o', ɔ: 'o', y: 'u', u: 'ou', e: 'é', ɛ: 'è', ø: 'euh', œ: 'euh', ə: 'euh' };
 /**
- * « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest. `bang`: the
- * sounds of a blend or of a word said one by one (« /ʃː/ ! o ! /ʃo/ ! »): with dots the voice let the
- * middle and last ones fade (« Écoute : /mə/. u. /ʁː/. », the r 20 dB under the m).
- * With a vowel alone, the tone is [happily]: under [calmly] the voice said the sounds softly, the vowel
- * near a whisper (« [calmly] /kə/. a. /ka/ ! »: the a 8 dB under the « ka »; [happily]: 3 dB).
+ * « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest. `spelled`: the
+ * sounds of a blend or of a word said one by one (« /ʃː/. o. /ʃo/. », « Écoute : /mə/. u. /ʁː/. »).
+ * Those, and syllables with a vowel alone, get [clearly], the tone the owner chose by ear (variants of
+ * 2026-12-08): [happily] with « ! » between the sounds was too excited for children, [calmly] said the
+ * vowel near a whisper. The syllable that ends a blend, in o, is a French word when there is one
+ * (O_WORD: « /ʃo/ » and « /so/ » had an English accent there, « chaud » and « seau » do not).
  */
-function sylSay(ipas: string[], head: string, tail: string, word?: string, bang = false): { say: string; marks: number[] } {
+const O_WORD: Record<string, string> = { fo: 'faux', ʃo: 'chaud', vo: 'veau', so: 'seau', lo: "l'eau", ʁo: 'rot', mo: 'mot', no: 'nos', po: 'pot', to: 'tôt', bo: 'beau', do: 'dos' };
+function sylSay(ipas: string[], head: string, tail: string, word?: string, spelled = false): { say: string; marks: number[] } {
   let say = head;
   let marks: number[] = [];
-  const sep = bang ? ' ! ' : '. ';
-  for (const x of ipas) {
-    if (VOWEL_ALONE[x]) {
+  ipas.forEach((x, k) => {
+    const alone = VOWEL_ALONE[x] ?? (spelled && k === ipas.length - 1 ? O_WORD[x] : undefined);
+    if (alone) {
       marks.push(say.length);
-      say += `${VOWEL_ALONE[x]}${sep}`;
-      continue;
+      say += `${alone}. `;
+      return;
     }
     marks.push(say.length + 1); // the first sound, after the slash
-    say += `/${x}/${sep}`;
-  }
+    say += `/${x}/. `;
+  });
   say = (say + tail).trim();
   if (word) marks.push(say.lastIndexOf(word));
-  if (say.startsWith('/') && (bang || ipas.some((x) => VOWEL_ALONE[x]))) {
-    say = `${HAPPY}${say}`;
-    marks = marks.map((m) => m + HAPPY.length);
+  if (spelled || (say.startsWith('/') && ipas.some((x) => VOWEL_ALONE[x]))) {
+    const tone = '[clearly] ';
+    say = `${tone}${say}`;
+    marks = marks.map((m) => m + tone.length);
   }
   return { say, marks };
 }
-const HAPPY = '[happily] ';
 const sound = (it: Item) => `/${soundIpa(it.text)}/`;
 const wordIpa = (it: Item) => `/${ipa(it.text, it.mute ?? [])}/`;
 const sylIpa = (p: string) => `/${soundIpa(p)}/`;
