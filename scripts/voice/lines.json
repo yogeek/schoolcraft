@@ -4268,7 +4268,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/f/",
+   "a",
+   "/fa/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: fi!",
@@ -4298,7 +4304,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/f/",
+   "i",
+   "/fi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: fo!",
@@ -4328,7 +4340,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/f/",
+   "o",
+   "/fo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: fu!",
@@ -4358,7 +4376,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/f/",
+   "u",
+   "/fy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: fé!",
@@ -4388,7 +4412,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/f/",
+   "é",
+   "/fe/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: fou!",
@@ -4418,7 +4448,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/f/",
+   "ou",
+   "/fu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: cha!",
@@ -4448,7 +4484,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "a",
+   "/ʃa/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: chi!",
@@ -4478,7 +4520,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "i",
+   "/ʃi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: cho!",
@@ -4508,7 +4556,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "o",
+   "/ʃo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: chu!",
@@ -4538,7 +4592,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "u",
+   "/ʃy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ché!",
@@ -4568,7 +4628,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "é",
+   "/ʃe/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: chou!",
@@ -4598,7 +4664,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "ou",
+   "/ʃu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: va!",
@@ -4628,7 +4700,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/v/",
+   "a",
+   "/va/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: vi!",
@@ -4658,7 +4736,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/v/",
+   "i",
+   "/vi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: vo!",
@@ -4688,7 +4772,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/v/",
+   "o",
+   "/vo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: vu!",
@@ -4718,7 +4808,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/v/",
+   "u",
+   "/vy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: vé!",
@@ -4748,7 +4844,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/v/",
+   "é",
+   "/ve/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: vou!",
@@ -4778,7 +4880,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/v/",
+   "ou",
+   "/vu/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: fe, comme: fusée!",
@@ -5183,7 +5291,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʒ/",
+   "a",
+   "/ʒa/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ji!",
@@ -5213,7 +5327,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʒ/",
+   "i",
+   "/ʒi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: jo!",
@@ -5243,7 +5363,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʒ/",
+   "o",
+   "/ʒo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ju!",
@@ -5273,7 +5399,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʒ/",
+   "u",
+   "/ʒy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: jé!",
@@ -5303,7 +5435,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʒ/",
+   "é",
+   "/ʒe/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: jou!",
@@ -5333,7 +5471,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/ʒ/",
+   "ou",
+   "/ʒu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: sa!",
@@ -5363,7 +5507,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/s/",
+   "a",
+   "/sa/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: si!",
@@ -5393,7 +5543,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/s/",
+   "i",
+   "/si/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: so!",
@@ -5423,7 +5579,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/s/",
+   "o",
+   "/so/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: su!",
@@ -5453,7 +5615,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/s/",
+   "u",
+   "/sy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: sé!",
@@ -5483,7 +5651,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/s/",
+   "é",
+   "/se/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: sou!",
@@ -5513,7 +5687,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/s/",
+   "ou",
+   "/su/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: la!",
@@ -5543,7 +5723,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/l/",
+   "a",
+   "/la/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: li!",
@@ -5573,7 +5759,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/l/",
+   "i",
+   "/li/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: lo!",
@@ -5603,7 +5795,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/l/",
+   "o",
+   "/lo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: lu!",
@@ -5633,7 +5831,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/l/",
+   "u",
+   "/ly/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: lé!",
@@ -5663,7 +5867,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/l/",
+   "é",
+   "/le/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: lou!",
@@ -5693,7 +5903,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/l/",
+   "ou",
+   "/lu/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: je, comme: judo!",
@@ -5738,7 +5954,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "a",
+   "/ʁa/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ri!",
@@ -5768,7 +5990,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "i",
+   "/ʁi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ro!",
@@ -5798,7 +6026,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "o",
+   "/ʁo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ru!",
@@ -5828,7 +6062,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "u",
+   "/ʁy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ré!",
@@ -5858,7 +6098,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "é",
+   "/ʁe/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: rou!",
@@ -5888,7 +6134,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "ou",
+   "/ʁu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ma!",
@@ -5918,7 +6170,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/m/",
+   "a",
+   "/ma/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: mi!",
@@ -5948,7 +6206,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/m/",
+   "i",
+   "/mi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: mo!",
@@ -5978,7 +6242,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/m/",
+   "o",
+   "/mo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: mu!",
@@ -6008,7 +6278,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/m/",
+   "u",
+   "/my/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: mé!",
@@ -6038,7 +6314,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/m/",
+   "é",
+   "/me/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: mou!",
@@ -6068,7 +6350,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/m/",
+   "ou",
+   "/mu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: na!",
@@ -6098,7 +6386,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/n/",
+   "a",
+   "/na/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ni!",
@@ -6128,7 +6422,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/n/",
+   "i",
+   "/ni/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: no!",
@@ -6158,7 +6458,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/n/",
+   "o",
+   "/no/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: nu!",
@@ -6188,7 +6494,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/n/",
+   "u",
+   "/ny/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: né!",
@@ -6218,7 +6530,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/n/",
+   "é",
+   "/ne/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: nou!",
@@ -6248,7 +6566,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/n/",
+   "ou",
+   "/nu/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: re, comme: robot!",
@@ -8180,7 +8504,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/p/",
+   "a",
+   "/pa/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: pi!",
@@ -8205,7 +8535,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/p/",
+   "i",
+   "/pi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: po!",
@@ -8230,7 +8566,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/p/",
+   "o",
+   "/po/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: pu!",
@@ -8255,7 +8597,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/p/",
+   "u",
+   "/py/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: pé!",
@@ -8280,7 +8628,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/p/",
+   "é",
+   "/pe/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: pou!",
@@ -8310,7 +8664,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/p/",
+   "ou",
+   "/pu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ta!",
@@ -8335,7 +8695,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/t/",
+   "a",
+   "/ta/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ti!",
@@ -8360,7 +8726,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/t/",
+   "i",
+   "/ti/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: to!",
@@ -8385,7 +8757,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/t/",
+   "o",
+   "/to/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: tu!",
@@ -8410,7 +8788,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/t/",
+   "u",
+   "/ty/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: té!",
@@ -8435,7 +8819,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/t/",
+   "é",
+   "/te/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: tou!",
@@ -8465,7 +8855,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/t/",
+   "ou",
+   "/tu/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: pe, comme: pomme!",
@@ -8755,7 +9151,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/b/",
+   "a",
+   "/ba/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: bi!",
@@ -8780,7 +9182,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/b/",
+   "i",
+   "/bi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: bo!",
@@ -8805,7 +9213,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/b/",
+   "o",
+   "/bo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: bu!",
@@ -8830,7 +9244,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/b/",
+   "u",
+   "/by/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: bé!",
@@ -8855,7 +9275,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/b/",
+   "é",
+   "/be/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: bou!",
@@ -8885,7 +9311,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/b/",
+   "ou",
+   "/bu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: oua!",
@@ -9607,7 +10039,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/d/",
+   "a",
+   "/da/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: di!",
@@ -9632,7 +10070,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/d/",
+   "i",
+   "/di/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: do!",
@@ -9657,7 +10101,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/d/",
+   "o",
+   "/do/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: du!",
@@ -9682,7 +10132,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/d/",
+   "u",
+   "/dy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: dé!",
@@ -9707,7 +10163,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/d/",
+   "é",
+   "/de/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: dou!",
@@ -9737,7 +10199,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/d/",
+   "ou",
+   "/du/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: za!",
@@ -9767,7 +10235,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/z/",
+   "a",
+   "/za/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: zi!",
@@ -9797,7 +10271,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/z/",
+   "i",
+   "/zi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: zo!",
@@ -9827,7 +10307,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/z/",
+   "o",
+   "/zo/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: zu!",
@@ -9857,7 +10343,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/z/",
+   "u",
+   "/zy/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: zé!",
@@ -9887,7 +10379,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/z/",
+   "é",
+   "/ze/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: zou!",
@@ -9917,7 +10415,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/z/",
+   "ou",
+   "/zu/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: de, comme: dé!",
@@ -10858,7 +11362,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/k/",
+   "a",
+   "/ka/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: ka!",
@@ -10888,7 +11398,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/k/",
+   "a",
+   "/ka/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: co!",
@@ -10918,7 +11434,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/k/",
+   "o",
+   "/ko/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: cou!",
@@ -10948,7 +11470,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/k/",
+   "ou",
+   "/ku/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: qui!",
@@ -10978,7 +11506,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/k/",
+   "i",
+   "/ki/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: que, comme: cadeau!",
@@ -11023,7 +11557,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/g/",
+   "a",
+   "/ga/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: go!",
@@ -11053,7 +11593,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/g/",
+   "o",
+   "/go/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: gou!",
@@ -11083,7 +11629,13 @@
    16,
    20,
    25
-  ]
+  ],
+  "units": [
+   "/g/",
+   "ou",
+   "/gu/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: gui!",
@@ -11113,7 +11665,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/g/",
+   "i",
+   "/gi/"
+  ],
+  "head": ""
  },
  {
   "key": "touche le bloc qui fait le son: gué!",
@@ -11143,7 +11701,13 @@
    16,
    20,
    24
-  ]
+  ],
+  "units": [
+   "/g/",
+   "é",
+   "/ge/"
+  ],
+  "head": ""
  },
  {
   "key": "voici le son: gue, comme: gâteau!",
@@ -16368,7 +16932,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "a"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: re… a.",
@@ -16377,7 +16946,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "a"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: le… ou.",
@@ -16386,7 +16960,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/l/",
+   "ou"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: le… i.",
@@ -16395,7 +16974,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/l/",
+   "i"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: re… i.",
@@ -16404,7 +16988,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "i"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: ne… é.",
@@ -16413,7 +17002,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/n/",
+   "é"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: fe… é.",
@@ -16422,7 +17016,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/f/",
+   "é"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "la fée!",
@@ -16435,7 +17034,12 @@
   "marks": [
    25,
    30
-  ]
+  ],
+  "units": [
+   "/m/",
+   "/ɛ̃/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "la main!",
@@ -16448,7 +17052,12 @@
   "marks": [
    25,
    30
-  ]
+  ],
+  "units": [
+   "/f/",
+   "/ø/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: le… u… ne.",
@@ -16458,7 +17067,13 @@
    25,
    29,
    33
-  ]
+  ],
+  "units": [
+   "/l/",
+   "u",
+   "/n/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "la lune!",
@@ -16472,7 +17087,13 @@
    25,
    29,
    33
-  ]
+  ],
+  "units": [
+   "/v/",
+   "a",
+   "/ʃ/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "la vache!",
@@ -16486,7 +17107,13 @@
    25,
    29,
    33
-  ]
+  ],
+  "units": [
+   "/f/",
+   "i",
+   "/l/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: me… u… re.",
@@ -16496,7 +17123,13 @@
    25,
    29,
    33
-  ]
+  ],
+  "units": [
+   "/m/",
+   "u",
+   "/ʁ/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: se… è… le.",
@@ -16506,7 +17139,13 @@
    25,
    29,
    33
-  ]
+  ],
+  "units": [
+   "/s/",
+   "è",
+   "/l/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "le sel!",
@@ -16519,7 +17158,12 @@
   "marks": [
    24,
    28
-  ]
+  ],
+  "units": [
+   "o",
+   "/s/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "l'os!",
@@ -16533,7 +17177,13 @@
    25,
    29,
    34
-  ]
+  ],
+  "units": [
+   "/m/",
+   "ou",
+   "/ʃ/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: ou… re… se.",
@@ -16543,7 +17193,13 @@
    24,
    29,
    34
-  ]
+  ],
+  "units": [
+   "ou",
+   "/ʁ/",
+   "/s/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "l'ours!",
@@ -16556,7 +17212,12 @@
   "marks": [
    25,
    29
-  ]
+  ],
+  "units": [
+   "/n/",
+   "i"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "écoute: le… a… me… a.",
@@ -16567,7 +17228,14 @@
    29,
    33,
    37
-  ]
+  ],
+  "units": [
+   "/l/",
+   "a",
+   "/m/",
+   "a"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: lama!",
@@ -16582,7 +17250,14 @@
    29,
    33,
    37
-  ]
+  ],
+  "units": [
+   "/s/",
+   "o",
+   "/f/",
+   "a"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: sofa!",
@@ -16597,7 +17272,14 @@
    29,
    34,
    38
-  ]
+  ],
+  "units": [
+   "/s/",
+   "ou",
+   "/ʁ/",
+   "i"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: souris!",
@@ -16612,7 +17294,14 @@
    29,
    33,
    37
-  ]
+  ],
+  "units": [
+   "/v/",
+   "é",
+   "/l/",
+   "o"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: vélo!",
@@ -16627,7 +17316,14 @@
    29,
    33,
    37
-  ]
+  ],
+  "units": [
+   "/ʃ/",
+   "a",
+   "/m/",
+   "o"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: chameau!",
@@ -16642,7 +17338,14 @@
    29,
    33,
    38
-  ]
+  ],
+  "units": [
+   "/m/",
+   "è",
+   "/z/",
+   "/ɔ̃/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: maison!",
@@ -16657,7 +17360,14 @@
    29,
    33,
    38
-  ]
+  ],
+  "units": [
+   "/ʁ/",
+   "è",
+   "/z/",
+   "/ɛ̃/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: raisin!",
@@ -16672,7 +17382,14 @@
    29,
    33,
    37
-  ]
+  ],
+  "units": [
+   "/f/",
+   "u",
+   "/z/",
+   "é"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: fusée!",
@@ -16687,7 +17404,14 @@
    28,
    32,
    36
-  ]
+  ],
+  "units": [
+   "o",
+   "/m/",
+   "a",
+   "/ʁ/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: homard!",
@@ -16702,7 +17426,14 @@
    29,
    32,
    36
-  ]
+  ],
+  "units": [
+   "/n/",
+   "u",
+   "a",
+   "/ʒ/"
+  ],
+  "head": "Écoute :"
  },
  {
   "key": "ça fait: nuage!",

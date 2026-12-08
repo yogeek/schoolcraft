@@ -4,6 +4,7 @@
 //
 //   ELEVENLABS_API_KEY=… node scripts/voice/generate.mjs [--limit N] [--max-credits N] [--budget N]
 //     [--redo key…] [--redo-match <regex>] [--redo-file <file: one sentence per line>] [--redo-nasals] [--redo-pauses]
+//     [--redo-stale] [--redo-unit <piece…>] [--only] [--dry-run]
 //
 // Clips already recorded are kept (scripts/voice/clips.json), so the script can be stopped and run
 // again. Only the fixed text of the game is sent, never anything about the child.
@@ -81,11 +82,15 @@ function syllablesPrompt(t) {
  * text; joy for praise; a final dot on a lone word helps short clips.
  */
 function prompt(line, plainText = false) {
+  if (line.units) return assembledSent(line);
   let t = SAY_AS[line.key] ?? (plainText ? null : line.say) ?? syllablesPrompt(line.text);
   if (!/[.!?…:]$/.test(t)) t += '.';
   if (line.tag === 'praise' && !line.say) t = `[happily] ${t}`;
   return t;
 }
+// speech-to-text writes a noise between brackets (« [raclement de gorge] », « [tousse] »), but also a sound
+// it could not spell (« [sss] », « [k] », « [sɔ] »): that is no noise
+const isNoise = (stt) => [...stt.matchAll(/\[([^\]]*)\]/g)].some(([, x]) => x.length >= 4 && !/^(.)\1*$/.test(x));
 /** the voice sometimes reads the IPA slashes aloud (« slash mo slash ») */
 const saidSlash = (stt) => /slash|barre|\//i.test(stt);
 
@@ -354,7 +359,7 @@ async function record(line) {
     const nasalMiss = !!check && ipa && hasIpaNasal(sent) && !sameNasals(sent, check.text);
     if (nasalMiss) score = Math.min(score, 0.6);
     // a throat cleared, a cough or a breath before the sounds ([clearly] did it 5 times in 6)
-    if (check && /\[[^\]]*\]/.test(check.text)) score = Math.min(score, 0.6);
+    if (check && isNoise(check.text)) score = Math.min(score, 0.6);
     if (dur > 1.2 + Math.max(line.text.length, sent.length - 10) * 0.12) score = Math.min(score, 0.5); // a voice that rambles or loops
     // syllables run together (« chameau » for « cha… meau »): another try
     if (runTogether) {
@@ -383,6 +388,172 @@ async function record(line) {
   writeFileSync(OUT + file, best.mp3);
   clips[line.key] = { file, text: line.text, sent: best.sent, dur: Math.round(best.dur * 100) / 100, cost: best.cost, sttCost: best.sttCost, stt: best.stt, score: Math.round(best.score * 100) / 100, ...(best.marks ? { marks: best.marks } : {}), polished: true };
   return clips[line.key];
+}
+
+// ---------------------------------------------------------------- sounds assembled from pieces
+// The sounds of a blend (« fe… ou… fou ! ») and of a word said sound by sound (« Écoute : me… u…
+// re. ») are not recorded in one go: the voice doubled the first sound (« f… f… ou… fou »), hesitated
+// (« d… de… a… da ») or changed a vowel (« mu » said « meu »). Each piece (a sound, a vowel, a
+// syllable, « Écoute : ») is recorded once, inside « Le son : … . » (alone, a piece was read as
+// English or as a letter name), cut out at its timing, and the clips are put together from the pieces
+// with the same pause between them; the owner preferred these by ear on 2026-12-08 (reports/assemble).
+// lines.ts gives such a line its `units` (and `head`); scripts/voice/units.json lists the pieces
+// (scripts/voice/units/). say-as.json can respell a piece: "unit:/my/": "mu" (or "[calmly] rrr" for
+// another tone); --redo-unit <piece…> records pieces again (« --redo-unit /ʁ/ »), and every clip made
+// with them is put together again, which costs nothing.
+const UNITS_DIR = `${ROOT}scripts/voice/units/`;
+const UNITS_META = `${ROOT}scripts/voice/units.json`;
+mkdirSync(UNITS_DIR, { recursive: true });
+const units = existsSync(UNITS_META) ? JSON.parse(readFileSync(UNITS_META, 'utf8')) : {};
+const REDO_UNITS = new Set(args.includes('--redo-unit') ? args.slice(args.indexOf('--redo-unit') + 1).filter((a) => !a.startsWith('--')) : []);
+const RATE = 24000;
+const GAP_S = 0.4; // between two pieces
+const HEAD_GAP_S = 0.25; // after « Écoute : »
+const unitsOf = (line) => [...(line.head ? [`head:${line.head}`] : []), ...line.units];
+/** what is sent for a piece, and where the piece starts in it (the « a » of « Écoute : a. » for a head) */
+function unitCarrier(u) {
+  if (u.startsWith('head:')) {
+    const text = `[articulating] ${u.slice(5)} a.`;
+    return { text, at: text.length - 2 };
+  }
+  const m = (SAY_AS[`unit:${u}`] ?? u).match(/^(\[[a-z]+\] )?(.*)$/);
+  const text = `${m[1] ?? '[articulating] '}Le son : ${m[2]}.`;
+  return { text, at: text.length - 1 - m[2].length };
+}
+const pcmOf = (buf) => new Int16Array(Uint8Array.from(buf).buffer);
+const db = (s, a, b) => {
+  let e = 0;
+  for (let i = a; i < b; i++) e += s[i] * s[i];
+  return 10 * Math.log10(e / Math.max(1, b - a) / 1073741824 + 1e-12);
+};
+const WIN = 240; // 10 ms
+/** the timed start of a piece comes late: it starts after the quiet that follows « Le son : » (0.5 s back at most) */
+function cutStart(s, at) {
+  const t = Math.round(at * RATE) + 1200;
+  let quiet = 0;
+  for (let b = t; b > t - 12000 && b - WIN > 0; b -= WIN) {
+    if (db(s, b - WIN, b) < -42) {
+      if (++quiet >= 4) return b + (quiet - 1) * WIN;
+    } else quiet = 0;
+  }
+  return Math.max(0, Math.round((at - 0.08) * RATE));
+}
+/** from the first loud 10 ms to the first quiet 120 ms after it (a take sometimes says more after a pause), at a common peak */
+function cleanPiece(s, head = false) {
+  let a = 0;
+  while (a + WIN < s.length && db(s, a, a + WIN) < -45) a += WIN;
+  let b = a;
+  if (head) {
+    b = s.length;
+    while (b - WIN > a && db(s, b - WIN, b) < -45) b -= WIN;
+  } else {
+    let quiet = 0;
+    for (; b + WIN <= s.length; b += WIN) {
+      if (db(s, b, b + WIN) < -45) {
+        if (++quiet >= 12) {
+          b -= (quiet - 1) * WIN;
+          break;
+        }
+      } else quiet = 0;
+    }
+  }
+  const out = s.slice(Math.max(0, a - WIN), Math.min(s.length, b + 2 * WIN));
+  let peak = 1;
+  for (const v of out) peak = Math.max(peak, Math.abs(v));
+  const k = Math.min(4, (0.7 * 32767) / peak);
+  return Int16Array.from(out, (v) => Math.round(v * k));
+}
+const ffmpeg = (a, input) => {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', ...a], { input, maxBuffer: 64 << 20 });
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
+  return r.stdout;
+};
+const pieceMp3 = (s) => ffmpeg(['-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-c:a', 'libmp3lame', '-b:a', '96k', '-f', 'mp3', 'pipe:1'], Buffer.from(s.buffer, s.byteOffset, s.byteLength));
+const unitPcm = (u) => pcmOf(ffmpeg(['-i', UNITS_DIR + units[u].file, '-f', 's16le', '-ar', String(RATE), '-ac', '1', 'pipe:1']));
+const unitReady = (u) => !!units[u] && existsSync(UNITS_DIR + units[u].file);
+
+async function recordUnit(u) {
+  const { text, at } = unitCarrier(u);
+  let best = null;
+  let cost = 0;
+  let sttCost = 0;
+  for (let attempt = 0; attempt < 3 && !(best?.score >= 0.8); attempt++) {
+    const res = await api(`/v1/text-to-speech/${VOICE}/with-timestamps?output_format=pcm_24000`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, model_id: MODEL, language_code: 'fr' }),
+    });
+    const c = Number(res.headers.get('character-cost') ?? 0);
+    cost += c;
+    spent += c;
+    const j = await res.json();
+    const s = pcmOf(Buffer.from(j.audio_base64, 'base64'));
+    const start = cutStart(s, j.alignment?.character_start_times_seconds?.[at] ?? 0);
+    const piece = u.startsWith('head:') ? cleanPiece(s.subarray(0, start), true) : cleanPiece(s.subarray(start));
+    // the whole take is checked: a piece this short is rarely transcribed right
+    const check = await transcribe(toMp3(Buffer.from(s.buffer)));
+    sttCost += check.cost;
+    spent += check.cost;
+    let score = saidSlash(check.text) ? 0 : 1;
+    if (isNoise(check.text)) score = Math.min(score, 0.6); // a noise
+    if (hasIpaNasal(text) && !sameNasals(text, check.text)) score = Math.min(score, 0.6);
+    console.log(`    pièce « ${text} » → « ${check.text} » (${score})`);
+    if (!best || score > best.score) best = { piece, score, stt: check.text };
+  }
+  const mp3 = pieceMp3(best.piece);
+  const file = `${fnv(u)}-${createHash('sha1').update(mp3).digest('hex').slice(0, 6)}.mp3`;
+  const old = units[u]?.file;
+  if (old && old !== file && existsSync(UNITS_DIR + old)) unlinkSync(UNITS_DIR + old);
+  writeFileSync(UNITS_DIR + file, mp3);
+  units[u] = { file, sent: text, stt: best.stt, score: best.score, cost, sttCost };
+  writeFileSync(UNITS_META, JSON.stringify(units, null, 1) + '\n');
+}
+
+/** what an assembled clip is made of: a piece recorded again makes the clip stale (--redo-stale is not needed) */
+const assembledSent = (line) => `assemblé : ${unitsOf(line).map((u) => `${u}@${units[u]?.file.slice(9, 15) ?? '?'}`).join(' ')}`;
+
+function assemble(line) {
+  const parts = [];
+  const marks = [];
+  let len = 0;
+  const push = (s) => {
+    parts.push(s);
+    len += s.length;
+  };
+  if (line.head) {
+    push(unitPcm(`head:${line.head}`));
+    push(new Int16Array(Math.round(HEAD_GAP_S * RATE)));
+  }
+  line.units.forEach((u, k) => {
+    if (k) push(new Int16Array(Math.round(GAP_S * RATE)));
+    marks.push(Math.round((len / RATE) * 100) / 100);
+    push(unitPcm(u));
+  });
+  const all = new Int16Array(len);
+  let o = 0;
+  for (const p of parts) {
+    all.set(p, o);
+    o += p.length;
+  }
+  // the level brought in the others' range, a fade at the end (polish.mjs; the start never moves)
+  const mp3 = toMp3(polish(Buffer.from(all.buffer)).pcm);
+  const file = `${fnv(line.key)}-${createHash('sha1').update(mp3).digest('hex').slice(0, 6)}.mp3`;
+  const old = clips[line.key]?.file;
+  if (old && old !== file && existsSync(OUT + old)) unlinkSync(OUT + old);
+  writeFileSync(OUT + file, mp3);
+  clips[line.key] = { file, text: line.text, sent: assembledSent(line), dur: Math.round((len / RATE) * 100) / 100, cost: 0, sttCost: 0, score: 1, marks, polished: true };
+  return clips[line.key];
+}
+
+// the pieces missing (or asked again), before the clips that need them
+{
+  const need = [...new Set(lines.filter((l) => l.units).flatMap(unitsOf))].filter((u) => !unitReady(u) || REDO_UNITS.has(u));
+  if (need.length) console.log(`${need.length} pièces à enregistrer : ${need.join('  ')}`);
+  if (!args.includes('--dry-run'))
+    for (const u of need) {
+      if (spentBefore + spent > MAX_CREDITS || spent > BUDGET) break;
+      await recordUnit(u);
+    }
 }
 
 function saveAll() {
@@ -445,11 +616,11 @@ function staleToRedo(l) {
 
 // --only: just the sentences asked for (--redo…), not the missing ones
 const ONLY = args.includes('--only');
-const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (REDO_PAUSES && pauseToRedo(l)) || (REDO_STALE && staleToRedo(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
+const todo = lines.filter((l) => REDO.has(l.key) || REDO_MATCH?.test(l.text) || (REDO_NASALS && nasalToRedo(l)) || (REDO_PAUSES && pauseToRedo(l)) || (REDO_STALE && staleToRedo(l)) || (l.units && clips[l.key]?.sent !== prompt(l)) || (!ONLY && (!clips[l.key] || !existsSync(OUT + clips[l.key].file)))).slice(0, LIMIT);
 console.log(`${todo.length} phrases à enregistrer (déjà : ${Object.keys(clips).length}, crédits déjà dépensés : ${spentBefore})`);
 if (args.includes('--dry-run')) {
   for (const l of todo) console.log(`  ${l.text}  →  ${prompt(l)}${l.marks ? `  [${l.marks}]` : ''}`);
-  console.log(`${todo.reduce((n, l) => n + prompt(l).length, 0)} caractères`);
+  console.log(`${todo.reduce((n, l) => n + (l.units ? 0 : prompt(l).length), 0)} caractères (les phrases assemblées ne coûtent rien)`);
   process.exit(0);
 }
 let done = 0;
@@ -463,7 +634,7 @@ const worker = async () => {
     }
     const line = todo.shift();
     try {
-      const c = await record(line);
+      const c = line.units ? assemble(line) : await record(line);
       done++;
       if (c.score < 0.8) console.log(`  à vérifier (${c.score}) : « ${line.text} » → « ${c.stt} »`);
       if (done % 25 === 0) {

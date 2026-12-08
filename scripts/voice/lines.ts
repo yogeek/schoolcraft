@@ -44,7 +44,7 @@ import { BLOCK_NAMES, CHEST_NAMES } from '../../src/pixel.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)); // a Windows path too (pathname gives /D:/…)
-const lines = new Map<string, { text: string; tag?: string; say?: string; marks?: number[] }>();
+const lines = new Map<string, { text: string; tag?: string; say?: string; marks?: number[]; units?: string[]; head?: string }>();
 /** add every sentence of a text */
 function add(text: string, tag?: string): void {
   for (const s of sentences(text)) {
@@ -265,14 +265,14 @@ for (const n of range(1, 9)) {
 // start, so the screen lights them as they are said (games/reading.ts: sayWord(), the clap).
 const LEAD = '[calmly] ';
 /** one sentence, with what the voice is sent */
-function addSay(text: string, say: string, marks?: number[], tag?: string): void {
+function addSay(text: string, say: string, marks?: number[], tag?: string, units?: { units: string[]; head: string }): void {
   // a text that starts with a slash made the voice say « slash »: a tone tag before it does not
   if (say.startsWith('/')) {
     say = `${LEAD}${say}`;
     marks = marks?.map((m) => m + LEAD.length);
   }
   const key = voiceKey(text);
-  if (!lines.has(key)) lines.set(key, { text, tag, say, ...(marks ? { marks } : {}) });
+  if (!lines.has(key)) lines.set(key, { text, tag, say, ...(marks ? { marks } : {}), ...(units ?? {}) });
 }
 /**
  * An oral vowel said alone, spelled: between slashes the voice whispered or sighed it (« Écoute : /mː/.
@@ -287,9 +287,10 @@ const VOWEL_ALONE: Record<string, string> = { a: 'a', i: 'i', o: 'o', ɔ: 'o', y
  * (variants of 2026-12-08): [happily] with « ! » between the sounds was too excited for children,
  * [calmly] said the vowel near a whisper, [clearly] cleared its throat first (5 tries in 6).
  */
-function sylSay(ipas: string[], head: string, tail: string, word?: string, spelled = false): { say: string; marks: number[] } {
+function sylSay(ipas: string[], head: string, tail: string, word?: string, spelled = false): { say: string; marks: number[]; units?: { units: string[]; head: string } } {
   let say = head;
   let marks: number[] = [];
+  const units: string[] = [];
   ipas.forEach((x) => {
     // a consonant alone, in a blend or a word said sound by sound: short, the phoneme itself (« /m/ »,
     // « /p/ »), not held nor with an e (« me », « pe »: the owner heard a syllable, not the sound)
@@ -298,10 +299,12 @@ function sylSay(ipas: string[], head: string, tail: string, word?: string, spell
     if (alone) {
       marks.push(say.length);
       say += `${alone}. `;
+      units.push(alone);
       return;
     }
     marks.push(say.length + 1); // the first sound, after the slash
     say += `/${x}/. `;
+    units.push(`/${x}/`);
   });
   say = (say + tail).trim();
   if (word) marks.push(say.lastIndexOf(word));
@@ -310,7 +313,9 @@ function sylSay(ipas: string[], head: string, tail: string, word?: string, spell
     say = `${tone}${say}`;
     marks = marks.map((m) => m + tone.length);
   }
-  return { say, marks };
+  // the sounds of a blend or of a word are assembled from pieces recorded once each (generate.mjs):
+  // said in one go, the voice doubled the first sound (« f… f… ou… fou »), hesitated or changed a vowel
+  return { say, marks, ...(spelled && !tail ? { units: { units, head: head.trim() } } : {}) };
 }
 const sound = (it: Item) => `/${soundIpa(it.text)}/`;
 const wordIpa = (it: Item) => `/${ipa(it.text, it.mute ?? [])}/`;
@@ -336,8 +341,8 @@ const presentIpa = (p: Present) => (p.g === 'ill' ? 'ij' : [...p.ipa].filter((c)
 function present(p: Present, it: Item): void {
   addSay(presentLine(p), `Voici le son : /${presentIpa(p)}/, comme : ${p.word} !`);
   if (p.vowel) {
-    const { say, marks } = sylSay([presentIpa(p), soundIpa(p.vowel), soundIpa(it.text)], '', '', undefined, true);
-    addSay(blendLine(p, it.speak), say, marks);
+    const { say, marks, units } = sylSay([presentIpa(p), soundIpa(p.vowel), soundIpa(it.text)], '', '', undefined, true);
+    addSay(blendLine(p, it.speak), say, marks, undefined, units);
   }
 }
 for (const level of READING_LEVELS) {
@@ -357,8 +362,8 @@ for (const level of READING_LEVELS) {
             const p = level.present?.find((x) => blendClue([x], it));
             if (p) {
               const v = it.text.slice(p.g.length);
-              const { say, marks } = sylSay([presentIpa(p), soundIpa(v), soundIpa(it.text)], '', '', undefined, true);
-              addSay(blendClue([p], it)!, say, marks);
+              const { say, marks, units } = sylSay([presentIpa(p), soundIpa(v), soundIpa(it.text)], '', '', undefined, true);
+              addSay(blendClue([p], it)!, say, marks, undefined, units);
             }
           }
           break;
@@ -429,8 +434,8 @@ for (const w of PIC_WORDS) {
 }
 // the sounds of words (GS): each sound said alone and held when it can be (« /ʃː/. /a/. »)
 function sounds(w: PicWord): void {
-  const { say, marks } = sylSay(picPhonemes(w).map(phonemeIpa), 'Écoute : ', '', undefined, true);
-  addSay(soundsLine(w), say, marks);
+  const { say, marks, units } = sylSay(picPhonemes(w).map(phonemeIpa), 'Écoute : ', '', undefined, true);
+  addSay(soundsLine(w), say, marks, undefined, units);
 }
 const phonemeSay = (p: string) => `/${phonemeIpa(p)}/`;
 for (const level of READING_LEVELS) {
@@ -667,7 +672,7 @@ for (const hero of HEROES) {
 // Pixel's line on home for each release that has one
 for (const r of NEWS) if (r.kid) add(r.kid.say);
 
-const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
+const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}), ...(v.units ? { units: v.units, head: v.head } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');
 const chars = out.reduce((a, b) => a + b.text.length, 0);
 console.log(`${out.length} phrases, ${chars} caractères → scripts/voice/lines.json`);

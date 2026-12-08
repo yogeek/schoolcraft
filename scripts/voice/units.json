@@ -1,0 +1,962 @@
+{
+ "/ʁ/": {
+  "file": "6c6a5e38-71f33a.mp3",
+  "sent": "[articulating] Le son : /ʁ/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/m/": {
+  "file": "1c9e7f92-791957.mp3",
+  "sent": "[articulating] Le son : /m/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/n/": {
+  "file": "bc972cad-e85259.mp3",
+  "sent": "[articulating] Le son : /n/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/d/": {
+  "file": "1cafc8b3-c92091.mp3",
+  "sent": "[articulating] Le son : /d/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/f/": {
+  "file": "9caa8205-cc3699.mp3",
+  "sent": "[articulating] Le son : /f/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/ʃ/": {
+  "file": "6c6edb66-267a65.mp3",
+  "sent": "[articulating] Le son : /ʃ/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "a": {
+  "file": "e40c292c-c2e5ed.mp3",
+  "sent": "[articulating] Le son : a.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "u": {
+  "file": "f00c3c10-5d272f.mp3",
+  "sent": "[articulating] Le son : u.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "i": {
+  "file": "ec0c35c4-de26f2.mp3",
+  "sent": "[articulating] Le son : i.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "ou": {
+  "file": "5c3427f1-879963.mp3",
+  "sent": "[articulating] Le son : ou.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "é": {
+  "file": "1e9de8c1-e889d1.mp3",
+  "sent": "[articulating] Le son : é.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/ʁa/": {
+  "file": "41cf06c7-a693fc.mp3",
+  "sent": "[articulating] Le son : /ʁa/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/my/": {
+  "file": "c9fd4aad-ba3a80.mp3",
+  "sent": "[articulating] Le son : mu.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/ni/": {
+  "file": "048ad2bc-ce8543.mp3",
+  "sent": "[articulating] Le son : /ni/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/da/": {
+  "file": "443cc596-c8c8ad.mp3",
+  "sent": "[articulating] Le son : /da/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/fu/": {
+  "file": "4b3f9c58-e12f92.mp3",
+  "sent": "[articulating] Le son : /fu/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/ʃi/": {
+  "file": "fae9e059-99a629.mp3",
+  "sent": "[articulating] Le son : /ʃi/.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/ʃe/": {
+  "file": "9af3d695-2b6d8f.mp3",
+  "sent": "[articulating] Le son : ché.",
+  "stt": "essai du 8 décembre, choisi à l'oreille",
+  "score": 1,
+  "cost": 0,
+  "sttCost": 0
+ },
+ "/fa/": {
+  "file": "4b0dff8c-06f2c4.mp3",
+  "sent": "[articulating] Le son : /fa/.",
+  "stt": "Le son fa",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/fi/": {
+  "file": "6afaaa34-f235e8.mp3",
+  "sent": "[articulating] Le son : /fi/.",
+  "stt": "Le son fi",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "o": {
+  "file": "ea0c329e-6c88db.mp3",
+  "sent": "[articulating] Le son : o.",
+  "stt": "Le son O",
+  "score": 1,
+  "cost": 10,
+  "sttCost": 0
+ },
+ "/fo/": {
+  "file": "4b09825e-15c2d6.mp3",
+  "sent": "[articulating] Le son : /fo/.",
+  "stt": "Le son faux",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/fy/": {
+  "file": "cb2250c4-85e7a1.mp3",
+  "sent": "[articulating] Le son : /fy/.",
+  "stt": "Le son fu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/fe/": {
+  "file": "eb17f5c8-8a58aa.mp3",
+  "sent": "[articulating] Le son : /fe/.",
+  "stt": "Le son fait",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʃa/": {
+  "file": "fafd6811-83cfa2.mp3",
+  "sent": "[articulating] Le son : /ʃa/.",
+  "stt": "Le son cha",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʃo/": {
+  "file": "7ae499ab-f8204b.mp3",
+  "sent": "[articulating] Le son : /ʃo/.",
+  "stt": "Le son chaud",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʃy/": {
+  "file": "1b112229-f9f321.mp3",
+  "sent": "[articulating] Le son : /ʃy/.",
+  "stt": "Le son chu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʃu/": {
+  "file": "fb1b7d25-671d1c.mp3",
+  "sent": "[articulating] Le son : /ʃu/.",
+  "stt": "Le son chou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/v/": {
+  "file": "3c82db75-d7908e.mp3",
+  "sent": "[articulating] Le son : /v/.",
+  "stt": "Le son V",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "/va/": {
+  "file": "9b65fb1c-e3ca0d.mp3",
+  "sent": "[articulating] Le son : /va/.",
+  "stt": "Le son va",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/vi/": {
+  "file": "7b524104-db185a.mp3",
+  "sent": "[articulating] Le son : /vi/.",
+  "stt": "Le son vi",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/vo/": {
+  "file": "1b60b46e-be4f88.mp3",
+  "sent": "[articulating] Le son : /vo/.",
+  "stt": "Le son vo",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/vy/": {
+  "file": "1b2a9a74-a6f928.mp3",
+  "sent": "[articulating] Le son : /vy/.",
+  "stt": "Le son vu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ve/": {
+  "file": "fb6f8c98-721a26.mp3",
+  "sent": "[articulating] Le son : /ve/.",
+  "stt": "Le son V",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/vu/": {
+  "file": "9b47e608-2f06f7.mp3",
+  "sent": "[articulating] Le son : /vu/.",
+  "stt": "Le son vous",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʒ/": {
+  "file": "ec44c3df-78a4ab.mp3",
+  "sent": "[articulating] Le son : /ʒ/.",
+  "stt": "Le son j",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "/ʒa/": {
+  "file": "60ee179a-cff662.mp3",
+  "sent": "[articulating] Le son : /ʒa/.",
+  "stt": "Le son ja",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʒi/": {
+  "file": "e0d9c662-c1da6e.mp3",
+  "sent": "[articulating] Le son : /ʒi/.",
+  "stt": "Le son J",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʒo/": {
+  "file": "60df0d10-1c7628.mp3",
+  "sent": "[articulating] Le son : /ʒo/.",
+  "stt": "Le son Jo",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʒy/": {
+  "file": "41016cf2-6c4ff9.mp3",
+  "sent": "[articulating] Le son : /ʒy/.",
+  "stt": "Le son ju",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʒe/": {
+  "file": "e0f7db76-db2232.mp3",
+  "sent": "[articulating] Le son : /ʒe/.",
+  "stt": "Le son G",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʒu/": {
+  "file": "411f8206-884d84.mp3",
+  "sent": "[articulating] Le son : /ʒu/.",
+  "stt": "Le son joue",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/s/": {
+  "file": "3c8fa768-6f22e4.mp3",
+  "sent": "[articulating] Le son : /s/.",
+  "stt": "Le son [sss].",
+  "score": 0.6,
+  "cost": 33,
+  "sttCost": 3
+ },
+ "/sa/": {
+  "file": "1c813d57-11a595.mp3",
+  "sent": "[articulating] Le son : /sa/.",
+  "stt": "Le son ça",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/si/": {
+  "file": "3c94f76f-13913d.mp3",
+  "sent": "[articulating] Le son : /si/.",
+  "stt": "Le son si",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/so/": {
+  "file": "1c85ba85-ae580b.mp3",
+  "sent": "[articulating] Le son : /so/.",
+  "stt": "Le son \"sô\".",
+  "score": 1,
+  "cost": 24,
+  "sttCost": 2
+ },
+ "/sy/": {
+  "file": "9c6cec1f-9a9b47.mp3",
+  "sent": "[articulating] Le son : /sy/.",
+  "stt": "Le son su",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/se/": {
+  "file": "3c76e25b-a2734d.mp3",
+  "sent": "[articulating] Le son : /se/.",
+  "stt": "Le son C",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/su/": {
+  "file": "1c4fa08b-b3fa9d.mp3",
+  "sent": "[articulating] Le son : /su/.",
+  "stt": "Le son sou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/l/": {
+  "file": "bc9ba9db-deab19.mp3",
+  "sent": "[articulating] Le son : /l/.",
+  "stt": "Le son L",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "/la/": {
+  "file": "dda5deae-25c4ed.mp3",
+  "sent": "[articulating] Le son : /la/.",
+  "stt": "Le son la",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/li/": {
+  "file": "3db9fd86-846aaa.mp3",
+  "sent": "[articulating] Le son : /li/.",
+  "stt": "Le son li",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/lo/": {
+  "file": "5dab255c-24ff6c.mp3",
+  "sent": "[articulating] Le son : /lo/.",
+  "stt": "Le son l'eau",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ly/": {
+  "file": "dd9256f6-766e6e.mp3",
+  "sent": "[articulating] Le son : /ly/.",
+  "stt": "Le son Lu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/le/": {
+  "file": "3d9be872-adcf48.mp3",
+  "sent": "[articulating] Le son : /le/.",
+  "stt": "Le son lé",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/lu/": {
+  "file": "dd7441e2-5afb14.mp3",
+  "sent": "[articulating] Le son : /lu/.",
+  "stt": "Le son loup",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʁi/": {
+  "file": "21e25c1f-7bd74b.mp3",
+  "sent": "[articulating] Le son : /ʁi/.",
+  "stt": "Le son ri",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʁo/": {
+  "file": "41d383f5-981c40.mp3",
+  "sent": "[articulating] Le son : /ʁo/.",
+  "stt": "Le son ro",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʁy/": {
+  "file": "c20a676f-dbf930.mp3",
+  "sent": "[articulating] Le son : /ʁy/.",
+  "stt": "Le son ru",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʁe/": {
+  "file": "a1c5108b-a4b791.mp3",
+  "sent": "[articulating] Le son : /ʁe/.",
+  "stt": "Le son ré",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ʁu/": {
+  "file": "c1ec525b-fc8b45.mp3",
+  "sent": "[articulating] Le son : /ʁu/.",
+  "stt": "Le son roux",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ma/": {
+  "file": "49e8f975-ca21be.mp3",
+  "sent": "[articulating] Le son : /ma/.",
+  "stt": "Le son ma",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/mi/": {
+  "file": "29d53f5d-98143d.mp3",
+  "sent": "[articulating] Le son : mi.",
+  "stt": "Le son ni",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "/mo/": {
+  "file": "49e47c47-44fb0c.mp3",
+  "sent": "[articulating] Le son : /mo/.",
+  "stt": "Le son mo",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/me/": {
+  "file": "29f35471-79ee2e.mp3",
+  "sent": "[articulating] Le son : /me/.",
+  "stt": "Le son mé",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/mu/": {
+  "file": "4a1a9641-3a6f9a.mp3",
+  "sent": "[articulating] Le son : /mu/.",
+  "stt": "Le son mou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/na/": {
+  "file": "e47718a4-172408.mp3",
+  "sent": "[articulating] Le son : /na/.",
+  "stt": "Le son na",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/no/": {
+  "file": "e499aae6-4ca741.mp3",
+  "sent": "[articulating] Le son : /no/.",
+  "stt": "Le son no.",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ny/": {
+  "file": "e46390ec-ce9fb7.mp3",
+  "sent": "[articulating] Le son : /ny/.",
+  "stt": "Le son nu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ne/": {
+  "file": "6480dc80-54ae29.mp3",
+  "sent": "[articulating] Le son : /ne/.",
+  "stt": "Le son né",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/nu/": {
+  "file": "045935f0-71c764.mp3",
+  "sent": "[articulating] Le son : /nu/.",
+  "stt": "Le son nous",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/p/": {
+  "file": "1c91b39f-cecd3d.mp3",
+  "sent": "[articulating] Le son : /p/.",
+  "stt": "Le son P",
+  "score": 1,
+  "cost": 33,
+  "sttCost": 1
+ },
+ "/pa/": {
+  "file": "28ce4e5a-dbc462.mp3",
+  "sent": "[articulating] Le son : /pa/.",
+  "stt": "Le son \"pas\".",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/pi/": {
+  "file": "a8b9fd22-33cc59.mp3",
+  "sent": "[articulating] Le son : /pi/.",
+  "stt": "Le son Pi",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/po/": {
+  "file": "28bf43d0-7ebf48.mp3",
+  "sent": "[articulating] Le son : /po/.",
+  "stt": "Le son po",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/py/": {
+  "file": "08e1a3b2-feb23e.mp3",
+  "sent": "[articulating] Le son : /py/.",
+  "stt": "Le son pu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/pe/": {
+  "file": "a8d81236-7054b0.mp3",
+  "sent": "[articulating] Le son : /pe/.",
+  "stt": "Le son P",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/pu/": {
+  "file": "08ffb8c6-6d5c91.mp3",
+  "sent": "[articulating] Le son : /pu/.",
+  "stt": "Le son pou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/t/": {
+  "file": "bc882223-619685.mp3",
+  "sent": "[articulating] Le son : /t/.",
+  "stt": "Le son t",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 0
+ },
+ "/ta/": {
+  "file": "570ec566-b3e652.mp3",
+  "sent": "[articulating] Le son : /ta/.",
+  "stt": "Le son ta",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ti/": {
+  "file": "76fb700e-c61285.mp3",
+  "sent": "[articulating] Le son : /ti/.",
+  "stt": "Le son ti",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/to/": {
+  "file": "56ec3324-18b257.mp3",
+  "sent": "[articulating] Le son : /to/.",
+  "stt": "Le son to",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ty/": {
+  "file": "d6d364be-0c541b.mp3",
+  "sent": "[articulating] Le son : /ty/.",
+  "stt": "Le son tu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/te/": {
+  "file": "d705018a-cec944.mp3",
+  "sent": "[articulating] Le son : /te/.",
+  "stt": "Le son T",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/tu/": {
+  "file": "76dd5afa-51927b.mp3",
+  "sent": "[articulating] Le son : /tu/.",
+  "stt": "Leçon tout",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/b/": {
+  "file": "3cb47841-ec0779.mp3",
+  "sent": "[articulating] Le son : /b/.",
+  "stt": "Le son B",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "/ba/": {
+  "file": "7d6bf060-aa72ce.mp3",
+  "sent": "[articulating] Le son : /ba/.",
+  "stt": "Le son bas",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/bi/": {
+  "file": "7d7f7818-1ee924.mp3",
+  "sent": "[articulating] Le son : /bi/.",
+  "stt": "Le son bi",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/bo/": {
+  "file": "7d7afaea-271e5e.mp3",
+  "sent": "[articulating] Le son : /bo/.",
+  "stt": "Le son beau",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/by/": {
+  "file": "1d57d188-ed7f68.mp3",
+  "sent": "[articulating] Le son : /by/.",
+  "stt": "Le son bu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/be/": {
+  "file": "fd622c84-99dd2a.mp3",
+  "sent": "[articulating] Le son : /be/.",
+  "stt": "Leçon B",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/bu/": {
+  "file": "9d3a85f4-d8eb41.mp3",
+  "sent": "[articulating] Le son : /bu/.",
+  "stt": "Le son bou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/di/": {
+  "file": "24290b7e-f20014.mp3",
+  "sent": "[articulating] Le son : /di/.",
+  "stt": "Le son di",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/do/": {
+  "file": "441a3354-5d7d15.mp3",
+  "sent": "[articulating] Le son : /do/.",
+  "stt": "Le son d'eau",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/dy/": {
+  "file": "c45116ce-e6ceb6.mp3",
+  "sent": "[articulating] Le son : /dy/.",
+  "stt": "Le son du",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/de/": {
+  "file": "c43301ba-fa765a.mp3",
+  "sent": "[articulating] Le son : /de/.",
+  "stt": "Le son D",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/du/": {
+  "file": "245aa84a-7611de.mp3",
+  "sent": "[articulating] Le son : /du/.",
+  "stt": "Le son doux",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/z/": {
+  "file": "9c78e539-18197b.mp3",
+  "sent": "[articulating] Le son : /z/.",
+  "stt": "Le son Z",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "/za/": {
+  "file": "69080a48-2b57e9.mp3",
+  "sent": "[articulating] Le son : /za/.",
+  "stt": "Le son za",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/zi/": {
+  "file": "68f48290-dd048f.mp3",
+  "sent": "[articulating] Le son : /zi/.",
+  "stt": "Le son zi",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/zo/": {
+  "file": "e8ef3be2-cdb6ac.mp3",
+  "sent": "[articulating] Le son : /zo/.",
+  "stt": "Le son zo",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/zy/": {
+  "file": "c91c2920-7b73e1.mp3",
+  "sent": "[articulating] Le son : /zy/.",
+  "stt": "Le son zu",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ze/": {
+  "file": "c8fe140c-44fd2e.mp3",
+  "sent": "[articulating] Le son : /ze/.",
+  "stt": "Le son Z",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/zu/": {
+  "file": "69261f5c-584434.mp3",
+  "sent": "[articulating] Le son : /zu/.",
+  "stt": "Le son zou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/k/": {
+  "file": "1ca2fcc0-3f21c0.mp3",
+  "sent": "[articulating] Le son : /k/.",
+  "stt": "Le son [k].",
+  "score": 0.6,
+  "cost": 33,
+  "sttCost": 3
+ },
+ "/ka/": {
+  "file": "8318243f-56ebf7.mp3",
+  "sent": "[articulating] Le son : /ka/.",
+  "stt": "Le son K",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ko/": {
+  "file": "82f591fd-76fe1d.mp3",
+  "sent": "[articulating] Le son : /ko/.",
+  "stt": "Le son co",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ku/": {
+  "file": "03356fd3-ba4fb6.mp3",
+  "sent": "[articulating] Le son : /ku/.",
+  "stt": "Le son cou",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ki/": {
+  "file": "23040567-0e3e41.mp3",
+  "sent": "[articulating] Le son : /ki/.",
+  "stt": "Le son ki",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/g/": {
+  "file": "bcacf2fc-0b44b5.mp3",
+  "sent": "[articulating] Le son : /g/.",
+  "stt": "Le son [g]",
+  "score": 0.6,
+  "cost": 33,
+  "sttCost": 3
+ },
+ "/ga/": {
+  "file": "37efb493-a9e996.mp3",
+  "sent": "[articulating] Le son : /ga/.",
+  "stt": "Le son ga",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/go/": {
+  "file": "57e0dc69-761ba1.mp3",
+  "sent": "[articulating] Le son : /go/.",
+  "stt": "Le son Go",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/gu/": {
+  "file": "b7d268ff-07c1b3.mp3",
+  "sent": "[articulating] Le son : /gu/.",
+  "stt": "Le son gou.",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/gi/": {
+  "file": "57dc5f3b-6c0a90.mp3",
+  "sent": "[articulating] Le son : /gi/.",
+  "stt": "Le son gui",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ge/": {
+  "file": "d7f9aacf-7ecdab.mp3",
+  "sent": "[articulating] Le son : /ge/.",
+  "stt": "Le son gai",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "head:Écoute :": {
+  "file": "46b3caf9-42bea0.mp3",
+  "sent": "[articulating] Écoute : a.",
+  "stt": "Écoute. A",
+  "score": 1,
+  "cost": 10,
+  "sttCost": 0
+ },
+ "/ɛ̃/": {
+  "file": "2e1b1744-c59cdd.mp3",
+  "sent": "[articulating] Le son : /ɛ̃/.",
+  "stt": "Leçon un",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ },
+ "/ø/": {
+  "file": "42eab446-0325fe.mp3",
+  "sent": "[articulating] Le son : /ø/.",
+  "stt": "Le son E",
+  "score": 1,
+  "cost": 11,
+  "sttCost": 1
+ },
+ "è": {
+  "file": "1d9de72e-2726b2.mp3",
+  "sent": "[articulating] Le son : è.",
+  "stt": "Le son \"è\".",
+  "score": 1,
+  "cost": 10,
+  "sttCost": 1
+ },
+ "/ɔ̃/": {
+  "file": "2198471f-cb594d.mp3",
+  "sent": "[articulating] Le son : /ɔ̃/.",
+  "stt": "Le son on",
+  "score": 1,
+  "cost": 12,
+  "sttCost": 1
+ }
+}
