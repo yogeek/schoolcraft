@@ -1143,8 +1143,12 @@ export function blendClue(present: Present[] | undefined, it: Item): string | nu
 /** the three answers of a written → oral question, said in turn: « Un : fa. » */
 export const OPTION_NAMES = ['Un', 'Deux', 'Trois'];
 export const optionLine = (i: number, it: Item): string => `${OPTION_NAMES[i]} : ${it.speak}.`;
-/** the last sound: « Quelle image finit par le son : le ? » */
-export const finalQuestion = (p: string): string => `Quelle image finit par le son : ${phonemeText(p)} ?`;
+/** the last sound: « Le son : le ! Quelle image finit par ce son ? » */
+/** « Le son : lll ! Quelle image finit par ce son ? »: the sound alone in a sentence that ends with « ! », as in
+ *  finalFound (at the end of a question the voice let a held consonant fade, l and r most) */
+export const finalSoundLine = (p: string): string => `Le son : ${phonemeText(p)} !`;
+export const FINAL_ASK = 'Quelle image finit par ce son ?';
+export const finalQuestion = (p: string): string => `${finalSoundLine(p)} ${FINAL_ASK}`;
 export const finalFound = (p: string): string => `Ça finit par le son : ${phonemeText(p)} !`;
 /** « Tu entends le son : che ? » */
 export const presenceQuestion = (p: string): string => `Tu entends le son : ${phonemeText(p)} ?`;

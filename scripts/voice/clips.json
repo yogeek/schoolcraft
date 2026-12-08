@@ -5565,14 +5565,14 @@
   "score": 1
  },
  "écoute: koala.": {
-  "file": "3d74d9ab-42d6b0.mp3",
+  "file": "3d74d9ab-fcbab3.mp3",
   "text": "Écoute : koala.",
-  "sent": "Écoute : /koala/.",
-  "dur": 1.92,
-  "cost": 7,
+  "sent": "Écoute : coala.",
+  "dur": 1.76,
+  "cost": 6,
   "sttCost": 0,
   "stt": "Écoute koala",
-  "score": 1,
+  "score": 0.91,
   "polished": true
  },
  "quelle image finit comme: koala?": {
@@ -14447,24 +14447,22 @@
   "score": 1
  },
  "koala": {
-  "file": "85bb2c19-07da05.mp3",
+  "file": "85bb2c19-3e9a7a.mp3",
   "text": "koala",
-  "sent": "[calmly] /koala/.",
+  "sent": "Le koala.",
   "dur": 1.12,
-  "cost": 7,
+  "cost": 4,
   "sttCost": 0,
-  "stt": "Koala",
   "score": 1,
   "polished": true
  },
  "koala…": {
-  "file": "a5097d4f-9f6f38.mp3",
+  "file": "a5097d4f-405712.mp3",
   "text": "koala…",
-  "sent": "[calmly] /koala/.",
-  "dur": 1.04,
-  "cost": 7,
+  "sent": "Le koala.",
+  "dur": 1.2,
+  "cost": 4,
   "sttCost": 0,
-  "stt": "Koala",
   "score": 1,
   "polished": true
  },
@@ -41397,16 +41395,6 @@
   "stt": "Écoute, ni",
   "score": 1
  },
- "quelle image finit par le son: che?": {
-  "file": "ed43e6a7-c1d9b1.mp3",
-  "text": "Quelle image finit par le son : che ?",
-  "sent": "Quelle image finit par le son : /ʃː/ ?",
-  "dur": 2.64,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son « chhh » ?",
-  "score": 1
- },
  "ça finit par le son: che!": {
   "file": "a453140b-6a13bb.mp3",
   "text": "Ça finit par le son : che !",
@@ -41420,16 +41408,6 @@
    "clic"
   ]
  },
- "quelle image finit par le son: me?": {
-  "file": "4a6d8a7b-2228f6.mp3",
-  "text": "Quelle image finit par le son : me ?",
-  "sent": "Quelle image finit par le son : /mː/ ?",
-  "dur": 2.88,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son mmm ?",
-  "score": 1
- },
  "ça finit par le son: me!": {
   "file": "df077e7f-51d684.mp3",
   "text": "Ça finit par le son : me !",
@@ -41438,16 +41416,6 @@
   "cost": 11,
   "sttCost": 1,
   "stt": "Ça finit par le son « mmmh ».",
-  "score": 1
- },
- "quelle image finit par le son: ne?": {
-  "file": "b76c8b16-127b29.mp3",
-  "text": "Quelle image finit par le son : ne ?",
-  "sent": "Quelle image finit par le son : /nː/ ?",
-  "dur": 2.48,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son « ne » ?",
   "score": 1
  },
  "ça finit par le son: ne!": {
@@ -41460,16 +41428,6 @@
   "stt": "Ça finit par le son « mmmh ».",
   "score": 1
  },
- "quelle image finit par le son: le?": {
-  "file": "dbb006b4-27b5be.mp3",
-  "text": "Quelle image finit par le son : le ?",
-  "sent": "Quelle image finit par le son : /lː/ ?",
-  "dur": 2.56,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son « l » ?",
-  "score": 1
- },
  "ça finit par le son: le!": {
   "file": "fab01f18-d68072.mp3",
   "text": "Ça finit par le son : le !",
@@ -41478,16 +41436,6 @@
   "cost": 11,
   "sttCost": 1,
   "stt": "Ça finit par le son « l ».",
-  "score": 1
- },
- "quelle image finit par le son: re?": {
-  "file": "ce1d5a92-c44ccc.mp3",
-  "text": "Quelle image finit par le son : re ?",
-  "sent": "Quelle image finit par le son : /ʁː/ ?",
-  "dur": 2.64,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son « r » ?",
   "score": 1
  },
  "ça finit par le son: re!": {
@@ -41500,16 +41448,6 @@
   "stt": "Ça finit par le son « rrr »",
   "score": 1
  },
- "quelle image finit par le son: se?": {
-  "file": "bb129751-ed6105.mp3",
-  "text": "Quelle image finit par le son : se ?",
-  "sent": "Quelle image finit par le son : /sː/ ?",
-  "dur": 2.72,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son « sss » ?",
-  "score": 1
- },
  "ça finit par le son: se!": {
   "file": "f58b12b5-f94dae.mp3",
   "text": "Ça finit par le son : se !",
@@ -41518,16 +41456,6 @@
   "cost": 11,
   "sttCost": 1,
   "stt": "Ça finit par le son [ss]",
-  "score": 1
- },
- "quelle image finit par le son: je?": {
-  "file": "8280a98a-b6b9a8.mp3",
-  "text": "Quelle image finit par le son : je ?",
-  "sent": "Quelle image finit par le son : /ʒː/ ?",
-  "dur": 2.64,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son « j » ?",
   "score": 1
  },
  "ça finit par le son: je!": {
@@ -41540,16 +41468,6 @@
   "stt": "Ça finit par le son « j ».",
   "score": 1
  },
- "quelle image finit par le son: ze?": {
-  "file": "b552dbba-5e8da4.mp3",
-  "text": "Quelle image finit par le son : ze ?",
-  "sent": "Quelle image finit par le son : /zː/ ?",
-  "dur": 2.64,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son z ?",
-  "score": 1
- },
  "ça finit par le son: ze!": {
   "file": "8a1250fe-f16c82.mp3",
   "text": "Ça finit par le son : ze !",
@@ -41558,16 +41476,6 @@
   "cost": 11,
   "sttCost": 1,
   "stt": "Ça finit par le son z",
-  "score": 1
- },
- "quelle image finit par le son: fe?": {
-  "file": "d03709ee-993688.mp3",
-  "text": "Quelle image finit par le son : fe ?",
-  "sent": "Quelle image finit par le son : /fː/ ?",
-  "dur": 2.64,
-  "cost": 15,
-  "sttCost": 1,
-  "stt": "Quelle image finit par le son [fff] ?",
   "score": 1
  },
  "ça finit par le son: fe!": {
@@ -50322,6 +50230,116 @@
   "cost": 19,
   "sttCost": 1,
   "stt": "Il neige et tes amis ont un bonnet comme moi",
+  "score": 1,
+  "polished": true
+ },
+ "quelle image finit par ce son?": {
+  "file": "1de76e2e-64c0b3.mp3",
+  "text": "Quelle image finit par ce son ?",
+  "sent": "Quelle image finit par ce son ?",
+  "dur": 1.84,
+  "cost": 12,
+  "sttCost": 0,
+  "stt": "Quelle image finit par ce son ?",
+  "score": 1,
+  "polished": true
+ },
+ "le son: che!": {
+  "file": "277fe5e1-b664e6.mp3",
+  "text": "Le son : che !",
+  "sent": "Le son : /ʃː/ !",
+  "dur": 1.6,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son ch",
+  "score": 1,
+  "polished": true
+ },
+ "le son: me!": {
+  "file": "241384dd-574abc.mp3",
+  "text": "Le son : me !",
+  "sent": "Le son : /mː/ !",
+  "dur": 1.76,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son N",
+  "score": 1,
+  "polished": true
+ },
+ "le son: le!": {
+  "file": "2f31c33e-b2664d.mp3",
+  "text": "Le son : le !",
+  "sent": "Le son : /lː/ !",
+  "dur": 1.68,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son L",
+  "score": 1,
+  "polished": true
+ },
+ "le son: ne!": {
+  "file": "9eef309c-5573b0.mp3",
+  "text": "Le son : ne !",
+  "sent": "Le son : /nː/ !",
+  "dur": 1.6,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son [gémissement]",
+  "score": 1,
+  "polished": true
+ },
+ "le son: re!": {
+  "file": "18e0fa70-42e6ac.mp3",
+  "text": "Le son : re !",
+  "sent": "Le son : /ʁː/ !",
+  "dur": 1.76,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son R",
+  "score": 1,
+  "polished": true
+ },
+ "le son: se!": {
+  "file": "fd3859d7-c423bd.mp3",
+  "text": "Le son : se !",
+  "sent": "Le son : /sː/ !",
+  "dur": 1.68,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son [sss].",
+  "score": 1,
+  "polished": true
+ },
+ "le son: ze!": {
+  "file": "9fcf9158-711790.mp3",
+  "text": "Le son : ze !",
+  "sent": "Le son : /zː/ !",
+  "dur": 1.68,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son Z",
+  "score": 1,
+  "polished": true
+ },
+ "le son: je!": {
+  "file": "72035ba8-3a5b5e.mp3",
+  "text": "Le son : je !",
+  "sent": "Le son : /ʒː/ !",
+  "dur": 1.6,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son \"j\"",
+  "score": 1,
+  "polished": true
+ },
+ "le son: fe!": {
+  "file": "158630b4-b37cbe.mp3",
+  "text": "Le son : fe !",
+  "sent": "Le son : /fː/ !",
+  "dur": 1.6,
+  "cost": 6,
+  "sttCost": 0,
+  "stt": "Le son [fff].",
   "score": 1,
   "polished": true
  }

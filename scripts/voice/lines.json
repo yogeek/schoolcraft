@@ -16218,9 +16218,13 @@
   "say": "Écoute : /oʁdinatœʁ/."
  },
  {
-  "key": "quelle image finit par le son: che?",
-  "text": "Quelle image finit par le son : che ?",
-  "say": "Quelle image finit par le son : /ʃː/ ?"
+  "key": "le son: che!",
+  "text": "Le son : che !",
+  "say": "Le son : /ʃː/ !"
+ },
+ {
+  "key": "quelle image finit par ce son?",
+  "text": "Quelle image finit par ce son ?"
  },
  {
   "key": "ça finit par le son: che!",
@@ -16228,9 +16232,9 @@
   "say": "Ça finit par le son : /ʃː/ !"
  },
  {
-  "key": "quelle image finit par le son: me?",
-  "text": "Quelle image finit par le son : me ?",
-  "say": "Quelle image finit par le son : /mː/ ?"
+  "key": "le son: me!",
+  "text": "Le son : me !",
+  "say": "Le son : /mː/ !"
  },
  {
   "key": "ça finit par le son: me!",
@@ -16238,9 +16242,9 @@
   "say": "Ça finit par le son : /mː/ !"
  },
  {
-  "key": "quelle image finit par le son: ne?",
-  "text": "Quelle image finit par le son : ne ?",
-  "say": "Quelle image finit par le son : /nː/ ?"
+  "key": "le son: ne!",
+  "text": "Le son : ne !",
+  "say": "Le son : /nː/ !"
  },
  {
   "key": "ça finit par le son: ne!",
@@ -16248,9 +16252,9 @@
   "say": "Ça finit par le son : /nː/ !"
  },
  {
-  "key": "quelle image finit par le son: le?",
-  "text": "Quelle image finit par le son : le ?",
-  "say": "Quelle image finit par le son : /lː/ ?"
+  "key": "le son: le!",
+  "text": "Le son : le !",
+  "say": "Le son : /lː/ !"
  },
  {
   "key": "ça finit par le son: le!",
@@ -16258,9 +16262,9 @@
   "say": "Ça finit par le son : /lː/ !"
  },
  {
-  "key": "quelle image finit par le son: re?",
-  "text": "Quelle image finit par le son : re ?",
-  "say": "Quelle image finit par le son : /ʁː/ ?"
+  "key": "le son: re!",
+  "text": "Le son : re !",
+  "say": "Le son : /ʁː/ !"
  },
  {
   "key": "ça finit par le son: re!",
@@ -16268,9 +16272,9 @@
   "say": "Ça finit par le son : /ʁː/ !"
  },
  {
-  "key": "quelle image finit par le son: se?",
-  "text": "Quelle image finit par le son : se ?",
-  "say": "Quelle image finit par le son : /sː/ ?"
+  "key": "le son: se!",
+  "text": "Le son : se !",
+  "say": "Le son : /sː/ !"
  },
  {
   "key": "ça finit par le son: se!",
@@ -16278,9 +16282,9 @@
   "say": "Ça finit par le son : /sː/ !"
  },
  {
-  "key": "quelle image finit par le son: je?",
-  "text": "Quelle image finit par le son : je ?",
-  "say": "Quelle image finit par le son : /ʒː/ ?"
+  "key": "le son: je!",
+  "text": "Le son : je !",
+  "say": "Le son : /ʒː/ !"
  },
  {
   "key": "ça finit par le son: je!",
@@ -16288,9 +16292,9 @@
   "say": "Ça finit par le son : /ʒː/ !"
  },
  {
-  "key": "quelle image finit par le son: ze?",
-  "text": "Quelle image finit par le son : ze ?",
-  "say": "Quelle image finit par le son : /zː/ ?"
+  "key": "le son: ze!",
+  "text": "Le son : ze !",
+  "say": "Le son : /zː/ !"
  },
  {
   "key": "ça finit par le son: ze!",
@@ -16298,9 +16302,9 @@
   "say": "Ça finit par le son : /zː/ !"
  },
  {
-  "key": "quelle image finit par le son: fe?",
-  "text": "Quelle image finit par le son : fe ?",
-  "say": "Quelle image finit par le son : /fː/ ?"
+  "key": "le son: fe!",
+  "text": "Le son : fe !",
+  "say": "Le son : /fː/ !"
  },
  {
   "key": "ça finit par le son: fe!",

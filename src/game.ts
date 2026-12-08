@@ -67,6 +67,9 @@ export interface Game {
   repeat?(r: Round): Promise<void> | void;
   /** praise fitting this game */
   praise?: string[];
+  /** the child answers « oui » or « non » (or vrai / faux): the engine's praise never starts with « Oui »,
+   *  which sounded like the verdict before a right « Non » (« Oui ! … Non, on ne l'entend pas ! ») */
+  yesNo?: boolean;
   /** no review question in this game (the race keeps its board between turns) */
   noReview?: boolean;
   /** number of questions (default: per activity) */
@@ -294,7 +297,9 @@ export function runSession(ctx: Ctx, spec: SessionSpec): void {
         // after the answer was shown (it shines), « Tu as réessayé, et tu as trouvé ! » would not be
         // true: a plain « Oui ! » (praise that does not match what happened can backfire)
         const shownAnswer = el instanceof Element && el.classList.contains('hint');
-        const praise = !missed ? rand(current().praise ?? PRAISE) : shownAnswer ? 'Oui !' : rand(RETRY_PRAISE);
+        const yesNo = current().yesNo;
+        const retry = yesNo ? RETRY_PRAISE.filter((p) => !p.startsWith('Oui')) : RETRY_PRAISE;
+        const praise = !missed ? rand(current().praise ?? PRAISE) : shownAnswer ? (yesNo ? 'Bravo !' : 'Oui !') : rand(retry);
         setBubble(bub, praise);
         // praise and item are said separately: no liaison can glue them together
         await ctx.say(praise);

@@ -17,7 +17,8 @@ import {
   blendClue,
   blendLine,
   finalFound,
-  finalQuestion,
+  finalSoundLine,
+  FINAL_ASK,
   finalSound,
   foundLine,
   ipa,
@@ -408,7 +409,8 @@ const phonemeSay = (p: string) => `/${phonemeIpa(p)}/`;
 for (const level of READING_LEVELS) {
   if (level.kind === 'final')
     for (const w of level.words) {
-      addSay(finalQuestion(finalSound(w)), finalQuestion(finalSound(w)).replace(/: [^:]*\?$/, `: ${phonemeSay(finalSound(w))} ?`));
+      addSay(finalSoundLine(finalSound(w)), `Le son : ${phonemeSay(finalSound(w))} !`);
+      add(FINAL_ASK);
       addSay(finalFound(finalSound(w)), finalFound(finalSound(w)).replace(/: [^:]*!$/, `: ${phonemeSay(finalSound(w))} !`));
     }
   if (level.kind === 'presence')

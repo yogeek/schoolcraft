@@ -1,7 +1,7 @@
 // Jeux de l'activité « Lire » (contenu : src/content/reading.ts).
 //   clap     : la voix dit un mot (image) → taper une fois par syllabe sur le tambour
 //   rhyme    : quelle image finit comme le mot ? · initial : laquelle commence pareil ?
-//   final    : quelle image finit par le son… ? · presence : entends-tu le son… dans ce mot ? (oui / non)
+//   final    : le son… ! quelle image finit par ce son ? · presence : entends-tu le son… dans ce mot ? (oui / non)
 //   blend    : la voix dit les sons un à un → l'image du mot · segment : un coup de tambour par son
 //   sound    : la voix dit un son / une syllabe → toucher le bon bloc (une lettre nouvelle est d'abord
 //              présentée : son, mot repère, assemblage « fff… a… fa ! »)
@@ -508,7 +508,7 @@ async function namePictures(r: Round, options: { w: PicWord; el: HTMLElement }[]
 /** a big ear: touching it says the question again */
 const earCard = (label: string) => h('button', { class: 'pic-card ear-card', 'aria-label': label }, h('span', { 'aria-hidden': 'true' }, '👂'));
 
-/** « Quelle image finit par le son : lll ? » (the last sound, not the rhyme: « bol », « fil ») */
+/** « Le son : lll ! Quelle image finit par ce son ? » (the last sound, not the rhyme: « bol », « fil ») */
 function finalGame(words: PicWord[], choices: number): Game {
   let target: PicWord = words[0];
   let prev: PicWord | undefined;
@@ -579,7 +579,9 @@ function presenceGame(checks: SoundCheck[]): Game {
   const key = (c: SoundCheck) => `pho:${c.w.word}:${c.p}`;
 
   return {
-    praise: ['Oui, bien écouté !', 'Bravo, super oreille !', 'Oui, bravo !'],
+    // never « Oui… » before the verdict: the right answer may be « Non »
+    praise: ['Bravo, bien écouté !', 'Bravo, super oreille !', 'Super oreille !'],
+    yesNo: true,
     setup(r) {
       target = pickWeighted(checks, key, prev);
       prev = target;
@@ -1068,6 +1070,7 @@ function sentenceGame(sentences: Sentence[]): Game {
 
   return {
     praise: ['Bien lu !', 'Bravo, tu as compris !', 'Super lecture !'],
+    yesNo: true,
     twoChoice: true, // true or false: a first-try success counts half (game.ts)
     setup(r) {
       target = pickWeighted(sentences, key, prev);

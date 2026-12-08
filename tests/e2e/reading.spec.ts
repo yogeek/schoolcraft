@@ -31,15 +31,15 @@ const wrongs = (page: Page, right: string) => page.locator(`.choices .choice:not
 test('the last sound: the right picture, then two mistakes leave only the answer', async ({ page }) => {
   const errors = await open(page, `#play=sounds:${level('final')}`, childSave());
   const answer = async () => {
-    const q = await lastSaid(page, 'Quelle image finit par le son');
-    const sound = q.split(': ')[1].replace(' ?', '');
+    const q = await lastSaid(page, 'Le son : ');
+    const sound = q.split(': ')[1].split(' !')[0];
     return (await labels(page)).find((l) => phonemeText(finalSound(word(l))) === sound)!;
   };
   await expect(pictures(page)).toHaveCount(3);
   const first = await answer();
   await page.locator(`.choices .choice[aria-label="${first}"]`).click();
   await done(page, 0);
-  await lastSaid(page, 'Quelle image finit par le son', 2);
+  await lastSaid(page, 'Le son : ', 2);
   const right = await answer();
   await wrongs(page, right).first().click();
   await expect.poll(async () => (await said(page)).join(' ')).toContain('Écoute bien la fin du mot !');
@@ -61,6 +61,10 @@ test('« do you hear the sound »: yes or no, and the answer shines after two mi
   };
   await page.getByRole('button', { name: await answer(1), exact: true }).click();
   await done(page, 0);
+  // the praise never starts with « Oui », which sounded like the verdict before a right « Non »
+  const verdict = () => said(page).then((s) => s.findIndex((t) => /on (ne )?l'entend/.test(t)));
+  await expect.poll(verdict).toBeGreaterThan(1);
+  expect((await said(page))[(await verdict()) - 2]).not.toMatch(/^Oui/);
   const right = await answer(2);
   const wrong = right === 'Oui' ? 'Non' : 'Oui';
   await page.getByRole('button', { name: wrong, exact: true }).click();
