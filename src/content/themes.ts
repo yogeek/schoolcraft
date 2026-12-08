@@ -25,6 +25,9 @@ export interface Piece {
   ipa?: string;
   /** after « Tu n'as pas encore » (« d'algues », « de blocs de bois ») */
   none: string;
+  /** a special piece with its article, as the chest names it (« des briques »); a world without it
+   *  names the piece alone (« coquillage, et étoile de mer ! », recorded before) */
+  some?: string;
 }
 
 export interface Theme {
@@ -65,14 +68,14 @@ export const THEMES: Record<ThemeId, Theme> = {
       stone: { name: 'pierre', none: 'de blocs de pierre' },
       glass: { name: 'verre', none: 'de blocs de verre' },
       gold: { name: 'or', none: "de blocs d'or" },
-      brick: { name: 'brique', none: 'de blocs de brique' },
-      leaves: { name: 'feuilles', none: 'de blocs de feuilles' },
-      flower: { name: 'fleurs', none: 'de blocs de fleurs' },
-      crystal: { name: 'cristal', none: 'de blocs de cristal' },
+      brick: { name: 'brique', none: 'de blocs de brique', some: 'des briques' },
+      leaves: { name: 'feuilles', none: 'de blocs de feuilles', some: 'des feuilles' },
+      flower: { name: 'fleurs', none: 'de blocs de fleurs', some: 'des fleurs' },
+      crystal: { name: 'cristal', none: 'de blocs de cristal', some: 'du cristal' },
     },
     specials: 'Des blocs spéciaux pour ta maison',
     gold: "Et de l'or !",
-    howTo: 'Choisis un bloc en bas, puis touche le ciel pour le poser !',
+    howTo: 'Choisis un bloc, puis touche le ciel pour le poser !',
     takeBack: 'Touche un bloc posé pour le reprendre.',
     empty: "Tu n'as plus de blocs. Joue à lire ou à compter pour en gagner !",
     tidy: 'Tu veux ranger tous les blocs ? Ta maison va disparaître.',
@@ -99,7 +102,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     },
     specials: 'Des trésors rares pour ton récif',
     gold: 'Et des perles !',
-    howTo: "Choisis un trésor en bas, puis touche l'eau pour le poser !",
+    howTo: "Choisis un trésor, puis touche l'eau pour le poser !",
     takeBack: "Touche un trésor posé pour le reprendre.",
     empty: "Tu n'as plus de trésors. Joue à lire ou à compter pour en gagner !",
     tidy: 'Tu veux ranger tous les trésors ? Ton récif va disparaître.',
@@ -126,7 +129,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     },
     specials: 'Des modules spéciaux pour ta base spatiale',
     gold: "Et des pépites d'or !",
-    howTo: "Choisis un module en bas, puis touche l'espace pour le poser !",
+    howTo: "Choisis un module, puis touche l'espace pour le poser !",
     takeBack: "Touche un module posé pour le reprendre.",
     empty: "Tu n'as plus de modules. Joue à lire ou à compter pour en gagner !",
     tidy: 'Tu veux ranger tous les modules ? Ta base spatiale va disparaître.',
@@ -153,7 +156,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     },
     specials: 'Des trouvailles rares pour ta cabane',
     gold: "Et des glands d'or !",
-    howTo: 'Choisis une trouvaille en bas, puis touche le ciel pour la poser !',
+    howTo: 'Choisis une trouvaille, puis touche le ciel pour la poser !',
     takeBack: 'Touche une trouvaille posée pour la reprendre.',
     empty: "Tu n'as plus de trouvailles. Joue à lire ou à compter pour en gagner !",
     tidy: 'Tu veux ranger toutes les trouvailles ? Ta cabane va disparaître.',
@@ -180,7 +183,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     },
     specials: 'Des douceurs spéciales pour ton gâteau géant',
     gold: "Et des paillettes d'or !",
-    howTo: 'Choisis une douceur en bas, puis touche une case vide pour la poser !',
+    howTo: 'Choisis une douceur, puis touche une case vide pour la poser !',
     takeBack: 'Touche une douceur posée pour la reprendre.',
     empty: "Tu n'as plus de douceurs. Joue à lire ou à compter pour en gagner !",
     tidy: 'Tu veux ranger toutes les douceurs ? Ton gâteau géant va disparaître.',
@@ -216,8 +219,10 @@ export function towerCaption(t: Theme, n: number): string {
 export function towerHas(t: Theme, n: number, words: readonly string[]): string {
   return `Ta tour a ${some(t, n, words)}.`;
 }
-/** the chest: « Des blocs spéciaux pour ta maison : brique, et fleurs ! » */
+/** the chest: « Des blocs spéciaux pour ta maison : des briques et des feuilles ! »,
+ *  « Des trésors rares pour ton récif : coquillage, et étoile de mer ! » */
 export function specialsLine(t: Theme, kinds: readonly Slot[]): string {
+  if (kinds.every((k) => t.pieces[k].some)) return `${t.specials} : ${kinds.map((k) => t.pieces[k].some).join(' et ')} !`;
   return `${t.specials} : ${kinds.map((k) => t.pieces[k].name).join(', et ')} !`;
 }
 /** a piece named alone (picked in the house, or a pattern named piece by piece) */

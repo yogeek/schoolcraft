@@ -3,7 +3,7 @@
 // Pixel propose aussi un défi (challenge.ts) : une tour d'un nombre donné de blocs, un motif à
 // recopier ou à continuer. Le modèle s'affiche dans sa bulle ; l'enfant construit dans sa maison.
 import { sfx } from '../audio';
-import { columnRun, freshTower, NUMBER_WORDS as W, nextChallenge, solved, wrongPattern, type Planned } from '../challenge';
+import { columnRun, freshTower, NUMBER_WORDS as W, nextChallenge, onOldBlocks, solved, wrongPattern, type Planned } from '../challenge';
 import { burst } from '../heroArt';
 import { noneLine, pieceLine, towerAsk, towerCaption, towerDone, towerHas } from '../content/themes';
 import { BLOCK_TYPES, save, SPECIAL_BLOCKS, state, WORLD_COLS, WORLD_ROWS, type BlockType } from '../state';
@@ -58,6 +58,8 @@ export function buildScreen(ctx: Ctx): void {
     return ctx.say(text);
   };
   let toldHeight = 0;
+  /** the child was told to build beside the house (new blocks stacked on old ones) */
+  let toldBeside = false;
   /** wrong patterns so far (help grows: the pattern again, then the answer in the « ? » slots) */
   let misses = 0;
   let toldWrong = '';
@@ -115,6 +117,15 @@ export function buildScreen(ctx: Ctx): void {
       if (!ok || my !== checking || !ch || won) return;
       if (solved(ch, fresh)) return win();
       if (ch.kind === 'tower') {
+        // new blocks on the house's old ones: they never make the tower, say where to build it
+        if (onOldBlocks(fresh)) {
+          if (!toldBeside) {
+            toldBeside = true;
+            void say('Construis ta tour à côté de ta maison !');
+          }
+          return;
+        }
+        toldBeside = false;
         // the child stopped too early: count the tower with them
         const height = freshTower(fresh);
         if (height > 0 && height < ch.n && height !== toldHeight) {
@@ -136,7 +147,10 @@ export function buildScreen(ctx: Ctx): void {
     if (ch.kind === 'tower' && put) {
       const { top, bottom } = columnRun(r, c);
       const height = bottom - top + 1;
-      if (height > ch.n && height !== toldHeight && height < W.length) {
+      // (a column that holds old blocks of the house is told after the pause: build beside it)
+      let mixed = false;
+      for (let k = top; k <= bottom; k++) mixed ||= !fresh.has(`${k},${c}`);
+      if (!mixed && height > ch.n && height !== toldHeight && height < W.length) {
         toldHeight = height;
         void say(`${towerHas(th, height, W)} Il en faut ${W[ch.n]}. ${th.takeBack}`);
       }
@@ -166,6 +180,7 @@ export function buildScreen(ctx: Ctx): void {
     won = false;
     fresh.clear();
     toldHeight = 0;
+    toldBeside = false;
     misses = 0;
     toldWrong = '';
     another.hidden = true;

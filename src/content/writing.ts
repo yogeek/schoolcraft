@@ -6,51 +6,104 @@
 //   cursive : hampes en haut (y = 8), haut des lettres (y = 42), ligne d'écriture (y = 72),
 //   jambages en bas (y = 96).
 // Les familles suivent le geste (Zerbato-Poudou, documents académiques) : en cursive, les ronds,
-// les coupes, les ponts, les boucles, les jambages, puis les lettres particulières.
+// les coupes, les ponts, les boucles, les jambages, puis les lettres particulières. Les mots en
+// attaché (« lune ») sont faits des lettres cursives mises bout à bout : la sortie d'une lettre
+// devient l'attaque de la suivante, et le mot entier est un seul trait (les points et les barres
+// viennent après, comme à l'école).
 
 export type Script = 'cap' | 'cur' | 'dig';
 
 export interface Glyph {
+  /** une lettre, un chiffre, ou un mot en attaché (« lune ») */
   char: string;
   script: Script;
-  /** largeur de la boîte */
+  /** largeur de la boîte (un mot en attaché est plus large que haut) */
   w: number;
   strokes: string[];
 }
 
+export interface LetterSpeech {
+  /** le nom de la lettre, pour la voix */
+  name: string;
+  /** un mot repère */
+  ex: string;
+  /** la lettre n'est pas au début du mot repère : « on l'entend dans : cheval », pas « comme cheval » */
+  inside?: boolean;
+  /** le son, écrit pour la voix (consonnes ; une voyelle se dit comme son nom ; '' : la lettre est muette) */
+  sound?: string;
+  /** le même son en API, envoyé à la voix enregistrée (scripts/voice/lines.ts) */
+  ipa?: string;
+}
+
 /**
- * Nom de la lettre pour la voix, et un mot repère. Les consonnes sont écrites telles quelles : les
- * voix connaissent le nom des lettres, alors qu'une graphie comme « èfe » est lue « è-feu ».
- * Exceptions : e (« euh »), h, w et y (« ku » est lu « cou », « cu » est épelé « cé u »).
+ * Nom de la lettre pour la voix, son son, et un mot repère. Les consonnes sont écrites telles
+ * quelles : les voix connaissent le nom des lettres, alors qu'une graphie comme « èfe » est lue
+ * « è-feu ». Exceptions : e (« euh »), h, w et y (« ku » est lu « cou », « cu » est épelé « cé u »).
+ * Le son (nom et son ensemble, Eduscol) : les consonnes qui durent sont allongées (« lll »), les
+ * autres ont un petit « euh » (« beu ») ; w se dit v (« wagon »), y comme dans « yoyo », h ne se dit pas.
  */
-export const LETTER_SPEECH: Record<string, { name: string; ex: string }> = {
+export const LETTER_SPEECH: Record<string, LetterSpeech> = {
   a: { name: 'a', ex: 'ananas' },
-  b: { name: 'b', ex: 'ballon' },
-  c: { name: 'c', ex: 'canard' },
-  d: { name: 'd', ex: 'dauphin' },
-  e: { name: 'euh', ex: 'cheval' },
-  f: { name: 'f', ex: 'fusée' },
-  g: { name: 'g', ex: 'gâteau' },
-  h: { name: 'hache', ex: 'hibou' },
-  i: { name: 'i', ex: 'souris' },
-  j: { name: 'j', ex: 'judo' },
-  k: { name: 'k', ex: 'kiwi' },
-  l: { name: 'l', ex: 'lune' },
-  m: { name: 'm', ex: 'moto' },
-  n: { name: 'n', ex: 'nuage' },
+  b: { name: 'b', ex: 'ballon', sound: 'beu', ipa: 'bə' },
+  c: { name: 'c', ex: 'canard', sound: 'keu', ipa: 'kə' },
+  d: { name: 'd', ex: 'dauphin', sound: 'deu', ipa: 'də' },
+  e: { name: 'euh', ex: 'cheval', inside: true },
+  f: { name: 'f', ex: 'fusée', sound: 'fff', ipa: 'fː' },
+  g: { name: 'g', ex: 'gâteau', sound: 'gueu', ipa: 'ɡə' },
+  h: { name: 'hache', ex: 'hibou', sound: '' },
+  i: { name: 'i', ex: 'île' },
+  j: { name: 'j', ex: 'judo', sound: 'jjj', ipa: 'ʒː' },
+  k: { name: 'k', ex: 'kiwi', sound: 'keu', ipa: 'kə' },
+  l: { name: 'l', ex: 'lune', sound: 'lll', ipa: 'lː' },
+  m: { name: 'm', ex: 'moto', sound: 'mmm', ipa: 'mː' },
+  n: { name: 'n', ex: 'nuage', sound: 'nnn', ipa: 'nː' },
   o: { name: 'o', ex: 'orange' },
-  p: { name: 'p', ex: 'pomme' },
-  q: { name: 'q', ex: 'quatre' },
-  r: { name: 'r', ex: 'robot' },
-  s: { name: 's', ex: 'soleil' },
-  t: { name: 't', ex: 'tortue' },
-  u: { name: 'u', ex: 'lune' },
-  v: { name: 'v', ex: 'vélo' },
-  w: { name: 'double vé', ex: 'wagon' },
-  x: { name: 'x', ex: 'taxi' },
-  y: { name: 'i grec', ex: 'yoyo' },
-  z: { name: 'z', ex: 'zèbre' },
+  p: { name: 'p', ex: 'pomme', sound: 'peu', ipa: 'pə' },
+  q: { name: 'q', ex: 'quatre', sound: 'keu', ipa: 'kə' },
+  r: { name: 'r', ex: 'robot', sound: 'rrr', ipa: 'ʁː' },
+  s: { name: 's', ex: 'soleil', sound: 'sss', ipa: 'sː' },
+  t: { name: 't', ex: 'tortue', sound: 'teu', ipa: 'tə' },
+  u: { name: 'u', ex: 'usine' },
+  v: { name: 'v', ex: 'vélo', sound: 'vvv', ipa: 'vː' },
+  w: { name: 'double vé', ex: 'wagon', sound: 'vvv', ipa: 'vː' },
+  x: { name: 'x', ex: 'taxi', inside: true, sound: 'ks', ipa: 'ks' },
+  y: { name: 'i grec', ex: 'yoyo', sound: 'ye', ipa: 'jə' },
+  z: { name: 'z', ex: 'zèbre', sound: 'zzz', ipa: 'zː' },
 };
+
+/** « Voici la lettre : l. Elle fait : lll, comme lune. »; a vowel is said once, with its word. */
+export function letterIntro(c: string): string {
+  const s = LETTER_SPEECH[c.toLowerCase()];
+  if (s.sound === undefined) return s.inside ? `Voici la lettre : ${s.name}. On l'entend dans : ${s.ex}.` : `Voici la lettre : ${s.name}, comme ${s.ex}.`;
+  return `Voici la lettre : ${s.name}. ${letterSound(c)}`;
+}
+/** said once the letter is found or traced: « l, comme lune ! », « euh, on l'entend dans : cheval ! » */
+export function letterDone(c: string): string {
+  const s = LETTER_SPEECH[c.toLowerCase()];
+  return s.inside ? `${s.name}, on l'entend dans : ${s.ex} !` : `${s.name}, comme ${s.ex} !`;
+}
+/** the sound of a consonant with its word, or that it says nothing (h) */
+export function letterSound(c: string): string {
+  const s = LETTER_SPEECH[c.toLowerCase()];
+  return s.sound ? `Elle fait : ${s.sound}, comme ${s.ex}.` : `Elle ne fait pas de bruit, comme ${s.ex}.`;
+}
+
+/** Mots tracés en attaché, et leur prononciation (API) pour la voix enregistrée. */
+export const CURSIVE_WORDS: Record<string, string> = {
+  le: 'lə',
+  la: 'la',
+  il: 'il',
+  un: 'œ̃',
+  et: 'e',
+  ma: 'ma',
+  une: 'yn',
+  ami: 'ami',
+  lune: 'lyn',
+  lui: 'lɥi',
+  elle: 'ɛl',
+};
+export const wordIntro = (w: string) => `Voici le mot : ${w}.`;
+export const wordDone = (w: string) => `Tu as écrit : ${w} !`;
 
 const g = (script: Script, char: string, w: number, ...strokes: string[]): Glyph => ({ char, script, w, strokes });
 
@@ -126,7 +179,8 @@ const CURSIVE: Glyph[] = [
   g('cur', 'b', 58, `${LOOP_UP} L16 64 C16 69 20 72 26 72 C33 72 39 66 39 56 C39 48 35 43 31 43 C33 47 40 47 48 44`),
   g('cur', 'h', 64, `${LOOP_UP} L16 72 L16 56 C18 47 23 42 29 42 C35 42 38 47 38 54 L38 65 C38 70 41 72 45 72 C48 72 51 70 54 66`),
   g('cur', 'k', 62, `${LOOP_UP} L16 72 L16 58 C20 48 25 42 31 42 C36 42 38 45 38 48 C38 53 31 57 21 57 C29 58 34 62 36 66 C38 70 41 72 44 72 C47 72 50 70 53 66`),
-  g('cur', 'f', 54, `${LOOP_UP} L16 88 C16 93 18 96 21 96 C24 96 26 92 25 86 C24 79 20 74 16 72 C24 72 33 70 42 66`),
+  // the lower loop is wide enough for a finger: its right side (x = 34) is far from the stem (x = 16)
+  g('cur', 'f', 58, `${LOOP_UP} L16 88 C16 93 19 96 24 96 C31 96 35 91 35 84 C35 77 27 73 16 72 C26 72 36 70 47 66`),
   // les jambages
   g('cur', 'j', 46, `${ATTACK} L18 86 C18 92 15 96 11 96 C7 96 5 92 7 87 C10 80 18 76 32 70`, 'M18 27 L18 30'),
   g('cur', 'y', 64, `${ATTACK} L18 62 C18 68 22 72 27 72 C34 72 39 66 41 57 L42 42 L42 86 C42 92 39 96 35 96 C30 96 28 92 30 87 C33 80 41 76 54 70`),
@@ -140,7 +194,85 @@ const CURSIVE: Glyph[] = [
   g('cur', 'z', 56, 'M12 46 C18 42 26 42 40 42 L14 72 C22 70 30 72 38 72 C42 72 46 70 49 66'),
 ];
 
-export const GLYPHS: Glyph[] = [...CAPS, ...DIGITS, ...CURSIVE];
+// ---------------------------------------------------------------- mots en attaché
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const PATH_CMD = /([MLHVC])([^MLHVC]*)/g;
+const nums = (args: string) => args.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+
+/** An SVG path (absolute M, L, H, V and C commands only, as all the glyphs here) moved right by dx. */
+export function shiftPath(d: string, dx: number): string {
+  return d
+    .replace(PATH_CMD, (_m, cmd: string, args: string) => {
+      const moved = nums(args).map((n, i) => (cmd === 'V' || (cmd !== 'H' && i % 2 === 1) ? n : r2(n + dx)));
+      return `${cmd}${moved.join(' ')} `;
+    })
+    .trim();
+}
+
+/** Where a path ends. */
+export function endOf(d: string): { x: number; y: number } {
+  let x = 0;
+  let y = 0;
+  for (const m of d.matchAll(PATH_CMD)) {
+    const n = nums(m[2]);
+    if (m[1] === 'H') x = n[n.length - 1];
+    else if (m[1] === 'V') y = n[n.length - 1];
+    else [x, y] = n.slice(-2);
+  }
+  return { x, y };
+}
+
+/** Letters that end high (o, b, v, w) or without an exit (p, q, x): not joined to a next letter here
+ *  (npm run check refuses them inside a word). */
+export const NO_JOIN_AFTER = 'obvwpqx';
+/** left edge of the round letters (c, o, a, d, g, q) in their box */
+const ROUND_LEFT = 15;
+
+/**
+ * A word in cursive, as one stroke: the exit of a letter becomes the attack of the next one (the next
+ * letter is moved so that its attack starts where the exit ends). A round letter (a, c, d, o…) is
+ * started at its top right: the link climbs along its left side and over its top, then the round goes
+ * back over it, as children are taught. The dots and bars come after the word.
+ */
+export function cursiveWord(word: string): Glyph {
+  let main = '';
+  const after: string[] = [];
+  let w = 0;
+  [...word].forEach((c, i) => {
+    const gl = CURSIVE.find((x) => x.char === c);
+    if (!gl) throw new Error(`cursive ${c}`);
+    const [first, ...rest] = gl.strokes;
+    const m = /^M([\d.]+) ([\d.]+) (.*)$/.exec(first);
+    if (!m) throw new Error(`cursive ${c}: ${first}`);
+    const sx = Number(m[1]);
+    const sy = Number(m[2]);
+    const body = m[3];
+    let dx = 0;
+    if (i === 0) main = first;
+    else {
+      const e = endOf(main);
+      if (sy >= 55) {
+        // it starts from the line: the exit of the letter before is its attack
+        dx = e.x - sx;
+        main += ` ${shiftPath(body, dx)}`;
+      } else {
+        // x and z start high too, but not on a round: they would need their own link
+        if (!'acdgoq'.includes(c)) throw new Error(`cursive word ${word}: no link drawn before « ${c} »`);
+        const left = e.x + 5;
+        dx = left - ROUND_LEFT;
+        const s = { x: r2(sx + dx), y: sy };
+        main += ` C${r2(e.x + 2)} ${e.y - 12} ${r2(left - 1)} 46 ${r2(left + 7)} 42.5 C${r2(left + 14)} 40.5 ${r2(s.x - 2)} ${s.y - 4} ${s.x} ${s.y} ${shiftPath(body, dx)}`;
+      }
+    }
+    after.push(...rest.map((d) => shiftPath(d, dx)));
+    w = gl.w + dx;
+  });
+  return { char: word, script: 'cur', w: Math.ceil(w), strokes: [main, ...after] };
+}
+
+const WORDS: Glyph[] = Object.keys(CURSIVE_WORDS).map(cursiveWord);
+
+export const GLYPHS: Glyph[] = [...CAPS, ...DIGITS, ...CURSIVE, ...WORDS];
 
 export function glyph(script: Script, char: string): Glyph {
   const found = GLYPHS.find((x) => x.script === script && x.char === char);
@@ -153,9 +285,19 @@ export interface WritingLevel {
   intro: string;
   chapter: number;
   script: Script;
+  /** letters, digits, or words in cursive */
   chars: string[];
+  /** `forms`: find the same letter written another way (capital, script, cursive); default: trace */
+  kind?: 'trace' | 'forms';
   /** sans modèle : le chemin n'est presque plus visible, seul le point de départ guide */
   memory?: boolean;
+  /**
+   * How far the model fades within a game: the first two questions show the whole path, the next
+   * ones a lighter one, and with `hide` the last one is written from memory after Pixel's demo.
+   */
+  fade?: 'light' | 'hide';
+  /** said on the reward screen when the level is passed */
+  learned?: string;
 }
 
 export const WRITING_CHAPTERS = ['Les grandes lettres', 'Les chiffres', "L'écriture attachée"];
@@ -164,18 +306,27 @@ const chars = (s: string) => [...s];
 
 export const WRITING_LEVELS: WritingLevel[] = [
   // 1. les capitales (MS)
-  { chapter: 0, script: 'cap', name: 'Les traits droits', intro: 'Regarde bien Pixel, puis trace la lettre avec ton doigt.', chars: chars('ILTEFH') },
-  { chapter: 0, script: 'cap', name: 'Les traits penchés', intro: 'Des lettres avec des pointes !', chars: chars('AVMNWXZKY') },
-  { chapter: 0, script: 'cap', name: 'Les ronds', intro: 'Des lettres toutes rondes. On tourne comme ça !', chars: chars('OCGQUJSDPBR') },
+  { chapter: 0, script: 'cap', name: 'Les traits droits', intro: 'Regarde bien Pixel, puis trace la lettre avec ton doigt.', chars: chars('ILTEFH'), learned: 'Tu sais tracer des traits bien droits !' },
+  { chapter: 0, script: 'cap', name: 'Les traits penchés', intro: 'Des lettres avec des pointes !', chars: chars('AVMNWXZKY'), learned: 'Tu sais tracer des traits penchés !' },
+  { chapter: 0, script: 'cap', name: 'Les ronds', intro: 'Des lettres toutes rondes. On tourne comme ça !', chars: chars('OCGQUJSDPBR'), learned: 'Tu sais écrire les grandes lettres rondes !' },
   // 2. les chiffres (MS, GS)
-  { chapter: 1, script: 'dig', name: 'Les chiffres de 1 à 5', intro: 'On apprend à écrire les chiffres.', chars: chars('12345') },
-  { chapter: 1, script: 'dig', name: 'Les chiffres de 6 à 0', intro: 'Encore des chiffres !', chars: chars('67890') },
+  { chapter: 1, script: 'dig', name: 'Les chiffres de 1 à 5', intro: 'On apprend à écrire les chiffres.', chars: chars('12345'), learned: "Tu sais écrire les chiffres jusqu'à cinq !" },
+  { chapter: 1, script: 'dig', name: 'Les chiffres de 6 à 0', intro: 'Encore des chiffres !', chars: chars('67890'), learned: 'Tu sais écrire tous les chiffres !' },
   // 3. la cursive (GS, CP)
-  { chapter: 2, script: 'cur', name: 'Les ronds', intro: "L'écriture attachée ! On commence par les lettres rondes.", chars: chars('coadq') },
-  { chapter: 2, script: 'cur', name: 'Les coupes', intro: 'Des lettres qui montent et qui descendent.', chars: chars('iutya') },
-  { chapter: 2, script: 'cur', name: 'Les ponts', intro: 'Des lettres avec des ponts !', chars: chars('nmphx') },
-  { chapter: 2, script: 'cur', name: 'Les boucles', intro: 'Des lettres avec des boucles.', chars: chars('elbhkf') },
-  { chapter: 2, script: 'cur', name: 'Les jambages', intro: 'Des lettres qui descendent sous la ligne.', chars: chars('jygqf') },
-  { chapter: 2, script: 'cur', name: 'Les lettres spéciales', intro: 'Des lettres un peu spéciales.', chars: chars('srvwxz') },
-  { chapter: 2, script: 'cur', name: 'Sans modèle', intro: 'Maintenant, le chemin se cache ! Écris la lettre de mémoire.', chars: chars('coaditunmpelbhfjgsrv'), memory: true },
+  { chapter: 2, script: 'cur', name: 'Les ronds', intro: "L'écriture attachée ! On commence par les lettres rondes.", chars: chars('coadq'), fade: 'hide', learned: 'Tu sais écrire les lettres rondes attachées !' },
+  { chapter: 2, script: 'cur', name: 'Les coupes', intro: 'Des lettres qui montent et qui descendent.', chars: chars('iutya'), fade: 'hide', learned: 'Tu sais écrire des lettres qui montent et qui descendent !' },
+  { chapter: 2, script: 'cur', name: 'Les ponts', intro: 'Des lettres avec des ponts !', chars: chars('nmphx'), fade: 'hide', learned: 'Tu sais faire les ponts des lettres attachées !' },
+  { chapter: 2, script: 'cur', kind: 'forms', name: "Trois façons d'écrire", intro: "Une lettre peut s'écrire de trois façons : en capitale, en script, et en attaché.", chars: chars('coaditunmph'), learned: "Tu reconnais une lettre, de trois façons !" },
+  { chapter: 2, script: 'cur', name: 'Les boucles', intro: 'Des lettres avec des boucles.', chars: chars('elbhkf'), fade: 'hide', learned: 'Tu sais faire les boucles des lettres attachées !' },
+  { chapter: 2, script: 'cur', name: 'Les jambages', intro: 'Des lettres qui descendent sous la ligne.', chars: chars('jygqf'), fade: 'hide', learned: 'Tu sais écrire sous la ligne !' },
+  { chapter: 2, script: 'cur', name: 'Les lettres spéciales', intro: 'Des lettres un peu spéciales.', chars: chars('srvwxz'), fade: 'hide', learned: 'Tu sais écrire toutes les lettres attachées !' },
+  { chapter: 2, script: 'cur', name: 'Les petits mots attachés', intro: 'Les lettres se donnent la main ! Le doigt ne se lève pas avant la fin du mot.', chars: ['le', 'la', 'il', 'un', 'et', 'ma'], learned: 'Tu sais attacher les lettres !' },
+  { chapter: 2, script: 'cur', name: 'Les mots attachés', intro: 'Des mots plus longs, sans lever le doigt !', chars: ['une', 'ami', 'lui', 'lune', 'elle'], learned: 'Tu sais écrire des mots attachés !' },
+  { chapter: 2, script: 'cur', name: 'Sans modèle', intro: 'Maintenant, le chemin se cache ! Écris la lettre de mémoire.', chars: chars('coaditunmpelbhfjgsrv'), memory: true, learned: 'Tu sais écrire de mémoire !' },
 ];
+
+/**
+ * V6 save migration (index = level number before V2, value = its number now): « Trois façons
+ * d'écrire » came in after « Les ponts », the two word levels before « Sans modèle ».
+ */
+export const V6_WRITE_MAP: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 15];

@@ -5,6 +5,7 @@ import { HEROES } from '../content/heroes';
 import { heroSVG } from '../heroArt';
 import { addProfile, currentProfile, MAX_PROFILES, profileName, profiles, removeProfile, saveProfiles, switchProfile, type Profile } from '../state';
 import { h, modal } from '../ui';
+import { stayOnTab } from './parentsTools';
 import type { Ctx } from './types';
 
 export function avatarSVG(p: Profile, size: number): string {
@@ -92,6 +93,7 @@ export function childrenCard(ctx: Ctx): HTMLElement {
               cls: 'danger',
               onClick: () => {
                 removeProfile(p.id);
+                stayOnTab();
                 ctx.go('parents');
               },
             },
@@ -104,7 +106,9 @@ export function childrenCard(ctx: Ctx): HTMLElement {
   const add = h('button', { class: 'btn small green' }, 'Ajouter un enfant');
   add.disabled = profiles.list.length >= MAX_PROFILES;
   add.onclick = () => {
-    if (addProfile()) ctx.go('parents');
+    if (!addProfile()) return;
+    stayOnTab();
+    ctx.go('parents');
   };
   return h(
     'section',
@@ -112,6 +116,6 @@ export function childrenCard(ctx: Ctx): HTMLElement {
     h('h2', {}, 'Enfants'),
     rows,
     add,
-    h('p', { class: 'muted' }, `Chaque enfant a sa propre progression (${MAX_PROFILES} au plus). Touchez un avatar pour le changer. Avec plusieurs enfants, l’accueil demande « Qui joue ? ».`),
+    h('p', { class: 'muted' }, `Chacun sa progression, ${MAX_PROFILES} au plus. Touchez un avatar pour le changer.`),
   );
 }

@@ -2,23 +2,44 @@
 // open its chest), colour a hero, next level / replay.
 import { sfx } from '../audio';
 import { heroSVG } from '../heroArt';
-import type { SessionResult } from '../levels';
+import { levelInfo, pickLevel, type SessionResult } from '../levels';
 import { beginScreen } from '../nav';
 import { state, type ActivityId, type BlockType } from '../state';
 import { buildInvite, wonLine } from '../content/themes';
 import { theme } from '../theme';
-import { bubble, h, mascot, pieceImg, topBar } from '../ui';
+import { bubble, fr, h, mascot, pieceImg, topBar } from '../ui';
 import { chestReady, missionStrip, nextInMission, openChest } from './chest';
 import { readyHero } from './heroes';
 import type { Ctx } from './types';
 
 const VERB: Record<ActivityId, string> = { sounds: 'lire', write: 'écrire', count: 'compter' };
 
+/** the social prompt: a word read in the game, read again to an adult (no reward attached) */
+export const SOCIAL_LINE = 'Va lire ce mot à un grand !';
+/** reading levels where the child reads (or writes) whole words */
+const WORD_KINDS = ['read', 'word', 'build', 'spell'];
+/** the last reward screen showed the social prompt (never two in a row) */
+let socialLast = false;
+
+/** The word to read to an adult, about one passed reading game in three (never two in a row). */
+export function socialWord(a: ActivityId, result: SessionResult, found: string, roll = Math.random()): string | null {
+  const kind = levelInfo(a, result.level)?.kind;
+  const ok = a === 'sounds' && result.passed && typeof kind === 'string' && WORD_KINDS.includes(kind) && /^[a-zà-ÿœ' -]{2,14}$/i.test(found) && !socialLast && roll < 1 / 3;
+  socialLast = ok;
+  return ok ? found : null;
+}
+
+/** What the level taught, when it was passed (`learned` of the content, e.g. « Tu sais lire : ch ! »). */
+export function learnedLine(a: ActivityId, result: SessionResult): string {
+  const learned = levelInfo(a, result.level)?.learned;
+  return result.passed && typeof learned === 'string' ? learned.trim() : '';
+}
+
 /**
  * `advanced`: this game moved today's adventure on (its first game of this activity today);
- * `newFriend`: its stars made a hero ready to colour.
+ * `newFriend`: its stars made a hero ready to colour; `found`: the word of the last question found.
  */
-export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, result: SessionResult, { advanced = true, newFriend = false } = {}): void {
+export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, result: SessionResult, { advanced = true, newFriend = false, found = '' } = {}): void {
   // a new screen: the activity's pending speech and timers stop here
   const ctx: Ctx = { go: prev.go, root: prev.root, ...beginScreen(prev.root) };
   sfx.fanfare();
@@ -37,16 +58,21 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
   ]
     .filter(Boolean)
     .join(' ');
+  // what was learned, then (sometimes) a word to read to an adult
+  const learned = learnedLine(replay, result);
+  const word = socialWord(replay, result, found);
+  const extra = [learned, word ? SOCIAL_LINE : ''].filter(Boolean).join(' ');
+  const done = extra ? `${blocks} ${extra}` : blocks;
   let title = 'Bravo !';
   let speech: string;
   if (result.next && result.isNew) {
     title = `Niveau ${result.next} débloqué !`;
-    speech = `Bravo ! ${blocks} Et tu passes au niveau ${result.next} ! ${invite}`;
+    speech = `Bravo ! ${done} Et tu passes au niveau ${result.next} ! ${invite}`;
   } else if (result.next) {
     title = `Niveau ${result.next} !`;
-    speech = `Bravo ! ${blocks} On passe au niveau ${result.next}. ${invite}`;
+    speech = `Bravo ! ${done} On passe au niveau ${result.next}. ${invite}`;
   } else if (result.passed) {
-    speech = `Bravo ! ${blocks} Tu as réussi le dernier niveau ! ${invite}`;
+    speech = `Bravo ! ${done} Tu as réussi le dernier niveau ! ${invite}`;
   } else {
     title = 'Bien joué !';
     speech = `Bien joué ! ${blocks} ${result.last ? "Encore un peu d'entraînement et tu réussiras ce niveau !" : "Encore un peu d'entraînement et tu passeras au niveau suivant !"} ${invite}`;
@@ -59,6 +85,8 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
     b.style.animationDelay = `${i * 120}ms`;
     loot.append(b);
   });
+  // the word to read to an adult, big, next to the blocks (no extra row: the screen must fit)
+  if (word) loot.append(h('span', { class: 'social-word', lang: 'fr', 'aria-label': fr(`${SOCIAL_LINE} ${word}`) }, word));
 
   const stars = h('div', { class: 'stars big', role: 'img', 'aria-label': `${result.stars} étoile${result.stars > 1 ? 's' : ''} sur 3` });
   for (let i = 0; i < 3; i++) {
@@ -82,7 +110,11 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
     : h('button', { class: 'btn big green' }, pieceImg('wood', 'block mini'), theme().place);
   colour.onclick = () => ctx.go(hero ? 'color' : 'build');
   const again = h('button', { class: 'btn big' }, result.next ? 'Niveau suivant' : 'Rejouer');
-  again.onclick = () => ctx.go(replay);
+  // the next level, or this one again (an older level replayed from the map keeps the frontier)
+  again.onclick = () => {
+    pickLevel(replay, result.next ?? result.level);
+    ctx.go(replay);
+  };
   actions.append(colour, again);
 
   ctx.root.append(

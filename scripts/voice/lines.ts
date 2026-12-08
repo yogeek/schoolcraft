@@ -7,15 +7,45 @@
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { COUNT_LEVELS, NUMBER_WORDS as W, THINGS } from '../../src/content/counting.ts';
-import { GAME_INTROS, HEROES } from '../../src/content/heroes.ts';
-import { DECOY_SYLLABLES, PIC_WORDS, READING_LEVELS, foundLine, ipa, listenLine, soundIpa, spokenParts, spokenSyllables, wordLine, type Item, type PicWord } from '../../src/content/reading.ts';
-import { LETTER_SPEECH, WRITING_LEVELS } from '../../src/content/writing.ts';
+import { COUNT_LEVELS, GIVE_THINGS, NUMBER_WORDS as W, ORDINALS, SHAPES, STORY_THINGS, THINGS, numberWord } from '../../src/content/counting.ts';
+import { GAME_INTROS, HEROES, STORIES } from '../../src/content/heroes.ts';
+import { NEWS } from '../../src/content/news.ts';
+import {
+  DECOY_SYLLABLES,
+  PIC_WORDS,
+  READING_LEVELS,
+  blendClue,
+  blendLine,
+  finalFound,
+  finalSoundLine,
+  FINAL_ASK,
+  finalSound,
+  foundLine,
+  ipa,
+  listenLine,
+  optionLine,
+  phonemeIpa,
+  picIpa,
+  picPhonemes,
+  presenceQuestion,
+  presentLine,
+  soundCount,
+  soundIpa,
+  soundsLine,
+  spokenParts,
+  spokenSyllables,
+  wordLine,
+  type Item,
+  type PicWord,
+  type Present,
+} from '../../src/content/reading.ts';
+import { CURSIVE_WORDS, LETTER_SPEECH, letterSound, wordDone, wordIntro, WRITING_LEVELS } from '../../src/content/writing.ts';
+import { BLOCK_NAMES, CHEST_NAMES } from '../../src/pixel.ts';
 import { buildInvite, homeInvite, noneLine, PICK_WORLD, pieceLine, SLOTS, SPECIAL_SLOTS, specialsLine, THEMES, towerAsk, towerDone, towerHas, wonLine } from '../../src/content/themes.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)); // a Windows path too (pathname gives /D:/…)
-const lines = new Map<string, { text: string; tag?: string; say?: string; marks?: number[] }>();
+const lines = new Map<string, { text: string; tag?: string; say?: string; marks?: number[]; units?: string[]; head?: string }>();
 /** add every sentence of a text */
 function add(text: string, tag?: string): void {
   for (const s of sentences(text)) {
@@ -86,6 +116,16 @@ const maxLevel = Math.max(READING_LEVELS.length, WRITING_LEVELS.length, COUNT_LE
 for (const n of range(1, maxLevel)) add(`Niveau ${n}.`);
 for (const l of [...READING_LEVELS, ...WRITING_LEVELS, ...COUNT_LEVELS]) add(l.intro);
 add('Petite révision !');
+// V2 engine (game.ts, screens/activity.ts, screens/reward.ts): sentences held in constants
+add("Écoute bien d'abord…");
+add("On revoit le niveau d'avant, pour s'entraîner !");
+add('Regarde les images, et écoute leurs noms !');
+add('Va lire ce mot à un grand !');
+// what a passed level taught (`learned` of the content, said on the reward screen)
+for (const l of [...READING_LEVELS, ...WRITING_LEVELS, ...COUNT_LEVELS]) {
+  const learned = (l as { learned?: unknown }).learned;
+  if (typeof learned === 'string') add(learned);
+}
 
 // ---------------------------------------------------------------- reward screen
 for (const n of range(2, maxLevel)) {
@@ -98,6 +138,18 @@ add('Tu as réussi le dernier niveau !');
 add("Encore un peu d'entraînement et tu passeras au niveau suivant !");
 add("Encore un peu d'entraînement et tu réussiras ce niveau !");
 
+// ---------------------------------------------------------------- chest, build, heroes
+const specials = ['brick', 'leaves', 'flower', 'crystal'] as const;
+// the chest gives one special type and the next one (screens/chest.ts)
+specials.forEach((a, i) => {
+  add(`Des blocs spéciaux pour ta maison : ${CHEST_NAMES[a]} !`);
+  add(`Des blocs spéciaux pour ta maison : ${CHEST_NAMES[a]} et ${CHEST_NAMES[specials[(i + 1) % specials.length]]} !`);
+});
+add("Et de l'or !");
+for (const name of Object.values(BLOCK_NAMES)) {
+  add(cap(name));
+  add(`Tu n'as pas encore de blocs ${/^[aeiouéh]/.test(name) ? `d'${name}` : `de ${name}`}.`);
+}
 const NUMBERS = W.slice(0, 10);
 for (const hero of HEROES) {
   add(`Tu as réveillé ${hero.name}, ${hero.title} !`);
@@ -107,7 +159,7 @@ for (const hero of HEROES) {
 }
 // the colouring instructions (a const the scan does not follow); season 2 heroes are coloured with
 // additions, whose sums reuse the Compter clips (screens/heroes.ts)
-add('Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur en bas, puis touche les cases avec le même chiffre.');
+add('Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur, puis touche les cases avec le même chiffre.');
 add('Qui est-ce ? Colorie pour le découvrir ! Chaque couleur a un calcul. Touche les cases avec la réponse !');
 // ---------------------------------------------------------------- the friends' little games
 // (heroGames.ts, games/heroGames.ts, screens/heroGame.ts: templates the scan does not expand)
@@ -207,26 +259,57 @@ for (const n of range(1, 9)) {
 // start, so the screen lights them as they are said (games/reading.ts: sayWord(), the clap).
 const LEAD = '[calmly] ';
 /** one sentence, with what the voice is sent */
-function addSay(text: string, say: string, marks?: number[], tag?: string): void {
+function addSay(text: string, say: string, marks?: number[], tag?: string, units?: { units: string[]; head: string }): void {
   // a text that starts with a slash made the voice say « slash »: a tone tag before it does not
   if (say.startsWith('/')) {
     say = `${LEAD}${say}`;
     marks = marks?.map((m) => m + LEAD.length);
   }
   const key = voiceKey(text);
-  if (!lines.has(key)) lines.set(key, { text, tag, say, ...(marks ? { marks } : {}) });
+  if (!lines.has(key)) lines.set(key, { text, tag, say, ...(marks ? { marks } : {}), ...(units ?? {}) });
 }
-/** « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest */
-function sylSay(ipas: string[], head: string, tail: string, word?: string): { say: string; marks: number[] } {
+/**
+ * An oral vowel said alone, spelled: between slashes the voice whispered or sighed it (« Écoute : /mː/.
+ * /y/. /ʁː/. », « /ʃː/. /o/. /ʃo/ ! »). Nasal vowels stay in IPA, for the nasal check of generate.mjs.
+ */
+// (eu stays in IPA: spelled « euh », the voice drew it out as a hesitation)
+const VOWEL_ALONE: Record<string, string> = { a: 'a', i: 'i', o: 'o', ɔ: 'o', y: 'u', u: 'ou', e: 'é', ɛ: 'è' };
+/**
+ * « /va/. /liz/. » then the rest: the marks at each syllable, and at `word` in the rest. `spelled`: the
+ * sounds of a blend or of a word said one by one (« /ʃː/. o. /ʃo/. », « Écoute : /mə/. u. /ʁː/. »).
+ * Those, and syllables with a vowel alone, get [articulating], the tone the owner chose by ear
+ * (variants of 2026-12-08): [happily] with « ! » between the sounds was too excited for children,
+ * [calmly] said the vowel near a whisper, [clearly] cleared its throat first (5 tries in 6).
+ */
+function sylSay(ipas: string[], head: string, tail: string, word?: string, spelled = false): { say: string; marks: number[]; units?: { units: string[]; head: string } } {
   let say = head;
-  const marks: number[] = [];
-  for (const x of ipas) {
+  let marks: number[] = [];
+  const units: string[] = [];
+  ipas.forEach((x) => {
+    // a consonant alone, in a blend or a word said sound by sound: short, the phoneme itself (« /m/ »,
+    // « /p/ »), not held nor with an e (« me », « pe »: the owner heard a syllable, not the sound)
+    if (spelled && !/[aeiouyɛøœəɔɑ̃]/.test(x.replace(/[ːə]$/, ''))) x = x.replace(/[ːə]$/, '');
+    const alone = VOWEL_ALONE[x];
+    if (alone) {
+      marks.push(say.length);
+      say += `${alone}. `;
+      units.push(alone);
+      return;
+    }
     marks.push(say.length + 1); // the first sound, after the slash
     say += `/${x}/. `;
-  }
+    units.push(`/${x}/`);
+  });
   say = (say + tail).trim();
   if (word) marks.push(say.lastIndexOf(word));
-  return { say, marks };
+  if (spelled || (say.startsWith('/') && ipas.some((x) => VOWEL_ALONE[x]))) {
+    const tone = '[articulating] ';
+    say = `${tone}${say}`;
+    marks = marks.map((m) => m + tone.length);
+  }
+  // the sounds of a blend or of a word are assembled from pieces recorded once each (generate.mjs):
+  // said in one go, the voice doubled the first sound (« f… f… ou… fou »), hesitated or changed a vowel
+  return { say, marks, ...(spelled && !tail ? { units: { units, head: head.trim() } } : {}) };
 }
 const sound = (it: Item) => `/${soundIpa(it.text)}/`;
 const wordIpa = (it: Item) => `/${ipa(it.text, it.mute ?? [])}/`;
@@ -247,6 +330,15 @@ function listen(it: Item): void {
   }
   else addSay(listenLine(it), `Écoute : ${wordIpa(it)}.`);
 }
+/** a grapheme's sound alone: held when it can be, « ij » for ill, two sounds as they are (« wa ») */
+const presentIpa = (p: Present) => (p.g === 'ill' ? 'ij' : [...p.ipa].filter((c) => !/[\u0300-\u036f]/.test(c)).length > 1 ? p.ipa : phonemeIpa(p.ipa));
+function present(p: Present, it: Item): void {
+  addSay(presentLine(p), `Voici le son : /${presentIpa(p)}/, comme : ${p.word} !`);
+  if (p.vowel) {
+    const { say, marks, units } = sylSay([presentIpa(p), soundIpa(p.vowel), soundIpa(it.text)], '', '', undefined, true);
+    addSay(blendLine(p, it.speak), say, marks, undefined, units);
+  }
+}
 for (const level of READING_LEVELS) {
   if ('items' in level) {
     for (const it of level.items) {
@@ -259,6 +351,24 @@ for (const level of READING_LEVELS) {
           addSay(`Cherche : ${s}.`, `Cherche le son : ${sound(it)}.`);
           if (it.example) addSay(`${s}, ${it.example}.`, `${sound(it)}, ${it.example}.`);
           else addSay(`${s} !`, `Le son : ${sound(it)} !`);
+          {
+            // the 2nd clue of a syllable: « fe… i… fi ! », said like the presentation's blend
+            const p = level.present?.find((x) => blendClue([x], it));
+            if (p) {
+              const v = it.text.slice(p.g.length);
+              const { say, marks, units } = sylSay([presentIpa(p), soundIpa(v), soundIpa(it.text)], '', '', undefined, true);
+              addSay(blendClue([p], it)!, say, marks, undefined, units);
+            }
+          }
+          break;
+        case 'decode':
+          // three readings said in turn (« Un : fa. »), any item at any place
+          for (const i of [0, 1, 2]) addSay(optionLine(i, it), `${optionLine(i, it).split(':')[0]}: ${it.parts && it.parts.length > 1 ? wordIpa(it) : sound(it)}.`);
+          addSay(`Ça, c'est : ${s}.`, `Ça, c'est : ${it.parts && it.parts.length > 1 ? wordIpa(it) : sound(it)}.`);
+          if (it.parts && it.parts.length > 1) {
+            found(it);
+            listen(it);
+          } else addSay(`${s} !`, `Le son : ${sound(it)} !`);
           break;
         case 'word':
           found(it);
@@ -290,26 +400,59 @@ for (const level of READING_LEVELS) {
             addSay(`Écoute bien : ${s}.`, `Écoute bien : ${wordIpa(it)}.`);
           } else {
             addSay(`Écris la syllabe : ${s} !`, `Écris la syllabe : ${sound(it)} !`);
-            addSay(`Écoute bien : ${s}.`, `Écoute bien : ${sound(it)}.`);
+            // « Écoute bien : /mo/. » made the voice say « slash » (four tries in four)
+            addSay(`Écoute bien : ${s}.`, `Écoute bien le son : ${sound(it)}.`);
             addSay(`${s} !`, `Le son : ${sound(it)} !`);
           }
           break;
       }
     }
   }
+  // a new grapheme presented: its sound held and a key word, then put together with a vowel
+  if ('items' in level) for (const p of level.present ?? []) present(p, level.items.find((it) => it.text === p.target)!);
   if (level.kind === 'build') for (const d of DECOY_SYLLABLES) addSay(`Celui-là, c'est : ${d}.`, `Celui-là, c'est : ${sylIpa(d)}.`);
   if (level.kind === 'sentence') for (const s of level.sentences) add(s.text);
   if (level.kind === 'riddle') for (const x of level.riddles) add(x.text);
 }
 for (const n of ['Une syllabe !', 'Deux syllabes !', 'Trois syllabes !', 'Quatre syllabes !']) add(n);
+// the imagier before a level's first game (game.ts): the pictures of a read level, each named alone
+// (the phonology pictures are named below)
+for (const level of READING_LEVELS) if ('items' in level && level.kind === 'read') for (const it of level.items) if (it.pic) addSay(it.speak, `${wordIpa(it)}.`);
 // pictures: named one by one, compared piece by piece (« mouton… bateau… »), in IPA from their oral
 // syllables (« ca-nard », not the d of « canard »); the clap says the syllables after « Écoute : »
-const picIpa = (w: PicWord) => w.syl.map((s, i) => ipa(s, [], i === w.syl.length - 1, i === w.syl.length - 1));
-const picSay = (w: PicWord) => `/${picIpa(w).join('')}/`;
+const picSay = (w: PicWord) => `/${w.pho ?? picIpa(w).join('')}/`;
 for (const w of PIC_WORDS) {
   addSay(w.word, `${picSay(w)}.`);
   addSay(`${w.word}…`, `${picSay(w)}.`);
   addSay(`Écoute : ${w.word}.`, `Écoute : ${picSay(w)}.`);
+}
+// the sounds of words (GS): each sound said alone and held when it can be (« /ʃː/. /a/. »)
+function sounds(w: PicWord): void {
+  const { say, marks, units } = sylSay(picPhonemes(w).map(phonemeIpa), 'Écoute : ', '', undefined, true);
+  addSay(soundsLine(w), say, marks, undefined, units);
+}
+const phonemeSay = (p: string) => `/${phonemeIpa(p)}/`;
+for (const level of READING_LEVELS) {
+  if (level.kind === 'final')
+    for (const w of level.words) {
+      addSay(finalSoundLine(finalSound(w)), `Le son : ${phonemeSay(finalSound(w))} !`);
+      add(FINAL_ASK);
+      addSay(finalFound(finalSound(w)), finalFound(finalSound(w)).replace(/: [^:]*!$/, `: ${phonemeSay(finalSound(w))} !`));
+    }
+  if (level.kind === 'presence')
+    for (const c of level.checks) addSay(presenceQuestion(c.p), presenceQuestion(c.p).replace(/: [^:]*\?$/, `: ${phonemeSay(c.p)} ?`));
+  if (level.kind === 'blend')
+    for (const w of level.words) {
+      sounds(w);
+      add(wordLine(w.word));
+    }
+  if (level.kind === 'segment')
+    for (const w of level.words) {
+      sounds(w);
+      add(`Un jeton pour chaque son du mot : ${w.word} !`);
+      add(wordLine(w.word));
+      add(soundCount(picPhonemes(w).length));
+    }
 }
 for (const level of READING_LEVELS) {
   if (level.kind !== 'clap' && level.kind !== 'rhyme' && level.kind !== 'initial') continue;
@@ -331,17 +474,35 @@ for (const level of READING_LEVELS) {
 // ---------------------------------------------------------------- Écrire
 // letter names the voice got wrong when written (« euh » hesitant, « k » English): in IPA
 const LETTER_IPA: Record<string, string> = { euh: 'ə', j: 'ʒi', k: 'ka', q: 'ky', z: 'zɛd' }; // « j » written: the voice said « gé »
-for (const l of Object.values(LETTER_SPEECH)) {
+for (const [c, l] of Object.entries(LETTER_SPEECH)) {
   const x = LETTER_IPA[l.name];
-  if (x) {
-    addSay(`Voici la lettre : ${l.name}, comme ${l.ex}.`, `Voici la lettre : /${x}/, comme ${l.ex}.`);
-    addSay(`${l.name}, comme ${l.ex} !`, `/${x}/, comme ${l.ex} !`);
-  } else {
-    add(`Voici la lettre : ${l.name}, comme ${l.ex}.`);
-    add(`${l.name}, comme ${l.ex} !`);
+  const named = (t: string) => (x ? addSay(t.replace('NAME', l.name), t.replace('NAME', `/${x}/`)) : add(t.replace('NAME', l.name)));
+  // a vowel: its name with its word; a consonant: its name, then its sound with its word (letterIntro())
+  // (say() looks each sentence up on its own: two sentences are two clips)
+  if (l.sound === undefined && l.inside) {
+    named('Voici la lettre : NAME.');
+    add(`On l'entend dans : ${l.ex}.`);
+  } else if (l.sound === undefined) named(`Voici la lettre : NAME, comme ${l.ex}.`);
+  else {
+    named('Voici la lettre : NAME.');
+    // the sound alone, in IPA (written out, « lll » or « beu » would be spelled or read as a word)
+    if (l.sound) addSay(letterSound(c), `Elle fait : /${l.ipa}/, comme ${l.ex}.`);
+    else add(letterSound(c));
   }
+  named(l.inside ? `NAME, on l'entend dans : ${l.ex} !` : `NAME, comme ${l.ex} !`);
+  // « Trois façons d'écrire »: the clue after a 2nd mistake (« Ça, c'est la lettre : … » is Kaze's)
+  if (WRITING_LEVELS.some((v) => v.kind === 'forms' && v.chars.includes(c))) named('Cherche la lettre : NAME.');
 }
 for (const n of range(0, 9)) add(`Voici le chiffre : ${W[n]}.`);
+// words in cursive, said in IPA (a short word alone could sound English)
+for (const [w, x] of Object.entries(CURSIVE_WORDS)) {
+  addSay(wordIntro(w), `Voici le mot : /${x}/.`);
+  addSay(wordDone(w), `Tu as écrit : /${x}/ !`);
+}
+// « Trois façons d'écrire » (games/forms.ts: a record the scan does not follow)
+for (const f of ['en capitale', 'en script', 'en attaché']) add(`Trouve la même lettre, ${f} !`);
+// what each level taught, on the reward screen
+for (const l of WRITING_LEVELS) if (l.learned) add(l.learned);
 
 // ---------------------------------------------------------------- Compter
 // each template only with the numbers the games can use
@@ -358,7 +519,7 @@ each(3, 10, (n) => `Il y avait ${W[n]} blocs.`);
 each(1, 9, (n) => `Il en reste ${W[n]} dehors.`);
 each(1, 9, (n) => (n === 1 ? 'Un caché !' : `${cap(W[n])} cachés !`));
 each(1, 19, (n) => `Tu es sur le ${W[n]}.`);
-each(1, 6, (n) => `Tu avances de ${W[n]}.`);
+each(1, 6, (n) => (n === 1 ? "Tu avances d'une case." : `Tu avances de ${W[n]} cases.`));
 each(1, 6, (n) => `Le dé dit : ${W[n]}.`);
 add('Tu es sur le départ.');
 add('Dix…');
@@ -372,7 +533,7 @@ for (const x of ['le plus', 'le moins']) {
 }
 for (const big of range(1, 10))
   for (const small of range(1, big - 1)) {
-    add(`${W[big]}, c'est plus que ${W[small]} !`);
+    add(`${W[big]}, c'est plus ${small === 1 ? "qu'un" : `que ${W[small]}`} !`);
     add(`${W[small]}, c'est moins que ${W[big]} !`);
   }
 for (const t of range(6, 10)) add(`Cinq… et ${W[t - 5]}… ${W[t]} !`);
@@ -424,10 +585,11 @@ for (const t of Object.values(THEMES)) {
   add(homeInvite(t));
   // a game brings 1 to 3 pieces (ui.ts gameBlocks); the block world had 0 to 12 recorded before
   for (const n of t.id === 'blocs' ? range(0, 12) : range(1, 3)) add(wonLine(t, n));
-  for (const a of SPECIAL_SLOTS) {
+  // the chest gives one special kind and the next one (screens/chest.ts)
+  SPECIAL_SLOTS.forEach((a, i) => {
     add(specialsLine(t, [a]));
-    for (const b of SPECIAL_SLOTS) if (a !== b) add(specialsLine(t, [a, b]));
-  }
+    add(specialsLine(t, [a, SPECIAL_SLOTS[(i + 1) % SPECIAL_SLOTS.length]]));
+  });
   add(t.gold);
   for (const sl of SLOTS) {
     const ipaName = t.pieces[sl].ipa;
@@ -445,7 +607,102 @@ for (const t of Object.values(THEMES)) {
   }
   for (const n of [1, 2, 3, 4, 5, 6, 7]) add(towerHas(t, n, TOWER_WORDS));
 }
-const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
+// ---------------------------------------------------------------- Compter V2 (games/counting2.ts)
+// what the child can do once a level is passed (reward screen)
+for (const l of COUNT_LEVELS) if (l.learned) add(l.learned);
+// numbers up to a hundred: alone (counting together), and found (« quarante-deux ! »); « Ça, c'est… »
+// and the comparisons are played piece by piece with these clips
+each(21, 100, (n) => numberWord(n));
+each(10, 100, (n) => `${numberWord(n)} !`);
+each(11, 20, (n) => `Ça, c'est le nombre ${W[n]}.`);
+for (const p of ["Ça, c'est…", "C'est plus grand que…", "C'est plus petit que…"]) add(p);
+add("Regarde d'abord les dizaines.");
+for (const t of range(2, 9)) add(`${cap(W[t])} dizaines…`);
+add('et une unité…');
+for (const u of range(2, 9)) add(`et ${W[u]} unités…`);
+add('Compte les tours de dix, puis les blocs seuls.');
+add('Touche la case où tu arrives.');
+// Donne-moi
+const oneOf = (n: number, fem: boolean) => (n === 1 ? (fem ? 'une' : 'un') : W[n]);
+for (const th of THINGS.filter((t) => GIVE_THINGS.includes(t.pic))) {
+  for (const n of range(1, 7)) add(`Donne-moi : ${n === 1 ? th.one : `${W[n]} ${th.many}`}.`);
+  add(`Touche les ${th.many} pour les mettre dans le panier !`);
+}
+for (const c of range(1, 9)) for (const fem of [false, true]) add(`Il y en a ${oneOf(c, fem)} dans le panier.`);
+add('Mets-les dans le panier, puis touche le bouton vert !');
+add('Il en faut une.');
+add('Il en faut un seul.');
+each(2, 10, (n) => `Il en faut ${W[n]}.`);
+// the written digits
+each(1, 10, (n) => `Trouve le nombre : ${W[n]} !`);
+// premier, deuxième… (the rank alone in IPA: written « premier » could be read as English)
+const ORD_IPA = ['', 'pʁəmje', 'døzjɛm', 'tʁwazjɛm', 'katʁijɛm', 'sɛ̃kjɛm', 'sizjɛm'];
+for (const i of range(1, ORDINALS.length - 1)) {
+  add(`Touche le ${ORDINALS[i]} !`);
+  add(`Celui-là, c'est le ${ORDINALS[i]}.`);
+  addSay(`${cap(ORDINALS[i])}…`, `/${ORD_IPA[i]}/…`);
+  addSay(`${cap(ORDINALS[i])} !`, `/${ORD_IPA[i]}/ !`);
+}
+// shapes
+for (const s of SHAPES) {
+  add(`Touche ${s.the} !`);
+  add(`Ça, c'est ${s.one}.`);
+  add(s.clue);
+  add(`${cap(s.one)} !`);
+}
+for (const [id, vs] of Object.entries({ carre: ['tourné', 'petit'], rond: ['petit'], triangle: ['tourné', 'étiré'], rectangle: ['tourné', 'étiré'] } as const))
+  for (const v of vs) add(`${cap(SHAPES.find((s) => s.id === id)!.one)}, même ${v === 'étiré' ? (id === 'triangle' ? 'tout plat' : 'tout fin') : v} !`);
+// lengths, measuring
+for (const d of ['long', 'court']) {
+  add(`Touche le ruban le plus ${d} !`);
+  add(`Le plus ${d} !`);
+  add(`Celui-là est plus ${d}.`);
+}
+add('Regarde où finit chaque ruban !');
+add('Combien de blocs pour mesurer le ruban ?');
+add('Touche les blocs pour les compter !');
+add('Compte les blocs sous le ruban !');
+each(2, 8, (n) => `Le ruban mesure ${W[n]} blocs !`);
+// doubles
+each(1, 10, (n) => `Le double de ${W[n]} : ${W[n]}, et encore ${W[n]}.`);
+each(1, 10, (n) => `${W[n]} et ${W[n]}, ça fait ${W[2 * n]}.`);
+each(6, 10, (n) => `${cap(W[n])}…`);
+add('Combien ça fait ?');
+// Léo et Tom
+for (const th of THINGS.filter((t) => STORY_THINGS.includes(t.pic))) {
+  for (const n of range(3, 10)) add(`Léo et Tom ont des ${th.many} : ${W[n]} en tout.`);
+  for (const n of range(1, 10)) {
+    add(`Léo a ${n === 1 ? th.one : `${W[n]} ${th.many}`}.`);
+    add(`Léo en a ${oneOf(n, th.fem)}.`);
+    add(`Tom en a ${oneOf(n, th.fem)}.`);
+  }
+  for (const d of range(1, 4)) {
+    add(`Tom en a ${oneOf(d, th.fem)} de plus.`);
+    add(`Tom en a ${oneOf(d, th.fem)} de moins.`);
+  }
+}
+add('Combien Tom en a-t-il ?');
+add('Combien Léo en a-t-il de plus que Tom ?');
+// the number line
+add('Quel nombre montre la flèche ?');
+for (const t of range(2, 9)) add(`Compte les traits à partir de ${numberWord(10 * t)}.`);
+add('Et après ?');
+
+// ---------------------------------------------------------------- the friends' stories (screens/heroes.ts)
+// told when a friend wakes up, and from the album; the three pictures reuse the « mouton… » clips
+for (const hero of HEROES) {
+  const story = STORIES[hero.id];
+  if (!story) continue;
+  add(`Écoute l'histoire ${/^[aeiouyéèh]/i.test(hero.name) ? `d'${hero.name}` : `de ${hero.name}`} !`);
+  for (const l of story.lines) add(l);
+  add(story.question);
+}
+
+// ---------------------------------------------------------------- what's new (screens/news.ts)
+// Pixel's line on home for each release that has one
+for (const r of NEWS) if (r.kid) add(r.kid.say);
+
+const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}), ...(v.units ? { units: v.units, head: v.head } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');
 const chars = out.reduce((a, b) => a + b.text.length, 0);
 console.log(`${out.length} phrases, ${chars} caractères → scripts/voice/lines.json`);

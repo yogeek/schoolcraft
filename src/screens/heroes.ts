@@ -3,14 +3,17 @@
 // niveaux (pas avec des blocs : une récompense qu'on achète en rejouant un niveau facile pousse à
 // « farmer » au lieu d'apprendre) ; le colorier est ensuite gratuit.
 // Voix : on ne dit jamais « tes héros » / « les héros » (certaines voix lient : « tes-z-héros »).
-import { sfx } from '../audio';
-import { ADDITION_HEROES_FROM, HEROES, regions, type Hero } from '../content/heroes';
+import { recordStory } from '../assess';
+import { sfx, stopSpeech } from '../audio';
+import { ADDITION_HEROES_FROM, HEROES, regions, STORIES, type Hero } from '../content/heroes';
+import { PIC_WORDS } from '../content/reading';
 import { burst, heroSVG, isComplete } from '../heroArt';
 import { gameIsNew, gameOpen, giftFirstGame, medalsOf } from '../heroGames';
 import { totalStars } from '../levels';
+import { nearLimit } from '../playtime';
 import { medalRow, playHeroGame } from './heroGame';
 import { exploring, save, state } from '../state';
-import { bubble, setBubble, h, mascot, reducedMotion, topBar } from '../ui';
+import { bubble, fr, setBubble, h, mascot, reducedMotion, shuffle, speakerButton, topBar } from '../ui';
 import type { Ctx } from './types';
 
 const NUMBERS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
@@ -85,6 +88,8 @@ function filledOf(hero: Hero): string[] {
 // ---------------------------------------------------------------- album
 export function heroesScreen(ctx: Ctx): void {
   giftFirstGame();
+  // the last minutes before a time limit: no friend calls the child to a new game
+  const quiet = nearLimit();
   const current = currentHero();
   const ready = readyHero();
   const missing = starsToNextHero();
@@ -112,7 +117,7 @@ export function heroesScreen(ctx: Ctx): void {
     const card = h(
       'button',
       {
-        class: `hero-card${done ? ' done' : ''}${game ? ' has-game' : ''}${game && gameIsNew(hero.id) ? ' new-game' : ''}${isCurrent && ready ? ' current' : ''}${isCurrent && !ready ? ' next' : ''}${!done && !(isCurrent && ready) ? ' locked' : ''}`,
+        class: `hero-card${done ? ' done' : ''}${game ? ' has-game' : ''}${game && gameIsNew(hero.id) && !quiet ? ' new-game' : ''}${isCurrent && ready ? ' current' : ''}${isCurrent && !ready ? ' next' : ''}${!done && !(isCurrent && ready) ? ' locked' : ''}`,
         'aria-label': done ? `${hero.name}, ${hero.title}` : isCurrent && !ready ? `Encore ${missing} étoiles` : label,
       },
       h('div', { class: 'hero-art', html: art }),
@@ -137,9 +142,11 @@ export function heroesScreen(ctx: Ctx): void {
   const count = state.heroes.done.length;
   const all = count >= HEROES.length;
   // a game no one has played yet: its friend calls the child
-  const fresh = HEROES.find((x) => state.heroes.done.includes(x.id) && gameIsNew(x.id));
+  const fresh = quiet ? undefined : HEROES.find((x) => state.heroes.done.includes(x.id) && gameIsNew(x.id));
   const bubbleText = fresh ? `${fresh.name} a un jeu !` : all ? 'Tu as tous les héros !' : ready ? (count === 0 ? 'Colorie ton premier héros !' : `${count} héros sur ${HEROES.length}`) : `Encore ${missing} ★ !`;
-  const speech = fresh
+  const speech = quiet
+    ? 'Voici tes amis !'
+    : fresh
     ? `${fresh.name} t'a préparé un jeu ! Touche son image pour jouer.`
     : all
     ? 'Bravo, tu as réveillé tout le monde ! Touche un ami pour le voir.'
@@ -153,7 +160,7 @@ export function heroesScreen(ctx: Ctx): void {
   ctx.root.append(
     h(
       'main',
-      { class: 'screen heroes' },
+      { class: `screen heroes${quiet ? ' quiet' : ''}` },
       topBar(() => ctx.go('home'), 'Mes héros'),
       h('div', { class: 'hero small' }, mascot(80, () => void ctx.say(speech)), bubble(bubbleText)),
       grid,
@@ -180,6 +187,11 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
       const play = h('button', { class: 'btn big green' }, '▶ Jouer');
       play.onclick = () => playHeroGame(ctx, hero.id);
       actions.append(play);
+    }
+    if (STORIES[hero.id]) {
+      const tell = h('button', { class: 'btn big story-btn' }, h('span', { class: 'book', 'aria-hidden': 'true', html: BOOK_SVG }), 'Histoire');
+      tell.onclick = () => tellStory(hero, ctx);
+      actions.append(tell);
     }
     // parent mode: any friend can be coloured again (season 2: with additions), in the parents' own save
     if (exploring) {
@@ -225,7 +237,120 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
     if (!open()) return;
     play();
     if ((await ctx.wait(1300)) && open() && !reducedMotion()) burst(art, hero.effect, 12);
+    // a friend who just woke up has a little story to tell (listening comprehension)
+    if (isNew && STORIES[hero.id] && open()) tellStory(hero, ctx, overlay);
   })();
+}
+
+const BOOK_SVG =
+  '<svg viewBox="0 0 10 8" width="30" height="24" shape-rendering="crispEdges"><path fill="#2b2b2b" d="M0 1h4v1h1V1h1v1h1V1h3v7H6v-1H4v1H0z"/><path fill="#fffdf5" d="M1 2h3v1h1v4H4V6H1zM6 3h1V2h2v4H6v1H5V3z"/><path fill="#5fa8e8" d="M1 2h1v4H1zM8 2h1v4H8z"/></svg>';
+
+/** « d'Astro », « de Kaze » */
+const ofName = (name: string) => (/^[aeiouyéèh]/i.test(name) ? `d'${name}` : `de ${name}`);
+
+/**
+ * Pixel tells a friend's little story, then asks one question with three pictures (listening
+ * comprehension). Help grows as in the games: the sentence that holds the answer is told again, then
+ * the answer shines. Free: no blocks, no stars; the parents see whether it was understood.
+ */
+export function tellStory(hero: Hero, ctx: Ctx, under?: HTMLElement): void {
+  const story = STORIES[hero.id];
+  if (!story) return;
+  const picOf = (w: string) => PIC_WORDS.find((p) => p.word === w)?.pic ?? '?';
+  const line = h('p', { class: 'story-line', 'aria-live': 'polite' }, '');
+  const answers = h('div', { class: 'story-answers' });
+  answers.hidden = true;
+  let misses = 0;
+  let done = false;
+  let talk = 0; // the latest sequence; an older one stops (a tap, the speaker)
+  const buttons = shuffle([story.answer, ...story.others]).map((word) => {
+    const b = h('button', { class: 'choice story-pic', 'aria-label': word }, h('span', { class: 'pic' }, picOf(word)));
+    b.dataset.word = word;
+    b.onclick = () => void pick(word, b);
+    return b;
+  });
+  answers.append(...buttons);
+  const right = buttons.find((b) => b.dataset.word === story.answer)!;
+  const again = speakerButton(() => void (answers.hidden ? tell() : ask(++talk)));
+  const close = h('button', { class: 'btn' }, 'Fermer');
+  const panel = h(
+    'div',
+    { class: 'panel hero-panel story-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': `L’histoire ${ofName(hero.name)}` },
+    h('div', { class: 'story-head' }, h('div', { class: 'story-hero', html: heroSVG(hero, 'all', 72, 'idle') }), h('div', { class: 'hero-name' }, hero.name), again),
+    line,
+    answers,
+    h('div', { class: 'actions' }, close),
+  );
+  const overlay = h('div', { class: 'overlay hero-overlay story-overlay' }, panel);
+  // told right after « Nouveau héros ! »: that window waits, hidden, and comes back on « Fermer »
+  if (under) under.hidden = true;
+  document.body.append(overlay);
+  const open = () => overlay.isConnected && ctx.alive();
+  close.onclick = () => {
+    talk++;
+    stopSpeech();
+    overlay.remove();
+    if (under) under.hidden = false;
+  };
+
+  async function tell(): Promise<void> {
+    const my = ++talk;
+    await ctx.say(`Écoute l'histoire ${ofName(hero.name)} !`);
+    for (const text of story!.lines) {
+      if (!open() || my !== talk) return;
+      line.textContent = fr(text); // for the adult who listens along
+      await ctx.say(text);
+    }
+    if (open() && my === talk) await ask(my);
+  }
+  /** the question, then the pictures named one by one, each one lighting up */
+  async function ask(my: number): Promise<void> {
+    if (done) return;
+    line.textContent = fr(story!.question);
+    answers.hidden = false;
+    await ctx.say(story!.question);
+    for (const b of buttons) {
+      if (!open() || my !== talk || done) return;
+      b.classList.add('lit');
+      await ctx.say(`${b.dataset.word}…`);
+      b.classList.remove('lit');
+    }
+  }
+  async function pick(word: string, b: HTMLElement): Promise<void> {
+    if (done || !open()) return;
+    sfx.unlock();
+    const my = ++talk;
+    buttons.forEach((x) => x.classList.remove('lit'));
+    if (word === story!.answer) {
+      done = true;
+      sfx.good();
+      b.classList.add('good');
+      recordStory(hero.id, misses === 0);
+      line.textContent = fr('Bravo !');
+      if (!reducedMotion()) burst(b, hero.effect, 10);
+      await ctx.say(misses === 0 ? 'Bravo, tu as bien écouté !' : misses === 1 ? 'Tu as réessayé, et tu as trouvé !' : 'Oui !');
+      return;
+    }
+    misses++;
+    sfx.oops();
+    b.classList.add('tried');
+    b.animate?.([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+    if (misses === 1) {
+      // the sentence that holds the answer, then the question again
+      line.textContent = fr(story!.lines[story!.key]);
+      await ctx.say('Écoute bien !');
+      if (my !== talk || !open()) return;
+      await ctx.say(story!.lines[story!.key]);
+      if (my !== talk || !open()) return;
+      line.textContent = fr(story!.question);
+      await ctx.say(story!.question);
+      return;
+    }
+    right.classList.add('hint');
+    await ctx.say('Regarde celui qui brille !');
+  }
+
+  void tell();
 }
 
 // ---------------------------------------------------------------- colouring
@@ -272,7 +397,7 @@ export function colorScreen(ctx: Ctx): void {
   const bub = bubble('Qui est-ce ?');
   const instructions = sums
     ? 'Qui est-ce ? Colorie pour le découvrir ! Chaque couleur a un calcul. Touche les cases avec la réponse !'
-    : 'Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur en bas, puis touche les cases avec le même chiffre.';
+    : 'Qui est-ce ? Colorie pour le découvrir ! Choisis une couleur, puis touche les cases avec le même chiffre.';
 
   function paintCell(c: (typeof cells)[number]): void {
     c.el.style.background = hero!.palette[c.zone].color;

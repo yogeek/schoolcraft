@@ -10,7 +10,7 @@ import { specialsLine } from '../content/themes';
 import { chestSVG, foxSVG } from '../pixel';
 import { ACTIVITIES, mission, save, SPECIAL_BLOCKS, state, type ActivityId, type BlockType } from '../state';
 import { theme } from '../theme';
-import { bubble, bumpCounter, h, HOUSE_SVG, mascot, pieceImg, reducedMotion, shuffle, topBar } from '../ui';
+import { bubble, bumpCounter, h, HOUSE_SVG, mascot, pieceImg, reducedMotion, topBar } from '../ui';
 import type { Ctx } from './types';
 
 /** The next activity of today's adventure, or null when all three are done. */
@@ -27,8 +27,12 @@ export function chestReady(): boolean {
 /** Open today's chest (once a day). */
 export function openChest(ctx: Ctx, then: () => void): void {
   const m = mission();
-  if (m.chest) return then();
-  const specials = shuffle([...SPECIAL_BLOCKS]).slice(0, 2);
+  // a new day began since the chest was offered (midnight): today's chest waits for today's games
+  if (m.chest || nextInMission() !== null) return then();
+  // no lottery: always five blocks, the special ones in turn (bricks and leaves, then leaves and
+  // flowers…), so a chest is a known reward for the day's work, not a draw to come back for
+  const k = state.chests;
+  const specials = [SPECIAL_BLOCKS[k % SPECIAL_BLOCKS.length], SPECIAL_BLOCKS[(k + 1) % SPECIAL_BLOCKS.length]];
   const loot: BlockType[] = [specials[0], specials[0], specials[1], 'gold', 'gold'];
   m.chest = true;
   state.chests++;

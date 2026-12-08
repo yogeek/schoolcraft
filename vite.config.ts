@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
@@ -21,8 +22,18 @@ function serviceWorker(): Plugin {
   };
 }
 
+/** short hash of the commit built, shown in small grey under the version in the parents' area */
+function buildHash(): string {
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return '';
+  }
+}
+
 // base relative: works on GitHub Pages (/schoolcraft/) as well as at a domain root
 export default defineConfig({
   base: './',
+  define: { __BUILD__: JSON.stringify(buildHash()) },
   plugins: [serviceWorker()],
 });
