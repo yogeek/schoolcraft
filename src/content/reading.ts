@@ -98,6 +98,7 @@ export const SOUND_K: Item[] = [
   item('ca', 'ca', undefined, 'ka'),
   item('ka', 'ka', undefined, 'ka'),
   item('co', 'co', undefined, 'ko'),
+  item('ko', 'ko', undefined, 'ko'),
   item('cou', 'cou', undefined, 'kou'),
   item('ki', 'qui', undefined, 'ki'),
   item('qui', 'qui', undefined, 'ki'),
@@ -1019,18 +1020,18 @@ export const READING_LEVELS: ReadingLevel[] = [
   },
   {
     chapter: 2, name: 'f, ch, v', intro: 'Des lettres qui chantent longtemps ! Écoute bien la syllabe.', items: syllables(['f', 'ch', 'v'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['f', 'ch', 'v'],
-    present: [present('f', 'f', 'fe', 'fusée', '🚀', 'a'), present('ch', 'ʃ', 'che', 'chat', '🐱', 'ou'), present('v', 'v', 've', 'vélo', '🚲', 'i')],
+    present: [present('f', 'f', 'fe', 'fusée', '🚀', 'u'), present('ch', 'ʃ', 'che', 'chat', '🐱', 'a'), present('v', 'v', 've', 'vélo', '🚲', 'é')],
     learned: 'Tu sais lire : f, ch, et v !',
   },
   { chapter: 2, name: 'Lire des syllabes', intro: 'Lis la syllabe. Pixel dit trois choses : touche celle qui est écrite !', items: DECODE_SYLLABLES, choices: 3, similar: true, kind: 'decode', learned: 'Tu sais lire des syllabes !' },
   {
     chapter: 2, name: 'j, s, l', intro: 'De nouvelles lettres ! Écoute bien la syllabe.', items: syllables(['j', 's', 'l'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['j', 's', 'l'],
-    present: [present('j', 'ʒ', 'je', 'judo', '🥋', 'u'), present('s', 's', 'se', 'sapin', '🎄', 'o'), present('l', 'l', 'le', 'lune', '🌙', 'i')],
+    present: [present('j', 'ʒ', 'je', 'judo', '🥋', 'u'), present('s', 's', 'se', 'sapin', '🎄', 'a'), present('l', 'l', 'le', 'lune', '🌙', 'u')],
     learned: 'Tu sais lire : j, s, et l !',
   },
   {
     chapter: 2, name: 'r, m, n', intro: 'Encore des lettres qui chantent ! Écoute bien la syllabe.', items: syllables(['r', 'm', 'n'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['r', 'm', 'n'],
-    present: [present('r', 'ʁ', 're', 'robot', '🤖', 'a'), present('m', 'm', 'me', 'mouton', '🐑', 'ou'), present('n', 'n', 'ne', 'nez', '👃', 'é')],
+    present: [present('r', 'ʁ', 're', 'robot', '🤖', 'o'), present('m', 'm', 'me', 'mouton', '🐑', 'ou'), present('n', 'n', 'ne', 'nez', '👃', 'é')],
     learned: 'Tu sais lire : r, m, et n !',
   },
   {
@@ -1047,7 +1048,7 @@ export const READING_LEVELS: ReadingLevel[] = [
   // 5. la montagne des sons : les lettres qui claquent, et d'autres voyelles (CP)
   {
     chapter: 4, name: 'p, t', intro: 'Des lettres qui claquent ! Écoute bien la syllabe.', items: syllables(['p', 't'], SYL_VOWELS_OU), choices: 4, similar: true, kind: 'sound', teaches: ['p', 't'],
-    present: [present('p', 'p', 'pe', 'pomme', '🍎', 'a'), present('t', 't', 'te', 'tomate', '🍅', 'i')],
+    present: [present('p', 'p', 'pe', 'pomme', '🍎', 'o'), present('t', 't', 'te', 'tomate', '🍅', 'o')],
     learned: 'Tu sais lire : p, et t !',
   },
   {
@@ -1057,13 +1058,13 @@ export const READING_LEVELS: ReadingLevel[] = [
   },
   {
     chapter: 4, name: 'b, oi', intro: 'Une nouvelle lettre, et deux lettres qui font un son !', items: B_OI, choices: 4, similar: true, kind: 'sound', teaches: ['b', 'oi'],
-    present: [present('b', 'b', 'be', 'bateau', '⛵', 'o'), present('oi', 'wa', 'oua', 'roi', '🤴')],
+    present: [present('b', 'b', 'be', 'bateau', '⛵', 'a'), present('oi', 'wa', 'oua', 'roi', '🤴')],
     learned: 'Tu sais lire : b, et oi !',
   },
   { chapter: 4, name: 'Lire des mots', intro: 'Lis le mot. Pixel dit trois mots : touche celui qui est écrit !', items: DECODE_WORDS_2, choices: 3, similar: true, kind: 'decode', learned: 'Tu sais lire des mots avec p, t, et b !' },
   {
     chapter: 4, name: 'd, z', intro: 'Deux nouvelles lettres ! Écoute bien la syllabe.', items: D_Z, choices: 4, similar: true, kind: 'sound', teaches: ['d', 'z'],
-    present: [present('d', 'd', 'de', 'dé', '🎲', 'u'), present('z', 'z', 'ze', 'zèbre', '🦓', 'o')],
+    present: [present('d', 'd', 'de', 'dé', '🎲', 'é'), present('z', 'z', 'ze', 'zéro', '0️⃣', 'é')],
     learned: 'Tu sais lire : d, et z !',
   },
   { chapter: 4, name: 'Écrire des mots', intro: 'Écoute le mot, et écris-le avec les lettres.', items: SPELL_WORDS, choices: 0, kind: 'spell', learned: 'Tu sais écrire des mots !' },
@@ -1074,12 +1075,12 @@ export const READING_LEVELS: ReadingLevel[] = [
   // 6. la rivière des lettres : lettres qui changent de son, autres écritures d'un son (CP)
   {
     chapter: 5, name: 'Le son k', intro: 'Le c, le k et le q font le même son. Écoute bien !', items: SOUND_K, choices: 4, similar: true, kind: 'sound', teaches: ['c', 'k', 'qu'],
-    present: [present('c', 'k', 'que', 'cadeau', '🎁', 'a'), present('k', 'k', 'que', 'koala', '🐨', 'a'), present('qu', 'k', 'que', 'quille', '🎳', 'i')],
+    present: [present('c', 'k', 'que', 'cadeau', '🎁', 'a'), present('k', 'k', 'que', 'koala', '🐨', 'o'), present('qu', 'k', 'que', 'quille', '🎳', 'i')],
     learned: 'Tu sais lire : c, k, et q !',
   },
   {
     chapter: 5, name: 'Le son g', intro: 'Le g, et le g avec un u. Écoute bien !', items: SOUND_G, choices: 4, similar: true, kind: 'sound', teaches: ['g', 'gu'],
-    present: [present('g', 'g', 'gue', 'gâteau', '🎂', 'o'), present('gu', 'g', 'gue', 'guitare', '🎸', 'i')],
+    present: [present('g', 'g', 'gue', 'gâteau', '🎂', 'a'), present('gu', 'g', 'gue', 'guitare', '🎸', 'i')],
     learned: 'Tu sais lire : g, et gu !',
   },
   { chapter: 5, name: 'Le c et le g qui changent', intro: 'Devant le e et le i, le c et le g changent de son !', items: SOFT_CG, choices: 4, similar: true, kind: 'sound', teaches: ['c doux', 'g doux', 's entre voyelles'], learned: 'Tu sais quand le c et le g changent de son !' },

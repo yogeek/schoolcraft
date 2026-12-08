@@ -10429,9 +10429,9 @@
   "say": "Voici le son : /də/, comme : dé !"
  },
  {
-  "key": "voici le son: ze, comme: zèbre!",
-  "text": "Voici le son : ze, comme : zèbre !",
-  "say": "Voici le son : /zː/, comme : zèbre !"
+  "key": "voici le son: ze, comme: zéro!",
+  "text": "Voici le son : ze, comme : zéro !",
+  "say": "Voici le son : /zː/, comme : zéro !"
  },
  {
   "key": "écris le mot: moto!",
@@ -11429,6 +11429,42 @@
  {
   "key": "que… o… co!",
   "text": "que… o… co !",
+  "say": "[articulating] /k/. o. /ko/.",
+  "marks": [
+   16,
+   20,
+   24
+  ],
+  "units": [
+   "/k/",
+   "o",
+   "/ko/"
+  ],
+  "head": ""
+ },
+ {
+  "key": "touche le bloc qui fait le son: ko!",
+  "text": "Touche le bloc qui fait le son : ko !",
+  "say": "Touche le bloc qui fait le son : /ko/ !"
+ },
+ {
+  "key": "celui-là, c'est: ko.",
+  "text": "Celui-là, c'est : ko.",
+  "say": "Celui-là, c'est le son : /ko/."
+ },
+ {
+  "key": "cherche: ko.",
+  "text": "Cherche : ko.",
+  "say": "Cherche le son : /ko/."
+ },
+ {
+  "key": "ko!",
+  "text": "ko !",
+  "say": "Le son : /ko/ !"
+ },
+ {
+  "key": "que… o… ko!",
+  "text": "que… o… ko !",
   "say": "[articulating] /k/. o. /ko/.",
   "marks": [
    16,

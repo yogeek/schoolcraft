@@ -151,13 +151,13 @@ test('a new grapheme is presented (sound, key word, blend), then asked', async (
   const errors = await open(page, `#play=sounds:${named('f, ch, v')}`, childSave());
   await expect(page.locator('.present-card')).toBeVisible();
   await expect(page.locator('.choices')).toBeHidden();
-  await lastSaid(page, 'Touche le bloc qui fait le son : fa');
+  await lastSaid(page, 'Touche le bloc qui fait le son : fu');
   const text = (await said(page)).join(' | ');
   expect(text).toContain('Voici le son : fe, comme : fusée !');
-  expect(text).toContain('fe… a… fa !');
+  expect(text).toContain('fe… u… fu !');
   await expect(page.locator('.present-card')).toHaveCount(0);
-  await expect(page.locator('.choices .choice[aria-label="fa"]')).toBeVisible();
-  await page.locator('.choices .choice[aria-label="fa"]').click();
+  await expect(page.locator('.choices .choice[aria-label="fu"]')).toBeVisible();
+  await page.locator('.choices .choice[aria-label="fu"]').click();
   await done(page, 0);
   // the second question presents the next grapheme
   await lastSaid(page, 'Voici le son : che');
@@ -168,8 +168,8 @@ test('a new grapheme is presented (sound, key word, blend), then asked', async (
 test('a tap on the presented grapheme skips it', async ({ page }) => {
   await open(page, `#play=sounds:${named('f, ch, v')}`, childSave());
   await page.locator('.present-card').click();
-  await lastSaid(page, 'Touche le bloc qui fait le son : fa');
-  expect((await said(page)).join(' | ')).not.toContain('fe… a… fa !');
+  await lastSaid(page, 'Touche le bloc qui fait le son : fu');
+  expect((await said(page)).join(' | ')).not.toContain('fe… u… fu !');
   await expect(page.locator('.present-card')).toHaveCount(0);
 });
 
