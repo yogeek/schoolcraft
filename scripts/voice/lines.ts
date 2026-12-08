@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COUNT_LEVELS, GIVE_THINGS, NUMBER_WORDS as W, ORDINALS, SHAPES, STORY_THINGS, THINGS, numberWord } from '../../src/content/counting.ts';
 import { GAME_INTROS, HEROES, STORIES } from '../../src/content/heroes.ts';
+import { NEWS } from '../../src/content/news.ts';
 import {
   DECOY_SYLLABLES,
   PIC_WORDS,
@@ -632,6 +633,10 @@ for (const hero of HEROES) {
   for (const l of story.lines) add(l);
   add(story.question);
 }
+
+// ---------------------------------------------------------------- what's new (screens/news.ts)
+// Pixel's line on home for each release that has one
+for (const r of NEWS) if (r.kid) add(r.kid.say);
 
 const out = [...lines].map(([key, v]) => ({ key, text: v.text, ...(v.tag ? { tag: v.tag } : {}), ...(v.say ? { say: v.say } : {}), ...(v.marks ? { marks: v.marks } : {}) }));
 writeFileSync(join(ROOT, 'scripts/voice/lines.json'), JSON.stringify(out, null, 1) + '\n');

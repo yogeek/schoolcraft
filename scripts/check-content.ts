@@ -4,6 +4,7 @@ import { ANIMALS, COUNT_CHAPTERS, COUNT_LEVELS, DICE, GIVE_THINGS, LENGTH_SETS, 
 import { HEROES, regions } from '../src/content/heroes.ts';
 import { DRAWN_EMOJI } from '../src/emojiFallback.ts';
 import { ARTICLES, decode, DECOY_SYLLABLES, finalSound, graphemes, ipa, isVowelSound, PHONEME_TEXT, PIC_WORDS, picPhonemes, READING_CHAPTERS, READING_LEVELS, SIGHT_WORDS, soundIpa, V6_READING_MAP } from '../src/content/reading.ts';
+import { NEWS, NEWS_PICTURES } from '../src/content/news.ts';
 import { TIPS } from '../src/content/tips.ts';
 import { CURSIVE_WORDS, GLYPHS, LETTER_SPEECH, NO_JOIN_AFTER, V6_WRITE_MAP, WRITING_CHAPTERS, WRITING_LEVELS } from '../src/content/writing.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -381,6 +382,31 @@ for (const l of READING_LEVELS) {
     else if (!hasSound(p.word, p.ipa)) err(`${who} : on n'entend pas /${p.ipa}/ dans « ${p.word} » (/${ipa(p.word)}/)`);
   }
 }
+
+// ---------------------------------------------------------------- nouveautés (content/news.ts)
+const newsIds = new Set<string>();
+NEWS.forEach((r, i) => {
+  const who = `Nouveautés, version « ${r.id} »`;
+  if (!/^\d+(\.\d+)*$/.test(r.id)) err(`${who} : un numéro de version s'écrit comme 2.0 ou 2.1`);
+  if (newsIds.has(r.id)) err(`${who} : ce numéro existe déjà`);
+  newsIds.add(r.id);
+  const d = new Date(`${r.date}T12:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== r.date) err(`${who} : date « ${r.date} » invalide (AAAA-MM-JJ)`);
+  if (i > 0 && r.date > NEWS[i - 1].date) err(`${who} : les versions vont de la plus récente à la plus ancienne (${r.date} est après ${NEWS[i - 1].date})`);
+  if (!r.parents.length) err(`${who} : aucune ligne pour les parents`);
+  for (const l of r.parents) if (!l.trim()) err(`${who} : une ligne pour les parents est vide`);
+  if (r.kid) {
+    const k = r.kid;
+    if (!k.say.trim()) err(`${who} : la phrase de Pixel est vide`);
+    // « tes amis » is the liaison to make (CLAUDE.md: not « tes héros »)
+    if (LIAISON.test(k.say.replace(/\b(tes|mes|nos|les) amis\b/gi, 'amis'))) err(`${who} : « ${k.say} » fait une liaison avant une voyelle`);
+    if (/\b(tes|les|des|mes|ses) héros/i.test(k.say)) err(`${who} : dire « tes amis », pas « tes héros »`);
+    if (!k.picture.length) err(`${who} : l'annonce de Pixel n'a pas d'image`);
+    for (const p of k.picture) if (!NEWS_PICTURES.includes(p)) err(`${who} : image « ${p} » inconnue (${NEWS_PICTURES.join(', ')})`);
+    if (k.when !== undefined && k.when !== 'christmas') err(`${who} : moment « ${k.when} » inconnu (christmas)`);
+  }
+});
+if (!NEWS.length) err('Nouveautés : la liste est vide (la plus récente donne le numéro de version)');
 
 // ---------------------------------------------------------------- voix enregistrée
 const voiceDir = new URL('../public/voice/', import.meta.url);

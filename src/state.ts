@@ -100,6 +100,9 @@ export interface GameState {
   fluency?: { day: string; wcpm: number; read: number; errors: number; secs: number }[];
   checkins?: { day: string; activity: ActivityId; items: { label: string; ok: boolean }[] }[];
   stories?: Record<string, boolean>;
+  /** the newest release (content/news.ts) whose announcement this child has seen ('' = none yet;
+   *  added without a version bump: older saves get '' and hear the newest announcement once) */
+  newsSeen: string;
   settings: {
     /** play-time limit in minutes, 0 = no limit */
     limitMin: number;
@@ -281,6 +284,7 @@ function fresh(): GameState {
     failStreak: {},
     stepBack: {},
     imagier: [],
+    newsSeen: '',
     settings: { limitMin: 0, grade: null, wideTrace: false, letterSpacing: false, shortGames: false, dayLimitMin: null },
     play: { ms: 0, last: 0 },
   };
@@ -481,6 +485,9 @@ function sanitize(raw: unknown): GameState {
     base.stories = {};
     for (const [k, v] of Object.entries(s.stories as Record<string, unknown>)) if (/^[\w-]{1,40}$/.test(k) && typeof v === 'boolean') base.stories[k] = v;
   }
+
+  // what's new (no version bump): the id of a release, like '2.0'
+  if (typeof s.newsSeen === 'string' && /^[\w.-]{1,20}$/.test(s.newsSeen)) base.newsSeen = s.newsSeen;
 
   base.settings.limitMin = [0, 10, 15, 20, 30, 45].includes(count(s.settings?.limitMin)) ? count(s.settings?.limitMin) : 0;
   const g = s.settings?.grade;

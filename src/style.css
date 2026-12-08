@@ -6495,3 +6495,89 @@ img.emoji-img {
 :root.xmas .hero-card {
   padding-top: 22px;
 }
+
+/* ---------------------------------------------------------------- what's new
+   The kid card on home (Pixel's announcement: pictures, the line, « Super ! ») and the parents'
+   « Quoi de neuf ». The pictures leave room above them for the Christmas hats. */
+.news-panel {
+  width: min(460px, 100%);
+  align-items: center;
+  text-align: center;
+}
+.news-pics {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+  padding: min(26px, 4vh) 12px 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.news-pics svg {
+  width: min(110px, 26vw, 20vh);
+  height: auto;
+}
+.news-line {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.panel-actions .btn.big {
+  font-size: 1.6rem;
+  padding: 12px 40px;
+}
+/* phones held sideways: the pictures on the left, the line and the button on the right */
+@media (orientation: landscape) and (max-height: 600px) {
+  .news-panel {
+    width: min(640px, 100%);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 16px;
+    row-gap: 8px;
+    padding: 12px 16px;
+  }
+  .news-panel h2 {
+    grid-column: 2;
+  }
+  .news-panel .news-pics {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    align-self: center;
+  }
+  .news-panel .news-pics svg {
+    width: min(100px, 13vw, 30vh);
+  }
+  .news-panel .news-line {
+    grid-column: 2;
+    font-size: 1.2rem;
+    align-self: center;
+  }
+  .news-panel .panel-actions {
+    grid-column: 2;
+  }
+  .news-panel .panel-actions .btn.big {
+    font-size: 1.3rem;
+    padding: 8px 32px;
+  }
+}
+.news-card .news-release {
+  margin: 6px 0;
+}
+.news-card summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.news-card ul {
+  margin: 6px 0 10px;
+  padding-left: 1.2em;
+}
+.news-card li + li {
+  margin-top: 4px;
+}
+.version .build {
+  font-size: 0.8em;
+  color: #8a8a8a;
+}

@@ -14,6 +14,8 @@ import { bubble, h, modal, topBar } from '../ui';
 import type { Ctx } from './types';
 import { adaptationsCard, alertsCard, checkInCard, fluencyCard, methodCard } from './parentsTools';
 import { markParentsSeen } from './welcome';
+import { markNewsRead, newsRead } from '../news';
+import { newsCard, versionLine } from './news';
 
 /** The voice is the device's own: the parents can pick another one and listen to it. */
 function voiceCard(ctx: Ctx): HTMLElement {
@@ -240,7 +242,10 @@ function weekCard(): HTMLElement {
 let gradeNote = '';
 
 export function parentsScreen(ctx: Ctx): void {
+  // release notes not read yet on this device: « Quoi de neuf » comes first, then counts as read
+  const unread = !newsRead();
   markParentsSeen();
+  markNewsRead();
   const section = (activity: ActivityId) => {
     const title = ACTIVITY_NAMES[activity];
     const select = h('select', { 'aria-label': `Niveau ${title}` });
@@ -350,6 +355,7 @@ export function parentsScreen(ctx: Ctx): void {
       h(
         'div',
         { class: 'cards' },
+        unread ? newsCard(ctx) : '',
         childrenCard(ctx),
         alertsCard() ?? '',
         h(
@@ -405,6 +411,7 @@ export function parentsScreen(ctx: Ctx): void {
             'L’Organisation mondiale de la santé (2019) conseille au plus une heure d’écran par jour avant 5 ans, et l’Académie américaine de pédiatrie environ une heure de programmes de qualité entre 2 et 5 ans, si possible avec un adulte. Quand la limite du jour est atteinte, le jeu dit « À demain » jusqu’au lendemain. Deux minutes avant une limite, Pixel n’invite plus à commencer un nouveau jeu.',
           ),
         ),
+        unread ? '' : newsCard(ctx),
         h(
           'section',
           { class: 'card' },
@@ -413,6 +420,7 @@ export function parentsScreen(ctx: Ctx): void {
           reset,
         ),
         h('p', { class: 'muted center' }, 'Aucune donnée de l’enfant ne quitte cet appareil : pas de compte, pas de publicité, pas de micro.'),
+        versionLine(),
       ),
     ),
   );

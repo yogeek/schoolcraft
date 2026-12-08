@@ -134,6 +134,12 @@ export function mascot(size: number, onTap?: () => void): HTMLElement {
   return fox;
 }
 
+// Safari before 16.4 has no navigator.userActivation: note the first touch ourselves
+let touchedOnce = false;
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', () => (touchedOnce = true), { capture: true, once: true });
+/** the page was touched at least once (before that, speech may be refused on some devices) */
+export const userTouched = (): boolean => navigator.userActivation?.hasBeenActive ?? touchedOnce;
+
 /** French typography: no-break space before ! ? : ; and inside « » (a lone "!" never starts a line). */
 export function fr(text: string): string {
   return text.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');

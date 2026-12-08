@@ -50313,5 +50313,16 @@
   "stt": "X, on l'entend dans taxi",
   "score": 1,
   "polished": true
+ },
+ "il neige, et tes amis ont un bonnet, comme moi!": {
+  "file": "ee1126ba-adbf45.mp3",
+  "text": "Il neige, et tes amis ont un bonnet, comme moi !",
+  "sent": "Il neige, et tes amis ont un bonnet, comme moi !",
+  "dur": 3.2,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Il neige et tes amis ont un bonnet comme moi",
+  "score": 1,
+  "polished": true
  }
 }

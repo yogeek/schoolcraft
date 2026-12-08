@@ -1,6 +1,6 @@
 // Procedural pixel-art: 16×16 block textures and the mascot "Pixel" the fox.
 // Everything is original artwork generated in code (no external assets).
-import { festive } from './season';
+import { festive } from './season.ts'; // with its extension: scripts/voice/lines.ts runs this file under Node
 import type { BlockType } from './state';
 
 function rng(seed: number): () => number {

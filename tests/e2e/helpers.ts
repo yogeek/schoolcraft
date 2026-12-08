@@ -1,10 +1,13 @@
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { NEWS } from '../../src/content/news';
 import { pieces, voiceKey } from '../../src/voiceKey';
 
-/** Open the app (muted: the voice is logged in window.__said) and collect page errors. */
+/** Open the app (muted: the voice is logged in window.__said) and collect page errors. A save has
+ *  seen the newest « what's new » card unless it says otherwise (`newsSeen: ''` to see it). */
 export async function open(page: Page, hash = '', save?: Record<string, unknown>) {
   const errors: string[] = [];
+  if (save && !('newsSeen' in save)) save = { newsSeen: NEWS[0].id, ...save };
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.addInitScript((s) => {

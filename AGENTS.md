@@ -46,6 +46,12 @@ node scripts/voice/review.mjs ~/perso/schoolcraft-voice-lab/ecoute-N.html voice/
 - **The voice cannot be judged by speech-to-text alone.** Ask the owner to listen to new clips on a
   review page.
 
+## Each release
+
+Add an entry at the top of `src/content/news.ts`: the version, the date and short plain lines for the
+parents (« Quoi de neuf »), and a kid line only for something the child sees (Pixel says it once on
+home). Then record its voice (above). See `CLAUDE.md` § What's new.
+
 ## Project rules
 
 - Characters and art stay original. The universe is only inspired by block-building games (see
