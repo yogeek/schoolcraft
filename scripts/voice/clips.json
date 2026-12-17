@@ -1,12 +1,14 @@
 {
  "super!": {
-  "file": "905d14af-a8020f.mp3",
+  "file": "905d14af-c92f09.mp3",
   "text": "Super !",
-  "sent": "[happily] Super !",
-  "dur": 1.36,
-  "cost": 7,
+  "sent": "[happily] /sypɛʁ/ !",
+  "dur": 1.09,
+  "cost": 8,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true,
+  "picked": "aA1"
  },
  "bravo!": {
   "file": "7c581e46-0d3ad0.mp3",
@@ -43310,16 +43312,6 @@
   "stt": "Voici la lettre X",
   "score": 1
  },
- "elle fait: ks, comme taxi.": {
-  "file": "2b9647be-4a9df0.mp3",
-  "text": "Elle fait : ks, comme taxi.",
-  "sent": "Elle fait : /ks/, comme taxi.",
-  "dur": 2.64,
-  "cost": 12,
-  "sttCost": 1,
-  "stt": "Elle fait X comme taxi",
-  "score": 1
- },
  "voici la lettre: double vé.": {
   "file": "84782957-73e332.mp3",
   "text": "Voici la lettre : double vé.",
@@ -50529,17 +50521,6 @@
   "score": 1,
   "polished": true
  },
- "x, on l'entend dans: taxi!": {
-  "file": "5f966ea0-925d95.mp3",
-  "text": "x, on l'entend dans : taxi !",
-  "sent": "x, on l'entend dans : taxi !",
-  "dur": 2.48,
-  "cost": 11,
-  "sttCost": 1,
-  "stt": "X, on l'entend dans taxi",
-  "score": 1,
-  "polished": true
- },
  "il neige, et tes amis ont un bonnet, comme moi!": {
   "file": "ee1126ba-adbf45.mp3",
   "text": "Il neige, et tes amis ont un bonnet, comme moi !",
@@ -50730,5 +50711,27 @@
   "stt": "Le son co",
   "score": 1,
   "polished": true
+ },
+ "x, comme xylophone!": {
+  "file": "755bc9eb-0d59ca.mp3",
+  "text": "x, comme xylophone !",
+  "sent": "x, comme xylophone !",
+  "dur": 1.86,
+  "cost": 8,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "cA1"
+ },
+ "elle fait: ks, comme xylophone.": {
+  "file": "941eb150-f6447d.mp3",
+  "text": "Elle fait : ks, comme xylophone.",
+  "sent": "Elle fait : /ks/, comme xylophone.",
+  "dur": 2.61,
+  "cost": 14,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "dA1"
  }
 }
