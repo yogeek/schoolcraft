@@ -50446,15 +50446,15 @@
   "score": 1
  },
  "euh, on l'entend dans: cheval!": {
-  "file": "1c2e04d5-5dd2cd.mp3",
+  "file": "1c2e04d5-f3ad76.mp3",
   "text": "euh, on l'entend dans : cheval !",
-  "sent": "[calmly] /ə/, on l'entend dans : cheval !",
-  "dur": 2.72,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "Euh, on l'entend dans cheval",
+  "sent": "[articulating] La lettre : /ə/. On l'entend dans : cheval.",
+  "dur": 3.81,
+  "cost": 23,
+  "sttCost": 0,
   "score": 1,
-  "polished": true
+  "polished": true,
+  "picked": "aC1"
  },
  "voici la lettre: i, comme île.": {
   "file": "933a57a2-bff392.mp3",
