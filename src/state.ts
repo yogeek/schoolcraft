@@ -103,6 +103,9 @@ export interface GameState {
   /** the newest release (content/news.ts) whose announcement this child has seen ('' = none yet;
    *  added without a version bump: older saves get '' and hear the newest announcement once) */
   newsSeen: string;
+  /** how many times each screen of choices had its buttons named by Pixel (src/choices.ts; added
+   *  without a version bump: older saves start at 0) */
+  toured: Record<string, number>;
   settings: {
     /** play-time limit in minutes, 0 = no limit */
     limitMin: number;
@@ -285,6 +288,7 @@ function fresh(): GameState {
     stepBack: {},
     imagier: [],
     newsSeen: '',
+    toured: {},
     settings: { limitMin: 0, grade: null, wideTrace: false, letterSpacing: false, shortGames: false, dayLimitMin: null },
     play: { ms: 0, last: 0 },
   };
@@ -488,6 +492,8 @@ function sanitize(raw: unknown): GameState {
 
   // what's new (no version bump): the id of a release, like '2.0'
   if (typeof s.newsSeen === 'string' && /^[\w.-]{1,20}$/.test(s.newsSeen)) base.newsSeen = s.newsSeen;
+  if (s.toured && typeof s.toured === 'object' && !Array.isArray(s.toured))
+    for (const [k, v] of Object.entries(s.toured as Record<string, unknown>)) if (/^[a-z-]{1,20}$/.test(k) && Number.isInteger(v)) base.toured[k] = Math.max(0, Math.min(99, v as number));
 
   base.settings.limitMin = [0, 10, 15, 20, 30, 45].includes(count(s.settings?.limitMin)) ? count(s.settings?.limitMin) : 0;
   const g = s.settings?.grade;

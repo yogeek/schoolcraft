@@ -1,6 +1,8 @@
 // Un petit jeu d'ami : 5 questions avec le moteur des niveaux (aide qui grandit, félicitations),
 // sans étoiles ni blocs. Réussir (4 du premier coup sur 5) donne une médaille et ouvre le palier
 // suivant ; 3 médailles par jeu.
+import { speakChoices } from '../choices';
+import { CHOICE_LINES } from '../content/choices';
 import { sfx } from '../audio';
 import { HEROES } from '../content/heroes';
 import { runSession } from '../game';
@@ -62,7 +64,7 @@ export function heroGameScreen(ctx: Ctx): void {
       { class: 'panel hero-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': hero.name },
       art,
       medals,
-      h('div', { class: 'hero small' }, mascot(70, () => void ctx.say(speech)), bubble(won ? 'Une médaille !' : after === MEDALS ? 'Bravo !' : 'Encore un peu !')),
+      h('div', { class: 'hero small' }, mascot(70, () => sayAgain()), bubble(won ? 'Une médaille !' : after === MEDALS ? 'Bravo !' : 'Encore un peu !')),
       h('div', { class: 'actions' }, again, album),
     );
     document.body.append(h('div', { class: 'overlay hero-overlay' }, panel));
@@ -71,6 +73,7 @@ export function heroGameScreen(ctx: Ctx): void {
       art.classList.add('play');
       if (!reducedMotion()) burst(art, hero.effect);
     }
-    void ctx.say(speech);
+    // each button, named by Pixel while it glows (the child may not read them yet)
+    const sayAgain = speakChoices(ctx, speech, [{ el: again, line: CHOICE_LINES.friendAgain }, { el: album, line: CHOICE_LINES.album }], 'friend-end');
   }
 }
