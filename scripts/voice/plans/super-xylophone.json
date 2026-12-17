@@ -1,0 +1,44 @@
+{
+ "name": "super-xylophone",
+ "title": "« Super ! » et « x, comme xylophone » : quelle voix garder ?",
+ "intro": "Touche ▶ pour écouter. « Super » doit sonner français (su-per, sans « supaiir »), joyeux sans en faire trop. Choisis une prise par phrase, puis recopie la ligne du bas dans la conversation.",
+ "sentences": [
+  {
+   "text": "Super !",
+   "note": "Le clip en service traîne sur « per » (« supaiir »). En 2026-12, la version en phonétique sans [happily] avait été jugée sans joie.",
+   "variants": [
+    { "label": "Phonétique, joyeux", "sent": "[happily] /sypɛʁ/ !" },
+    { "label": "Phonétique, joyeux, avec un point", "sent": "[happily] /sypɛʁ/." },
+    { "label": "Réécrit « Supère », joyeux", "sent": "[happily] Supère !" },
+    { "label": "Texte normal, ton chaleureux", "sent": "[warmly] Super !" },
+    { "label": "Texte normal, joyeux, nouvelle prise", "sent": "[happily] Super !" }
+   ]
+  },
+  {
+   "text": "Super oreille !",
+   "note": "Pour savoir si les autres « super » (super lecture, super, bien compté…) ont le même défaut.",
+   "variants": [
+    { "label": "Phonétique, joyeux", "sent": "[happily] /sypɛʁ/ oreille !", "takes": 1 },
+    { "label": "Réécrit « Supère », joyeux", "sent": "[happily] Supère oreille !", "takes": 1 }
+   ]
+  },
+  {
+   "text": "x, comme xylophone !",
+   "note": "Nouvelle phrase : rien en service.",
+   "variants": [
+    { "label": "Texte normal", "sent": "x, comme xylophone !" },
+    { "label": "Mot en phonétique", "sent": "x, comme /ksilɔfɔn/ !" },
+    { "label": "Ton [articulating], sans « ! »", "sent": "[articulating] x, comme /ksilɔfɔn/." }
+   ]
+  },
+  {
+   "text": "Elle fait : ks, comme xylophone.",
+   "note": "Nouvelle phrase : rien en service. Le son seul est envoyé en phonétique, comme pour les autres lettres.",
+   "variants": [
+    { "label": "Comme les autres lettres", "sent": "Elle fait : /ks/, comme xylophone." },
+    { "label": "Mot en phonétique", "sent": "Elle fait : /ks/, comme /ksilɔfɔn/." },
+    { "label": "Ton [articulating]", "sent": "[articulating] Elle fait : /ks/, comme /ksilɔfɔn/." }
+   ]
+  }
+ ]
+}
