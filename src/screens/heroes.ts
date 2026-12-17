@@ -3,6 +3,8 @@
 // niveaux (pas avec des blocs : une récompense qu'on achète en rejouant un niveau facile pousse à
 // « farmer » au lieu d'apprendre) ; le colorier est ensuite gratuit.
 // Voix : on ne dit jamais « tes héros » / « les héros » (certaines voix lient : « tes-z-héros »).
+import { nameChoices, type Choice } from '../choices';
+import { CHOICE_LINES } from '../content/choices';
 import { recordStory } from '../assess';
 import { sfx, stopSpeech } from '../audio';
 import { ADDITION_HEROES_FROM, HEROES, regions, STORIES, type Hero } from '../content/heroes';
@@ -176,6 +178,7 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
   const art = h('button', { class: `hero-stage move-${hero.move}`, 'aria-label': `${hero.name} : rejouer`, html: heroSVG(hero, 'all', 220, 'idle') });
   const close = () => overlay.remove();
   const actions = h('div', { class: 'actions' });
+  const choices: Choice[] = []; // named by Pixel while they glow (an album card, not a friend just woken)
   if (isNew) {
     const toAlbum = h('button', { class: 'btn big green' }, 'Mes héros');
     toAlbum.onclick = () => ctx.go('heroes'); // go() closes the overlay
@@ -187,11 +190,13 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
       const play = h('button', { class: 'btn big green' }, '▶ Jouer');
       play.onclick = () => playHeroGame(ctx, hero.id);
       actions.append(play);
+      choices.push({ el: play, line: CHOICE_LINES.friendGame });
     }
     if (STORIES[hero.id]) {
       const tell = h('button', { class: 'btn big story-btn' }, h('span', { class: 'book', 'aria-hidden': 'true', html: BOOK_SVG }), 'Histoire');
       tell.onclick = () => tellStory(hero, ctx);
       actions.append(tell);
+      choices.push({ el: tell, line: CHOICE_LINES.story });
     }
     // parent mode: any friend can be coloured again (season 2: with additions), in the parents' own save
     if (exploring) {
@@ -208,6 +213,7 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
     const back = h('button', { class: 'btn' }, 'Fermer');
     back.onclick = close;
     actions.append(back);
+    if (choices.length) choices.push({ el: back, line: CHOICE_LINES.close });
   }
   const title = h('div', { class: 'hero-name' }, hero.name, h('small', {}, hero.title));
   const medals = !isNew && gameOpen(hero.id) ? medalRow(medalsOf(hero.id)) : '';
@@ -234,6 +240,8 @@ function showHero(hero: Hero, isNew: boolean, ctx: Ctx): void {
     await ctx.say(isNew ? `Tu as réveillé ${hero.name}, ${hero.title} !` : `${hero.name}, ${hero.title} !`);
     if (!open()) return;
     await ctx.say(hero.line);
+    if (!open()) return;
+    if (choices.length) await nameChoices(ctx, choices, 'hero-card', () => !open());
     if (!open()) return;
     play();
     if ((await ctx.wait(1300)) && open() && !reducedMotion()) burst(art, hero.effect, 12);

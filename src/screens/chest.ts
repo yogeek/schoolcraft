@@ -2,6 +2,8 @@
 // coffre s'ouvre avec des blocs spéciaux (briques, feuilles, fleurs, cristal) pour la maison.
 // Pas de série à ne pas casser : un jour sans jeu ne fait rien perdre. Après le coffre, Pixel propose
 // doucement de s'arrêter là (« À demain ? ») : l'enfant peut encore jouer, mais la séance a une fin.
+import { speakChoices } from '../choices';
+import { CHOICE_LINES } from '../content/choices';
 import { sfx } from '../audio';
 import { burst, heroSVG } from '../heroArt';
 import { openNextGame } from '../heroGames';
@@ -99,12 +101,13 @@ function softEnd(ctx: Ctx, then: () => void): void {
   const panel = h(
     'div',
     { class: 'panel hero-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'À demain ?' },
-    h('div', { class: 'hero' }, mascot(110, () => void ctx.say(speech)), bubble('À demain ?')),
+    h('div', { class: 'hero' }, mascot(110, () => replay()), bubble('À demain ?')),
     h('div', { class: 'actions' }, bye, more),
   );
   const overlay = h('div', { class: 'overlay hero-overlay' }, panel);
   document.body.append(overlay);
-  void ctx.say(speech);
+  // each button, named by Pixel while it glows (the child may not read them yet)
+  const replay = speakChoices(ctx, speech, [{ el: bye, line: CHOICE_LINES.stop }, { el: more, line: CHOICE_LINES.more }], 'soft-end');
 }
 
 /** The adventure is over for today: Pixel goes to sleep. The house button still leads home. */

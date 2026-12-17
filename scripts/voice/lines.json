@@ -1041,6 +1041,58 @@
   "text": "Tu peux construire ta maison !"
  },
  {
+  "key": "ici, tu ouvres le coffre.",
+  "text": "Ici, tu ouvres le coffre."
+ },
+ {
+  "key": "ici, tu continues l'aventure.",
+  "text": "Ici, tu continues l'aventure."
+ },
+ {
+  "key": "ici, tu colories un ami.",
+  "text": "Ici, tu colories un ami."
+ },
+ {
+  "key": "ici, tu construis ta maison.",
+  "text": "Ici, tu construis ta maison."
+ },
+ {
+  "key": "ici, tu joues au niveau suivant.",
+  "text": "Ici, tu joues au niveau suivant."
+ },
+ {
+  "key": "ici, tu rejoues ce niveau.",
+  "text": "Ici, tu rejoues ce niveau."
+ },
+ {
+  "key": "ici, tu t'arrêtes pour aujourd'hui.",
+  "text": "Ici, tu t'arrêtes pour aujourd'hui."
+ },
+ {
+  "key": "ici, tu joues encore un peu.",
+  "text": "Ici, tu joues encore un peu."
+ },
+ {
+  "key": "ici, tu rejoues avec ton ami.",
+  "text": "Ici, tu rejoues avec ton ami."
+ },
+ {
+  "key": "ici, tu retrouves tous tes amis.",
+  "text": "Ici, tu retrouves tous tes amis."
+ },
+ {
+  "key": "ici, tu joues au jeu de ton ami.",
+  "text": "Ici, tu joues au jeu de ton ami."
+ },
+ {
+  "key": "ici, tu écoutes son histoire.",
+  "text": "Ici, tu écoutes son histoire."
+ },
+ {
+  "key": "ici, tu fermes et tu reviens à l'album.",
+  "text": "Ici, tu fermes et tu reviens à l'album."
+ },
+ {
   "key": "niveau 1.",
   "text": "Niveau 1."
  },

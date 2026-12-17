@@ -2246,6 +2246,20 @@ button span,
   outline: 6px solid #fff;
   transform: translateY(-6px);
 }
+/* a button Pixel is naming (src/choices.ts): a white ring and a golden glow (seen on gold buttons too),
+   a little bigger (`scale` keeps :active) */
+.btn.naming {
+  outline: 5px solid #fff;
+  outline-offset: 4px;
+  filter: drop-shadow(0 0 10px #ffd600);
+  scale: 1.08;
+  transition: scale 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.naming {
+    scale: none;
+  }
+}
 .choices.kind-pic .glyph.pic {
   font-size: calc(var(--size) * 0.6);
 }
