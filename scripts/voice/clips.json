@@ -50733,5 +50733,148 @@
   "score": 1,
   "polished": true,
   "picked": "dA1"
+ },
+ "ici, tu rejoues ce niveau.": {
+  "file": "1f493e8a-fd385c.mp3",
+  "text": "Ici, tu rejoues ce niveau.",
+  "sent": "[warmly] Ici, tu rejoues ce niveau.",
+  "dur": 1.87,
+  "cost": 14,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "aC1"
+ },
+ "ici, tu joues encore un peu.": {
+  "file": "159dd70e-44fb26.mp3",
+  "text": "Ici, tu joues encore un peu.",
+  "sent": "[warmly] Ici, tu joues encore un peu.",
+  "dur": 1.76,
+  "cost": 15,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "bC1"
+ },
+ "ici, tu t'arrêtes pour aujourd'hui.": {
+  "file": "14feb8eb-b202ee.mp3",
+  "text": "Ici, tu t'arrêtes pour aujourd'hui.",
+  "sent": "[warmly] Ici, tu t'arrêtes pour aujourd'hui.",
+  "dur": 2,
+  "cost": 18,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "cC1"
+ },
+ "ici, tu ouvres le coffre.": {
+  "file": "9e8202db-7b2e60.mp3",
+  "text": "Ici, tu ouvres le coffre.",
+  "sent": "[warmly] Ici, tu ouvres le coffre.",
+  "dur": 2.24,
+  "cost": 42,
+  "sttCost": 3,
+  "stt": "Ici, tu ouvres le coffre",
+  "score": 0.76,
+  "polished": true
+ },
+ "ici, tu colories un ami.": {
+  "file": "547767cf-c38561.mp3",
+  "text": "Ici, tu colories un ami.",
+  "sent": "[warmly] Ici, tu colories un ami.",
+  "dur": 2.16,
+  "cost": 39,
+  "sttCost": 2,
+  "stt": "Ici, tu colories un ami",
+  "score": 0.75,
+  "polished": true
+ },
+ "ici, tu continues l'aventure.": {
+  "file": "4bdd7c76-206432.mp3",
+  "text": "Ici, tu continues l'aventure.",
+  "sent": "[warmly] Ici, tu continues l'aventure.",
+  "dur": 2.4,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu continues l'aventure",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu joues au niveau suivant.": {
+  "file": "48cd3f51-175f95.mp3",
+  "text": "Ici, tu joues au niveau suivant.",
+  "sent": "[warmly] Ici, tu joues au niveau suivant.",
+  "dur": 2.32,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Ici, tu joues au niveau suivant",
+  "score": 0.81,
+  "polished": true
+ },
+ "ici, tu retrouves tous tes amis.": {
+  "file": "e05c13b1-c894cd.mp3",
+  "text": "Ici, tu retrouves tous tes amis.",
+  "sent": "[warmly] Ici, tu retrouves tous tes amis.",
+  "dur": 2.48,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Ici, tu retrouves tous tes amis",
+  "score": 0.81,
+  "polished": true
+ },
+ "ici, tu construis ta maison.": {
+  "file": "43ed20af-00b66a.mp3",
+  "text": "Ici, tu construis ta maison.",
+  "sent": "[warmly] Ici, tu construis ta maison.",
+  "dur": 2.16,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu construis ta maison",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu rejoues avec ton ami.": {
+  "file": "396e0d4d-d005fd.mp3",
+  "text": "Ici, tu rejoues avec ton ami.",
+  "sent": "[warmly] Ici, tu rejoues avec ton ami.",
+  "dur": 2.32,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu rejoues avec ton ami",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu fermes et tu reviens à l'album.": {
+  "file": "fd5feaae-c98363.mp3",
+  "text": "Ici, tu fermes et tu reviens à l'album.",
+  "sent": "[warmly] Ici, tu fermes et tu reviens à l'album.",
+  "dur": 3.28,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Ici, tu fermes et tu reviens à l'album",
+  "score": 0.83,
+  "polished": true
+ },
+ "ici, tu joues au jeu de ton ami.": {
+  "file": "1f933da2-bd8561.mp3",
+  "text": "Ici, tu joues au jeu de ton ami.",
+  "sent": "[warmly] Ici, tu joues au jeu de ton ami.",
+  "dur": 2.48,
+  "cost": 48,
+  "sttCost": 3,
+  "stt": "Ici, tu joues au jeu de ton ami",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu écoutes son histoire.": {
+  "file": "55a3f47b-e5442e.mp3",
+  "text": "Ici, tu écoutes son histoire.",
+  "sent": "[warmly] Ici, tu écoutes son histoire.",
+  "dur": 2.32,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu écoutes son histoire",
+  "score": 0.79,
+  "polished": true
  }
 }
