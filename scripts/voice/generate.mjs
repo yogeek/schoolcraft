@@ -79,13 +79,14 @@ function syllablesPrompt(t) {
 
 /**
  * What is sent to the voice: a respelling (say-as.json), or the IPA given by lines.ts (`say`), or the
- * text; joy for praise; a final dot on a lone word helps short clips.
+ * text; joy for praise (unless the respelling has its own tag); a final dot on a lone word helps short clips.
  */
 function prompt(line, plainText = false) {
   if (line.units) return assembledSent(line);
   let t = SAY_AS[line.key] ?? (plainText ? null : line.say) ?? syllablesPrompt(line.text);
   if (!/[.!?…:]$/.test(t)) t += '.';
-  if (line.tag === 'praise' && !line.say) t = `[happily] ${t}`;
+  // (a respelling that starts with its own tone tag keeps it: variants.mjs --adopt writes the take's text)
+  if (line.tag === 'praise' && !line.say && !t.startsWith('[')) t = `[happily] ${t}`;
   return t;
 }
 // speech-to-text writes a noise between brackets (« [raclement de gorge] », « [tousse] »), but also a sound

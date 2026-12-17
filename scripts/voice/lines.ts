@@ -40,6 +40,7 @@ import {
   type Present,
 } from '../../src/content/reading.ts';
 import { CURSIVE_WORDS, LETTER_SPEECH, letterSound, wordDone, wordIntro, WRITING_LEVELS } from '../../src/content/writing.ts';
+import { CHOICE_LINES } from '../../src/content/choices.ts';
 import { BLOCK_NAMES, CHEST_NAMES } from '../../src/pixel.ts';
 import { pieces, sentences, voiceKey } from '../../src/voiceKey.ts';
 
@@ -104,6 +105,8 @@ for (const f of files(join(ROOT, 'src'))) {
   for (const m of src.matchAll(PRAISE_LIST)) for (const list of m[1].matchAll(/\[([^\]]*)\]/g)) for (const s of list[1].matchAll(STRING)) add(s[2].replace(/\\'/g, "'"), 'praise');
   for (const s of spoken) if (complete(s)) add(s.replace(/\\'/g, "'"));
 }
+// Pixel names the buttons of a choice (src/choices.ts), in the warm tone the owner chose by ear (2026-12-17)
+for (const l of Object.values(CHOICE_LINES)) addSay(l, `[warmly] ${l}`);
 // praise is said with joy
 for (const s of ['Tu as réessayé, et tu as trouvé !', "Bravo, tu n'as rien lâché !", 'Oui ! En cherchant bien, tu as trouvé.', 'Bien joué, tu as continué !']) add(s, 'praise');
 

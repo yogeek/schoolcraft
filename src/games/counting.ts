@@ -311,7 +311,7 @@ function raceGame(level: CountLevel): Game {
       put(me, pos);
       r.stage.append(track);
 
-      const dieBtn = h('button', { class: 'die', 'aria-label': 'Lancer le dé' }, h('span', { class: 'die-face' }, '?'));
+      const dieBtn = h('button', { class: 'die call', 'aria-label': 'Lancer le dé' }, h('span', { class: 'die-face' }, '?'));
       r.choices.classList.add('kind-race');
       r.choices.append(dieBtn);
 
@@ -338,6 +338,7 @@ function raceGame(level: CountLevel): Game {
       dieBtn.onclick = async () => {
         if (!r.open() || rolled) return;
         sfx.unlock();
+        dieBtn.classList.remove('call');
         r.hold(true);
         if (!(await tumble(roll))) return;
         rolled = roll;

@@ -6,6 +6,8 @@ import { levelInfo, pickLevel, type SessionResult } from '../levels';
 import { beginScreen } from '../nav';
 import { state, type ActivityId, type BlockType } from '../state';
 import { blockImg, bubble, fr, h, mascot, topBar } from '../ui';
+import { speakChoices, type Choice } from '../choices';
+import { CHOICE_LINES } from '../content/choices';
 import { chestReady, missionStrip, nextInMission, openChest } from './chest';
 import { readyHero } from './heroes';
 import type { Ctx } from './types';
@@ -75,7 +77,6 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
     title = 'Bien joué !';
     speech = `Bien joué ! ${blocks} ${result.last ? "Encore un peu d'entraînement et tu réussiras ce niveau !" : "Encore un peu d'entraînement et tu passeras au niveau suivant !"} ${invite}`;
   }
-  void ctx.say(speech);
 
   const loot = h('div', { class: 'loot', 'aria-label': blocks });
   won.forEach((t, i) => {
@@ -94,14 +95,18 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
   }
 
   const actions = h('div', { class: 'actions' });
+  // each button, named by Pixel while it glows (the child may not read them yet)
+  const choices: Choice[] = [];
   if (chest) {
     const b = h('button', { class: 'btn big gold' }, 'Le coffre !');
     b.onclick = () => openChest(ctx, () => ctx.go('home'));
     actions.append(b);
+    choices.push({ el: b, line: CHOICE_LINES.chest });
   } else if (next) {
     const b = h('button', { class: 'btn big gold' }, 'Continuer', h('span', { class: 'btn-strip' }, missionStrip()));
     b.onclick = () => ctx.go(next);
     actions.append(b);
+    choices.push({ el: b, line: CHOICE_LINES.continue });
   }
   const colour = hero
     ? h('button', { class: 'btn big green' }, h('span', { class: 'btn-hero', html: heroSVG(hero, new Set(state.heroes.filled[hero.id] ?? []), 34) }), 'Colorier')
@@ -114,13 +119,15 @@ export function rewardScreen(prev: Ctx, won: BlockType[], replay: ActivityId, re
     ctx.go(replay);
   };
   actions.append(colour, again);
+  choices.push({ el: colour, line: hero ? CHOICE_LINES.colour : CHOICE_LINES.house }, { el: again, line: result.next ? CHOICE_LINES.next : CHOICE_LINES.again });
+  const sayAgain = speakChoices(ctx, speech, choices, 'reward');
 
   ctx.root.append(
     h(
       'main',
       { class: 'screen reward' },
       topBar(() => ctx.go('home')),
-      h('div', { class: 'hero' }, mascot(140, () => void ctx.say(speech)), bubble(title)),
+      h('div', { class: 'hero' }, mascot(140, sayAgain), bubble(title)),
       stars,
       loot,
       actions,

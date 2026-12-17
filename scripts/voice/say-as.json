@@ -38,7 +38,7 @@
  "pain…": "Le pain.",
  "mur…": "mur.",
  "nid…": "nid.",
- "super!": "[happily] Super !",
+ "super!": "[happily] /sypɛʁ/ !",
  "on rejoue demain!": "[happily] On rejoue demain !",
  "tu sais lire: gn, ill, et ph!": "[happily] Tu sais lire les sons : gne, ille, et fe !",
  "tu ne confonds plus: b, d, et p!": "[happily] Tu ne confonds plus : bé, dé, et pé !",
@@ -75,5 +75,15 @@
  "unit:/my/": "mu",
  "unit:/ʃe/": "ché",
  "unit:/mi/": "mi",
- "unit:/ʁ/": "/ʁː/"
+ "unit:/ʁ/": "/ʁː/",
+ "euh, on l'entend dans: cheval!": "[articulating] La lettre : /ə/. On l'entend dans : cheval.",
+ "écris le mot: sumo!": "Écris le mot : /symo/ !",
+ "su… mo… ça fait: sumo!": {
+  "say": "[articulating] /sy/. /mo/. Ça fait : /symo/ !",
+  "marks": [
+   16,
+   22,
+   38
+  ]
+ }
 }

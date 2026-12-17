@@ -1,0 +1,31 @@
+{
+ "name": "boutons",
+ "title": "Pixel nomme les boutons : quel ton garder ?",
+ "intro": "Touche ▶ pour écouter. Pixel dit ces phrases pendant que le bouton brille, juste après « Bravo ! » ou « À demain ? ». Choisis le ton que tu préfères (le même servira pour les 13 phrases des boutons), puis recopie la ligne du bas dans la conversation.",
+ "sentences": [
+  {
+   "text": "Ici, tu rejoues ce niveau.",
+   "variants": [
+    { "label": "Sans ton", "sent": "Ici, tu rejoues ce niveau.", "takes": 1 },
+    { "label": "Ton calme", "sent": "[calmly] Ici, tu rejoues ce niveau.", "takes": 1 },
+    { "label": "Ton chaleureux", "sent": "[warmly] Ici, tu rejoues ce niveau.", "takes": 1 }
+   ]
+  },
+  {
+   "text": "Ici, tu joues encore un peu.",
+   "variants": [
+    { "label": "Sans ton", "sent": "Ici, tu joues encore un peu.", "takes": 1 },
+    { "label": "Ton calme", "sent": "[calmly] Ici, tu joues encore un peu.", "takes": 1 },
+    { "label": "Ton chaleureux", "sent": "[warmly] Ici, tu joues encore un peu.", "takes": 1 }
+   ]
+  },
+  {
+   "text": "Ici, tu t'arrêtes pour aujourd'hui.",
+   "variants": [
+    { "label": "Sans ton", "sent": "Ici, tu t'arrêtes pour aujourd'hui.", "takes": 1 },
+    { "label": "Ton calme", "sent": "[calmly] Ici, tu t'arrêtes pour aujourd'hui.", "takes": 1 },
+    { "label": "Ton chaleureux", "sent": "[warmly] Ici, tu t'arrêtes pour aujourd'hui.", "takes": 1 }
+   ]
+  }
+ ]
+}

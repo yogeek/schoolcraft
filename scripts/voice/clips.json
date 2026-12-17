@@ -1,12 +1,14 @@
 {
  "super!": {
-  "file": "905d14af-a8020f.mp3",
+  "file": "905d14af-c92f09.mp3",
   "text": "Super !",
-  "sent": "[happily] Super !",
-  "dur": 1.36,
-  "cost": 7,
+  "sent": "[happily] /sypɛʁ/ !",
+  "dur": 1.09,
+  "cost": 8,
   "sttCost": 0,
-  "score": 1
+  "score": 1,
+  "polished": true,
+  "picked": "aA1"
  },
  "bravo!": {
   "file": "7c581e46-0d3ad0.mp3",
@@ -10663,24 +10665,26 @@
   "score": 1
  },
  "écoute bien: sumo.": {
-  "file": "eb2978ef-298bf5.mp3",
+  "file": "eb2978ef-e8af49.mp3",
   "text": "Écoute bien : sumo.",
-  "sent": "Écoute bien : sumo.",
-  "dur": 1.92,
+  "sent": "Écoute bien : /symo/.",
+  "dur": 1.7,
   "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute bien ce mot",
-  "score": 0.8
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "bA1"
  },
  "écris le mot: sumo!": {
-  "file": "d2746070-df0f8f.mp3",
+  "file": "d2746070-dbe56e.mp3",
   "text": "Écris le mot : sumo !",
-  "sent": "Écris le mot : sumo !",
-  "dur": 1.92,
-  "cost": 16,
-  "sttCost": 2,
-  "stt": "Écris le mot sumo",
-  "score": 1
+  "sent": "Écris le mot : /symo/ !",
+  "dur": 1.7,
+  "cost": 9,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "cA1"
  },
  "écris le mot: vidéo!": {
   "file": "09d78afc-4e6a9c.mp3",
@@ -27225,19 +27229,20 @@
   "polished": true
  },
  "su… mo… ça fait: sumo!": {
-  "file": "cda7b843-7018e8.mp3",
+  "file": "cda7b843-a63a4e.mp3",
   "text": "su… mo… ça fait : sumo !",
-  "sent": "su. mo. Ça fait : sumo !",
-  "dur": 3.2,
-  "cost": 10,
+  "sent": "[articulating] /sy/. /mo/. Ça fait : /symo/ !",
+  "dur": 3.52,
+  "cost": 18,
   "sttCost": 1,
-  "stt": "Su mo. Ça fait sumo",
+  "stt": "Su-mo, ça fait sumo",
   "score": 1,
   "marks": [
-   0,
-   0.8,
-   2.4
-  ]
+   0.24,
+   1.16,
+   2.92
+  ],
+  "polished": true
  },
  "ro… bot… ça fait: robot!": {
   "file": "c441cdf1-be9a73.mp3",
@@ -43310,16 +43315,6 @@
   "stt": "Voici la lettre X",
   "score": 1
  },
- "elle fait: ks, comme taxi.": {
-  "file": "2b9647be-4a9df0.mp3",
-  "text": "Elle fait : ks, comme taxi.",
-  "sent": "Elle fait : /ks/, comme taxi.",
-  "dur": 2.64,
-  "cost": 12,
-  "sttCost": 1,
-  "stt": "Elle fait X comme taxi",
-  "score": 1
- },
  "voici la lettre: double vé.": {
   "file": "84782957-73e332.mp3",
   "text": "Voici la lettre : double vé.",
@@ -50454,15 +50449,15 @@
   "score": 1
  },
  "euh, on l'entend dans: cheval!": {
-  "file": "1c2e04d5-5dd2cd.mp3",
+  "file": "1c2e04d5-f3ad76.mp3",
   "text": "euh, on l'entend dans : cheval !",
-  "sent": "[calmly] /ə/, on l'entend dans : cheval !",
-  "dur": 2.72,
-  "cost": 16,
-  "sttCost": 1,
-  "stt": "Euh, on l'entend dans cheval",
+  "sent": "[articulating] La lettre : /ə/. On l'entend dans : cheval.",
+  "dur": 3.81,
+  "cost": 23,
+  "sttCost": 0,
   "score": 1,
-  "polished": true
+  "polished": true,
+  "picked": "aC1"
  },
  "voici la lettre: i, comme île.": {
   "file": "933a57a2-bff392.mp3",
@@ -50526,17 +50521,6 @@
   "cost": 10,
   "sttCost": 1,
   "stt": "On l'entend dans cheval",
-  "score": 1,
-  "polished": true
- },
- "x, on l'entend dans: taxi!": {
-  "file": "5f966ea0-925d95.mp3",
-  "text": "x, on l'entend dans : taxi !",
-  "sent": "x, on l'entend dans : taxi !",
-  "dur": 2.48,
-  "cost": 11,
-  "sttCost": 1,
-  "stt": "X, on l'entend dans taxi",
   "score": 1,
   "polished": true
  },
@@ -50729,6 +50713,171 @@
   "sttCost": 0,
   "stt": "Le son co",
   "score": 1,
+  "polished": true
+ },
+ "x, comme xylophone!": {
+  "file": "755bc9eb-0d59ca.mp3",
+  "text": "x, comme xylophone !",
+  "sent": "x, comme xylophone !",
+  "dur": 1.86,
+  "cost": 8,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "cA1"
+ },
+ "elle fait: ks, comme xylophone.": {
+  "file": "941eb150-f6447d.mp3",
+  "text": "Elle fait : ks, comme xylophone.",
+  "sent": "Elle fait : /ks/, comme xylophone.",
+  "dur": 2.61,
+  "cost": 14,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "dA1"
+ },
+ "ici, tu rejoues ce niveau.": {
+  "file": "1f493e8a-fd385c.mp3",
+  "text": "Ici, tu rejoues ce niveau.",
+  "sent": "[warmly] Ici, tu rejoues ce niveau.",
+  "dur": 1.87,
+  "cost": 14,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "aC1"
+ },
+ "ici, tu joues encore un peu.": {
+  "file": "159dd70e-44fb26.mp3",
+  "text": "Ici, tu joues encore un peu.",
+  "sent": "[warmly] Ici, tu joues encore un peu.",
+  "dur": 1.76,
+  "cost": 15,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "bC1"
+ },
+ "ici, tu t'arrêtes pour aujourd'hui.": {
+  "file": "14feb8eb-b202ee.mp3",
+  "text": "Ici, tu t'arrêtes pour aujourd'hui.",
+  "sent": "[warmly] Ici, tu t'arrêtes pour aujourd'hui.",
+  "dur": 2,
+  "cost": 18,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "cC1"
+ },
+ "ici, tu ouvres le coffre.": {
+  "file": "9e8202db-7b2e60.mp3",
+  "text": "Ici, tu ouvres le coffre.",
+  "sent": "[warmly] Ici, tu ouvres le coffre.",
+  "dur": 2.24,
+  "cost": 42,
+  "sttCost": 3,
+  "stt": "Ici, tu ouvres le coffre",
+  "score": 0.76,
+  "polished": true
+ },
+ "ici, tu colories un ami.": {
+  "file": "547767cf-c38561.mp3",
+  "text": "Ici, tu colories un ami.",
+  "sent": "[warmly] Ici, tu colories un ami.",
+  "dur": 2.16,
+  "cost": 39,
+  "sttCost": 2,
+  "stt": "Ici, tu colories un ami",
+  "score": 0.75,
+  "polished": true
+ },
+ "ici, tu continues l'aventure.": {
+  "file": "4bdd7c76-206432.mp3",
+  "text": "Ici, tu continues l'aventure.",
+  "sent": "[warmly] Ici, tu continues l'aventure.",
+  "dur": 2.4,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu continues l'aventure",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu joues au niveau suivant.": {
+  "file": "48cd3f51-175f95.mp3",
+  "text": "Ici, tu joues au niveau suivant.",
+  "sent": "[warmly] Ici, tu joues au niveau suivant.",
+  "dur": 2.32,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Ici, tu joues au niveau suivant",
+  "score": 0.81,
+  "polished": true
+ },
+ "ici, tu retrouves tous tes amis.": {
+  "file": "e05c13b1-c894cd.mp3",
+  "text": "Ici, tu retrouves tous tes amis.",
+  "sent": "[warmly] Ici, tu retrouves tous tes amis.",
+  "dur": 2.48,
+  "cost": 16,
+  "sttCost": 1,
+  "stt": "Ici, tu retrouves tous tes amis",
+  "score": 0.81,
+  "polished": true
+ },
+ "ici, tu construis ta maison.": {
+  "file": "43ed20af-00b66a.mp3",
+  "text": "Ici, tu construis ta maison.",
+  "sent": "[warmly] Ici, tu construis ta maison.",
+  "dur": 2.16,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu construis ta maison",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu rejoues avec ton ami.": {
+  "file": "396e0d4d-d005fd.mp3",
+  "text": "Ici, tu rejoues avec ton ami.",
+  "sent": "[warmly] Ici, tu rejoues avec ton ami.",
+  "dur": 2.32,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu rejoues avec ton ami",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu fermes et tu reviens à l'album.": {
+  "file": "fd5feaae-c98363.mp3",
+  "text": "Ici, tu fermes et tu reviens à l'album.",
+  "sent": "[warmly] Ici, tu fermes et tu reviens à l'album.",
+  "dur": 3.28,
+  "cost": 19,
+  "sttCost": 1,
+  "stt": "Ici, tu fermes et tu reviens à l'album",
+  "score": 0.83,
+  "polished": true
+ },
+ "ici, tu joues au jeu de ton ami.": {
+  "file": "1f933da2-bd8561.mp3",
+  "text": "Ici, tu joues au jeu de ton ami.",
+  "sent": "[warmly] Ici, tu joues au jeu de ton ami.",
+  "dur": 2.48,
+  "cost": 48,
+  "sttCost": 3,
+  "stt": "Ici, tu joues au jeu de ton ami",
+  "score": 0.79,
+  "polished": true
+ },
+ "ici, tu écoutes son histoire.": {
+  "file": "55a3f47b-e5442e.mp3",
+  "text": "Ici, tu écoutes son histoire.",
+  "sent": "[warmly] Ici, tu écoutes son histoire.",
+  "dur": 2.32,
+  "cost": 45,
+  "sttCost": 3,
+  "stt": "Ici, tu écoutes son histoire",
+  "score": 0.79,
   "polished": true
  }
 }

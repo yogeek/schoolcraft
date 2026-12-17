@@ -1,0 +1,16 @@
+{
+ "name": "e-cheval-2",
+ "title": "« e, on l'entend dans : cheval » : nouveaux essais",
+ "intro": "Le clip « Voici la lettre : e » te convenait : le son y vient après d'autres mots. Ici, le « e » n'est plus jamais seul au début de la phrase. Choisis une prise, puis recopie la ligne du bas dans la conversation.",
+ "sentences": [
+  {
+   "text": "euh, on l'entend dans : cheval !",
+   "note": "Seul en début de phrase, le « e » sortait comme une hésitation (« euh… ») ou soufflé.",
+   "variants": [
+    { "label": "« La lettre e », phonétique", "sent": "La lettre /ə/, on l'entend dans : cheval !" },
+    { "label": "« C'est la lettre e », deux phrases", "sent": "C'est la lettre : /ə/. On l'entend dans : cheval !" },
+    { "label": "« La lettre e », ton [articulating]", "sent": "[articulating] La lettre : /ə/. On l'entend dans : cheval." }
+   ]
+  }
+ ]
+}
