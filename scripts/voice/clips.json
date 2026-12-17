@@ -10665,24 +10665,26 @@
   "score": 1
  },
  "écoute bien: sumo.": {
-  "file": "eb2978ef-298bf5.mp3",
+  "file": "eb2978ef-e8af49.mp3",
   "text": "Écoute bien : sumo.",
-  "sent": "Écoute bien : sumo.",
-  "dur": 1.92,
+  "sent": "Écoute bien : /symo/.",
+  "dur": 1.7,
   "cost": 8,
-  "sttCost": 1,
-  "stt": "Écoute bien ce mot",
-  "score": 0.8
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "bA1"
  },
  "écris le mot: sumo!": {
-  "file": "d2746070-df0f8f.mp3",
+  "file": "d2746070-dbe56e.mp3",
   "text": "Écris le mot : sumo !",
-  "sent": "Écris le mot : sumo !",
-  "dur": 1.92,
-  "cost": 16,
-  "sttCost": 2,
-  "stt": "Écris le mot sumo",
-  "score": 1
+  "sent": "Écris le mot : /symo/ !",
+  "dur": 1.7,
+  "cost": 9,
+  "sttCost": 0,
+  "score": 1,
+  "polished": true,
+  "picked": "cA1"
  },
  "écris le mot: vidéo!": {
   "file": "09d78afc-4e6a9c.mp3",
@@ -27227,19 +27229,20 @@
   "polished": true
  },
  "su… mo… ça fait: sumo!": {
-  "file": "cda7b843-7018e8.mp3",
+  "file": "cda7b843-a63a4e.mp3",
   "text": "su… mo… ça fait : sumo !",
-  "sent": "su. mo. Ça fait : sumo !",
-  "dur": 3.2,
-  "cost": 10,
+  "sent": "[articulating] /sy/. /mo/. Ça fait : /symo/ !",
+  "dur": 3.52,
+  "cost": 18,
   "sttCost": 1,
-  "stt": "Su mo. Ça fait sumo",
+  "stt": "Su-mo, ça fait sumo",
   "score": 1,
   "marks": [
-   0,
-   0.8,
-   2.4
-  ]
+   0.24,
+   1.16,
+   2.92
+  ],
+  "polished": true
  },
  "ro… bot… ça fait: robot!": {
   "file": "c441cdf1-be9a73.mp3",
