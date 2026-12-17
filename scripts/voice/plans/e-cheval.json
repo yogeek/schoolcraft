@@ -1,0 +1,25 @@
+{
+ "name": "e-cheval",
+ "title": "La lettre e : quelle voix garder ?",
+ "intro": "Touche ▶ pour écouter. Le « e » du début doit sonner comme un « eu » bien net, sans souffle ni hésitation. Choisis une prise par phrase, puis recopie la ligne du bas dans la conversation.",
+ "sentences": [
+  {
+   "text": "euh, on l'entend dans : cheval !",
+   "note": "Le clip en service envoie le son en phonétique avec un ton calme : seule, une voyelle en phonétique sort souvent soufflée.",
+   "variants": [
+    { "label": "« Euh » écrit, ton [articulating], sans « ! »", "sent": "[articulating] Euh, on l'entend dans : cheval." },
+    { "label": "« Euh » écrit, ton calme", "sent": "[calmly] Euh, on l'entend dans : cheval !" },
+    { "label": "« Euh » écrit, sans ton", "sent": "Euh. On l'entend dans : cheval !" },
+    { "label": "Phonétique, ton [articulating]", "sent": "[articulating] /ø/, on l'entend dans : cheval." }
+   ]
+  },
+  {
+   "text": "Voici la lettre : euh.",
+   "note": "Dite juste avant, au début du tracé du e.",
+   "variants": [
+    { "label": "« Euh » écrit", "sent": "Voici la lettre : euh." },
+    { "label": "« Euh » écrit, ton [articulating]", "sent": "[articulating] Voici la lettre : euh." }
+   ]
+  }
+ ]
+}
