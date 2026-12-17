@@ -57,7 +57,8 @@ export function plaque(text: string, cls = '', label = text, content: (Node | st
 /** The letters of a word, the silent ones in grey (« lou[p] »), as in CP reading books. `from`: where `text` starts in the word. */
 export function letters(text: string, mute: number[] | undefined, from = 0): (Node | string)[] {
   if (!mute?.length) return [text];
-  return [...text].map((ch, i) => (mute.includes(from + i) ? h('span', { class: 'mute' }, ch) : ch));
+  // one span for the whole word: in a tile's glyph (a grid) each node would go on a row of its own (« lai » over « t »)
+  return [h('span', {}, ...[...text].map((ch, i) => (mute.includes(from + i) ? h('span', { class: 'mute' }, ch) : ch)))];
 }
 
 export function picture(pic: string, label: string, cls = ''): HTMLButtonElement {

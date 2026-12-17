@@ -885,6 +885,11 @@ img.block.mini {
 .mute {
   color: #a9a39a;
 }
+/* on a stone tile or a gold syllable the light grey vanished: a darker grey, still lighter than the ink */
+.choice .mute,
+.syl.on .mute {
+  color: #6e6860;
+}
 .word-card {
   font-size: clamp(2.6rem, 13vw, 5rem);
   font-weight: 700;
